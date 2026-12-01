@@ -1399,6 +1399,112 @@ tr.row:hover td:first-child{box-shadow:inset 2px 0 var(--accent)}
 .toolbar::after{content:'';order:2;flex-basis:100%;height:0}
 .toolbar>.seg,.toolbar>.owner-sel{order:3}
 .toolbar>.field-search{order:4;margin-left:auto}
+
+/* ================= v17: dialer równoległy ================= */
+.dl-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;align-items:start}
+.dl-main,.dl-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.dl-box{padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.dl-list{max-height:620px;overflow:auto}
+.dl-row{display:grid;grid-template-columns:auto auto minmax(0,1fr) 120px 118px 86px;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line2);cursor:pointer}
+.dl-row:hover{background:#FAFAFC}
+.dl-row.off{opacity:.5}
+.dl-row input{accent-color:var(--accent);width:16px;height:16px}
+.dl-who{min-width:0;display:flex;flex-direction:column}
+.dl-who b{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-who small{color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-ph{color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dl-step{text-align:right;font-size:13px}
+.dl-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.dl-foot-acts{display:flex;gap:8px;flex-wrap:wrap}
+.dl-modes{display:flex;flex-direction:column;gap:8px}
+.dl-mode{position:relative;text-align:left;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.dl-mode b{font-weight:600;color:var(--ink);font-size:14px}
+.dl-mode small{color:var(--mute);font-size:12.5px;line-height:1.45}
+.dl-mode:hover{border-color:var(--line-strong)}
+.dl-mode[aria-checked="true"]{border-color:var(--accent-line);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent-line)}
+.dl-mode.soon{cursor:default;background:#FAFAFC}
+.dl-mode.soon b{color:var(--mute)}
+.dl-mode em{position:absolute;top:11px;right:12px;font-style:normal;font-size:11.5px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft-2);padding:2px 8px;border-radius:999px}
+.dl-check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;cursor:pointer}
+.dl-check input{accent-color:var(--accent);margin-top:3px}
+.dl-check span{display:flex;flex-direction:column}
+.dl-check b{font-weight:500;color:var(--ink2)}
+.dl-check small{color:var(--faint);font-size:12.5px}
+.dl-script-in{font:14px/1.55 var(--ui);resize:vertical;min-height:180px}
+.dl-law{display:flex;gap:8px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:var(--r);background:#FBF7EE;color:#6E5520;font-size:12.5px;line-height:1.5}
+.dl-law svg{flex:none;margin-top:2px}
+.dl-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.dl-stat{padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:#fff;display:flex;flex-direction:column;gap:4px;min-width:0}
+.dl-stat span{color:var(--mute);font-size:12.5px}
+.dl-stat b{font:600 24px/1.1 var(--ui);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.dl-stat small{color:var(--faint);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-lines{display:flex;flex-direction:column}
+.dl-line{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 20px;border-bottom:1px solid var(--line2);min-height:58px;transition:background .2s}
+.dl-line:last-child{border-bottom:0}
+.dl-ln{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--mute);font-size:12px;font-weight:600}
+.dl-line.st-ring .dl-ln,.dl-line.st-dial .dl-ln{background:var(--accent-soft-2);color:var(--accent-ink)}
+.dl-line.st-ring .dl-st .dot{animation:dlBlink 1s ease-in-out infinite}
+.dl-line.st-conn{background:#F1F8F4}
+.dl-line.st-conn .dl-ln{background:#DDF0E5;color:var(--ok)}
+.dl-line.st-held,.dl-line.st-miss{opacity:.62}
+.dl-line.st-drop{background:#FCF3F1}
+.dl-st{font-variant-numeric:tabular-nums}
+@keyframes dlBlink{50%{opacity:.25}}
+.dl-wait{padding:44px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mute)}
+.dl-wait h3{font:500 22px/1.2 var(--serif);color:var(--ink);margin:4px 0 0}
+.dl-wait p{max-width:44ch;margin:0}
+.dl-pulse{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft-2);color:var(--accent-ink);animation:dlPulse 1.6s var(--ease) infinite}
+@keyframes dlPulse{0%{box-shadow:0 0 0 0 rgba(91,97,184,.28)}100%{box-shadow:0 0 0 18px rgba(91,97,184,0)}}
+.dl-conn-panel{scroll-margin-top:80px}
+.dl-head{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line2)}
+.dl-id{flex:1;min-width:0}
+.dl-id h2{font:500 22px/1.2 var(--serif);margin:0;color:var(--ink)}
+.dl-id p{margin:2px 0 0;color:var(--mute);font-size:13.5px}
+.dl-call{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.dl-call small{color:var(--faint);font-variant-numeric:tabular-nums}
+.dl-live{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#E7F4EC;color:var(--ok);font-size:13px;font-weight:500}
+.dl-live b{font-variant-numeric:tabular-nums;font-weight:600}
+.dl-live i{width:8px;height:8px;border-radius:50%;background:#4E9F78;animation:dlBlink 1.2s ease-in-out infinite}
+.dl-tel{text-decoration:none}
+.dl-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.dl-col{padding:16px 22px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dl-col+.dl-col{border-left:1px solid var(--line2)}
+.dl-col h4{margin:6px 0 0;font-size:12.5px;font-weight:600;color:var(--mute)}
+.dl-col h4:first-child{margin-top:0}
+.dl-col .text-button{align-self:flex-start;margin-top:4px}
+.dl-script{padding:12px 14px;border-radius:var(--r);background:var(--accent-soft);color:var(--ink2);font-size:14px;line-height:1.6;max-height:300px;overflow:auto}
+.dl-hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--text)}
+.dl-hist b{font-weight:500;color:var(--mute);margin-right:4px}
+#dl-note{font:14px/1.5 var(--ui);resize:vertical}
+.dl-result{padding:16px 22px 20px;border-top:1px solid var(--line2);background:#FCFCFE}
+.dl-result h4{margin:0 0 10px;font-size:12.5px;font-weight:600;color:var(--mute)}
+.dl-outs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px}
+.dl-outs.miss{margin-bottom:6px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.dl-o{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink2);font:500 13px var(--ui);cursor:pointer;text-align:left;white-space:nowrap;transition:border-color .15s,background .15s}
+.dl-o:hover{border-color:var(--line-strong)}
+.dl-o.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.dl-o kbd,.dl-save kbd,.dl-session .heading-actions kbd{margin-left:auto;font:500 11px var(--ui);color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:1px 5px;background:var(--soft)}
+.dl-save kbd{margin-left:8px;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
+.heading-actions .ghost-button kbd{margin-left:8px}
+.dl-when{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.dl-when>span{font-size:12.5px;color:var(--mute)}
+.dl-when>div{display:flex;flex-wrap:wrap;gap:6px}
+.dl-save{display:flex;gap:8px;margin-top:12px}
+.dl-save .primary-button{flex:1;justify-content:center;max-width:360px;margin-left:auto}
+.dl-save .primary-button[disabled]{opacity:.45;cursor:not-allowed}
+.dl-queue{display:flex;flex-direction:column;padding:6px 0}
+.dl-q{display:flex;align-items:center;gap:10px;padding:7px 20px}
+.dl-more{padding:8px 20px 12px;margin:0}
+.dl-log{display:flex;flex-direction:column;padding:6px 0;max-height:420px;overflow:auto}
+.dl-lg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 20px;border:0;background:none;text-align:left;font:inherit;color:var(--ink2);cursor:pointer}
+.dl-lg:hover{background:#FAFAFC}
+.dl-lg>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+.dl-sum{gap:2px}
+.dl-sum-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line2);font-size:14px}
+.dl-sum-row b{font-variant-numeric:tabular-nums}
+.dl-sum .hint{margin-top:12px}
+@media (max-width:1180px){.dl-grid{grid-template-columns:1fr}.dl-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.heading-actions kbd,.dl-o kbd,.dl-save kbd{display:none}.dl-line{grid-template-columns:26px minmax(0,1fr)}.dl-line .dl-st{grid-column:2;justify-self:start}.dl-row{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 14px}.dl-row .avatar,.dl-row .tag,.dl-step{display:none}.dl-body{grid-template-columns:1fr}.dl-col+.dl-col{border-left:0;border-top:1px solid var(--line2)}.dl-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dl-head{flex-wrap:wrap}.dl-call{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -1543,7 +1649,7 @@ const SCHEMA = {
     { key: 'company', label: 'Firma', type: 'relation', to: 'company', core: 1, assoc: 1 },
     { key: 'status', label: 'Status', type: 'select', core: 1, options: [['Nowy','gray'],['W kontakcie','teal'],['Kwalifikacja','amber'],['Skonwertowany','green'],['Odrzucony','red']] },
     { key: 'icp', label: 'Dopasowanie do ICP', type: 'select', core: 1, options: [['Pasuje','green'],['Do sprawdzenia','amber'],['Nie pasuje','red']] },
-    { key: 'source', label: 'Źródło', type: 'select', core: 1, options: [['Strona www','blue'],['Polecenie','green'],['Targi','amber'],['Cold mailing','violet'],['LinkedIn','teal'],['Kalendarz','blue'],['Inne','gray']] },
+    { key: 'source', label: 'Źródło', type: 'select', core: 1, options: [['Strona www','blue'],['Polecenie','green'],['Targi','amber'],['Cold mailing','violet'],['Cold calling','amber'],['LinkedIn','teal'],['Kalendarz','blue'],['Inne','gray']] },
     { key: 'value', label: 'Szacowana wartość', type: 'money', core: 1 },
     { key: 'nextStep', label: 'Następny krok', type: 'text', core: 1, inBox: 1 },
     { key: 'nextDate', label: 'Termin kroku', type: 'date', core: 1, inBox: 1 },
@@ -1907,7 +2013,7 @@ const daysIn = d => Math.max(0, -dayDiff(d.stageAt || d.created || today));
 
 /* ================= shell ================= */
 const NAV = [
-  ['label', 'Praca'], ['overview', 'Pulpit', 'grid'], ['pipeline', 'Lejek', 'pipeline'], ['calendar', 'Kalendarz', 'meet'],
+  ['label', 'Praca'], ['overview', 'Pulpit', 'grid'], ['pipeline', 'Lejek', 'pipeline'], ['calendar', 'Kalendarz', 'meet'], ['dialer', 'Dzwonienie', 'phone'],
   ['label', 'Obiekty'], ['list:lead'], ['list:deal'], ['list:company'], ['list:contact'],
   ['label', 'Wgląd'], ['team', 'Zespół', 'users'], ['analytics', 'Analityka', 'chart'], ['settings', 'Ustawienia', 'sliders']
 ];
@@ -2751,7 +2857,7 @@ ${isAdmin() ? `      <div class="set-row"><div><h3>Dane przykładowe</h3><p>Wczy
 
 function renderMain() {
   syncOwners();
-  (({ overview: renderOverview, pipeline: renderPipeline, list: renderList, record: renderRecord, analytics: renderAnalytics, settings: renderSettings, team: renderTeam, calendar: renderCalendar })[state.page] || renderOverview)();
+  (({ overview: renderOverview, pipeline: renderPipeline, list: renderList, record: renderRecord, analytics: renderAnalytics, settings: renderSettings, team: renderTeam, calendar: renderCalendar, dialer: renderDialer })[state.page] || renderOverview)();
   if (readOnly()) main.insertAdjacentHTML('afterbegin', `<div class="ro-banner" role="note">${ic('flag', 15)}<span>Masz dostęp tylko do podglądu. Zmiany, które tu zrobisz, nie zapiszą się w danych firmy.</span></div>`);
   save();
 }
@@ -3387,13 +3493,13 @@ function renderMobileNav() {
   const item = (pg, ob, icon, label) => `<a href="#" data-act="go" data-page="${pg}"${ob ? ` data-obj="${ob}"` : ''}${on(pg, ob) ? ' class="on" aria-current="page"' : ''}>${ic(icon, 20)}<span>${label}</span></a>`;
   el.innerHTML = item('overview', '', 'grid', 'Dziś') + item('pipeline', '', 'pipeline', 'Lejek') +
     `<button class="mfab" data-act="add" data-obj="${addTarget()[0]}" aria-label="${esc(addTarget()[1])}">${ic('plus', 24)}</button>` +
-    item('list', 'lead', 'spark', 'Leady') + `<a href="#" data-act="m-more"${['analytics', 'settings', 'team', 'calendar'].includes(state.page) || (state.page === 'list' && ['company', 'contact'].includes(state.obj)) ? ' class="on"' : ''}>${ic('menu', 20)}<span>Więcej</span></a>`;
+    item('list', 'lead', 'spark', 'Leady') + `<a href="#" data-act="m-more"${['analytics', 'settings', 'team', 'calendar', 'dialer'].includes(state.page) || (state.page === 'list' && ['company', 'contact'].includes(state.obj)) ? ' class="on"' : ''}>${ic('menu', 20)}<span>Więcej</span></a>`;
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act="m-more"]'); if (!t) return;
   e.preventDefault();
   const row = (pg, ob, icon, label) => `<a href="#" class="msheet-row" data-act="go" data-page="${pg}"${ob ? ` data-obj="${ob}"` : ''}>${ic(icon, 18)}<span>${label}</span>${ic('chevron', 16)}</a>`;
-  modal(`${mhead('Hermes', 'Więcej')}<div class="mbody msheet">${row('calendar', '', 'meet', 'Kalendarz')}${row('list', 'deal', 'deal', 'Szanse')}${row('list', 'company', 'building', 'Firmy')}${row('list', 'contact', 'users', 'Kontakty')}${ownerList().length > 1 ? row('team', '', 'users', 'Zespół') : ''}${row('analytics', '', 'chart', 'Analityka')}${row('settings', '', 'sliders', 'Ustawienia')}<a href="#" class="msheet-row" data-act="help">${ic('help', 18)}<span>Pomoc i skróty</span>${ic('chevron', 16)}</a></div>`);
+  modal(`${mhead('Hermes', 'Więcej')}<div class="mbody msheet">${row('calendar', '', 'meet', 'Kalendarz')}${row('dialer', '', 'phone', 'Dzwonienie')}${row('list', 'deal', 'deal', 'Szanse')}${row('list', 'company', 'building', 'Firmy')}${row('list', 'contact', 'users', 'Kontakty')}${ownerList().length > 1 ? row('team', '', 'users', 'Zespół') : ''}${row('analytics', '', 'chart', 'Analityka')}${row('settings', '', 'sliders', 'Ustawienia')}<a href="#" class="msheet-row" data-act="help">${ic('help', 18)}<span>Pomoc i skróty</span>${ic('chevron', 16)}</a></div>`);
 });
 
 
@@ -5534,6 +5640,384 @@ function nbspText(root) {
 }
 new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') continue; m.addedNodes.forEach(n => { if (n.nodeType === 1) nbspText(n); else if (n.nodeType === 3 && n.parentNode) nbspText(n.parentNode); }); } }).observe(document.body, { childList: true, subtree: true });
 nbspText(document.body);
+
+/* ================= dialer: sesja dzwonienia, dialer równoległy i tryb z własnego telefonu ================= */
+/* Hermes dzwoni do kilku leadów naraz i łączy handlowca z pierwszą osobą, która odbierze.
+   Pozostałe linie rozłącza, zanim ktoś odbierze, i oddaje te leady na początek kolejki.
+   Bez operatora telefonii działa symulacja (demo) albo tryb „z mojego telefonu”: jedno kliknięcie
+   otwiera połączenie w telefonie, a wynik zapisuje się w CRM jak w sesji równoległej. */
+const DL_DEF = { lines: 3, mode: 'sim', filter: 'due', mine: true, skipToday: true, retry: true, vmDrop: true,
+  script: 'Dzień dobry, {imie}? Tu {ja}, firma {moja_firma}.\n\nDzwonię krótko: pomagamy firmom takim jak {firma} szybciej odpowiadać klientom i nie gubić zapytań. Czy to dobry moment na dwie minuty?\n\nPytania:\n• Jak dziś obsługujecie nowe zapytania?\n• Co w tym procesie zabiera najwięcej czasu?\n• Kto poza Panem lub Panią decyduje o takich zmianach?\n\nCel rozmowy: umówić 20 minut na pokaz.' };
+const dl = () => ({ ...DL_DEF, ...(settings.dialer || {}) });
+const dlSet = patch => { settings.dialer = { ...dl(), ...patch }; };
+/* wyniki: klucz, etykieta, klawisz, wynik rozmowy w historii, ton */
+const DL_OUT = [
+  ['meet', 'Umówione spotkanie', '1', 'Rozmowa odbyta', 'green'],
+  ['info', 'Wyślij informacje', '2', 'Rozmowa odbyta', 'teal'],
+  ['later', 'Oddzwonić', '3', 'Prosi o kontakt później', 'amber'],
+  ['notnow', 'Nie teraz', '4', 'Rozmowa odbyta', 'gray'],
+  ['no', 'Nie zainteresowany', '5', 'Rozmowa odbyta', 'red'],
+  ['wrong', 'Nie ta osoba', '6', 'Rozmowa odbyta', 'gray'],
+  ['dnc', 'Nie dzwonić więcej', '7', 'Rozmowa odbyta', 'red']
+];
+/* wyniki bez rozmowy: w symulacji losuje je Hermes, w trybie telefonu wybierasz sam */
+const DL_MISS = { nb: ['Nie odebrał(a)', 'Nie odebrał(a)', 'gray'], vm: ['Poczta głosowa', 'Wiadomość głosowa', 'blue'], busy: ['Zajęte', 'Nie odebrał(a)', 'amber'], bad: ['Zły numer', 'Nie odebrał(a)', 'red'] };
+const DL_ST = { idle: ['Wolna linia', 'gray'], dial: ['Wybieranie', 'violet'], ring: ['Dzwoni', 'violet'], conn: ['Połączono z Tobą', 'green'], held: ['Rozłączono, wraca do kolejki', 'gray'], drop: ['Odebrał(a) przy zajętej linii', 'red'] };
+/* prawdopodobieństwa w symulacji: typowa lista B2B na zimno */
+const DL_SIM = [['ans', .24], ['vm', .26], ['nb', .36], ['busy', .08], ['bad', .06]];
+const DIAL = { s: null, timer: null, rng: Math.random, now: () => Date.now(), skip: new Set(), auto: true };
+
+const dlPerson = l => contactsOf(l).find(c => c.phone && !c.phoneBad && !c.noCall);
+const dlCalledToday = l => actsOf('lead', l).some(a => a.type === 'call' && String(a.at).slice(0, 10) === today);
+/** Lista do dzwonienia: otwarte leady z numerem telefonu, najpierw nowe i zaległe. */
+function dialQueue(o = dl()) {
+  const out = [];
+  for (const l of db.lead) {
+    if (!isOpenLead(l)) continue;
+    if (o.mine && l.owner && l.owner !== me()) continue;
+    if (o.filter === 'new' && l.status !== 'Nowy') continue;
+    if (o.filter === 'due' && !(l.status === 'Nowy' || !l.nextDate || l.nextDate <= today)) continue;
+    const p = dlPerson(l); if (!p) continue;
+    if (o.skipToday && dlCalledToday(l)) continue;
+    out.push({ lid: l.id, cid: p.id });
+  }
+  const rank = it => { const l = find('lead', it.lid); return [l.status === 'Nowy' ? 0 : 1, l.nextDate || '0000', l.created || '']; };
+  return out.sort((a, b) => { const x = rank(a), y = rank(b); return x[0] - y[0] || x[1].localeCompare(y[1]) || x[2].localeCompare(y[2]); });
+}
+const dlLabel = it => { const l = find('lead', it.lid), p = find('contact', it.cid); return { l, p, comp: l ? recLabel('lead', l) : '', name: p ? p.name : '' }; };
+const mmss = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
+const dlDraw = () => { const r = DIAL.rng(); let acc = 0; for (const [k, p] of DL_SIM) { acc += p; if (r < acc) return k; } return 'nb'; };
+
+/* ---- przykładowa lista do demo: kilkadziesiąt firm do zimnych telefonów ---- */
+const DL_DEMO = [
+  ['Stolarnia Grab', 'Meble', 'Radom', 'Krzysztof Grab', 'Właściciel'], ['Hurtownia Elektro Max', 'Hurt', 'Kielce', 'Agnieszka Pawlak', 'Kierowniczka zakupów'],
+  ['Biuro Podróży Horyzont', 'Turystyka', 'Gdynia', 'Łukasz Zieliński', 'Dyrektor sprzedaży'], ['Serwis Klimatyzacji Chłód', 'Usługi', 'Płock', 'Rafał Wójcik', 'Właściciel'],
+  ['Pracownia Architektury Linia', 'Design', 'Warszawa', 'Natalia Kowalczyk', 'Partnerka'], ['Gabinet Stomatologiczny Uśmiech', 'Zdrowie', 'Siedlce', 'Joanna Kamińska', 'Właścicielka'],
+  ['Szkoła Tańca Rytm', 'Edukacja', 'Lublin', 'Paweł Lewandowski', 'Założyciel'], ['Drukarnia Kolor', 'Poligrafia', 'Bydgoszcz', 'Marcin Dąbrowski', 'Dyrektor operacyjny'],
+  ['Kancelaria Podatkowa Fiskus', 'Księgowość', 'Katowice', 'Ewelina Szymańska', 'Doradczyni podatkowa'], ['Auto Komis Bracia Nowiccy', 'Motoryzacja', 'Mińsk Mazowiecki', 'Adam Nowicki', 'Współwłaściciel'],
+  ['Cukiernia Słodki Kącik', 'Gastronomia', 'Toruń', 'Monika Wiśniewska', 'Właścicielka'], ['Studio Fitness Forma', 'Sport', 'Warszawa', 'Tomasz Kaczmarek', 'Menedżer'],
+  ['Pensjonat Leśny Zakątek', 'Hotelarstwo', 'Szklarska Poręba', 'Barbara Mazur', 'Właścicielka'], ['Agencja Nieruchomości Klucz', 'Nieruchomości', 'Kraków', 'Michał Krawczyk', 'Dyrektor'],
+  ['Pralnia Ekspres', 'Usługi', 'Łódź', 'Grzegorz Piotrowski', 'Właściciel'], ['Sklep Rowerowy Pedał', 'Rowery', 'Opole', 'Kacper Grabowski', 'Współwłaściciel'],
+  ['Przychodnia Weterynaryjna Łapa', 'Weterynaria', 'Białystok', 'Karolina Pawłowska', 'Kierowniczka'], ['Firma Sprzątająca Lśnienie', 'Usługi', 'Warszawa', 'Danuta Michalska', 'Właścicielka'],
+  ['Hurtownia Spożywcza Kosz', 'Hurt', 'Rzeszów', 'Andrzej Król', 'Kierownik zakupów'], ['Biuro Rachunkowe Bilans', 'Księgowość', 'Olsztyn', 'Magdalena Wieczorek', 'Właścicielka'],
+  ['Zakład Kamieniarski Granit', 'Produkcja', 'Strzegom', 'Stanisław Jabłoński', 'Właściciel'], ['Szkoła Językowa Babel', 'Edukacja', 'Poznań', 'Aleksandra Wróbel', 'Dyrektorka'],
+  ['Kwiaciarnia Róża', 'Handel', 'Sopot', 'Ilona Nowak', 'Właścicielka'], ['Restauracja Pod Dębem', 'Gastronomia', 'Kazimierz Dolny', 'Jarosław Majewski', 'Menedżer'],
+  ['Optyk Okular', 'Handel', 'Częstochowa', 'Beata Olszewska', 'Właścicielka'], ['Warsztat Samochodowy Tłok', 'Motoryzacja', 'Mińsk Mazowiecki', 'Dariusz Stępień', 'Właściciel'],
+  ['Pracownia Witraży Szkło', 'Rękodzieło', 'Wrocław', 'Weronika Malinowska', 'Założycielka'], ['Hotel Nad Zalewem', 'Hotelarstwo', 'Zegrze', 'Piotr Adamczyk', 'Dyrektor'],
+  ['Centrum Rehabilitacji Ruch', 'Zdrowie', 'Gdańsk', 'Katarzyna Dudek', 'Kierowniczka'], ['Agencja Eventowa Fajerwerk', 'Marketing', 'Warszawa', 'Bartosz Zając', 'Współwłaściciel'],
+  ['Piekarnia Rumiana', 'Gastronomia', 'Siedlce', 'Elżbieta Wieczorek', 'Właścicielka'], ['Sklep Zoologiczny Arka', 'Handel', 'Legionowo', 'Sebastian Wróblewski', 'Właściciel'],
+  ['Tartak Sosna', 'Produkcja', 'Ostrołęka', 'Henryk Górski', 'Prezes'], ['Studio Graficzne Piksel', 'Design', 'Łódź', 'Julia Rutkowska', 'Projektantka'],
+  ['Biuro Tłumaczeń Słowo', 'Usługi', 'Kraków', 'Agata Michalak', 'Właścicielka'], ['Gabinet Kosmetyczny Aura', 'Uroda', 'Warszawa', 'Patrycja Sikora', 'Właścicielka'],
+  ['Hurtownia Budowlana Cegła', 'Budownictwo', 'Mińsk Mazowiecki', 'Zbigniew Ostrowski', 'Kierownik sprzedaży'], ['Przedszkole Słoneczko', 'Edukacja', 'Sulejówek', 'Renata Baran', 'Dyrektorka'],
+  ['Serwis Komputerowy Bajt', 'IT', 'Mińsk Mazowiecki', 'Wojciech Duda', 'Właściciel'], ['Ferma Drobiu Złote Pióro', 'Rolnictwo', 'Garwolin', 'Mirosław Szewczyk', 'Właściciel']
+];
+function dialDemoList(n = 40) {
+  const added = [], seed = DL_DEMO.slice(0, n);
+  seed.forEach(([name, industry, city, person, role], i) => {
+    const phone = `${[5, 6, 7][i % 3]}${pad((i * 37 + 11) % 100)} ${String(100 + (i * 271) % 900)} ${String(100 + (i * 593) % 900)}`;
+    const domain = norm(name).replace(/[^a-z0-9]+/g, '').slice(0, 18) + '.pl';
+    const c = { id: uid('c'), name, domain, industry, city, employees: 5 + (i * 7) % 60, nip: '', created: today };
+    const first = norm(person.split(' ')[0]).replace(/[^a-z]/g, '');
+    const p = { id: uid('p'), name: person, email: `${first}@${domain}`, phone, company: c.id, role, created: today };
+    const l = { id: uid('l'), name, company: c.id, contacts: [p.id], source: 'Cold calling', status: 'Nowy', statusAt: today, icp: 'Do sprawdzenia', value: [6000, 9000, 12000, 18000][i % 4], owner: me(), nextStep: LEAD_HINT.Nowy, nextDate: today, created: today, disqReason: '', dealId: '', seed: 'dialer' };
+    db.company.push(c); db.contact.push(p); db.lead.push(l); added.push([c.id, p.id, l.id]);
+  });
+  return added;
+}
+
+/* ---- silnik sesji ---- */
+function dialStart() {
+  const o = dl(), q = dialQueue(o).filter(it => !DIAL.skip.has(it.lid));
+  if (!q.length) { toast('Brak leadów z numerem telefonu na tej liście'); return false; }
+  const n = o.mode === 'phone' ? 1 : Math.max(1, Math.min(5, +o.lines || 1));
+  DIAL.s = { mode: o.mode, n, queue: q, total: q.length, lines: Array.from({ length: n }, (_, i) => ({ i, st: 'idle' })), conn: null, pick: '', when: '', paused: false, t0: DIAL.now(),
+    st: { dialed: 0, ans: 0, talk: 0, meet: 0, drop: 0, talkMs: 0 }, log: [], tries: {} };
+  if (o.mode === 'phone') dlManualNext();
+  state.page = 'dialer'; render(); window.scrollTo(0, 0);
+  if (o.mode === 'sim' && DIAL.auto) { clearInterval(DIAL.timer); DIAL.timer = setInterval(() => dialTick(), 250); }
+  return true;
+}
+function dialStop(summary = true) {
+  const S = DIAL.s; if (!S) return;
+  clearInterval(DIAL.timer); DIAL.timer = null;
+  for (const L of S.lines) if (['dial', 'ring'].includes(L.st)) S.queue.unshift(L.it);
+  DIAL.s = null; DIAL.skip.clear();
+  render();
+  if (summary && S.st.dialed + S.log.length) dialSummary(S);
+}
+/** Krok symulacji: wybieranie, dzwonienie, wynik, łączenie z handlowcem. `now` pozwala testom sterować czasem. */
+function dialTick(now = DIAL.now()) {
+  const S = DIAL.s; if (!S || S.mode !== 'sim') return;
+  if (state.page !== 'dialer' && !S.paused) dialPause(true);
+  if (S.paused) return;
+  for (const L of S.lines) {
+    if (L.st === 'dial' && now >= L.t + 900) { L.st = 'ring'; L.ring = now; }
+    else if (L.st === 'ring' && now >= L.end) dlResolve(L, now);
+    else if (['held', 'miss', 'drop'].includes(L.st) && now >= L.until) { L.st = 'idle'; L.it = null; }
+  }
+  if (!S.conn) for (const L of S.lines) {
+    if (L.st !== 'idle' || !S.queue.length) continue;
+    const it = S.queue.shift();
+    if (!find('lead', it.lid) || !find('contact', it.cid)) continue;
+    Object.assign(L, { st: 'dial', it, t: now, res: dlDraw(), end: now + 900 + 2500 + DIAL.rng() * 7000 });
+    S.st.dialed++; S.tries[it.lid] = (S.tries[it.lid] || 0) + 1;
+  }
+  if (!S.conn && !S.queue.length && S.lines.every(L => L.st === 'idle')) { dialStop(); return; }
+  dlPaint(now);
+}
+function dlResolve(L, now) {
+  const S = DIAL.s, it = L.it;
+  if (L.res === 'ans') {
+    S.st.ans++;
+    if (!S.conn) {
+      L.st = 'conn'; S.conn = { it, at: now, line: L.i }; S.pick = ''; S.when = '';
+      /* pozostałe linie rozłączamy, zanim ktoś odbierze, i oddajemy na początek kolejki */
+      const back = [];
+      for (const o of S.lines) {
+        if (o === L || !['dial', 'ring'].includes(o.st)) continue;
+        /* ktoś odebrał w tej samej chwili: nie da się go już rozłączyć bez słowa */
+        if (o.st === 'ring' && o.res === 'ans' && o.end - now < 1200) { S.st.ans++; S.st.drop++; Object.assign(o, { st: 'drop', until: now + 2200 }); dlRecordMiss(o.it, 'drop'); continue; }
+        back.push(o.it); S.st.dialed--; S.tries[o.it.lid]--; Object.assign(o, { st: 'held', until: now + 1400 });
+      }
+      S.queue.unshift(...back);
+      dlPaintConn(); return;
+    }
+    /* odebrał, gdy rozmawiasz: przeprosiny nagraniem i oddzwonienie jutro */
+    S.st.drop++; L.st = 'drop'; L.until = now + 2200;
+    dlRecordMiss(it, 'drop');
+    return;
+  }
+  L.st = 'miss'; L.until = now + 1600; L.label = DL_MISS[L.res][0];
+  dlRecordMiss(it, L.res);
+  if (dl().retry && ['nb', 'busy'].includes(L.res) && (S.tries[it.lid] || 0) < 2) S.queue.push(it);
+}
+function dlRecordMiss(it, res) {
+  const S = DIAL.s, l = find('lead', it.lid), p = find('contact', it.cid); if (!l) return;
+  const vmDrop = res === 'vm' && dl().vmDrop;
+  const text = res === 'drop' ? 'Odebrał(a), gdy linia była zajęta. Hermes przeprosił nagraniem, oddzwonić.' : res === 'vm' ? (vmDrop ? 'Poczta głosowa, zostawiono nagraną wiadomość.' : 'Poczta głosowa.') : res === 'busy' ? 'Zajęte.' : res === 'bad' ? 'Numer nieczynny albo błędny.' : 'Nie odebrał(a).';
+  logAct('lead', l.id, 'call', text, { outcome: res === 'drop' ? 'Prosi o kontakt później' : DL_MISS[res][1], who: it.cid, via: 'dialer' });
+  l.dialN = (l.dialN || 0) + 1;
+  if (res === 'bad' && p) p.phoneBad = true;
+  if (!l.nextStep || !l.nextDate || l.nextDate <= today) { l.nextStep = res === 'bad' ? 'Znaleźć właściwy numer telefonu' : res === 'drop' ? 'Oddzwonić, odebrał przy zajętej linii' : 'Ponowić telefon'; l.nextDate = addDays(res === 'vm' ? 2 : 1); }
+  S.log.unshift({ it, res, label: res === 'drop' ? 'Porzucone' : DL_MISS[res][0], tone: res === 'drop' ? 'red' : DL_MISS[res][2], at: nowISO() });
+}
+function dialPause(on) {
+  const S = DIAL.s; if (!S) return;
+  S.paused = on === undefined ? !S.paused : on;
+  if (S.paused && S.mode === 'sim') {
+    for (const L of S.lines) {
+      if (['dial', 'ring'].includes(L.st)) { S.queue.unshift(L.it); S.st.dialed--; S.tries[L.it.lid]--; }
+      if (L.st !== 'conn') Object.assign(L, { st: 'idle', it: null });
+    }
+  }
+  if (state.page === 'dialer') renderMain();
+}
+function dlManualNext() {
+  const S = DIAL.s; if (!S) return;
+  const it = S.queue.shift();
+  if (!it) { S.conn = null; dialStop(); return; }
+  S.conn = { it, at: DIAL.now(), manual: true }; S.pick = ''; S.when = '';
+  S.lines[0] = { i: 0, st: 'conn', it };
+  S.st.dialed++;
+}
+/** Zapis wyniku rozmowy: historia, status leada, następny krok, spotkanie. */
+function dialSave(note = '') {
+  const S = DIAL.s; if (!S || !S.conn) return false;
+  const k = S.pick; if (!k) return false;
+  const it = S.conn.it, l = find('lead', it.lid), p = find('contact', it.cid);
+  if (!l) { S.conn = null; return false; }
+  const dur = DIAL.now() - S.conn.at;
+  if (DL_MISS[k]) {
+    dlRecordMiss(it, k);
+    if (dl().retry && ['nb', 'busy'].includes(k) && !S.conn.retried) S.queue.push(it);
+  } else {
+    const [, label, , outcome, tone] = DL_OUT.find(x => x[0] === k);
+    const toStatus = st => { if (l.status === st) return; logAct('lead', l.id, 'stage', `${l.status} → ${st}`); l.status = st; l.statusAt = today; };
+    logAct('lead', l.id, 'call', note.trim() || label, { outcome, who: it.cid, via: 'dialer', dur: Math.round(dur / 1000) });
+    S.st.talk++; S.st.talkMs += dur;
+    if (k === 'meet') {
+      const at = S.when || dlSlots()[0]; const b = bk();
+      addAppt('lead', l.id, { title: b.title || 'Rozmowa', topic: 'pokaz', at, duration: b.duration, who: it.cid, via: 'dialer', location: b.location });
+      if (l.status === 'Nowy') toStatus('W kontakcie');
+      l.nextStep = `Spotkanie: ${b.title || 'Rozmowa'} z ${p ? p.name : recLabel('lead', l)}`; l.nextDate = at.slice(0, 10);
+      S.st.meet++;
+    } else if (k === 'info') { if (l.status === 'Nowy') toStatus('W kontakcie'); l.nextStep = 'Wysłać informacje i zadzwonić po lekturze'; l.nextDate = addDays(2); }
+    else if (k === 'later') { if (l.status === 'Nowy') toStatus('W kontakcie'); l.nextStep = 'Oddzwonić'; l.nextDate = S.when || addDays(1); }
+    else if (k === 'notnow') { l.nextStep = 'Wrócić z propozycją'; l.nextDate = addDays(90); }
+    else if (k === 'no' || k === 'dnc') {
+      toStatus('Odrzucony'); l.disqReason = k === 'no' ? 'Brak potrzeby' : 'Inne'; l.nextStep = ''; l.nextDate = '';
+      if (k === 'dnc' && p) { p.noCall = true; logAct('contact', p.id, 'system', 'Prośba o niedzwonienie. Hermes nie doda tej osoby do kolejnych sesji.'); }
+    } else if (k === 'wrong') { if (p) p.phoneBad = true; l.nextStep = 'Znaleźć właściwą osobę i numer'; l.nextDate = addDays(1); }
+    S.log.unshift({ it, res: k, label: k === 'meet' ? `${label}, ${dlWhen(S.when || l.nextDate)}` : label, tone, at: nowISO() });
+  }
+  const line = S.lines.find(L => L.st === 'conn'); if (line) { line.st = 'idle'; line.it = null; }
+  S.conn = null; S.pick = ''; S.when = '';
+  if (S.mode === 'phone') dlManualNext();
+  if (DIAL.s && state.page === 'dialer') renderMain();
+  if (DIAL.s && S.mode === 'sim') dialTick();
+  return true;
+}
+const dlSlots = () => { const s = bkSlots({ ...bk(), notice: 2 }); return s.flatMap(d => d.times).slice(0, 8).concat(s.length ? [] : [`${addDays(1)}T10:00`]); };
+const dlWhen = v => !v ? '' : v.length > 10 ? `${dayName(v.slice(0, 10)).toLowerCase()} ${v.slice(11, 16)}` : rel(v);
+
+/* ---- widoki ---- */
+function renderDialer() {
+  if (DIAL.s) return renderDialSession();
+  const o = dl(), q = dialQueue(o), on = q.filter(it => !DIAL.skip.has(it.lid));
+  const noPhone = db.lead.filter(l => isOpenLead(l) && !dlPerson(l)).length;
+  const seg = (key, val, label) => `<button type="button" data-act="dl-set" data-k="${key}" data-v="${val}" aria-pressed="${String(o[key]) === String(val)}">${label}</button>`;
+  const chk = (key, label, hint) => `<label class="dl-check"><input type="checkbox" data-role="dl-opt" data-k="${key}"${o[key] ? ' checked' : ''}><span><b>${label}</b>${hint ? `<small>${hint}</small>` : ''}</span></label>`;
+  const perHour = o.mode === 'sim' ? Math.round(60 / (0.5 + 0.9 / o.lines)) : 0;
+  const rows = q.map(it => { const { l, p, comp } = dlLabel(it), off = DIAL.skip.has(it.lid); return `<label class="dl-row${off ? ' off' : ''}"><input type="checkbox" data-role="dl-skip" data-id="${it.lid}"${off ? '' : ' checked'} aria-label="Dzwoń do ${esc(comp)}">${avatar(comp, 'company', 30)}<span class="dl-who"><b>${esc(comp)}</b><small>${esc(p.name)}${p.role ? ' · ' + esc(p.role) : ''}</small></span><span class="dl-ph">${esc(p.phone)}</span>${tag(field('lead', 'status'), l.status)}<span class="dl-step">${l.nextDate ? dateCell(l.nextDate) : ''}</span></label>`; }).join('');
+  main.innerHTML = heading({ eyebrow: `${on.length} ${plural(on.length, 'osoba', 'osoby', 'osób')} do zadzwonienia`, title: 'Dzwonienie', accent: '.', sub: 'Hermes dzwoni do kilku leadów naraz i łączy Cię z pierwszą osobą, która odbierze. Ty rozmawiasz i jednym klawiszem zapisujesz wynik, a Hermes od razu wybiera kolejne numery.',
+    actions: `<button class="primary-button" data-act="dl-start"${on.length ? '' : ' disabled'}>${ic('phone', 16)}Zacznij sesję</button>` }) + `
+    <div class="dl-grid">
+      <section class="panel">
+        <div class="panel-head"><div class="ttl"><h2>Lista do dzwonienia</h2><p>Otwarte leady z numerem telefonu, najpierw nowe i zaległe</p></div>
+          <div class="seg sm" role="group" aria-label="Które leady">${seg('filter', 'due', 'Na dziś')}${seg('filter', 'new', 'Nowe')}${seg('filter', 'open', 'Wszystkie otwarte')}</div></div>
+        ${q.length ? `<div class="dl-list">${rows}</div>` : `<div class="empty"><h3>Brak leadów do zadzwonienia</h3><p>Dodaj leady z numerem telefonu osoby kontaktowej, zaimportuj listę z pliku CSV albo wczytaj przykładową listę, żeby zobaczyć dialer w działaniu.</p></div>`}
+        <div class="dl-foot">${noPhone ? `<span class="hint">${noPhone} ${plural(noPhone, 'otwarty lead nie ma', 'otwarte leady nie mają', 'otwartych leadów nie ma')} numeru telefonu</span>` : '<span></span>'}<span class="dl-foot-acts"><button class="ghost-button sm" data-act="dl-demo">${ic('plus', 15)}Przykładowa lista 40 firm</button><button class="ghost-button sm" data-act="import" data-obj="lead">${ic('upload', 15)}Import CSV</button></span></div>
+      </section>
+      <aside class="dl-side">
+        <section class="panel"><div class="panel-head"><div class="ttl"><h2>Jak dzwonimy</h2></div></div>
+          <div class="dl-box">
+            <div class="dl-modes" role="radiogroup" aria-label="Tryb">
+              <button type="button" class="dl-mode" role="radio" data-act="dl-set" data-k="mode" data-v="sim" aria-checked="${o.mode === 'sim'}"><b>Dialer równoległy</b><small>Kilka linii naraz. Bez operatora telefonii działa jako symulacja do nauki i pokazu.</small></button>
+              <button type="button" class="dl-mode" role="radio" data-act="dl-set" data-k="mode" data-v="phone" aria-checked="${o.mode === 'phone'}"><b>Z mojego telefonu</b><small>Jedna osoba po drugiej. Kliknięcie otwiera połączenie na telefonie lub w Macu, wynik zapisujesz w Hermesie.</small></button>
+              <div class="dl-mode soon" aria-disabled="true"><b>Na żywo przez operatora</b><small>Prawdziwe połączenia równoległe z przeglądarki. Wymaga serwera i operatora telefonii, na przykład Twilio.</small><em>Wkrótce</em></div>
+            </div>
+            ${o.mode === 'sim' ? `<div class="f"><span class="flabel">Linie naraz</span><div class="seg sm" role="group" aria-label="Linie naraz">${[1, 2, 3, 4, 5].map(n => seg('lines', n, String(n))).join('')}</div><p class="hint">${o.lines} ${plural(+o.lines, 'linia', 'linie', 'linii')} to około ${perHour} połączeń na godzinę. Więcej linii to więcej rozmów, ale też ryzyko, że ktoś odbierze, gdy już rozmawiasz.</p></div>` : ''}
+            ${chk('mine', 'Tylko moje leady', '')}
+            ${chk('skipToday', 'Pomiń, jeśli dziś już dzwoniłem', '')}
+            ${chk('retry', 'Ponów nieodebrane w tej sesji', 'Jeszcze raz na końcu listy, najwyżej dwie próby')}
+            ${o.mode === 'sim' ? chk('vmDrop', 'Zostaw nagraną wiadomość na poczcie głosowej', 'Hermes odtworzy nagranie i od razu dzwoni dalej') : ''}
+          </div>
+        </section>
+        <section class="panel"><div class="panel-head"><div class="ttl"><h2>Skrypt rozmowy</h2><p>Pola: {imie}, {firma}, {ja}, {moja_firma}</p></div></div>
+          <div class="dl-box"><label class="sr" for="dl-script">Skrypt rozmowy</label><textarea id="dl-script" class="fin dl-script-in" rows="9" data-role="dl-script">${esc(o.script)}</textarea></div>
+        </section>
+        <p class="dl-law">${ic('flag', 14)}<span>Telefon z ofertą wymaga wcześniejszej zgody odbiorcy, także firmy (art. 398 Prawa komunikacji elektronicznej). Dzwoń do osób, które się na to zgodziły, a prośbę o niedzwonienie zapisuj przyciskiem „Nie dzwonić więcej”.</span></p>
+      </aside>
+    </div>`;
+}
+function renderDialSession() {
+  const S = DIAL.s, sim = S.mode === 'sim';
+  main.innerHTML = heading({ eyebrow: sim ? `Dialer równoległy · ${S.n} ${plural(S.n, 'linia', 'linie', 'linii')}` : 'Z mojego telefonu', live: false, title: S.paused ? 'Pauza' : 'Sesja trwa', accent: '.', sub: '',
+    actions: `${sim ? `<button class="ghost-button" data-act="dl-pause">${S.paused ? `${ic('phone', 16)}Wznów` : 'Pauza'}<kbd>Spacja</kbd></button>` : ''}<button class="ghost-button" data-act="dl-stop">${ic('close', 16)}Zakończ sesję</button>` }) + `
+    <div class="dl-stats" id="dl-stats"></div>
+    <div class="dl-grid">
+      <div class="dl-main">
+        ${sim ? `<section class="panel"><div class="panel-head"><div class="ttl"><h2>Linie</h2><p>Hermes rozłącza pozostałe, gdy ktoś odbierze</p></div></div><div class="dl-lines" id="dl-lines"></div></section>` : ''}
+        <section class="panel dl-conn-panel" id="dl-conn"></section>
+      </div>
+      <aside class="dl-side">
+        <section class="panel"><div class="panel-head"><div class="ttl"><h2>Następni</h2><p id="dl-qn"></p></div></div><div class="dl-queue" id="dl-queue"></div></section>
+        <section class="panel"><div class="panel-head"><div class="ttl"><h2>Wyniki sesji</h2></div></div><div class="dl-log" id="dl-log"></div></section>
+      </aside>
+    </div>`;
+  dlPaintConn(); dlPaint();
+}
+function dlPaint(now = DIAL.now()) {
+  const S = DIAL.s; if (!S || state.page !== 'dialer') return;
+  const el = id => document.getElementById(id);
+  const mins = Math.max(1, (now - S.t0) / 6e4);
+  const tile = (label, v, sub) => `<div class="dl-stat"><span>${label}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  if (el('dl-stats')) el('dl-stats').innerHTML = tile('Czas sesji', mmss(now - S.t0)) + tile('Wybrane numery', S.st.dialed, `${Math.round(S.st.dialed / mins * 60)} na godzinę`) +
+    tile('Odebrane', S.st.ans, S.st.dialed ? `${pct(S.st.ans, S.st.dialed)}% połączeń` : '') + tile('Rozmowy', S.st.talk, S.st.talk ? `średnio ${mmss(S.st.talkMs / S.st.talk)}` : '') +
+    tile('Spotkania', S.st.meet, S.st.talk ? `${pct(S.st.meet, S.st.talk)}% rozmów` : '') + (S.mode === 'sim' ? tile('Porzucone', S.st.drop, S.st.ans ? `${pct(S.st.drop, S.st.ans)}% odebranych` : 'cel poniżej 3%') : '');
+  if (el('dl-lines')) el('dl-lines').innerHTML = S.lines.map(L => {
+    const { comp, name, p } = L.it ? dlLabel(L.it) : {};
+    const [lab, tone] = L.st === 'miss' ? [L.label, 'gray'] : DL_ST[L.st] || DL_ST.idle;
+    const t = L.st === 'ring' ? ` ${mmss(now - L.ring)}` : L.st === 'conn' && S.conn ? ` ${mmss(now - S.conn.at)}` : '';
+    return `<div class="dl-line st-${L.st}"><span class="dl-ln">${L.i + 1}</span>${L.it ? `<span class="dl-who"><b>${esc(comp)}</b><small>${esc(name)} · ${esc(p ? p.phone : '')}</small></span>` : `<span class="dl-who"><small>${S.paused ? 'Pauza' : S.conn ? 'Czeka, aż skończysz rozmowę' : S.queue.length ? 'Za chwilę wybiera' : 'Koniec listy'}</small></span>`}<span class="tag dl-st"><i class="dot" style="background:${TONE[tone]}"></i>${esc(lab)}${t}</span></div>`;
+  }).join('');
+  if (el('dl-qn')) el('dl-qn').textContent = `${S.queue.length} ${plural(S.queue.length, 'osoba', 'osoby', 'osób')} w kolejce`;
+  if (el('dl-queue')) el('dl-queue').innerHTML = S.queue.slice(0, 6).map(it => { const { comp, name } = dlLabel(it); return `<div class="dl-q">${avatar(comp, 'company', 26)}<span class="dl-who"><b>${esc(comp)}</b><small>${esc(name)}</small></span></div>`; }).join('') + (S.queue.length > 6 ? `<p class="hint dl-more">i ${S.queue.length - 6} kolejnych</p>` : '') || '<p class="hint dl-more">Kolejka pusta</p>';
+  if (el('dl-log')) el('dl-log').innerHTML = S.log.slice(0, 12).map(x => { const { comp } = dlLabel(x.it); return `<button class="dl-lg" data-act="open" data-obj="lead" data-id="${x.it.lid}"><span>${esc(comp)}</span><span class="tag"><i class="dot" style="background:${TONE[x.tone] || TONE.gray}"></i>${esc(x.label)}</span></button>`; }).join('') || '<p class="hint dl-more">Tu pojawią się wyniki połączeń</p>';
+  const tt = el('dl-talk'); if (tt && S.conn) tt.textContent = mmss(now - S.conn.at);
+}
+function dlPaintConn() {
+  const S = DIAL.s, el = document.getElementById('dl-conn'); if (!S || !el) return;
+  if (!S.conn) {
+    el.innerHTML = `<div class="dl-wait">${S.paused ? `<h3>Pauza</h3><p>Linie są wolne. Wznów, gdy będziesz gotowy.</p>` : `<span class="dl-pulse">${ic('phone', 22)}</span><h3>Hermes dzwoni</h3><p>Połączymy Cię z pierwszą osobą, która odbierze. Zerknij na skrypt i bądź gotowy.</p>`}</div>`;
+    return;
+  }
+  const { l, p, comp } = dlLabel(S.conn.it);
+  const script = fillTpl(dl().script.replace(/\{ja\}/g, me()).replace(/\{moja_firma\}/g, settings.company || 'naszej firmy'), 'lead', l, p);
+  const acts = actsOf('lead', l).filter(isTouch).slice(0, 3);
+  const c = find('company', l.company);
+  el.innerHTML = `<div class="dl-head">${avatar(p.name, 'person', 44)}<div class="dl-id"><h2>${esc(p.name)}</h2><p>${esc([p.role, comp, c && c.city].filter(Boolean).join(' · '))}</p></div>
+      <div class="dl-call">${S.conn.manual ? `<a class="primary-button dl-tel" href="tel:${esc(String(p.phone).replace(/\s/g, ''))}">${ic('phone', 16)}Zadzwoń ${esc(p.phone)}</a>` : `<span class="dl-live"><i></i>Rozmowa <b id="dl-talk">0:00</b></span><small>${esc(p.phone)}</small>`}</div></div>
+    <div class="dl-body">
+      <div class="dl-col">
+        <h4>Skrypt</h4><div class="dl-script">${esc(script).replace(/\n/g, '<br>')}</div>
+        <h4>Wcześniej</h4>${acts.length ? `<ul class="dl-hist">${acts.map(a => `<li><b>${esc(relTime(a.at))}</b> ${esc(a.text)}</li>`).join('')}</ul>` : '<p class="hint">Pierwszy kontakt. Lead ze źródła ' + esc(l.source || 'nieznanego') + ', dodany ' + esc(rel(l.created)) + '.</p>'}
+        <button class="text-button" data-act="open" data-obj="lead" data-id="${l.id}">Otwórz kartę leada ${ic('arrow', 14)}</button>
+      </div>
+      <div class="dl-col">
+        <h4><label for="dl-note">Notatka</label></h4><textarea id="dl-note" class="fin" rows="7" placeholder="Co ustaliliście? Potrzeba, budżet, kto decyduje"></textarea>
+      </div>
+    </div>
+    <div class="dl-result"><h4>Wynik rozmowy</h4><div id="dl-out"></div></div>`;
+  dlPaintOut();
+}
+function dlPaintOut() {
+  const S = DIAL.s, el = document.getElementById('dl-out'); if (!S || !el || !S.conn) return;
+  const btn = ([k, label, key, , tone]) => `<button type="button" class="dl-o${S.pick === k ? ' on' : ''}" data-act="dl-pick" data-k="${k}" aria-pressed="${S.pick === k}"><i class="dot" style="background:${TONE[tone]}"></i>${esc(label)}${key ? `<kbd>${key}</kbd>` : ''}</button>`;
+  const miss = S.conn.manual ? `<div class="dl-outs miss">${Object.entries(DL_MISS).map(([k, [label, , tone]], i) => btn([k, label, ['Q', 'W', 'E', 'R'][i], '', tone])).join('')}</div>` : '';
+  let extra = '';
+  if (S.pick === 'meet') { const sl = dlSlots(); if (!S.when) S.when = sl[0]; extra = `<div class="dl-when"><span>Termin z Twojej dostępności</span><div>${sl.map(t => `<button type="button" class="chip-btn sm${t === S.when ? ' on' : ''}" data-act="dl-when" data-v="${t}">${esc(dlWhen(t))}</button>`).join('')}</div></div>`; }
+  if (S.pick === 'later') { if (!S.when) S.when = addDays(1); extra = `<div class="dl-when"><span>Kiedy oddzwonić</span><div>${[['Jutro', 1], ['Za 3 dni', 3], ['Za tydzień', 7], ['Za miesiąc', 30]].map(([lb, n]) => `<button type="button" class="chip-btn sm${addDays(n) === S.when ? ' on' : ''}" data-act="dl-when" data-v="${addDays(n)}">${lb}</button>`).join('')}</div></div>`; }
+  el.innerHTML = `${miss}<div class="dl-outs">${DL_OUT.map(btn).join('')}</div>${extra}
+    <div class="dl-save"><button class="primary-button" data-act="dl-save"${S.pick ? '' : ' disabled'}>Zapisz i dzwoń dalej<kbd>⌘↵</kbd></button>${S.conn.manual ? '<button class="ghost-button" data-act="dl-skipone">Pomiń</button>' : ''}</div>`;
+}
+function dialSummary(S) {
+  const mins = Math.max(1, Math.round((DIAL.now() - S.t0) / 6e4));
+  const row = (l, v) => `<div class="dl-sum-row"><span>${l}</span><b>${v}</b></div>`;
+  modal(`${mhead('Podsumowanie sesji', S.st.meet ? `${S.st.meet} ${plural(S.st.meet, 'umówione spotkanie', 'umówione spotkania', 'umówionych spotkań')}` : 'Sesja zakończona')}
+    <div class="mbody dl-sum">${row('Czas', `${mins} min`)}${row('Wybrane numery', S.st.dialed)}${row('Odebrane', S.st.ans)}${row('Rozmowy', S.st.talk)}${row('Spotkania', S.st.meet)}${S.mode === 'sim' ? row('Porzucone', S.st.drop) : ''}${row('Połączeń na godzinę', Math.round(S.st.dialed / mins * 60))}
+      <p class="hint">Każde połączenie jest w historii leada, a następne kroki czekają na Pulpicie. Leady, które nie odebrały, wrócą na listę „Na dziś” jutro.</p></div>
+    <div class="mfoot"><button class="ghost-button" data-act="go" data-page="overview">Pulpit</button><button class="primary-button" data-act="close-modal">Gotowe</button></div>`);
+}
+
+/* ---- zdarzenia ---- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-act^="dl-"]'); if (!t) return;
+  const a = t.dataset.act, S = DIAL.s;
+  e.preventDefault();
+  switch (a) {
+    case 'dl-set': { const k = t.dataset.k, v = t.dataset.v; dlSet({ [k]: k === 'lines' ? +v : k === 'mine' ? v === 'true' : v }); renderMain(); break; }
+    case 'dl-start': dialStart(); break;
+    case 'dl-stop': dialStop(); break;
+    case 'dl-pause': dialPause(); break;
+    case 'dl-demo': {
+      const added = dialDemoList(40); DIAL.skip.clear(); dlSet({ filter: 'due' });
+      render(); toast(`Dodano ${added.length} leadów do zadzwonienia`, { label: 'Cofnij', fn: () => { const ids = added.flat(); for (const o of ['company', 'contact', 'lead']) db[o] = db[o].filter(r => !ids.includes(r.id)); db.activity = db.activity.filter(x => !ids.includes(x.rid)); render(); toast('Usunięto przykładową listę'); } });
+      break;
+    }
+    case 'dl-pick': if (S && S.conn) { S.pick = S.pick === t.dataset.k ? '' : t.dataset.k; S.when = ''; dlPaintOut(); } break;
+    case 'dl-when': if (S) { S.when = t.dataset.v; dlPaintOut(); } break;
+    case 'dl-save': { const n = document.getElementById('dl-note'); dialSave(n ? n.value : ''); break; }
+    case 'dl-skipone': if (S && S.conn) { S.conn = null; dlManualNext(); if (DIAL.s) renderMain(); } break;
+  }
+});
+document.addEventListener('change', e => {
+  const r = e.target.dataset && e.target.dataset.role; if (!r || !r.startsWith('dl-')) return;
+  if (r === 'dl-opt') { dlSet({ [e.target.dataset.k]: e.target.checked }); renderMain(); }
+  if (r === 'dl-skip') { const id = e.target.dataset.id; e.target.checked ? DIAL.skip.delete(id) : DIAL.skip.add(id); renderMain(); }
+  if (r === 'dl-script') { dlSet({ script: e.target.value }); save(); toast('Zapisano skrypt'); }
+});
+document.addEventListener('keydown', e => {
+  const S = DIAL.s; if (!S || state.page !== 'dialer' || isModal()) return;
+  const inField = ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName);
+  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && S.conn && S.pick) { e.preventDefault(); e.stopPropagation(); const n = document.getElementById('dl-note'); dialSave(n ? n.value : ''); return; }
+  if (inField || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === ' ' && S.mode === 'sim') { e.preventDefault(); e.stopPropagation(); dialPause(); return; }
+  if (!S.conn) return;
+  const o = DL_OUT.find(x => x[2] === e.key), m = S.conn.manual ? ['nb', 'vm', 'busy', 'bad'][['q', 'w', 'e', 'r'].indexOf(e.key.toLowerCase())] : null;
+  if (o || m) { e.preventDefault(); e.stopPropagation(); S.pick = o ? o[0] : m; S.when = ''; dlPaintOut(); }
+  else if (e.key === 'Enter' && S.pick) { e.preventDefault(); e.stopPropagation(); const n = document.getElementById('dl-note'); dialSave(n ? n.value : ''); }
+}, true);
 
 /* ================= server mode: accounts, team and sync with the Hermes API ================= */
 /* Bez serwera (plik, GitHub Pages, artefakt) wszystko działa lokalnie jak dotąd. Gdy index.html serwuje

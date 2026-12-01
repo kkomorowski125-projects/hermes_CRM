@@ -1,6 +1,6 @@
 # Stan projektu i jak wrócić do pracy
 
-Ostatnia aktualizacja: 1 listopada 2026, wersja **0.16.2**. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
+Ostatnia aktualizacja: 2 grudnia 2026, wersja **0.17.0**. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
 
 ## Jak wznowić pracę z Claude
 
@@ -26,8 +26,9 @@ Otwórz nową rozmowę i napisz na przykład: „Kontynuujemy Hermes CRM, repozy
 | Umawianie spotkań | 0.16 | Link `/umow/<id>` jak Calendly, rezerwacja zapisana w CRM, .ics, odwołanie, strona Kalendarz, „Umów” na kartach |
 | Przycisk Dodaj | 0.16.1 | Uniwersalne menu dodawania z klawiszami, uporządkowany pasek list |
 | Instalator macOS | 0.16.2 | `tools/build-installer.sh` buduje zip z aplikacją Hermes CRM, usługą w tle i deinstalatorem |
+| Dialer równoległy | 0.17 | Strona Dzwonienie: 1 do 5 linii naraz, łączenie z pierwszą odebraną, skrypt, wyniki pod klawiszami, spotkania z dostępności, tryb z własnego telefonu, symulacja do czasu podłączenia operatora |
 
-Testy: 9 plików jsdom w `tests/` i 36 testów serwera w `server/test/`, zielone na SQLite i PostgreSQL.
+Testy: 10 plików jsdom w `tests/` i 36 testów serwera w `server/test/`, zielone na SQLite i PostgreSQL.
 
 ## Gdzie co leży
 
@@ -41,7 +42,8 @@ Testy: 9 plików jsdom w `tests/` i 36 testów serwera w `server/test/`, zielone
 1. **Pierwsza instalacja na prawdziwym Macu.** Instalator przeszedł symulację na Linuksie; trzeba potwierdzić start w tle, ikonę i pobranie Node.js. W razie błędu potrzebny jest plik `~/Library/Application Support/Hermes CRM/hermes.log`.
 2. **Z audytu użyteczności zostały 2 punkty:** zadania z godziną i przypomnieniami oraz powód wygranej, role kontaktów i kryteria wyjścia z etapu.
 3. **Z audytu designu (kolejne iteracje):** scalenie starszych warstw CSS w jeden zestaw komponentów, tryb ciemny, przypięta kolumna nazwy w tabelach, jedna grubość ikon, szkielety ładowania, fonty serwowane lokalnie (RODO).
-4. **Umawianie spotkań** nie sprawdza jeszcze zajętości w Kalendarzu Google; czeka na synchronizację z Google (bloker poniżej).
+4. **Dialer na żywo** czeka na operatora telefonii (np. Twilio) i serwer; do tego czasu działa symulacja i tryb z własnego telefonu. Test `kalendarz.test.js` nie przechodzi przed 7:30 rano, bo ustawia spotkanie na 7:00 dzisiaj i zakłada, że już minęło (do poprawy).
+5. **Umawianie spotkań** nie sprawdza jeszcze zajętości w Kalendarzu Google; czeka na synchronizację z Google (bloker poniżej).
 
 ## Blokery po stronie foundera
 

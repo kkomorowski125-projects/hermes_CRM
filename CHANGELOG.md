@@ -2,6 +2,21 @@
 
 Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje przed 1.0 to etapy prototypu.
 
+## [0.17.0] · 2 grudnia 2026
+
+### Dodane
+- Strona Dzwonienie z dialerem równoległym: Hermes wybiera od 1 do 5 numerów naraz i łączy handlowca z pierwszą osobą, która odbierze. Pozostałe linie rozłącza, zanim ktoś odbierze, a te leady wracają na początek kolejki.
+- Lista do dzwonienia z otwartych leadów z numerem telefonu (na dziś, nowe, wszystkie otwarte), z pomijaniem leadów, do których już dziś dzwoniono, i możliwością odznaczenia pojedynczych osób.
+- Karta rozmowy: skrypt z polami {imie}, {firma}, {ja}, {moja_firma}, ostatnie kontakty, notatka i wynik pod klawiszami 1 do 7 (umówione spotkanie z terminami z dostępności, wyślij informacje, oddzwonić, nie teraz, nie zainteresowany, nie ta osoba, nie dzwonić więcej). Zapis klawiszem Enter albo ⌘↵.
+- Każde połączenie trafia do historii leada z wynikiem; status, następny krok i spotkanie w Kalendarzu ustawiają się same. Nieodebrane wracają na koniec listy (najwyżej dwie próby), poczta głosowa z nagraną wiadomością, zły numer i prośba o niedzwonienie wykluczają osobę z kolejnych sesji.
+- Statystyki sesji na żywo: wybrane numery, odebrane, rozmowy, spotkania, porzucone połączenia, tempo na godzinę i podsumowanie po zakończeniu.
+- Tryb „Z mojego telefonu”: jedna osoba po drugiej, kliknięcie otwiera połączenie (`tel:`), wynik zapisuje się tak samo. Klawisze Q, W, E, R dla nieodebranych.
+- Przykładowa lista 40 firm do nauki i pokazu oraz źródło leada „Cold calling”.
+- Przypomnienie o wymogu wcześniejszej zgody na telefon z ofertą (art. 398 Prawa komunikacji elektronicznej).
+
+### Uwagi
+- Bez operatora telefonii dialer równoległy działa jako symulacja. Prawdziwe połączenia z przeglądarki wymagają serwera i operatora (bloker w roadmapie).
+
 ## [0.16.2] · 31 października 2026
 
 ### Dodane

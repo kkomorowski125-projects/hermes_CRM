@@ -16,6 +16,7 @@ Hermes prowadzi Cię przez sprzedaż od pierwszego kontaktu do wygranej. Ten prz
 10. [Wyszukiwarka](#wyszukiwarka)
 11. [Analityka](#analityka)
 12. [Kalendarz i umawianie spotkań](#kalendarz-i-umawianie-spotkań)
+13. [Dzwonienie: dialer równoległy](#dzwonienie-dialer-równoległy)
 13. [Zespół i przegląd lejka](#zespół-i-przegląd-lejka)
 14. [Hermes AI](#hermes-ai)
 15. [Ustawienia](#ustawienia)
@@ -257,3 +258,33 @@ Zadanie dostaje opiekun rekordu. Każde zadziałanie reguły jest wpisane w hist
 Usunięcie rekordu, odłączenie kontaktu lub firmy, odrzucenie leada, usunięcie etapu, profilu lub modułu, wczytanie danych demo i wyczyszczenie danych cofniesz z powiadomienia na dole ekranu (przez około 7 sekund). Zmianę etapu lub statusu cofasz w oknie następnego kroku.
 
 Dane zapisują się automatycznie w tej przeglądarce. Wyczyszczenie danych przeglądarki je usuwa, dlatego regularnie pobieraj **kopię zapasową** w Ustawieniach.
+
+## Dzwonienie: dialer równoległy
+
+![Lista do dzwonienia](img/dialer-lista.png)
+
+Strona **Dzwonienie** służy do sesji zimnych telefonów. Hermes bierze otwarte leady z numerem telefonu osoby kontaktowej, ustawia najpierw nowe i zaległe, a te, do których już dziś dzwoniłeś, pomija. Pojedyncze osoby odznaczysz na liście.
+
+**Dialer równoległy** wybiera od 1 do 5 numerów naraz i łączy Cię z pierwszą osobą, która odbierze. Pozostałe linie rozłącza, zanim ktoś odbierze, a te leady wracają na początek kolejki. Trzy linie to rozsądny start: więcej linii daje więcej rozmów, ale rośnie ryzyko, że ktoś odbierze, gdy już rozmawiasz (licznik „Porzucone”, cel poniżej 3%).
+
+![Rozmowa w dialerze](img/dialer-rozmowa.png)
+
+W trakcie rozmowy widzisz skrypt z imieniem i firmą, ostatnie kontakty i pole na notatkę. Wynik wybierasz klawiszem:
+
+| Klawisz | Wynik | Co robi Hermes |
+| --- | --- | --- |
+| 1 | Umówione spotkanie | Spotkanie w Kalendarzu z terminów Twojej dostępności, lead w kontakcie, krok na dzień spotkania |
+| 2 | Wyślij informacje | Lead w kontakcie, krok „Wysłać informacje i zadzwonić po lekturze” za 2 dni |
+| 3 | Oddzwonić | Krok „Oddzwonić” w wybranym dniu |
+| 4 | Nie teraz | Krok „Wrócić z propozycją” za 3 miesiące |
+| 5 | Nie zainteresowany | Lead odrzucony z powodem „Brak potrzeby” |
+| 6 | Nie ta osoba | Numer oznaczony jako błędny, krok: znaleźć właściwą osobę |
+| 7 | Nie dzwonić więcej | Lead odrzucony, osoba wykluczona z kolejnych sesji |
+
+Enter albo ⌘↵ zapisuje wynik i od razu wybiera kolejne numery. Spacja włącza pauzę. Nieodebrane połączenia i poczta głosowa też trafiają do historii leada, a nieodebrane wracają na koniec listy (najwyżej dwie próby w sesji).
+
+**Z mojego telefonu** to wersja bez operatora: jedna osoba po drugiej, przycisk „Zadzwoń” otwiera połączenie w telefonie albo na Macu, a wynik zapisujesz tak samo. Klawisze Q, W, E, R oznaczają: nie odebrał, poczta głosowa, zajęte, zły numer.
+
+Dopóki Hermes nie ma podłączonego operatora telefonii, dialer równoległy działa jako symulacja do nauki i pokazu. Przycisk „Przykładowa lista 40 firm” dodaje leady do ćwiczeń, a „Cofnij” w powiadomieniu je usuwa.
+
+Pamiętaj, że telefon z ofertą wymaga wcześniejszej zgody odbiorcy, także firmy (art. 398 Prawa komunikacji elektronicznej).

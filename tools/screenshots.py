@@ -43,5 +43,10 @@ with sync_playwright() as p:
       addAppt('lead', db.lead[0].id, { title: 'Rozmowa wstępna', topic: 'Wdrożenie', at: sl[2].times[1], duration: 30, who: (contactsOf(db.lead[0])[0] || {}).id, location: 'Google Meet', via: 'booking' });
       state.page = 'calendar'; render(); })()""")
     quiet(pg); pg.screenshot(path=OUT / 'kalendarz.png', full_page=True)
+    pg.evaluate("DIAL.rng = (() => { const q = [0.55, 0.5, 0.1, 0.1, 0.3, 0.9]; return () => q.length ? q.shift() : Math.random(); })()")
+    pg.click('[data-act="go"][data-page="dialer"]'); pg.click('[data-act="dl-demo"]'); quiet(pg); pg.screenshot(path=OUT / 'dialer-lista.png')
+    pg.click('[data-act="dl-start"]'); pg.wait_for_function('DIAL.s && DIAL.s.conn', timeout=30000); pg.wait_for_timeout(1500)
+    pg.keyboard.press('1'); quiet(pg); pg.screenshot(path=OUT / 'dialer-rozmowa.png', full_page=True)
+    pg.click('[data-act="dl-stop"]')
     b.close()
     print('Zapisano zrzuty w', OUT, '| błędy:', errs or 'brak')
