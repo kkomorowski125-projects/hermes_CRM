@@ -77,7 +77,7 @@ Długie teksty używają `text-wrap-style: pretty`, a nagłówki `balance`. Nie 
 
 ## Układ
 
-- Menu boczne 248 px w ciemnej ramie `--frame` (wzorowane na panelu HubSpot), obszar roboczy jako jasna karta z marginesem 8 px, bez wzoru w tle.
+- Menu boczne 248 px w ciemnej ramie `--frame` w odcieniu iris z delikatną poświatą (wzorowane na panelu HubSpot); nazwa Hermes szeryfem z kropką `--accent-2`, obszar roboczy jako jasna karta z marginesem 8 px, bez wzoru w tle.
 - Menu bez nagłówków sekcji: grupy dzielą cienkie linie, obiekty (leady, szanse, firmy, kontakty) są w rozwijanym menu CRM, które otwiera się po najechaniu, kliknięciu albo strzałką.
 - Menu zwija się do paska ikon 72 px przyciskiem „Zwiń panel” albo klawiszem [; po zwinięciu nazwy pokazują podpowiedzi, a wybór zostaje zapamiętany w przeglądarce.
 - Treść do 1400 px szerokości, odstęp od góry 32 px, między panelami 12 px.

@@ -2,6 +2,11 @@
 
 Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje przed 1.0 to etapy prototypu.
 
+## [0.18.1] · 2 grudnia 2026
+
+### Zmienione
+- Panel boczny w barwach Hermesa: rama w odcieniu iris z delikatną poświatą, nazwa Hermes szeryfem z kropką jak w tytułach stron, aktywna pozycja z paskiem i tłem iris, pasek celu w gradiencie Hermes AI.
+
 ## [0.18.0] · 2 grudnia 2026
 
 ### Zmienione

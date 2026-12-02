@@ -1575,6 +1575,26 @@ a.profile:hover b{color:#fff}
   .nav{flex-direction:row;margin:0}.nav-sep,.side-collapse{display:none}
   .nav a,.nav-trigger{width:auto;height:38px}
 }
+/* -- v0.18.1: panel w barwach Hermesa (iris) -- */
+:root{--frame:#1A1B25;--fly:#232433;--nav-text:#CACCDA;--nav-icon:#979BB4;--nav-dim:#8D90A8;--nav-hover:rgba(139,144,218,.09);--nav-on:rgba(139,144,218,.17);--nav-line:rgba(160,165,235,.12);--nav-accent:#B7BBF7}
+html{background:var(--frame)}
+body{background:radial-gradient(560px 380px at 0 0,rgba(91,97,184,.24),transparent 70%) fixed,radial-gradient(420px 320px at 0 100%,rgba(143,211,193,.07),transparent 70%) fixed,var(--frame)}
+.sidebar{background:transparent}
+.brand-t{font:500 21px/1 var(--serif);letter-spacing:-.01em;color:#fff}
+.brand-t i{font-style:normal;color:var(--accent-2)}
+.workspace{background:rgba(139,144,218,.06);border-color:var(--nav-line)}
+.nav a.on,.nav-trigger.on{box-shadow:inset 0 0 0 1px rgba(160,165,235,.14)}
+.nav a.on::before,.nav-trigger.on::before{content:'';display:block;position:absolute;left:0;top:50%;width:3px;height:18px;margin-top:-9px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#A9AEF4,#7C82D6)}
+.nav .side-fly a.on::before{display:none}
+.nav a.on em{background:rgba(139,144,218,.24);color:#E1E3FD}
+.side-fly{border-color:rgba(160,165,235,.26);box-shadow:0 18px 44px rgba(6,7,20,.45),0 0 0 1px rgba(91,97,184,.08),0 2px 6px rgba(0,0,0,.2)}
+.nav .side-fly a:hover,.nav .side-fly a:focus-visible{background:rgba(139,144,218,.11)}
+.nav .side-fly a.on{background:rgba(139,144,218,.2)}
+.side-help kbd,.side-collapse kbd{border-color:rgba(160,165,235,.2)}
+.progress{background:rgba(160,165,235,.13)}
+.progress i{background:linear-gradient(90deg,#8B90DA,#8FD3C1 55%,#A893F0)}
+.side-tip{background:#2A2B3C;border-color:rgba(160,165,235,.24)}
+.main{border-color:rgba(160,165,235,.1)}
 </style>
 </head>
 <body>
@@ -2102,7 +2122,7 @@ function renderSide() {
   const min = sideMin();
   const link = (page, label, icon, extra = '', on = false, em = '') => `<a href="#" data-act="go" data-page="${page}"${extra} data-label="${esc(label)}"${on ? ' class="on" aria-current="page"' : ''}>${ic(icon)}<span class="nav-t">${esc(label)}</span>${em}</a>`;
   $('#side').innerHTML = `
-    <button class="brand" data-act="go" data-page="overview" data-label="Hermes">${LOGO}<span class="brand-t">Hermes</span></button>
+    <button class="brand" data-act="go" data-page="overview" data-label="Hermes">${LOGO}<span class="brand-t">Hermes<i>.</i></span></button>
     <div class="workspace"><span class="workspace-avatar" title="${esc(settings.company || 'Moja firma')}">${esc(initials(settings.company || 'Moja firma', false))}</span><span><b>${esc(settings.company || 'Moja firma')}</b>${SRV.on ? `<small id="syncState" data-st="${readOnly() ? 'readonly' : SRV.status}">${SYNC_LABEL[readOnly() ? 'readonly' : SRV.status]}</small>` : `<small>${saveOk ? 'Zapis lokalny · włączony' : 'Zapis niedostępny'}</small>`}</span></div>
     <nav class="nav" aria-label="Nawigacja">${NAV.filter(n => n[0] !== 'team' || ownerList().length > 1).map(n => {
       if (n[0] === 'sep') return '<span class="nav-sep" role="separator"></span>';
