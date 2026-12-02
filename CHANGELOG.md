@@ -2,6 +2,11 @@
 
 Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje przed 1.0 to etapy prototypu.
 
+## [0.18.2] · 2 grudnia 2026
+
+### Zmienione
+- Przycisk zwijania panelu przeniesiony na górę, obok nazwy Hermes. Jest dyskretny i wyraźniejszy po najechaniu na panel; po zwinięciu stoi pod logo.
+
 ## [0.18.1] · 2 grudnia 2026
 
 ### Zmienione

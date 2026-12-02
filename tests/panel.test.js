@@ -24,7 +24,7 @@ ok(fly().hidden && d.activeElement === d.querySelector('#side .nav-trigger'), 'E
 ok(!E('sideMin()'), 'panel domyślnie rozwinięty');
 click('[data-act="side-toggle"]');
 ok(E('sideMin()') && w.localStorage.getItem('hermes-side-min') === '1', 'zwijanie działa i jest zapamiętane');
-ok(/Rozwiń panel/.test(d.querySelector('[data-act="side-toggle"]').textContent), 'przycisk proponuje rozwinięcie');
+ok(d.querySelector('[data-act="side-toggle"]').getAttribute('aria-label') === 'Rozwiń panel' && !!d.querySelector('#side .side-head [data-act="side-toggle"]'), 'przycisk proponuje rozwinięcie');
 ok([...d.querySelectorAll('#side .nav a[data-label]')].every(a => a.dataset.label), 'każda pozycja ma podpis do podpowiedzi');
 key(d.body, '[');
 ok(!E('sideMin()') && w.localStorage.getItem('hermes-side-min') === '0', 'klawisz [ rozwija panel');
