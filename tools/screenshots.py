@@ -24,7 +24,7 @@ with sync_playwright() as p:
     quiet(pg); pg.screenshot(path=OUT / 'pulpit.png')
     pg.click('[data-act="go"][data-page="pipeline"]'); quiet(pg); pg.screenshot(path=OUT / 'lejek-szans.png')
     pg.click('[data-act="pview"][data-v="lead"]'); quiet(pg); pg.screenshot(path=OUT / 'lejek-leadow.png')
-    pg.click('[data-page="list"][data-obj="lead"]'); quiet(pg); pg.screenshot(path=OUT / 'lista-leadow.png')
+    pg.hover('#side .nav-trigger'); pg.click('#sideFly [data-obj="lead"]'); quiet(pg); pg.screenshot(path=OUT / 'lista-leadow.png')
     pg.evaluate("openRecord('lead','l6')"); quiet(pg); pg.screenshot(path=OUT / 'karta-leada.png', full_page=True)
     pg.evaluate("openRecord('deal','d3')"); quiet(pg); pg.screenshot(path=OUT / 'karta-szansy.png', full_page=True)
     pg.click('.search'); pg.keyboard.type('ka'); pg.wait_for_timeout(250); pg.screenshot(path=OUT / 'wyszukiwarka.png'); pg.keyboard.press('Escape')

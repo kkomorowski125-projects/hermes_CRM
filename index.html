@@ -1505,6 +1505,76 @@ tr.row:hover td:first-child{box-shadow:inset 2px 0 var(--accent)}
 .dl-sum .hint{margin-top:12px}
 @media (max-width:1180px){.dl-grid{grid-template-columns:1fr}.dl-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.heading-actions kbd,.dl-o kbd,.dl-save kbd{display:none}.dl-line{grid-template-columns:26px minmax(0,1fr)}.dl-line .dl-st{grid-column:2;justify-self:start}.dl-row{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 14px}.dl-row .avatar,.dl-row .tag,.dl-step{display:none}.dl-body{grid-template-columns:1fr}.dl-col+.dl-col{border-left:0;border-top:1px solid var(--line2)}.dl-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dl-head{flex-wrap:wrap}.dl-call{align-items:flex-start}}
+/* -- v0.18: panel boczny w stylu HubSpot, ciemna rama i zwijanie do ikon -- */
+:root{--frame:#1C1D22;--fly:#26272D;--nav-text:#C9CBD3;--nav-icon:#9598A6;--nav-dim:#8C8F9D;--nav-hover:rgba(255,255,255,.06);--nav-on:rgba(255,255,255,.1);--nav-line:rgba(255,255,255,.09);--nav-accent:#AEB2F2}
+html,body{background:var(--frame)}
+.sidebar{background:var(--frame);color:#F2F3F6;overflow-x:hidden}
+.brand{color:#fff;white-space:nowrap}
+.brand-t{overflow:hidden}
+.workspace{background:rgba(255,255,255,.04);border:1px solid var(--nav-line);border-radius:12px;box-shadow:none;padding:8px;white-space:nowrap}
+.workspace b{color:#F2F3F6}.workspace small{color:var(--nav-dim)}
+#syncState[data-st=saving]{color:var(--nav-accent)}#syncState[data-st=error]{color:#F0A08F}
+.nav{gap:2px;margin-top:18px}
+.nav a,.nav-trigger{position:relative;width:100%;height:40px;display:flex;align-items:center;gap:12px;padding:0 12px;border:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--nav-text);font:500 14.5px/1 var(--ui);letter-spacing:-.005em;text-align:left;white-space:nowrap;transition:background .15s var(--ease),color .15s}
+.nav a svg,.nav-trigger svg{flex-shrink:0;color:var(--nav-icon);transition:color .15s}
+.nav a:hover,.nav-trigger:hover,.nav-trigger[aria-expanded=true]{background:var(--nav-hover);color:#fff}
+.nav a:hover svg,.nav-trigger:hover svg,.nav-trigger[aria-expanded=true] svg{color:#E4E5EB}
+.nav a.on,.nav-trigger.on{background:var(--nav-on);box-shadow:none;color:#fff;font-weight:600}
+.nav a.on svg,.nav-trigger.on svg{color:var(--nav-accent)}
+.nav a.on::before{display:none}
+.nav a:focus-visible,.nav-trigger:focus-visible,.side-help:focus-visible,.side-collapse:focus-visible,.brand:focus-visible{outline:2px solid var(--nav-accent);outline-offset:-2px}
+.nav-t{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nav em{margin-left:auto;min-width:22px;padding:2px 7px;border-radius:999px;background:transparent;color:var(--nav-dim);font-size:12px;font-weight:500}
+.nav a.on em{background:rgba(174,178,242,.16);color:#DADCFB}
+.nav-chev{margin-left:auto;display:grid;opacity:.65;transition:transform .18s var(--ease),opacity .15s}
+.nav-chev svg{color:currentColor!important}
+.nav-trigger[aria-expanded=true] .nav-chev{opacity:1;transform:translateX(2px)}
+.nav-sep{display:block;height:1px;margin:10px 12px;background:var(--nav-line)}
+.side-fly{position:fixed;z-index:70;min-width:236px;padding:8px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:var(--fly);box-shadow:0 18px 44px rgba(0,0,0,.36),0 2px 6px rgba(0,0,0,.2);animation:flyIn .16s var(--ease)}
+.side-fly[hidden]{display:none}
+@keyframes flyIn{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+.fly-h{margin:6px 12px 8px;color:var(--nav-dim);font-size:12px;font-weight:500}
+.nav .side-fly a{height:42px;gap:10px;padding:0 12px;color:#E7E8ED;font-size:15px;font-weight:500}
+.nav .side-fly a svg{color:var(--nav-icon)}
+.nav .side-fly a:hover,.nav .side-fly a:focus-visible{background:rgba(255,255,255,.07);color:#fff;outline:0}
+.nav .side-fly a.on{background:rgba(174,178,242,.14);color:#fff;font-weight:600}
+.nav .side-fly a.on svg{color:var(--nav-accent)}
+.side-bottom{padding:18px 0 0}
+.side-help,.side-collapse{display:flex;align-items:center;gap:12px;width:100%;height:38px;margin:0 0 2px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#A7AAB7;font-size:13.5px;font-weight:500;text-align:left;white-space:nowrap;transition:background .15s var(--ease),color .15s}
+.side-help svg,.side-collapse svg{flex-shrink:0}
+.side-help:hover,.side-collapse:hover{background:var(--nav-hover);color:#fff}
+.side-help span,.side-collapse span{flex:1}
+.side-help kbd,.side-collapse kbd{padding:1px 6px;border:1px solid rgba(255,255,255,.14);border-radius:5px;background:transparent;color:var(--nav-dim);font:500 11px var(--ui)}
+.target{margin-top:12px;padding:0 12px;white-space:nowrap}
+.target small{color:var(--nav-dim)}.target>span>b,.target>b{color:#ECEDF1}
+.progress{margin:8px 12px 14px;background:rgba(255,255,255,.1)}
+.progress i{background:linear-gradient(90deg,#8B90DA,#B7BBF5)}
+.profile{padding:12px 8px 0;border-top:1px solid var(--nav-line);white-space:nowrap}
+.profile b{color:#F2F3F6}.profile small{color:var(--nav-dim)}
+a.profile:hover b{color:#fff}
+.main{border-color:rgba(255,255,255,.06)}
+.side-tip{position:fixed;z-index:80;padding:6px 10px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:#2E2F36;color:#fff;font-size:13px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-4px,-50%);transition:opacity .12s,transform .12s}
+.side-tip.show{opacity:1;transform:translate(0,-50%)}
+@media (min-width:821px){
+  .sidebar{width:248px;padding:18px 12px 14px;transition:width .22s var(--ease)}
+  .main{margin:8px 8px 8px 252px;transition:margin-left .22s var(--ease)}
+  .brand{padding:2px 8px 18px}
+  html.side-min .sidebar{width:72px}
+  html.side-min .main{margin-left:76px}
+  html.side-min .brand-t,html.side-min .workspace>span:not(.workspace-avatar),html.side-min .nav-t,html.side-min .nav em,html.side-min .nav-chev,html.side-min .side-help span,html.side-min .side-help kbd,html.side-min .side-collapse span,html.side-min .side-collapse kbd,html.side-min .target,html.side-min .profile>span:not(.profile-avatar){display:none}
+  html.side-min .workspace{justify-content:center;padding:6px 0;border-color:transparent;background:transparent}
+  html.side-min .nav a,html.side-min .nav-trigger,html.side-min .side-help,html.side-min .side-collapse{justify-content:center;gap:0;padding:0}
+  html.side-min .nav .side-fly a{justify-content:flex-start;gap:10px;padding:0 12px}
+  html.side-min .nav .side-fly .nav-t{display:inline}
+  html.side-min .nav .side-fly em{display:inline-block}
+  html.side-min .nav-sep{margin:10px 8px}
+  html.side-min .progress{margin:10px 10px 14px}
+  html.side-min .profile{justify-content:center;padding-inline:0}
+}
+@media (max-width:820px){
+  .nav{flex-direction:row;margin:0}.nav-sep,.side-collapse{display:none}
+  .nav a,.nav-trigger{width:auto;height:38px}
+}
 </style>
 </head>
 <body>
@@ -1609,7 +1679,10 @@ const P = {
   flag: '<path d="M5 21V4h11l-2 4 2 4H5"/>',
   mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
   grip: '<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>',
-  person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>'
+  person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>',
+  crm: '<rect x="5" y="3" width="15" height="18" rx="2.5"/><circle cx="12.5" cy="10" r="2.5"/><path d="M8.6 16.6c.8-1.5 2.2-2.4 3.9-2.4s3.1.9 3.9 2.4M3 7.5h3.5M3 12h3.5M3 16.5h3.5"/>',
+  collapse: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m16 10-2 2 2 2"/>',
+  expand: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m14 10 2 2-2 2"/>'
 };
 const ic = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 const LOGO = `<span class="logo-mark"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path fill="#FFFFFF" d="M3 21.5h7.2L24.8 7h-7.2L3 21.5Zm10.2 0h6.3L29 12h-6.3l-9.5 9.5ZM3 14.9h6.1L17 7h-6.1L3 14.9Z"/></svg></span>`;
@@ -2013,36 +2086,114 @@ const daysIn = d => Math.max(0, -dayDiff(d.stageAt || d.created || today));
 
 /* ================= shell ================= */
 const NAV = [
-  ['label', 'Praca'], ['overview', 'Pulpit', 'grid'], ['pipeline', 'Lejek', 'pipeline'], ['calendar', 'Kalendarz', 'meet'], ['dialer', 'Dzwonienie', 'phone'],
-  ['label', 'Obiekty'], ['list:lead'], ['list:deal'], ['list:company'], ['list:contact'],
-  ['label', 'Wgląd'], ['team', 'Zespół', 'users'], ['analytics', 'Analityka', 'chart'], ['settings', 'Ustawienia', 'sliders']
+  ['overview', 'Pulpit', 'grid'], ['pipeline', 'Lejek', 'pipeline'], ['calendar', 'Kalendarz', 'meet'], ['dialer', 'Dzwonienie', 'phone'],
+  ['sep'], ['group', 'CRM', 'crm', ['lead', 'deal', 'company', 'contact']], ['sep'],
+  ['team', 'Zespół', 'users'], ['analytics', 'Analityka', 'chart'], ['settings', 'Ustawienia', 'sliders']
 ];
 const navCount = o => o === 'lead' ? db.lead.filter(isOpenLead).length : o === 'deal' ? db.deal.filter(isOpen).length : db[o].length;
+const SIDE_KEY = 'hermes-side-min';
+const sideMin = () => document.documentElement.classList.contains('side-min');
+try { if (localStorage.getItem(SIDE_KEY) === '1') document.documentElement.classList.add('side-min'); } catch (e) {}
 function renderSide() {
   const won = sum(wonIn(db.deal));
   const att = pct(won, settings.target) || 0;
   const openN = db.deal.filter(isOpen).length;
   const cur = state.page === 'record' && state.rec ? state.rec.obj : null;
-  let labelN = 0;
+  const min = sideMin();
+  const link = (page, label, icon, extra = '', on = false, em = '') => `<a href="#" data-act="go" data-page="${page}"${extra} data-label="${esc(label)}"${on ? ' class="on" aria-current="page"' : ''}>${ic(icon)}<span class="nav-t">${esc(label)}</span>${em}</a>`;
   $('#side').innerHTML = `
-    <button class="brand" data-act="go" data-page="overview">${LOGO}<span>Hermes</span></button>
-    <div class="workspace"><span class="workspace-avatar">${esc(initials(settings.company || 'Moja firma', false))}</span><span><b>${esc(settings.company || 'Moja firma')}</b>${SRV.on ? `<small id="syncState" data-st="${readOnly() ? 'readonly' : SRV.status}">${SYNC_LABEL[readOnly() ? 'readonly' : SRV.status]}</small>` : `<small>${saveOk ? 'Zapis lokalny · włączony' : 'Zapis niedostępny'}</small>`}</span></div>
+    <button class="brand" data-act="go" data-page="overview" data-label="Hermes">${LOGO}<span class="brand-t">Hermes</span></button>
+    <div class="workspace"><span class="workspace-avatar" title="${esc(settings.company || 'Moja firma')}">${esc(initials(settings.company || 'Moja firma', false))}</span><span><b>${esc(settings.company || 'Moja firma')}</b>${SRV.on ? `<small id="syncState" data-st="${readOnly() ? 'readonly' : SRV.status}">${SYNC_LABEL[readOnly() ? 'readonly' : SRV.status]}</small>` : `<small>${saveOk ? 'Zapis lokalny · włączony' : 'Zapis niedostępny'}</small>`}</span></div>
     <nav class="nav" aria-label="Nawigacja">${NAV.filter(n => n[0] !== 'team' || ownerList().length > 1).map(n => {
-      if (n[0] === 'label') return `<span class="nav-label${labelN++ ? ' second' : ''}">${n[1]}</span>`;
-      if (n[0].startsWith('list:')) {
-        const o = n[0].slice(5), on = (state.page === 'list' && state.obj === o) || cur === o;
-        return `<a href="#" data-act="go" data-page="list" data-obj="${o}"${on ? ' class="on" aria-current="page"' : ''}>${ic(SCHEMA[o].icon)}<span>${SCHEMA[o].many}</span><em title="${o === 'lead' || o === 'deal' ? 'Otwarte' : 'Wszystkie'}">${navCount(o)}</em></a>`;
+      if (n[0] === 'sep') return '<span class="nav-sep" role="separator"></span>';
+      if (n[0] === 'group') {
+        const objs = n[3], on = objs.some(o => (state.page === 'list' && state.obj === o) || cur === o);
+        return `<div class="nav-group"><button type="button" class="nav-trigger${on ? ' on' : ''}" data-label="${n[1]}" aria-haspopup="menu" aria-expanded="false" aria-controls="sideFly">${ic(n[2])}<span class="nav-t">${n[1]}</span><span class="nav-chev">${ic('chevron', 15)}</span></button>
+          <div class="side-fly" id="sideFly" role="menu" aria-label="${n[1]}" hidden><p class="fly-h">${n[1]}</p>${objs.map(o => {
+            const act = (state.page === 'list' && state.obj === o) || cur === o;
+            return `<a href="#" role="menuitem" data-act="go" data-page="list" data-obj="${o}"${act ? ' class="on" aria-current="page"' : ''}>${ic(SCHEMA[o].icon)}<span class="nav-t">${SCHEMA[o].many}</span><em title="${o === 'lead' || o === 'deal' ? 'Otwarte' : 'Wszystkie'}">${navCount(o)}</em></a>`;
+          }).join('')}</div></div>`;
       }
-      const on = state.page === n[0];
-      return `<a href="#" data-act="go" data-page="${n[0]}"${on ? ' class="on" aria-current="page"' : ''}>${ic(n[2])}<span>${n[1]}</span>${n[0] === 'pipeline' ? `<em>${openN}</em>` : ''}</a>`;
+      return link(n[0], n[1], n[2], '', state.page === n[0], n[0] === 'pipeline' ? `<em title="Otwarte szanse">${openN}</em>` : '');
     }).join('')}</nav>
     <div class="side-bottom">
-      <button class="side-help" data-act="help">${ic('help', 16)}<span>Pomoc i skróty</span><kbd>?</kbd></button>
+      <button class="side-help" data-act="help" data-label="Pomoc i skróty">${ic('help', 18)}<span>Pomoc i skróty</span><kbd>?</kbd></button>
+      <button class="side-collapse" data-act="side-toggle" data-label="${min ? 'Rozwiń panel' : 'Zwiń panel'}" aria-expanded="${!min}">${ic(min ? 'expand' : 'collapse', 18)}<span>${min ? 'Rozwiń panel' : 'Zwiń panel'}</span><kbd>[</kbd></button>
       <div class="target"><span><b>Cel: ${esc(monthName())}</b><small>${kzl(won)} z ${kzl(settings.target)}</small></span><b>${att}%</b></div>
-      <div class="progress"><i style="width:${Math.min(100, att)}%"></i></div>
-      <a href="#" class="profile" data-act="go" data-page="settings" title="Profil i ustawienia"><span class="profile-avatar">${settings.userName.trim() ? esc(initials(settings.userName, true)) : ic('person', 17)}</span><span><b>${esc(settings.userName.trim() || 'Twoje imię')}</b><small>${SRV.on && SRV.s ? esc(SRV.s.roleLabel) : settings.userName.trim() ? 'Właściciel konta' : 'Uzupełnij profil'}</small></span></a>
+      <div class="progress" title="Cel: ${att}%"><i style="width:${Math.min(100, att)}%"></i></div>
+      <a href="#" class="profile" data-act="go" data-page="settings" data-label="${esc(settings.userName.trim() || 'Profil')}" title="Profil i ustawienia"><span class="profile-avatar">${settings.userName.trim() ? esc(initials(settings.userName, true)) : ic('person', 17)}</span><span><b>${esc(settings.userName.trim() || 'Twoje imię')}</b><small>${SRV.on && SRV.s ? esc(SRV.s.roleLabel) : settings.userName.trim() ? 'Właściciel konta' : 'Uzupełnij profil'}</small></span></a>
     </div>`;
 }
+/* panel boczny: rozwijane menu CRM, podpowiedzi po zwinięciu, zwijanie */
+const sideTip = document.createElement('div'); sideTip.className = 'side-tip'; sideTip.setAttribute('role', 'tooltip'); document.body.appendChild(sideTip);
+let flyTimer = 0;
+const flyEls = () => [$('#side .nav-trigger'), $('#sideFly')];
+function flyOpen(focusFirst) {
+  const [b, f] = flyEls(); if (!b || !f) return;
+  clearTimeout(flyTimer); hideSideTip();
+  if (f.hidden) {
+    f.hidden = false; b.setAttribute('aria-expanded', 'true');
+    const r = b.getBoundingClientRect(), side = $('#side').getBoundingClientRect(), h = f.offsetHeight || 260;
+    if (window.innerWidth <= 820) { f.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 248)) + 'px'; f.style.top = (r.bottom + 6) + 'px'; }
+    else { f.style.left = (side.right + 6) + 'px'; f.style.top = Math.max(8, Math.min(r.top - 8, window.innerHeight - h - 8)) + 'px'; }
+  }
+  if (focusFirst) { const a = f.querySelector('a.on') || f.querySelector('a'); if (a) a.focus(); }
+}
+function flyClose(focusBack) {
+  const [b, f] = flyEls(); clearTimeout(flyTimer); if (!b || !f || f.hidden) return;
+  f.hidden = true; b.setAttribute('aria-expanded', 'false'); if (focusBack) b.focus();
+}
+const flyIsOpen = () => { const f = $('#sideFly'); return !!f && !f.hidden; };
+function showSideTip(el) {
+  if (!sideMin() || window.innerWidth <= 820 || el.closest('.side-fly') || el.classList.contains('nav-trigger') && flyIsOpen()) return;
+  const r = el.getBoundingClientRect();
+  sideTip.textContent = el.dataset.label; sideTip.style.left = (r.right + 12) + 'px'; sideTip.style.top = (r.top + r.height / 2) + 'px'; sideTip.classList.add('show');
+}
+function hideSideTip() { sideTip.classList.remove('show'); }
+function toggleSide() {
+  const on = !sideMin();
+  document.documentElement.classList.toggle('side-min', on);
+  try { localStorage.setItem(SIDE_KEY, on ? '1' : '0'); } catch (e) {}
+  hideSideTip(); flyClose(); renderSide();
+  toast(on ? 'Panel zwinięty. Rozwiniesz go klawiszem [' : 'Panel rozwinięty');
+}
+const canHover = () => !window.matchMedia || window.matchMedia('(hover: hover)').matches;
+(() => {
+  const side = $('#side');
+  side.addEventListener('mouseover', e => {
+    const g = e.target.closest('.nav-group');
+    if (g && canHover()) flyOpen(false);
+    const l = e.target.closest('[data-label]'); if (l) showSideTip(l);
+  });
+  side.addEventListener('mouseout', e => {
+    const to = e.relatedTarget, l = e.target.closest('[data-label]');
+    if (l && !(to && l.contains(to))) hideSideTip();
+    const g = e.target.closest('.nav-group');
+    if (g && !(to && g.contains(to)) && canHover()) { clearTimeout(flyTimer); flyTimer = setTimeout(() => flyClose(), 180); }
+  });
+  side.addEventListener('focusin', e => { const l = e.target.closest('[data-label]'); if (l) showSideTip(l); });
+  side.addEventListener('focusout', hideSideTip);
+  side.addEventListener('click', e => {
+    const b = e.target.closest('.nav-trigger');
+    if (b) { e.preventDefault(); if (flyIsOpen() && e.detail) flyClose(); else flyOpen(!e.detail); return; }
+    if (e.target.closest('[data-act="side-toggle"]')) { e.preventDefault(); toggleSide(); }
+  });
+  side.addEventListener('keydown', e => {
+    const onTrig = e.target.classList && e.target.classList.contains('nav-trigger');
+    if (onTrig && (e.key === 'ArrowDown' || e.key === 'ArrowRight')) { e.preventDefault(); flyOpen(true); return; }
+    if (!flyIsOpen()) return;
+    if (e.key === 'Escape' || (e.key === 'ArrowLeft' && e.target.closest('.side-fly'))) { e.preventDefault(); e.stopPropagation(); flyClose(true); return; }
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && e.target.closest('.side-fly')) {
+      e.preventDefault();
+      const items = [...$('#sideFly').querySelectorAll('a')], i = items.indexOf(document.activeElement);
+      items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+    }
+    if (e.key === 'Tab' && e.target.closest('.side-fly')) flyClose();
+  });
+  document.addEventListener('click', e => { if (flyIsOpen() && !e.target.closest('.nav-group')) flyClose(); }, true);
+  window.addEventListener('resize', () => { flyClose(); hideSideTip(); });
+  window.addEventListener('scroll', hideSideTip, true);
+})();
 const ADD_LABEL = { company: 'Nowa firma', contact: 'Nowy kontakt', lead: 'Nowy lead', deal: 'Nowa szansa' };
 function addTarget() {
   if (state.page === 'list') return [state.obj, ADD_LABEL[state.obj]];
@@ -3901,7 +4052,7 @@ const HELP = [
   ['Hermes AI', 'Kliknij „Ask Hermes AI” albo wciśnij ⌘J. Zapytaj, co masz dziś zrobić, które szanse są zagrożone albo poproś o follow up do klienta. Na karcie rekordu pytania dotyczą tego rekordu.'],
   ['Aplikacja na telefon', 'Otwórz Hermesa w przeglądarce telefonu i wybierz „Dodaj do ekranu początkowego”. Aplikacja otworzy się jak zwykła, z planem dnia i głosem.']
 ];
-const KEYS = [['⌘K, Ctrl+K albo /', 'Wyszukiwarka'], ['⌘J albo Ctrl+J', 'Ask Hermes AI'], ['V', 'Dodaj głosem'], ['N', 'Nowy rekord'], ['?', 'Pomoc i skróty'], ['⌘↵ albo Ctrl+Enter', 'Zapisz wpis w historii'], ['Esc', 'Zamknij okno, panel albo wróć do listy']];
+const KEYS = [['⌘K, Ctrl+K albo /', 'Wyszukiwarka'], ['⌘J albo Ctrl+J', 'Ask Hermes AI'], ['V', 'Dodaj głosem'], ['N', 'Nowy rekord'], ['?', 'Pomoc i skróty'], ['[', 'Zwiń albo rozwiń panel boczny'], ['⌘↵ albo Ctrl+Enter', 'Zapisz wpis w historii'], ['Esc', 'Zamknij okno, panel albo wróć do listy']];
 function helpList(q = '') {
   const n = norm(q), hit = HELP.filter(([t, a]) => !n || norm(t + ' ' + a).includes(n));
   return hit.length ? hit.map(([t, a]) => `<details class="help-item"${n ? ' open' : ''}><summary>${esc(t)}</summary><p>${esc(a)}</p></details>`).join('') : '<p class="mute" style="margin:8px 0">Nic nie znaleziono. Zapytaj Hermes AI albo napisz do nas.</p>';
@@ -5558,6 +5709,7 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'v' || e.key === 'V') && !e.metaKey && !e.ctrlKey && !isModal()) { e.preventDefault(); openVoice(); return; }
   if (e.key === '/' && !isModal()) { e.preventDefault(); openCmd(); return; }
   if (e.key === '?' && !isModal()) { e.preventDefault(); openHelp(); return; }
+  if (e.key === '[' && !e.metaKey && !e.ctrlKey && !isModal() && window.innerWidth > 820) { e.preventDefault(); toggleSide(); return; }
   if (e.key === 'n' && !e.metaKey && !e.ctrlKey && !isModal()) { e.preventDefault(); openAdd(addTarget()[0]); }
 });
 

@@ -2,6 +2,16 @@
 
 Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje przed 1.0 to etapy prototypu.
 
+## [0.18.0] · 2 grudnia 2026
+
+### Zmienione
+- Panel boczny w stylu HubSpot: ciemna, spokojna rama, większe pozycje z ikonami, obszar roboczy jako jasna karta. Zamiast nagłówków sekcji są cienkie separatory.
+- Leady, szanse, firmy i kontakty są w rozwijanym menu CRM z licznikami. Menu otwiera się po najechaniu, kliknięciu albo strzałką i działa z klawiatury (strzałki, Esc).
+
+### Dodane
+- Zwijanie panelu do samych ikon przyciskiem „Zwiń panel” albo klawiszem [. Po zwinięciu nazwy pokazują się w podpowiedziach, a wybór zostaje zapamiętany.
+- Test `tests/panel.test.js`.
+
 ## [0.17.0] · 2 grudnia 2026
 
 ### Dodane
