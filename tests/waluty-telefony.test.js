@@ -70,4 +70,7 @@ done(errs);
 w = boot(win => win.localStorage.setItem('hermes-crm-v3', JSON.stringify({ app: 'hermes-crm', v: 3, db: { company: [], contact: [{ id: 'p1', name: 'Jan', phone: '602 114 870' }], lead: [], deal: [{ id: 'd1', name: 'S', stage: 'Nowe', value: 1000, contacts: [] }], activity: [] }, settings: {} })));
 ({ d, errs, E } = kit(w));
 ok(E("db.contact[0].phone") === '+48 602 114 870' && E("curOf(db.deal[0])") === 'PLN' && E("sum(db.deal)") === 1000, 'migracja: telefony z +48, kwoty w PLN');
+/* 0.20: produkty i oferta w walucie szansy */
+E("db.deal[0].cur = 'EUR'; db.deal[0].items = [{ name: 'Licencja', qty: 2, unit: 'szt.', price: 500, discount: 0, vat: 23 }]; openRecord('deal', 'd1')");
+ok(/1[\s\u00a0]?000,00\u00a0€/.test(d.querySelector('#rec-items .items-sum').textContent) && !/zł/.test(d.querySelector('#rec-items').textContent), 'pozycje oferty w euro, bez złotych');
 done(errs);

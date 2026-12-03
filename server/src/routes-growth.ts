@@ -46,7 +46,7 @@ export async function runDigest(app: FastifyInstance, at = new Date()) {
   for (const p of people) {
     if (parseJson<any>(p.prefs, {}).digest === false) continue;
     if (await db.one('SELECT 1 AS x FROM digests WHERE user_id = ? AND org_id = ? AND day = ?', [p.user_id, p.org_id, day])) continue;
-    if (!cache.has(p.org_id)) cache.set(p.org_id, (await db.all("SELECT type, data FROM records WHERE org_id = ? AND deleted = 0 AND type IN ('task', 'lead', 'deal', 'project', 'company', 'contact')", [p.org_id])).map(r => ({ type: r.type, ...parseJson<any>(r.data, {}) })));
+    if (!cache.has(p.org_id)) cache.set(p.org_id, (await db.all("SELECT type, data FROM records WHERE org_id = ? AND deleted = 0 AND type IN ('task', 'lead', 'deal', 'project', 'company', 'contact')", [p.org_id])).map(r => ({ ...parseJson<any>(r.data, {}), type: r.type })));
     const recs = cache.get(p.org_id)!;
     const mine = (owner: unknown) => owner === p.name || (!owner && p.role === 'admin');
     const label = (type: string, id: string) => { const r = recs.find(x => x.type === type && x.id === id); return r ? `${type === 'deal' ? 'Szansa' : type === 'lead' ? 'Lead' : type === 'project' ? 'Projekt' : type === 'company' ? 'Firma' : 'Kontakt'}: ${r.name}` : ''; };

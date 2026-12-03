@@ -8,7 +8,10 @@ import { layout } from './mail.js';
 
 type Item = { name: string; qty: number; unit: string; price: number; discount: number; vat: number };
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-const money = (n: number) => (Math.round(n * 100) / 100).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+/** Waluty jak w aplikacji: kwota w walucie szansy (od 0.20), stare oferty bez waluty są w złotych. */
+const CUR_SYM: Record<string, string> = { PLN: 'zł', EUR: '€', GBP: '£', USD: '$' };
+export const curCode = (v: unknown) => (typeof v === 'string' && CUR_SYM[v] ? v : '');
+const money = (n: number, cur?: string) => (Math.round(n * 100) / 100).toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0' + CUR_SYM[curCode(cur) || 'PLN'];
 const pdate = (iso: string) => iso ? new Date(iso + 'T12:00:00Z').toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
 
 export function totals(items: Item[]) {
@@ -58,9 +61,9 @@ button{height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--ac
 <div class="parties"><div><h3>Sprzedawca</h3><p><b>${esc(d.seller?.name)}</b>${d.seller?.details ? '\n' + esc(d.seller.details) : ''}</p></div><div><h3>Dla</h3><p><b>${esc(d.buyer?.name)}</b>${d.buyer?.details ? '\n' + esc(d.buyer.details) : ''}</p></div></div>
 ${d.intro ? `<p>${esc(d.intro)}</p>` : ''}
 <table><thead><tr><th>Pozycja</th><th class="r">Ilość</th><th class="r hide-s">Cena netto</th><th class="r hide-s">Rabat</th><th class="r hide-s">VAT</th><th class="r">Wartość netto</th></tr></thead><tbody>
-${t.lines.map(l => `<tr><td>${esc(l.name)}</td><td class="r">${esc(String(l.qty).replace('.', ','))} ${esc(l.unit)}</td><td class="r hide-s">${money(l.price)}</td><td class="r hide-s">${l.discount ? esc(l.discount) + '%' : '·'}</td><td class="r hide-s">${vatLabel(l.vat)}</td><td class="r">${money(l.net)}</td></tr>`).join('')}
+${t.lines.map(l => `<tr><td>${esc(l.name)}</td><td class="r">${esc(String(l.qty).replace('.', ','))} ${esc(l.unit)}</td><td class="r hide-s">${money(l.price, d.cur)}</td><td class="r hide-s">${l.discount ? esc(l.discount) + '%' : '·'}</td><td class="r hide-s">${vatLabel(l.vat)}</td><td class="r">${money(l.net)}</td></tr>`).join('')}
 </tbody></table>
-<div class="sum"><div><span>Razem netto</span><span>${money(t.net)}</span></div><div><span>VAT</span><span>${money(t.vat)}</span></div><div class="g"><span>Razem brutto</span><span>${money(t.gross)}</span></div></div>
+<div class="sum"><div><span>Razem netto</span><span>${money(t.net, d.cur)}</span></div><div><span>VAT</span><span>${money(t.vat, d.cur)}</span></div><div class="g"><span>Razem brutto</span><span>${money(t.gross, d.cur)}</span></div></div>
 ${d.notes ? `<div class="notes">${esc(d.notes)}</div>` : ''}
 <p class="meta">${d.terms ? esc(d.terms) + ' · ' : ''}Przygotował: ${esc(d.author || '')}${d.authorEmail ? ', ' + esc(d.authorEmail) : ''}</p>
 ${flash ? `<div class="ok">${esc(flash)}</div>` : accepted ? `<div class="ok">Oferta zaakceptowana przez: ${esc(o.accepted_name)}, ${esc(pdate(String(o.accepted_at).slice(0, 10)))}. Dziękujemy!</div>` : expired ? `<div class="warn">Termin ważności oferty minął. Skontaktuj się z nami, a przygotujemy aktualną wersję.</div>` : status === 'withdrawn' ? `<div class="warn">Ta oferta została wycofana.</div>` : `
@@ -86,12 +89,14 @@ export default async function offerRoutes(app: FastifyInstance) {
     const n = Number((await db.one('SELECT COUNT(*) AS n FROM offers WHERE org_id = ? AND created_at >= ?', [c.org.id, w.day.slice(0, 7) + '-01']))?.n || 0) + 1;
     const s = parseJson<any>((await db.one('SELECT settings FROM orgs WHERE id = ?', [c.org.id]))?.settings, {}).offer || {};
     const days = Math.min(180, Math.max(1, Number(b.validDays) || Number(s.validDays) || 14));
+    const dealData = parseJson<any>(deal.data, {});
+    const cur = curCode(b.cur) || curCode(dealData.cur) || 'PLN';
     const data = {
       number: `${s.prefix || 'OF'}/${w.day.slice(0, 4)}/${w.day.slice(5, 7)}/${String(n).padStart(3, '0')}`, date: w.day, validUntil: warsaw(new Date(Date.now() + days * 864e5)).day,
       seller: { name: String(s.seller || c.org.name).slice(0, 200), details: String(s.details || '').slice(0, 800) },
       buyer: { name: String(b.buyer?.name || '').slice(0, 200), details: String(b.buyer?.details || '').slice(0, 800) },
       intro: String(b.intro || '').slice(0, 2000), notes: String(b.notes ?? s.notes ?? '').slice(0, 3000), terms: String(s.terms || '').slice(0, 300),
-      items, author: c.user.name, authorEmail: c.user.email
+      items, cur, author: c.user.name, authorEmail: c.user.email
     };
     const id = newToken().slice(0, 24);
     await db.run('INSERT INTO offers (id, org_id, deal_id, data, status, created_by, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)', [id, c.org.id, String(b.dealId), JSON.stringify(data), 'sent', c.user.id, now()]);
@@ -101,7 +106,7 @@ export default async function offerRoutes(app: FastifyInstance) {
   app.get('/api/offers', async req => {
     const c = need(req);
     const rows = await db.all('SELECT id, deal_id, data, status, accepted_name, accepted_at, viewed_at, created_at FROM offers WHERE org_id = ? AND deal_id = ? ORDER BY created_at DESC', [c.org.id, String((req.query as any).deal || '')]);
-    return { offers: rows.map(r => { const d = parseJson<any>(r.data, {}); return { id: r.id, url: url(r.id), number: d.number, gross: totals(d.items || []).gross, net: totals(d.items || []).net, status: r.status, accepted_name: r.accepted_name, accepted_at: r.accepted_at, viewed_at: r.viewed_at, created_at: r.created_at, validUntil: d.validUntil }; }) };
+    return { offers: rows.map(r => { const d = parseJson<any>(r.data, {}); return { id: r.id, url: url(r.id), number: d.number, gross: totals(d.items || []).gross, net: totals(d.items || []).net, cur: curCode(d.cur) || 'PLN', status: r.status, accepted_name: r.accepted_name, accepted_at: r.accepted_at, viewed_at: r.viewed_at, created_at: r.created_at, validUntil: d.validUntil }; }) };
   });
   app.post('/api/offers/:id/withdraw', async req => {
     const c = need(req);
@@ -142,13 +147,13 @@ export default async function offerRoutes(app: FastifyInstance) {
     const at = now();
     await db.run("UPDATE offers SET status = 'accepted', accepted_name = ?, accepted_at = ? WHERE id = ? AND status = 'sent'", [name, at, o.id]);
     const t = totals(d.items || []);
-    await log(o.org_id, o.deal_id, `Klient zaakceptował ofertę ${d.number} (${money(t.net)} netto). Akceptuje: ${name}`);
+    await log(o.org_id, o.deal_id, `Klient zaakceptował ofertę ${d.number} (${money(t.net, d.cur)} netto). Akceptuje: ${name}`);
     await audit(db, { orgId: o.org_id }, 'offer_accepted', 'deal', o.deal_id, { name: d.number, by: name });
     const deal = await db.one("SELECT data FROM records WHERE org_id = ? AND type = 'deal' AND id = ?", [o.org_id, o.deal_id]);
     const dd = parseJson<any>(deal?.data, {});
     void dispatch(app, o.org_id, [{ event: 'offer.accepted', data: { ...dd, offer: { number: d.number, net: t.net, gross: t.gross, accepted_by: name } } }]).catch(() => {});
     const author = await db.one('SELECT email, name FROM users WHERE id = ?', [o.created_by]);
-    if (author) void app.mail.send({ to: author.email, subject: `Oferta ${d.number} zaakceptowana`, ...layout([`${name} zaakceptował(a) ofertę ${d.number} dla ${d.buyer?.name || dd.name || 'klienta'} na ${money(t.net)} netto.`, 'Czas na kolejny krok: umowa albo faktura.'], { label: 'Otwórz szansę', url: cfg.publicUrl + '/' }) }).catch(() => {});
+    if (author) void app.mail.send({ to: author.email, subject: `Oferta ${d.number} zaakceptowana`, ...layout([`${name} zaakceptował(a) ofertę ${d.number} dla ${d.buyer?.name || dd.name || 'klienta'} na ${money(t.net, d.cur)} netto.`, 'Czas na kolejny krok: umowa albo faktura.'], { label: 'Otwórz szansę', url: cfg.publicUrl + '/' }) }).catch(() => {});
     if (html) return reply.type('text/html; charset=utf-8').send(page({ ...o, status: 'accepted', accepted_name: name, accepted_at: at }, d, 'accepted', `Dziękujemy, ${name}. Oferta została zaakceptowana, a sprzedawca dostał informację.`));
     return { ok: true };
   });

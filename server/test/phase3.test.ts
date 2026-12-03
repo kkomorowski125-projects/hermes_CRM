@@ -90,6 +90,8 @@ test('raport tygodniowy dla administratora', async () => {
   assert.deepEqual([w.from, w.to], ['2026-10-26', '2026-11-01']);
   const s = weekStats([{ _t: 'deal', id: 'd1', owner: 'A', stage: 'Wygrana', value: 5000, closedAt: '2026-10-28', created: '2026-10-01' }, { _t: 'lead', id: 'l1', owner: 'A', created: '2026-10-30' }], w.from, w.to);
   assert.equal(s.wonValue, 5000); assert.equal(s.newLeads, 1);
+  const eur = weekStats([{ _t: 'deal', id: 'd2', owner: 'A', stage: 'Wygrana', value: 1000, cur: 'EUR', closedAt: '2026-10-28' }, { _t: 'deal', id: 'd3', owner: 'A', stage: 'Oferta', value: 4000 }], w.from, w.to, { base: 'PLN', rates: { EUR: 4.3 } });
+  assert.equal(eur.wonValue, 4300, 'wygrana w EUR przeliczona po kursie z ustawień'); assert.equal(eur.pipeline, 4000, 'szansa bez waluty w walucie podstawowej');
   const before = mail.outbox.length;
   assert.equal(await runWeekly(env.app, new Date('2026-11-02T08:30:00Z')), 1);
   assert.match(mail.outbox.at(-1)!.subject, /1 wygrana/);
