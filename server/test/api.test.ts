@@ -77,6 +77,37 @@ test('zaproszenie, role i widoczność tylko swoich rekordów', async () => {
   assert.equal((await A.get('/api/state')).json.db.deal.length, 2);
 });
 
+test('projekty i zadania: synchronizacja, fazy i widoczność „tylko moje”', async () => {
+  const r0 = await A.post('/api/sync', { upserts: [
+    { type: 'project', id: 'j1', data: { id: 'j1', name: 'Wdrożenie', company: 'c1', contacts: ['p1'], owner: owner.name, phase: 'Kick-off', status: 'Aktywny' } },
+    { type: 'project', id: 'j2', data: { id: 'j2', name: 'Projekt Moniki', owner: 'Monika Nowak', phase: 'Kick-off', status: 'Aktywny' } },
+    { type: 'task', id: 't1', data: { id: 't1', title: 'Zadanie administratora', obj: 'project', rid: 'j1', owner: owner.name } },
+    { type: 'task', id: 't2', data: { id: 't2', title: 'Dla Moniki na cudzym projekcie', obj: 'project', rid: 'j1', owner: 'Monika Nowak' } },
+    { type: 'task', id: 't3', data: { id: 't3', title: 'Na projekcie Moniki', obj: 'project', rid: 'j2', owner: owner.name } },
+    { type: 'task', id: 't4', data: { id: 't4', title: 'Przy firmie', obj: 'company', rid: 'c1', owner: owner.name } },
+    { type: 'activity', id: 'a9', data: { id: 'a9', obj: 'project', rid: 'j1', type: 'note', text: 'Kick-off', at: '2026-11-28T10:00' } }
+  ], settings: { phases: [{ name: 'Kick-off', color: 'gray' }, { name: 'Realizacja', color: 'teal' }] } });
+  assert.deepEqual(r0.json.rejected, []);
+  const sa = (await A.get('/api/state')).json;
+  assert.equal(sa.db.project.length, 2); assert.equal(sa.db.task.length, 4);
+  assert.deepEqual(sa.settings.phases.map((p: any) => p.name), ['Kick-off', 'Realizacja'], 'fazy są ustawieniem firmy');
+  const sb = (await B.get('/api/state')).json;
+  assert.deepEqual(sb.db.project.map((p: any) => p.id), ['j2'], 'cudzy projekt ukryty');
+  assert.deepEqual(sb.db.task.map((t: any) => t.id).sort(), ['t2', 't3'], 'widać zadania przypisane do mnie i zadania na moich rekordach');
+  assert.ok(!sb.db.activity.some((a: any) => a.id === 'a9'), 'historia cudzego projektu ukryta');
+  const r = await B.post('/api/sync', { upserts: [
+    { type: 'task', id: 't2', data: { id: 't2', title: 'Dla Moniki na cudzym projekcie', obj: 'project', rid: 'j1', owner: 'Monika Nowak', done: true } },
+    { type: 'task', id: 't3', data: { id: 't3', title: 'Na projekcie Moniki', obj: 'project', rid: 'j2', owner: owner.name, done: true } },
+    { type: 'task', id: 't1', data: { id: 't1', title: 'Przejęte', obj: 'project', rid: 'j1', owner: owner.name } },
+    { type: 'task', id: 't5', data: { id: 't5', title: 'Dla administratora przy firmie', obj: 'company', rid: 'c1', owner: owner.name } },
+    { type: 'project', id: 'j1', data: { id: 'j1', name: 'Przejęty', owner: 'Monika Nowak' } }
+  ] });
+  assert.deepEqual(r.json.rejected.map((x: any) => x.type + ':' + x.id), ['task:t1', 'task:t5', 'project:j1']);
+  const after = (await A.get('/api/state')).json;
+  assert.ok(after.db.task.find((t: any) => t.id === 't2').done && after.db.task.find((t: any) => t.id === 't3').done, 'własne zadanie i zadanie na własnym projekcie zapisane');
+  assert.equal(after.db.project.find((p: any) => p.id === 'j1').name, 'Wdrożenie');
+});
+
 test('podgląd: tylko odczyt', async () => {
   const inv = await A.post('/api/org/invites', { email: 'ksiegowa@przewaga.pl', role: 'viewer' });
   const V = client(env.app);
@@ -89,9 +120,12 @@ test('ostatni administrator i usunięcie członka z przekazaniem rekordów', asy
   const me = (await A.get('/api/session')).json.user.id;
   assert.equal((await A.patch('/api/org/members/' + me, { role: 'sales' })).status, 400);
   const r = await A.del('/api/org/members/' + monikaId);
-  assert.equal(r.status, 200); assert.equal(r.json.moved, 1);
+  assert.equal(r.status, 200); assert.equal(r.json.moved, 3, 'szansa, projekt i zadanie Moniki');
   const d2 = (await A.get('/api/state')).json.db.deal.find((d: any) => d.id === 'd2');
   assert.equal(d2.owner, owner.name);
+  const st = (await A.get('/api/state')).json;
+  assert.equal(st.db.project.find((p: any) => p.id === 'j2').owner, owner.name);
+  assert.equal(st.db.task.find((t: any) => t.id === 't2').owner, owner.name);
   assert.equal((await B.get('/api/state')).status, 401, 'sesja usuniętej osoby wygasa');
 });
 

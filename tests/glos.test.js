@@ -7,7 +7,7 @@ click('[data-act="demo-quick"]');
 const P = t => w.parseVoice(t, '');
 let r = P('Nowy lead Kwiaciarnia Róża z Krakowa, kontakt Anna Mazur, właścicielka, telefon 501 300 200, źródło polecenie, wartość 8 tysięcy, następny krok zadzwonić jutro');
 ok(r.company.name === 'Kwiaciarnia Róża' && r.company.city === 'Kraków', 'parser: firma i miasto');
-ok(r.contact.name === 'Anna Mazur' && r.contact.role === 'Właścicielka' && r.contact.phone === '501 300 200', 'parser: kontakt, rola, telefon');
+ok(r.contact.name === 'Anna Mazur' && r.contact.role === 'Właścicielka' && r.contact.phone === '+48 501 300 200', 'parser: kontakt, rola, telefon');
 ok(r.want.lead && !r.want.deal && r.lead.source === 'Polecenie' && r.lead.value === 8000 && r.lead.nextDate === E('addDays(1)'), 'parser: lead, źródło, wartość, termin');
 r = P('Szansa Wdrożenie sklepu dla firmy Meble Dębowe za 40 tysięcy, etap oferta, kontakt Jan Dąb, następny krok wysłać ofertę w piątek');
 ok(r.want.deal && r.deal.name === 'Wdrożenie sklepu' && r.deal.stage === 'Oferta' && r.deal.value === 40000 && r.company.name === 'Meble Dębowe', 'parser: szansa z etapem, kwotą i firmą');

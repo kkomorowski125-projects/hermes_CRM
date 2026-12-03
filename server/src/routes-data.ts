@@ -5,11 +5,16 @@ import { HttpError, bad, need, audit, parseJson, type Ctx } from './context.js';
 import { now } from './security.js';
 import { dispatch, eventsFor, type HookEvent } from './webhooks.js';
 
-export const TYPES = ['company', 'contact', 'lead', 'deal', 'activity', 'task'] as const;
+export const TYPES = ['company', 'contact', 'lead', 'deal', 'project', 'task', 'activity'] as const;
 type RType = typeof TYPES[number];
+/** Rekordy z opiekunem (kolumna owner): leady, szanse, projekty i zadania (osoba odpowiedzialna) */
+export const OWNED = ['lead', 'deal', 'project', 'task'];
+/** Rekordy, których historia i zadania znikają razem z nimi przy widoczności „tylko moje” */
+const PARENTS = ['lead', 'deal', 'project'];
+const ownerOf = (type: string, data: any) => OWNED.includes(type) ? (data.owner || null) : null;
 /** Ustawienia całej firmy, które zmienia administrator; reszta to preferencje osoby */
-const ORG_KEYS = ['target', 'targetSet', 'company', 'stages', 'labels', 'custom', 'meTargets', 'rules', 'products', 'offer', 'templates', 'activityTarget'];
-const PREF_KEYS = ['aLayout', 'onboardingHidden', 'digest', 'views', 'lastReview', 'booking'];
+const ORG_KEYS = ['target', 'targetSet', 'company', 'stages', 'phases', 'currency', 'rates', 'phoneCC', 'labels', 'custom', 'meTargets', 'rules', 'products', 'offer', 'templates', 'activityTarget'];
+const PREF_KEYS = ['aLayout', 'onboardingHidden', 'onboardingCollapsed', 'taskGoal', 'celebrate', 'digest', 'views', 'lastReview', 'booking'];
 
 type Rec = { type: RType; id: string; data: Record<string, any>; deleted: boolean; updated_at: string };
 
@@ -19,14 +24,18 @@ async function loadAll(db: Db, orgId: string, since?: string): Promise<Rec[]> {
     : await db.all('SELECT type, id, data, deleted, updated_at FROM records WHERE org_id = ? AND deleted = 0', [orgId]);
   return rows.map(r => ({ type: r.type, id: r.id, data: parseJson(r.data, {}), deleted: !!Number(r.deleted), updated_at: r.updated_at }));
 }
-/** Widoczność „tylko moje”: leady i szanse innych opiekunów oraz ich historia są ukryte. */
+/** Widoczność „tylko moje”: leady, szanse i projekty innych opiekunów oraz ich historia są ukryte.
+ *  Zadanie jest widoczne, gdy jest przypisane do tej osoby (jak w HubSpocie) albo dotyczy jej rekordu. */
 function visibleFilter(c: Ctx, all: Rec[]) {
   if (c.visibility !== 'own' || c.role === 'admin') return all;
-  const hidden = new Set(all.filter(r => (r.type === 'lead' || r.type === 'deal') && r.data.owner && r.data.owner !== c.user.name).map(r => `${r.type}:${r.id}`));
-  return all.filter(r => !hidden.has(`${r.type}:${r.id}`) && !((r.type === 'activity' || r.type === 'task') && hidden.has(`${r.data.obj}:${r.data.rid}`)));
+  const me = c.user.name;
+  const hidden = new Set(all.filter(r => PARENTS.includes(r.type) && r.data.owner && r.data.owner !== me).map(r => `${r.type}:${r.id}`));
+  const mine = new Set(all.filter(r => PARENTS.includes(r.type) && r.data.owner === me).map(r => `${r.type}:${r.id}`));
+  const taskOk = (r: Rec) => r.data.owner === me || (!hidden.has(`${r.data.obj}:${r.data.rid}`) && (!r.data.owner || mine.has(`${r.data.obj}:${r.data.rid}`)));
+  return all.filter(r => !hidden.has(`${r.type}:${r.id}`) && !(r.type === 'activity' && hidden.has(`${r.data.obj}:${r.data.rid}`)) && !(r.type === 'task' && !taskOk(r)));
 }
 const group = (recs: Rec[]) => {
-  const db: Record<string, any[]> = { company: [], contact: [], lead: [], deal: [], activity: [], task: [] };
+  const db: Record<string, any[]> = { company: [], contact: [], lead: [], deal: [], project: [], task: [], activity: [] };
   for (const r of recs) if (!r.deleted) db[r.type].push(r.data);
   db.activity.sort((a, b) => String(b.at).localeCompare(String(a.at)));
   return db;
@@ -73,18 +82,26 @@ export default async function dataRoutes(app: FastifyInstance) {
     await db.tx(async tx => {
       const existing = async (type: string, id: string) => tx.one('SELECT data, owner, deleted FROM records WHERE org_id = ? AND type = ? AND id = ?', [c.org.id, type, id]);
       const parentHidden = async (obj: string, rid: string) => {
-        if (!own || (obj !== 'lead' && obj !== 'deal')) return false;
+        if (!own || !PARENTS.includes(obj)) return false;
         const p = await existing(obj, rid);
         return !!(p && p.owner && p.owner !== c.user.name);
       };
+      const parentMine = async (obj: string, rid: string) => {
+        if (!PARENTS.includes(obj)) return false;
+        const p = await existing(obj, rid);
+        return !!(p && p.owner === c.user.name);
+      };
+      /* własne zadania zawsze; zadania innych osób tylko na własnym rekordzie */
+      const taskForbidden = async (data: any) => !!data && data.owner !== c.user.name && ((await parentHidden(data.obj, data.rid)) || (!!data.owner && !(await parentMine(data.obj, data.rid))));
       for (const u of ups) {
         const type = String(u?.type), id = String(u?.id || ''), data = u?.data;
         if (!TYPES.includes(type as RType) || !id || id.length > 80 || !data || typeof data !== 'object' || data.id !== id) { rejected.push({ type, id, reason: 'invalid' }); continue; }
         const prev = await existing(type, id);
-        if (own && (type === 'lead' || type === 'deal') && ((prev && prev.owner && prev.owner !== c.user.name) || (data.owner && data.owner !== c.user.name))) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
-        if ((type === 'activity' || type === 'task') && await parentHidden(data.obj, data.rid)) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
+        if (own && PARENTS.includes(type) && ((prev && prev.owner && prev.owner !== c.user.name) || (data.owner && data.owner !== c.user.name))) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
+        if (own && type === 'task' && ((prev && !Number(prev.deleted) && await taskForbidden(parseJson<any>(prev.data, {}))) || await taskForbidden(data))) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
+        if (type === 'activity' && await parentHidden(data.obj, data.rid)) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
         const json = JSON.stringify(data);
-        const owner = type === 'lead' || type === 'deal' ? (data.owner || null) : null;
+        const owner = ownerOf(type, data);
         if (prev) await tx.run('UPDATE records SET data = ?, owner = ?, updated_at = ?, updated_by = ?, deleted = 0 WHERE org_id = ? AND type = ? AND id = ?', [json, owner, t, c.user.id, c.org.id, type, id]);
         else await tx.run('INSERT INTO records (org_id, type, id, data, owner, updated_at, updated_by, deleted) VALUES (?, ?, ?, ?, ?, ?, ?, 0)', [c.org.id, type, id, json, owner, t, c.user.id]);
         if (type !== 'activity' && type !== 'task') await audit(tx, { orgId: c.org.id, userId: c.user.id }, prev && !Number(prev.deleted) ? 'record_updated' : 'record_created', type, id, { name: data.name });
@@ -94,7 +111,8 @@ export default async function dataRoutes(app: FastifyInstance) {
         const type = String(d?.type), id = String(d?.id || '');
         const prev = TYPES.includes(type as RType) ? await existing(type, id) : undefined;
         if (!prev) continue;
-        if (own && (type === 'lead' || type === 'deal') && prev.owner && prev.owner !== c.user.name) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
+        if (own && PARENTS.includes(type) && prev.owner && prev.owner !== c.user.name) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
+        if (own && type === 'task' && await taskForbidden(parseJson<any>(prev.data, {}))) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
         await tx.run('UPDATE records SET deleted = 1, updated_at = ?, updated_by = ? WHERE org_id = ? AND type = ? AND id = ?', [t, c.user.id, c.org.id, type, id]);
         if (type !== 'activity' && type !== 'task') await audit(tx, { orgId: c.org.id, userId: c.user.id }, 'record_deleted', type, id, { name: parseJson<any>(prev.data, {}).name });
       }
@@ -130,13 +148,13 @@ export default async function dataRoutes(app: FastifyInstance) {
     await db.tx(async tx => {
       for (const type of TYPES) for (const data of (Array.isArray(s.db[type]) ? s.db[type] : [])) {
         if (!data?.id) continue;
-        const owner = type === 'lead' || type === 'deal' ? (data.owner || null) : null;
+        const owner = ownerOf(type, data);
         const exists = await tx.one('SELECT 1 AS x FROM records WHERE org_id = ? AND type = ? AND id = ?', [c.org.id, type, String(data.id)]);
         if (exists) await tx.run('UPDATE records SET data = ?, owner = ?, updated_at = ?, updated_by = ?, deleted = 0 WHERE org_id = ? AND type = ? AND id = ?', [JSON.stringify(data), owner, t, c.user.id, c.org.id, type, String(data.id)]);
         else await tx.run('INSERT INTO records (org_id, type, id, data, owner, updated_at, updated_by, deleted) VALUES (?, ?, ?, ?, ?, ?, ?, 0)', [c.org.id, type, String(data.id), JSON.stringify(data), owner, t, c.user.id]);
         n++;
       }
-      const keep = ['target', 'targetSet', 'stages'];
+      const keep = ['target', 'targetSet', 'stages', 'phases', 'currency', 'rates', 'phoneCC'];
       const next = { ...c.org.settings, ...Object.fromEntries(keep.filter(k => s.settings && k in s.settings).map(k => [k, s.settings[k]])), labels: s.labels || {}, custom: s.custom || {} };
       await tx.run('UPDATE orgs SET settings = ? WHERE id = ?', [JSON.stringify(next), c.org.id]);
       await audit(tx, { orgId: c.org.id, userId: c.user.id }, 'import', null, null, { records: n });
@@ -157,6 +175,8 @@ export default async function dataRoutes(app: FastifyInstance) {
       company: all.find(r => r.type === 'company' && r.id === person.data.company)?.data?.name || null,
       leads: all.filter(r => r.type === 'lead' && (r.data.contacts || []).includes(id)).map(r => ({ name: r.data.name, status: r.data.status, created: r.data.created })),
       deals: all.filter(r => r.type === 'deal' && (r.data.contacts || []).includes(id)).map(r => ({ name: r.data.name, stage: r.data.stage, created: r.data.created })),
+      projects: all.filter(r => r.type === 'project' && (r.data.contacts || []).includes(id)).map(r => ({ name: r.data.name, phase: r.data.phase, status: r.data.status, created: r.data.created })),
+      tasks: all.filter(r => r.type === 'task' && r.data.obj === 'contact' && r.data.rid === id).map(r => ({ title: r.data.title, due: r.data.due, done: !!r.data.done })),
       activity: all.filter(r => r.type === 'activity' && ((r.data.obj === 'contact' && r.data.rid === id) || r.data.who === id)).map(r => r.data)
     };
   });
@@ -176,7 +196,9 @@ export default async function dataRoutes(app: FastifyInstance) {
         } else if (r.type === 'activity' && r.data.who === id) {
           const d = { ...r.data }; delete d.who;
           await tx.run("UPDATE records SET data = ?, updated_at = ? WHERE org_id = ? AND type = 'activity' AND id = ?", [JSON.stringify(d), t, c.org.id, r.id]);
-        } else if ((r.type === 'lead' || r.type === 'deal') && (r.data.contacts || []).includes(id)) {
+        } else if (r.type === 'task' && r.data.obj === 'contact' && r.data.rid === id) {
+          await tx.run("UPDATE records SET data = ?, deleted = 1, updated_at = ? WHERE org_id = ? AND type = 'task' AND id = ?", [JSON.stringify({ id: r.id, erased: true }), t, c.org.id, r.id]); acts++;
+        } else if (PARENTS.includes(r.type) && (r.data.contacts || []).includes(id)) {
           const d = { ...r.data, contacts: r.data.contacts.filter((x: string) => x !== id) };
           await tx.run('UPDATE records SET data = ?, updated_at = ? WHERE org_id = ? AND type = ? AND id = ?', [JSON.stringify(d), t, c.org.id, r.type, r.id]); links++;
         }

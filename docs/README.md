@@ -12,6 +12,7 @@
 | [Hermes Voice](hermes-voice.md) | Wprowadzanie głosem i reguły parsera |
 | [Design system](design-system.md) | Kolory, typografia, komponenty, zasady pisania |
 | [Testy](testy.md) | Uruchamianie i pisanie testów, zrzuty ekranu |
+| [Projekty i Zadania](projekty-i-zadania.md) | Delivery po wygranej, zadania, kolejka i szybkie dodawanie |
 | [Roadmapa](roadmapa.md) | Fazy, priorytety, metryki i ryzyka |
 
 Poza tym folderem: [README](../README.md), [historia zmian](../CHANGELOG.md), [jak współtworzyć](../CONTRIBUTING.md), [bezpieczeństwo](../SECURITY.md).

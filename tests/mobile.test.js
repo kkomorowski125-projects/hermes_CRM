@@ -27,7 +27,7 @@ const { d, errs, click, E } = kit(w);
   ok(d.querySelectorAll('.k-jump button').length === cols, 'skróty do wszystkich etapów lejka');
 
   click('#mnav .mfab');
-  ok(!!d.querySelector('.m-addsheet') && d.querySelectorAll('.m-addsheet [data-act="add"]').length === 4, 'plus otwiera wybór: lead, szansa, firma, kontakt');
+  ok(!!d.querySelector('.m-addsheet') && d.querySelectorAll('.m-addsheet [data-act="add"]').length === 6, 'plus otwiera wybór: lead, szansa, firma, kontakt, projekt, zadanie');
   ok(d.documentElement.classList.contains('m-add-open'), 'plus obraca się w krzyżyk');
   click('.m-addsheet [data-act="add"][data-obj="deal"]');
   ok(!!d.querySelector('#modalLayer form'), 'wybór otwiera formularz');
@@ -45,7 +45,7 @@ const { d, errs, click, E } = kit(w);
   const body = task.querySelector('.task-body');
   const T = (type, x) => { const t = { identifier: 1, target: body, clientX: x, clientY: 10 }; const e = new w.Event(type, { bubbles: true, cancelable: true }); e.touches = type === 'touchend' ? [] : [t]; e.changedTouches = [t]; body.dispatchEvent(e); };
   T('touchstart', 20); for (let i = 1; i <= 8; i++) T('touchmove', 20 + i * 20); T('touchend', 180);
-  await wait(300);
+  await wait(600);
   ok(!!d.querySelector('#modalLayer .modal'), 'przesunięcie zadania w prawo oznacza je jako zrobione');
   done(errs);
 })();

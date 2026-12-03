@@ -66,7 +66,7 @@ ok(!!d.querySelector('.team-detail'), 'szczegóły osoby po kliknięciu');
 d.querySelector('#actTgtForm [name="calls"]').value = '30'; submit('#actTgtForm');
 ok(E('settings.activityTarget.calls') === 30 && !!d.querySelector('.act-t'), 'cel aktywności tygodniowej');
 E("state.page = 'settings'; state.settingsObj = 'general'; render()");
-ok(d.querySelectorAll('[data-act="stab"][role="tab"]').length === 5, 'pięć głównych zakładek Ustawień');
+ok(d.querySelectorAll('[data-act="stab"][role="tab"]').length === 6, 'sześć głównych zakładek Ustawień (z tablicą projektów)');
 click('[data-act="stab"][data-obj="adv"]');
 ok(E('state.settingsObj') === 'auto' && !!d.querySelector('.subtabs'), 'Zaawansowane z podzakładkami');
 click('[data-act="stab"][data-obj="templates"]');
@@ -78,7 +78,7 @@ ok(E('settings.templates[4].name') === 'Oferta wstępna', 'edycja nazwy szablonu
 E('closeModal(); state.page = "list"; state.obj = "deal"; render()');
 ok(/Dodaj/.test(txt('#topbar [data-act="add-menu"]')) && !/Nowa szansa|Nowy lead/.test(txt('#topbar')), 'górny przycisk jest uniwersalny');
 click('#topbar [data-act="add-menu"]');
-ok(!d.querySelector('#addMenu').hidden && d.querySelectorAll('#addMenu .am-item').length === 6, 'menu: lead, szansa, firma, kontakt, spotkanie, głos');
+ok(!d.querySelector('#addMenu').hidden && d.querySelectorAll('#addMenu .am-item').length === 8, 'menu: lead, szansa, firma, kontakt, projekt, zadanie, spotkanie, głos');
 ok(!!d.querySelector('#addMenu .am-item.cur[data-obj="deal"]'), 'menu wyróżnia obiekt z bieżącej strony');
 click('#addMenu [data-obj="company"]');
 ok(/Dodaj firmę/.test(txt('.modal')) && d.querySelector('#addMenu').hidden, 'wybór z menu otwiera formularz i zamyka menu');

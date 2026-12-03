@@ -25,6 +25,11 @@ Te prace czekają na decyzję albo dostęp, którego nie da się załatwić w ko
 | Umowa powierzenia i regulamin | Piloci, sprzedaż | Eksport i usunięcie danych osoby, dziennik zmian | Wzór umowy powierzenia, regulamin i polityka prywatności od prawnika |
 | Operator telefonii (np. Twilio) | Dialer równoległy na żywo, nagrania rozmów | Strona Dzwonienie z symulacją, tryb z własnego telefonu, zapis wyników w CRM | Wybrać operatora z numerami w Polsce, założyć konto i numer, zgoda prawnika na nagrywanie i komunikat o nagraniu |
 | Klucz GUS (REGON) | Branża i wielkość firmy po NIP | Nazwa, adres i miasto z Białej listy | Wniosek o klucz do API BIR w GUS |
+**Wersja 0.12:** nawyki sprzedażowe (cel dnia, seria, pętla follow-up), wdrożenia z budżetem godzin i abonamenty z MRR, odnowieniami i churnem. To przyspiesza część fazy 3 (raporty) dla firm usługowych.
+
+**Wersja 0.11:** gotowe są moduły Projekty (delivery z tablicą faz) i Zadania (kolejka, szybkie dodawanie, zadania cykliczne), czyli większość inicjatywy „Zadania i przypomnienia” z fazy 2. Zostały powiadomienia i poranny plan dnia mailem.
+
+**Postęp fazy 1 (wersja 0.10):** gotowe są backend z bazą, konta z 2FA i resetem hasła, zespoły z rolami i widocznością, AI na serwerze z limitami, dziennik zmian, eksport i usunięcie danych osoby, testy, CI i Docker. Zostały logowanie Google i Microsoft, wysyłka maili, wdrożenie w UE z kopiami i monitoringiem oraz program pilotażowy.
 
 ## Fazy i bramki
 

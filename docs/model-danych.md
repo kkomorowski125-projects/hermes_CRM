@@ -1,6 +1,6 @@
 # Model danych
 
-Hermes ma cztery obiekty biznesowe (firma, kontakt, lead, szansa) i dziennik aktywności. Wszystko żyje w obiekcie `db` i zapisuje się w `localStorage` przeglądarki.
+Hermes ma pięć obiektów biznesowych (firma, kontakt, lead, szansa, projekt), zadania i dziennik aktywności. Wszystko żyje w obiekcie `db` i zapisuje się w `localStorage` przeglądarki.
 
 ## Relacje
 
@@ -11,6 +11,9 @@ Firma 1 ── n Szansa             szansa.company → firma.id
 Lead  n ── n Kontakt            lead.contacts[] → kontakt.id (pierwszy = główny)
 Szansa n ── n Kontakt           szansa.contacts[] → kontakt.id (pierwszy = główny)
 Lead  1 ── 0..1 Szansa          lead.dealId ↔ szansa.leadId (po konwersji)
+Szansa 1 ── 0..1 Projekt        szansa.projectId ↔ projekt.dealId (po wygranej)
+Firma 1 ── n Projekt            projekt.company → firma.id
+Rekord 1 ── n Zadanie           zadanie.obj + zadanie.rid
 Rekord 1 ── n Aktywność         aktywnosc.obj + aktywnosc.rid
 ```
 
@@ -34,7 +37,7 @@ Rekord 1 ── n Aktywność         aktywnosc.obj + aktywnosc.rid
 | `id` | tekst | Identyfikator, np. `p1` |
 | `name` | tekst, wymagane | Imię i nazwisko |
 | `email` | email | Adres email |
-| `phone` | telefon | Numer telefonu |
+| `phone` | telefon | Numer telefonu z numerem kierunkowym, np. `+48 531 349 225` |
 | `company` | powiązanie z firmą | Firma, w której pracuje |
 | `role` | tekst | Stanowisko |
 | `created` | data | Data dodania |
@@ -52,6 +55,7 @@ Rekord 1 ── n Aktywność         aktywnosc.obj + aktywnosc.rid
 | `icp` | lista | Pasuje, Do sprawdzenia, Nie pasuje |
 | `source` | lista | Strona www, Polecenie, Targi, Cold mailing, LinkedIn, Inne |
 | `value` | kwota | Szacowana wartość |
+| `cur` | lista | Waluta rekordu (PLN, EUR, GBP, USD); puste oznacza walutę podstawową. To samo pole mają szansa i projekt |
 | `nextStep`, `nextDate` | tekst, data | Następny krok i jego termin |
 | `owner` | lista | Opiekun (profil handlowca) |
 | `disqReason` | lista | Powód odrzucenia, gdy status = Odrzucony |
@@ -68,7 +72,7 @@ Otwarte leady to te ze statusem Nowy, W kontakcie albo Kwalifikacja.
 | `name` | tekst, wymagane | Nazwa szansy |
 | `company` | powiązanie z firmą | Firma |
 | `contacts` | lista identyfikatorów kontaktów | Osoby, pierwsza jest główna |
-| `value` | kwota | Wartość w zł |
+| `value` | kwota | Wartość w walucie rekordu (`cur`) |
 | `stage` | lista | Etap z ustawień lejka albo Wygrana, Przegrana |
 | `stageAt` | data | Data wejścia do bieżącego etapu |
 | `prevStage` | tekst | Etap przed zamknięciem (do ponownego otwarcia) |
@@ -82,16 +86,63 @@ Otwarte leady to te ze statusem Nowy, W kontakcie albo Kwalifikacja.
 
 **Prognoza ważona** = wartość × prawdopodobieństwo etapu. Domyślnie Nowe 10%, Kontakt 25%, Oferta 50%, Negocjacje 75%. Prawdopodobieństwa zmieniasz w ustawieniach lejka.
 
+## Projekt (`project`)
+
+| Pole | Typ | Opis |
+| --- | --- | --- |
+| `id` | tekst | Identyfikator, np. `j1` |
+| `name` | tekst, wymagane | Nazwa projektu |
+| `company`, `contacts` | powiązania | Firma i osoby, pierwsza jest główna |
+| `phase`, `phaseAt` | lista, data | Faza z ustawień tablicy i data wejścia do niej |
+| `status` | lista | Aktywny, Wstrzymany, Zakończony, Anulowany |
+| `health` | lista | Na torze, Zagrożony, Opóźniony |
+| `value` | kwota | Budżet |
+| `start`, `end` | data | Start i planowany koniec |
+| `nextStep`, `nextDate` | tekst, data | Następny krok i jego termin |
+| `owner` | lista | Opiekun |
+| `dealId`, `closedAt` | tekst, data | Szansa źródłowa i data zamknięcia |
+| `kind` | lista | Wdrożenie albo Abonament |
+| `mrr` | kwota | Abonament miesięczny (przy wdrożeniu: planowany po go-live) |
+| `hoursBudget` | liczba | Budżet godzin wdrożenia |
+| `plan`, `term`, `renewal` | tekst, liczba, data | Pakiet, okres umowy w miesiącach i data odnowienia abonamentu |
+| `hoursMonth` | liczba | Godziny w pakiecie miesięcznym abonamentu |
+| `mrrLog` | lista | Historia MRR: `{ d, mrr }`, z niej liczą się nowy MRR, ekspansja, kontrakcja i churn |
+| `churnReason`, `renewSnooze` | lista, data | Powód rezygnacji i przełożone przypomnienie o odnowieniu |
+| `parentId`, `childId` | tekst | Wdrożenie i abonament, który po nim powstał |
+| `created` | data | Data dodania |
+
+Aktywne projekty to te ze statusem Aktywny albo Wstrzymany. Postęp projektu to odsetek zrobionych zadań projektu.
+
+## Zadanie (`task`)
+
+| Pole | Typ | Opis |
+| --- | --- | --- |
+| `id` | tekst | Identyfikator, np. `t1` |
+| `title` | tekst | Treść |
+| `type` | tekst | `todo`, `call`, `email`, `meeting` |
+| `priority` | liczba | 1 Pilny, 2 Wysoki, 3 Średni, 4 Brak |
+| `due`, `time` | data, godzina | Termin i opcjonalna godzina |
+| `owner` | tekst | Osoba odpowiedzialna |
+| `obj`, `rid` | tekst | Powiązany rekord (lead, szansa, projekt, firma, kontakt) |
+| `notes` | tekst | Notatka |
+| `recur` | tekst | `daily`, `weekly`, `monthly` albo puste |
+| `dur` | liczba | Czas trwania spotkania w minutach |
+| `done`, `doneAt` | tak/nie, data | Wykonanie |
+| `created` | data | Data dodania |
+
+Następne kroki leadów, szans i projektów nie są zapisywane jako zadania. Moduł Zadania pokazuje je obok zadań z identyfikatorem `s:obiekt:id`.
+
 ## Aktywność (`activity`)
 
 | Pole | Typ | Opis |
 | --- | --- | --- |
 | `id` | tekst | Identyfikator |
 | `obj`, `rid` | tekst | Obiekt i identyfikator rekordu, którego dotyczy wpis |
-| `type` | tekst | `note`, `call`, `email`, `meeting`, `task` (zamknięty krok), `stage` (zmiana etapu lub statusu), `system` |
+| `type` | tekst | `note`, `call`, `email`, `meeting`, `task` (zamknięty krok), `time` (czas pracy), `stage` (zmiana etapu lub statusu), `system` |
 | `text` | tekst | Treść |
 | `at` | data i godzina | `RRRR-MM-DDTGG:MM` |
 | `outcome` | tekst | Wynik rozmowy, np. „Nie odebrał(a)” |
+| `hours` | liczba | Godziny pracy (wpisy `time` na projektach) |
 | `who` | tekst | Kontakt, z którym była rozmowa |
 
 Historia rekordu zbiera wpisy z rekordów powiązanych: firma widzi wpisy swoich kontaktów, leadów i szans; szansa widzi wpisy swoich kontaktów i źródłowego leada. Ostatni kontakt liczy się z notatek, telefonów, emaili i spotkań.
@@ -123,6 +174,11 @@ W Ustawieniach możesz dodać do każdego obiektu pola typu tekst, liczba, kwota
 | `target`, `targetSet` | Cel sprzedaży na miesiąc w zł |
 | `team` | Profile handlowców: `{ id, name, email, role, target }` |
 | `stages` | Etapy otwarte: `{ name, prob, hint, color }` |
+| `phases` | Fazy tablicy projektów: `{ name, hint, color }` |
+| `currency` | Waluta podstawowa: `PLN`, `EUR`, `GBP` albo `USD` |
+| `rates` | Kursy w PLN za 1 jednostkę, np. `{ "EUR": 4.25, "GBP": 4.95, "USD": 3.95 }` |
+| `phoneCC` | Domyślny numer kierunkowy dla numerów bez plusa, np. `48` |
+| `taskGoal` | Dzienny cel zamkniętych zadań (domyślnie 5) |
 | `aLayout` | Układ modułów analityki: `{ id, w }`, szerokość 4, 6, 8 lub 12 kolumn |
 | `onboardingHidden` | Czy ukryto listę „Zacznij tutaj” |
 
@@ -145,7 +201,7 @@ Kopia zapasowa (JSON) ma kształt:
   "app": "hermes-crm",
   "v": 3,
   "savedAt": "2026-10-30T21:00",
-  "db": { "company": [], "contact": [], "lead": [], "deal": [], "activity": [] },
+  "db": { "company": [], "contact": [], "lead": [], "deal": [], "project": [], "task": [], "activity": [] },
   "settings": { "target": 100000, "stages": [], "team": [] },
   "labels": { "lead": { "name": "Nazwa leada" } },
   "custom": { "lead": [] }
@@ -158,4 +214,5 @@ Kopia zapasowa (JSON) ma kształt:
 
 - `deal.contact` (jeden kontakt) zamienia się w `deal.contacts` (lista);
 - stary lead z polami `companyName`, `email`, `phone` dostaje powiązaną firmę i kontakt, a jego nazwa staje się nazwą firmy;
-- status „Zakwalifikowany” zamienia się w „Skonwertowany”.
+- status „Zakwalifikowany” zamienia się w „Skonwertowany”;
+- dane bez projektów i zadań dostają puste listy i domyślne fazy, projekt bez fazy trafia do pierwszej fazy (wersja 0.11).

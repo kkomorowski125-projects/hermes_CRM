@@ -106,7 +106,7 @@ click('[data-act="dl-set"][data-k="mode"][data-v="phone"]');
 ok(E('dl().mode') === 'phone' && !d.querySelector('[data-k="lines"]'), 'tryb telefonu bez wyboru linii');
 click('[data-act="dl-start"]');
 ok(E('DIAL.s.n') === 1 && !!E('DIAL.s.conn.manual'), 'jedna osoba naraz');
-look(); ok(/^tel:\d+$/.test(d.querySelector('.dl-tel').getAttribute('href')), 'link do połączenia w telefonie');
+look(); ok(/^tel:\+?\d+$/.test(d.querySelector('.dl-tel').getAttribute('href')), 'link do połączenia w telefonie');
 const m1 = E('DIAL.s.conn.it.lid');
 key(d.body, 'w');
 ok(E('DIAL.s.pick') === 'vm', 'klawisz W: poczta głosowa');

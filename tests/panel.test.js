@@ -11,7 +11,7 @@ ok(!!d.querySelector('#side .nav-trigger[aria-haspopup="menu"]'), 'przycisk CRM 
 ok(fly().hidden, 'menu CRM zamknięte na starcie');
 click('#side .nav-trigger');
 ok(!fly().hidden && d.querySelector('#side .nav-trigger').getAttribute('aria-expanded') === 'true', 'kliknięcie otwiera menu CRM');
-ok(fly().querySelectorAll('a[role="menuitem"]').length === 4, 'w menu leady, szanse, firmy i kontakty');
+ok(fly().querySelectorAll('a[role="menuitem"]').length === 5, 'w menu leady, szanse, projekty, firmy i kontakty');
 click('#sideFly [data-obj="company"]');
 ok(E('state.page') === 'list' && E('state.obj') === 'company', 'wybór z menu otwiera listę firm');
 ok(d.querySelector('#side .nav-trigger').classList.contains('on'), 'CRM podświetlone na liście obiektu');

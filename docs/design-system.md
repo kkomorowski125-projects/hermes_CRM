@@ -1,3 +1,5 @@
+> **Od wersji 0.14** źródłem prawdy są tokeny w warstwie „v0.14 design system” na końcu arkusza w `index.html`. Ich opis, wartości i kontrast są w [audycie UX/UI](audyt-ux-ui.md#7-design-system-fundamenty). Tabele poniżej opisują poprzednią warstwę i zostają dla historii.
+
 # Design system
 
 Hermes jest lekki, spokojny i czytelny: chłodne szarości dostrojone do akcentu iris, jeden kolor wyróżnienia, dużo powietrza i cienkie linie. W CRM większość czasu się czyta, więc typografia jest podporządkowana czytaniu, a kolor pojawia się tylko tam, gdzie coś mówi. Wersja 2.0 systemu (od 0.15) wynika z audytu designu.

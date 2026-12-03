@@ -2,11 +2,11 @@
 
 [![Testy](https://github.com/kkomorowski125-projects/hermes_CRM/actions/workflows/tests.yml/badge.svg)](https://github.com/kkomorowski125-projects/hermes_CRM/actions/workflows/tests.yml)
 
-Prosty, AI-native CRM dla małych i średnich firm, zaprojektowany dla foundera, który sam sprzedaje. Hermes pilnuje, żeby każdy klient miał następny krok, a dane możesz dodawać głosem.
+Prosty, AI-native CRM dla małych i średnich firm, zaprojektowany dla foundera, który sam sprzedaje. Prowadzi klienta przez trzy procesy: pozyskanie (leady), sprzedaż (szanse) i delivery (projekty). Hermes pilnuje, żeby każdy klient miał następny krok, zbiera wszystkie zadania w jednej kolejce, a dane możesz dodawać głosem.
 
 ![Pulpit Hermesa z listą „Na dziś”](docs/img/pulpit.png)
 
-> **Status:** wersja 0.17 (dialer równoległy, umawianie spotkań przez link): faza 1 [roadmapy](docs/roadmapa.md) gotowa technicznie, sześć z dziewięciu inicjatyw fazy 2 i pięć z ośmiu inicjatyw fazy 3 działa. Blokery, które wymagają decyzji, są wypisane w roadmapie. `index.html` działa samodzielnie jako prototyp z danymi w przeglądarce, a z serwerem z folderu `server/` jako aplikacja dla zespołu: konta, 2FA, role, synchronizacja, RODO i Hermes AI przez serwer.
+> **Status:** wersja 0.20 (połączenie dwóch linii rozwoju: dialer, umawianie spotkań, oferty, automatyzacje i wersja mobilna z GitHuba oraz Projekty, Zadania, abonamenty z MRR, waluty i animacje postępu z linii lokalnej). Szczegóły w [historii zmian](CHANGELOG.md) i [roadmapie](docs/roadmapa.md).
 
 ## Szybki start
 
@@ -37,12 +37,16 @@ Albo bez Dockera: `cd server && npm install && npm run dev` (baza SQLite w pliku
 | Następny krok i zadania | Każdy otwarty lead i szansa ma krok z terminem; zamknięcie wymusza kolejny. Do tego dowolnie wiele zadań z terminem i osobą, lista „Na dziś” i poranny plan mailem. |
 | Karty rekordów | Pełny ekran jak w HubSpocie czy Pipedrive: pasek etapów, kluczowe liczby, firma i wiele kontaktów, aktywności z wynikiem rozmowy, oś czasu z filtrami. |
 | Oferty i automatyzacje | Katalog produktów, pozycje w szansie z rabatem i VAT, oferta z linkiem do akceptacji online, reguły tworzące zadania i przydzielające leady, webhooki dla Zapiera i Make. |
-| Lejek | Kanban szans z edytowalnymi etapami i prostszy kanban leadów, przeciąganie, filtr opiekuna. |
+| Tablice | Kanban szans z edytowalnymi etapami, prostszy kanban leadów i tablica projektów, przeciąganie, filtr opiekuna. |
+| Projekty | Wdrożenia na tablicy z edytowalnymi fazami i budżetem godzin, abonamenty z MRR, odnowieniami i pakietem godzin, logowanie czasu pracy. |
+| Abonamenty | MRR, ARR, zmiana netto (nowy, ekspansja, churn), odnowienia z decyzją, klienci do uwagi. |
+| Zadania | Wszystkie zadania i następne kroki w jednym miejscu, kolejka ze skrótami jak w HubSpocie, pętla follow-up jak w Pipedrive, cel dnia i seria, szybkie dodawanie jak w Todoist. |
 | Hermes Voice | Dodawanie firmy, kontaktu, leada i szansy głosem, także wszystko naraz, z podglądem przed zapisem. |
 | Hermes AI | Plan dnia, zagrożone szanse, kolejność leadów, podsumowania i szkice maili. Działa lokalnie albo z kluczem Claude API. |
 | Analityka | Okresy od dnia do roku, porównanie z poprzednim okresem, prognoza ważona, układ modułów do przeciągania. |
 | Wyszukiwarka | Grupowane wyniki z podświetleniem, zakresy, klawiatura, szukanie po telefonach, emailach i historii. |
 | Zespół | Konta z logowaniem (email, Google, Microsoft) i 2FA, zaproszenia mailem, zaproszenia, role (administrator, handlowiec, podgląd), widoczność „tylko swoje”, cele, dziennik zmian. Bez serwera: profile handlowców jako etykiety. |
+| Waluty i telefony | PLN, EUR, GBP, USD z kursami i przeliczaniem sum, czytelny format kwot, numery telefonów z kierunkowym (+48 531 349 225). |
 | Dane | Maile w historii przez BCC, import z Pipedrive, HubSpot i Livespace, formularz leada na stronę i webhook, dane firmy po NIP z rejestru MF, import i eksport CSV z dopasowaniem kolumn, kopia zapasowa JSON, dane demo, cofanie operacji. Na serwerze: synchronizacja zmian między osobami, eksport i usunięcie danych osoby (RODO). |
 
 Szczegóły i zrzuty ekranu są w [przewodniku użytkownika](docs/przewodnik.md).
@@ -62,7 +66,10 @@ Szczegóły i zrzuty ekranu są w [przewodniku użytkownika](docs/przewodnik.md)
 | [Hermes AI](docs/hermes-ai.md) | Tryb lokalny, Claude API, bezpieczeństwo klucza |
 | [Hermes Voice](docs/hermes-voice.md) | Rozpoznawanie mowy i reguły parsera |
 | [Design system](docs/design-system.md) | Kolory, typografia, komponenty, zasady pisania |
+| [Audyt UX/UI](docs/audyt-ux-ui.md) | Heurystyki, priorytety, tokeny, wyniki QA |
+| [Animacje](docs/animacje.md) | Audyt animacji, wzorce z Pipedrive i HubSpot, specyfikacja ruchu |
 | [Testy](docs/testy.md) | Jak uruchomić i pisać testy |
+| [Projekty i Zadania](docs/projekty-i-zadania.md) | Specyfikacja modułów delivery i zadań |
 | [Roadmapa](docs/roadmapa.md) | Fazy, priorytety i metryki do wersji komercyjnej |
 | [Historia zmian](CHANGELOG.md) | Co zmieniło się w kolejnych wersjach |
 

@@ -75,7 +75,9 @@ Zmienne środowiskowe opisuje [`.env.example`](../.env.example), a wdrożenie [w
 | Handlowiec | Dodawać i zmieniać rekordy; ustawienia firmy widzi, ale ich nie zmienia |
 | Podgląd | Tylko czytać; aplikacja pokazuje baner, a serwer odrzuca zapisy |
 
-Widoczność „Tylko swoje” ukrywa leady i szanse innych opiekunów razem z ich historią. Firmy i kontakty są wspólne. Próba zmiany cudzego rekordu kończy się odrzuceniem z powodem `not_owner`. Firma zawsze ma co najmniej jednego administratora. Usunięcie osoby z zespołu przekazuje jej leady i szanse administratorowi, który ją usuwa.
+Preferencje osoby (układ Analityki, ukrycie listy startowej, dzienny cel zadań) zapisują się w `users.prefs`.
+
+Widoczność „Tylko swoje” ukrywa leady, szanse i projekty innych opiekunów razem z ich historią. Zadanie jest widoczne, gdy jest przypisane do tej osoby albo dotyczy jej rekordu; cudze zadania można zmieniać tylko na własnych rekordach. Firmy i kontakty są wspólne. Próba zmiany cudzego rekordu kończy się odrzuceniem z powodem `not_owner`. Firma zawsze ma co najmniej jednego administratora. Usunięcie osoby z zespołu przekazuje jej leady, szanse, projekty i zadania administratorowi, który ją usuwa.
 
 ## Synchronizacja
 

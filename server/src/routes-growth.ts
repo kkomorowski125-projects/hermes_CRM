@@ -46,14 +46,17 @@ export async function runDigest(app: FastifyInstance, at = new Date()) {
   for (const p of people) {
     if (parseJson<any>(p.prefs, {}).digest === false) continue;
     if (await db.one('SELECT 1 AS x FROM digests WHERE user_id = ? AND org_id = ? AND day = ?', [p.user_id, p.org_id, day])) continue;
-    if (!cache.has(p.org_id)) cache.set(p.org_id, (await db.all("SELECT type, data FROM records WHERE org_id = ? AND deleted = 0 AND type IN ('task', 'lead', 'deal', 'company', 'contact')", [p.org_id])).map(r => ({ type: r.type, ...parseJson<any>(r.data, {}) })));
+    if (!cache.has(p.org_id)) cache.set(p.org_id, (await db.all("SELECT type, data FROM records WHERE org_id = ? AND deleted = 0 AND type IN ('task', 'lead', 'deal', 'project', 'company', 'contact')", [p.org_id])).map(r => ({ type: r.type, ...parseJson<any>(r.data, {}) })));
     const recs = cache.get(p.org_id)!;
     const mine = (owner: unknown) => owner === p.name || (!owner && p.role === 'admin');
-    const label = (type: string, id: string) => { const r = recs.find(x => x.type === type && x.id === id); return r ? `${type === 'deal' ? 'Szansa' : type === 'lead' ? 'Lead' : type === 'company' ? 'Firma' : 'Kontakt'}: ${r.name}` : ''; };
+    const label = (type: string, id: string) => { const r = recs.find(x => x.type === type && x.id === id); return r ? `${type === 'deal' ? 'Szansa' : type === 'lead' ? 'Lead' : type === 'project' ? 'Projekt' : type === 'company' ? 'Firma' : 'Kontakt'}: ${r.name}` : ''; };
     const items: string[] = [];
-    for (const t of recs.filter(r => r.type === 'task' && !r.done && r.due && r.due <= day && mine(r.owner) && label(r.obj, r.rid)))
-      items.push(`${t.title} (${label(t.obj, t.rid)})${t.due < day ? ', po terminie' : ''}`);
-    for (const r of recs.filter(r => ((r.type === 'deal' && OPEN_DEAL(r)) || (r.type === 'lead' && OPEN_LEAD(r))) && r.nextDate && r.nextDate <= day && mine(r.owner)))
+    /* zadania: przy rekordzie albo samodzielne (bez obj); zadanie przy usuniętym rekordzie pomijamy */
+    for (const t of recs.filter(r => r.type === 'task' && !r.done && r.due && r.due <= day && mine(r.owner) && (!r.obj || label(r.obj, r.rid)))) {
+      const where = t.obj ? label(t.obj, t.rid) : '';
+      items.push(`${t.title}${t.time ? ' o ' + t.time : ''}${where ? ` (${where})` : ''}${t.due < day ? ', po terminie' : ''}`);
+    }
+    for (const r of recs.filter(r => ((r.type === 'deal' && OPEN_DEAL(r)) || (r.type === 'lead' && OPEN_LEAD(r)) || (r.type === 'project' && (r.status || 'Aktywny') === 'Aktywny')) && r.nextDate && r.nextDate <= day && mine(r.owner)))
       items.push(`${r.nextStep || 'Następny krok'} (${label(r.type, r.id)})${r.nextDate < day ? ', po terminie' : ''}`);
     await db.run('INSERT INTO digests (user_id, org_id, day) VALUES (?, ?, ?)', [p.user_id, p.org_id, day]);
     if (!items.length) continue;

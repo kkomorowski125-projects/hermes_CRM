@@ -64,15 +64,21 @@ test('zadania i poranny plan dnia mailem', async () => {
   const lead = st.lead[0];
   await A.post('/api/sync', { upserts: [
     { type: 'task', id: 't1', data: { id: 't1', obj: 'lead', rid: lead.id, title: 'Wysłać cennik', due: day, owner: owner.name } },
-    { type: 'task', id: 't2', data: { id: 't2', obj: 'lead', rid: lead.id, title: 'Zrobione wcześniej', due: day, done: day, owner: owner.name } }
+    { type: 'task', id: 't2', data: { id: 't2', obj: 'lead', rid: lead.id, title: 'Zrobione wcześniej', due: day, done: day, owner: owner.name } },
+    { type: 'project', id: 'j1', data: { id: 'j1', name: 'Wdrożenie Alfa', kind: 'impl', status: 'Aktywny', nextStep: 'Szkolenie zespołu klienta', nextDate: day, owner: owner.name } },
+    { type: 'task', id: 't3', data: { id: 't3', obj: 'project', rid: 'j1', title: 'Konfiguracja konta', type: 'todo', priority: 2, due: day, owner: owner.name, done: false } },
+    { type: 'task', id: 't4', data: { id: 't4', obj: '', rid: '', title: 'Raport miesięczny', type: 'todo', priority: 4, due: day, time: '10:00', owner: owner.name, done: false } },
+    { type: 'task', id: 't5', data: { id: 't5', obj: '', rid: '', title: 'Zamknięte w nowym formacie', due: day, owner: owner.name, done: true, doneAt: day } }
   ] });
-  assert.equal((await A.get('/api/state')).json.db.task.length, 2, 'zadania synchronizują się jak inne rekordy');
+  assert.equal((await A.get('/api/state')).json.db.task.length, 5, 'zadania synchronizują się jak inne rekordy');
   const before = mail.outbox.length;
   assert.equal(await runDigest(env.app), 1);
   const m = mail.outbox.at(-1)!;
   assert.equal(m.to, owner.email);
   assert.ok(m.text.includes('Wysłać cennik') && !m.text.includes('Zrobione wcześniej'));
   assert.ok(m.text.includes('Odpowiedzieć na zapytanie ze strony'), 'kroki leadów też są w planie');
+  assert.ok(m.text.includes('Konfiguracja konta (Projekt: Wdrożenie Alfa)') && m.text.includes('Szkolenie zespołu klienta'), 'zadania i kroki projektów w planie');
+  assert.ok(m.text.includes('Raport miesięczny o 10:00') && !m.text.includes('Zamknięte w nowym formacie'), 'zadania bez rekordu, z godziną; oba formaty done');
   assert.equal(await runDigest(env.app), 0, 'raz dziennie');
   assert.equal(mail.outbox.length, before + 1);
 });

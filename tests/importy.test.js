@@ -41,6 +41,6 @@ const contacts = ['First Name,Last Name,Email,Phone Number,Company Name,Job Titl
   'Anna,Nowak,anna@alfa.pl,,Alfa Soft,Prezes'].join('\n');
 load('contact', contacts, 'hubspot-contacts.csv');
 click('[data-act="imp-run"]');
-ok(E('db.contact.some(c => c.name === "Maria Zając" && c.role === "Dyrektor sprzedaży" && c.phone === "600 700 800")'), 'imię i nazwisko z dwóch kolumn');
+ok(E('db.contact.some(c => c.name === "Maria Zając" && c.role === "Dyrektor sprzedaży" && c.phone === "+48 600 700 800")'), 'imię i nazwisko z dwóch kolumn');
 ok(E('db.contact.filter(c => c.email === "anna@alfa.pl").length') === 1, 'istniejący kontakt pominięty jako duplikat');
 done(errs);
