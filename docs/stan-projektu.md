@@ -1,6 +1,6 @@
 # Stan projektu i jak wrócić do pracy
 
-Ostatnia aktualizacja: 3 grudnia 2026, wersja **0.19.0**. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
+Ostatnia aktualizacja: 3 grudnia 2026, wersja **0.19.1**. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
 
 ## Jak wznowić pracę z Claude
 

@@ -6,6 +6,8 @@ const { d, errs, click, E } = kit(w);
 (async () => {
   click('[data-act="demo-quick"]');
   ok(E('isPhone()') === true, 'tryb telefonu rozpoznany');
+  const css = [...d.querySelectorAll('style')].map(s => s.textContent).join('');
+  ok(!/(?:^|[}\s,])(?:html|body)\s*\{[^}]*overscroll-behavior(?:-y)?\s*:\s*none/.test(css), 'strona nie blokuje przewijania palcem (overscroll-behavior na body)');
   ok(!!d.querySelector('#topbar .m-head .m-brand'), 'nagłówek z logo na pulpicie');
 
   E("state.page = 'list'; state.obj = 'lead'; render()");

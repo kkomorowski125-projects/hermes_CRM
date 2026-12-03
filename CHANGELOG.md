@@ -2,6 +2,11 @@
 
 Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje przed 1.0 to etapy prototypu.
 
+## [0.19.1] · 3 grudnia 2026
+
+### Naprawione
+- Na telefonie nie dało się przewijać strony palcem. Przyczyną była reguła wyłączająca odbicie strony (overscroll-behavior na body), która blokowała przewijanie. Reguła usunięta, a test pilnuje, żeby nie wróciła.
+
 ## [0.19.0] · 3 grudnia 2026
 
 ### Dodane
