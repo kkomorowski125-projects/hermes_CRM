@@ -6,7 +6,7 @@ Prosty, AI-native CRM dla małych i średnich firm, zaprojektowany dla foundera,
 
 ![Pulpit Hermesa z listą „Na dziś”](docs/img/pulpit.png)
 
-> **Status:** wersja 0.20 (połączenie dwóch linii rozwoju: dialer, umawianie spotkań, oferty, automatyzacje i wersja mobilna z GitHuba oraz Projekty, Zadania, abonamenty z MRR, waluty i animacje postępu z linii lokalnej). Szczegóły w [historii zmian](CHANGELOG.md) i [roadmapie](docs/roadmapa.md).
+> **Status:** wersja 0.21 (nowy wygląd Modern Precision z trybem ciemnym; od 0.20 połączenie dwóch linii rozwoju: dialer, umawianie spotkań, oferty, automatyzacje i wersja mobilna z GitHuba oraz Projekty, Zadania, abonamenty z MRR, waluty i animacje postępu z linii lokalnej). Szczegóły w [historii zmian](CHANGELOG.md) i [roadmapie](docs/roadmapa.md).
 
 ## Szybki start
 

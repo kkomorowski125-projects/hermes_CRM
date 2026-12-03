@@ -2,6 +2,22 @@
 
 Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje przed 1.0 to etapy prototypu.
 
+## [0.21.0] · 3 grudnia 2026
+
+### Zmienione
+- **Nowy wygląd: Modern Precision.** Neutralne szarości (grafit, łupek, złamana biel), jeden akcent marki Electric Violet `#6757F5`, cienkie linie zamiast cieni i mniej kart. Jedna rodzina pisma (Inter), tytuły stron 26 px bez szeryfu.
+- Jasny panel boczny 236 px (64 px po zwinięciu) z aktywną pozycją jako białą pigułką. Górny pasek 56 px, wskaźniki jako jeden pasek z podziałami, tabele z wierszami 44 px.
+- Wszystkie kolory w arkuszu są tokenami (429 wpisanych wartości zamienionych narzędziem `tools/tokenize-colors.py`). Opis w `docs/design-system.md`.
+
+### Dodane
+- **Tryb ciemny** zaprojektowany jako osobny zestaw tokenów. Wybór Jasny, Ciemny albo Systemowy w Ustawieniach (Ogólne, Wygląd) i w palecie poleceń, zapamiętany na urządzeniu, bez błysku przy starcie.
+- Paleta poleceń pokazuje sekcję „Polecenia” (motyw, zwinięcie panelu, pomoc), a „Przejdź do” obejmuje Kalendarz i Dzwonienie.
+- Test `tests/modern-precision.test.js`: tokeny obu motywów, kontrast WCAG AA liczony z tokenów, limit luźnych kolorów, przełącznik motywu, polecenia palety.
+
+### Naprawione
+- Kontrast: biały tekst na przyciskach głównych i przycisku wygranej w trybie ciemnym, etykiety drugiego planu i kolory priorytetów zadań spełniają AA.
+- Raport tygodniowy i oferty liczą kwoty w walucie firmy z kursami z ustawień (dokończenie scalenia 0.20).
+
 ## [0.20.0] · 3 grudnia 2026
 
 ### Zmienione
