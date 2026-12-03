@@ -18,6 +18,11 @@ Hermes prowadzi Cię przez sprzedaż od pierwszego kontaktu do wygranej. Ten prz
 12. [Hermes AI](#hermes-ai)
 13. [Ustawienia](#ustawienia)
 14. [Cofanie i bezpieczeństwo danych](#cofanie-i-bezpieczeństwo-danych)
+15. [Projekty](#projekty)
+16. [Zadania i kolejka](#zadania-i-kolejka)
+17. [Nawyki i follow-up](#nawyki-i-follow-up)
+18. [Wdrożenia i abonamenty](#wdrożenia-i-abonamenty)
+19. [Waluty, kwoty i telefony](#waluty-kwoty-i-telefony)
 
 ## Pierwsze uruchomienie
 
@@ -187,3 +192,54 @@ Bez klucza Hermes AI działa lokalnie i rozumie pytania o plan dnia, zagrożone 
 Usunięcie rekordu, odłączenie kontaktu lub firmy, odrzucenie leada, usunięcie etapu, profilu lub modułu, wczytanie danych demo i wyczyszczenie danych cofniesz z powiadomienia na dole ekranu (przez około 7 sekund). Zmianę etapu lub statusu cofasz w oknie następnego kroku.
 
 Dane zapisują się automatycznie w tej przeglądarce. Wyczyszczenie danych przeglądarki je usuwa, dlatego regularnie pobieraj **kopię zapasową** w Ustawieniach.
+
+## Projekty
+
+![Tablica projektów](img/projekty-tablica.png)
+
+Projekt to delivery dla klienta po wygranej szansie. Po oznaczeniu szansy jako wygranej Hermes proponuje **„Rozpocznij projekt”**: projekt przejmuje firmę, kontakty, budżet i opiekuna, a szansa linkuje do projektu.
+
+- **Tablica projektów** (Tablice → Projekty) ma kolumnę na każdą fazę i kolumnę Zakończone. Przeciągnięcie karty zmienia fazę i pyta o następny krok, upuszczenie na Zakończone zamyka projekt. Karta pokazuje kondycję, postęp zadań, następny krok i termin.
+- **Fazy** edytujesz w Ustawieniach → Tablica projektów (nazwa, kolor, podpowiedź kroku, kolejność) albo dodajesz kolumną „Dodaj fazę” na tablicy.
+![Karta projektu](img/karta-projektu.png)
+
+- **Karta projektu** ma pasek faz, budżet, postęp zadań, termin, kondycję, listę zadań projektu, kontakty, firmę i oś czasu. Projekt można wstrzymać, wznowić, zakończyć albo anulować.
+
+## Zadania i kolejka
+
+![Zadania](img/zadania.png)
+
+Zadania zbierają w jednym miejscu zadania i następne kroki z leadów, szans i projektów.
+
+- **Szybkie dodawanie:** wpisz np. „Zadzwonić do Jana jutro 10:00 p1 #Meble”. Hermes rozpozna termin, godzinę, priorytet, powtarzanie („co tydzień”) i rekord po `#nazwa`, a pod polem pokaże, co zrozumiał.
+- **Widoki:** Na dziś, Po terminie, Nadchodzące, Wszystkie otwarte, Zakończone, z filtrem typu, źródła i osoby.
+![Kolejka zadań](img/kolejka-zadan.png)
+
+- **Kolejka:** „Rozpocznij kolejkę” prowadzi przez zadania z bieżącego widoku jedno po drugim. Obok zadania widać rekord, kontakty z telefonem i mailem, ostatnią aktywność i pole do zapisania rozmowy. Akcje: Zrobione i dalej, Przełóż, Pomiń.
+- Zamknięte zadanie trafia do historii rekordu. Zadanie cykliczne tworzy kolejne. Zamknięcie następnego kroku otwiera okno „Co dalej?”.
+
+## Nawyki i follow-up
+
+![Zadania z celem dnia](img/zadania.png)
+
+- **Cel dnia** (Ustawienia → Ogólne) to liczba zamkniętych zadań i kroków. Pierścień na górze Zadań i pasek na Pulpicie pokazują postęp, a **seria** liczy kolejne dni robocze z osiągniętym celem.
+- **Tydzień** obok celu pokazuje liczbę zadań na 7 dni. Klik w dzień filtruje listę.
+- **Zamykanie zadania:** jeśli klient zostałby bez zaplanowanego działania, Hermes zapyta „Zrobione. Co dalej?”: wynik rozmowy, notatka, czas pracy i kolejne działanie. „Bez kolejnego działania” pomija to świadomie.
+- **Dodawanie zadania:** wybierz typ, rekord, termin i godzinę jednym kliknięciem. „Już zrobione” zapisuje działanie od razu w historii.
+- **Kolejka:** `D` zrobione i dalej, `S` pomiń, `1` / `3` / `7` przełóż, `Esc` zakończ.
+
+## Wdrożenia i abonamenty
+
+![Abonamenty](img/abonamenty.png)
+
+- Projekt ma rodzaj: **Wdrożenie** (opłata jednorazowa, fazy, budżet godzin) albo **Abonament** (MRR, pakiet, okres umowy, odnowienie, godziny w pakiecie).
+- Szansa ma pole „Abonament miesięczny (MRR)”. Po zakończeniu wdrożenia Hermes proponuje **„Uruchom abonament”** z tą kwotą.
+- **Zaloguj czas** na karcie projektu. Wdrożenie ostrzega, gdy godziny palą się szybciej niż postęp zadań; abonament pokazuje zużycie pakietu w miesiącu.
+- **Abonamenty** w menu: MRR, ARR, zmiana netto miesiąca, wykres 6 miesięcy, odnowienia i klienci do uwagi.
+- 30 dni przed odnowieniem w Zadaniach pojawia się zadanie „Odnowienie”. Okno decyzji pozwala przedłużyć umowę, zmienić MRR albo zapisać rezygnację z powodem.
+
+## Waluty, kwoty i telefony
+
+- Każdy lead, szansa i projekt ma **walutę** (PLN, EUR, GBP, USD), wybieraną obok kwoty w formularzu albo w szczegółach rekordu. Konwersje przenoszą walutę dalej.
+- **Waluta podstawowa i kursy** są w Ustawieniach → Ogólne. Sumy, prognoza, cel i MRR liczą się w walucie podstawowej, a karta rekordu w obcej walucie pokazuje przeliczenie.
+- **Telefony** zapisują się z numerem kierunkowym: wpisz 531 349 225, a Hermes zapisze +48 531 349 225. Numer zagraniczny wpisz z plusem. Domyślny numer kierunkowy zmienisz w Ustawieniach.

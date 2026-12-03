@@ -1,3 +1,5 @@
+> **Od wersji 0.14** źródłem prawdy są tokeny w warstwie „v0.14 design system” na końcu arkusza w `index.html`. Ich opis, wartości i kontrast są w [audycie UX/UI](audyt-ux-ui.md#7-design-system-fundamenty). Tabele poniżej opisują poprzednią warstwę i zostają dla historii.
+
 # Design system
 
 Hermes jest minimalistyczny i spokojny: jasne, chłodne szarości, jeden akcent w kolorze iris i ciepłe monogramy. Kolor ma znaczenie, więc pojawia się tylko tam, gdzie coś mówi.

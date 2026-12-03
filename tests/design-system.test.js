@@ -1,0 +1,20 @@
+// Wersja 0.14: panel skrótów, zwijanie listy „Zacznij tutaj”, tokeny design systemu w arkuszu
+const { boot, kit, ok, done } = require('./helpers');
+const fs = require('fs'), path = require('path');
+const w = boot();
+const { d, errs, click, key, txt, E } = kit(w);
+key(d.body, '?');
+ok(!!d.querySelector('.keys-sheet') && /Skróty klawiszowe/.test(txt('.modal')) && d.querySelectorAll('.keys-sheet dt').length >= 15, 'klawisz ? otwiera panel skrótów');
+click('.modal [data-act="close-modal"]'); ok(!d.querySelector('.keys-sheet'), 'zamknięcie panelu skrótów');
+E("openCmd('')"); ok(/skróty/.test(txt('.cmd-foot')), 'wyszukiwarka podpowiada skrót ?'); E('closeModal()');
+ok(!!d.querySelector('.onb') && !d.querySelector('.onb.collapsed'), 'lista „Zacznij tutaj” rozwinięta');
+click('[data-act="onb-toggle"]');
+ok(!!d.querySelector('.onb.collapsed') && E('settings.onboardingCollapsed') === true && /Rozwiń/.test(txt('.onb')), 'zwinięcie listy „Zacznij tutaj”');
+ok(JSON.parse(w.localStorage.getItem('hermes-crm-v3')).settings.onboardingCollapsed === true, 'stan zwinięcia zapisany');
+click('[data-act="onb-toggle"]'); ok(!d.querySelector('.onb.collapsed'), 'ponowne rozwinięcie');
+const css = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const tokens = ['--surface', '--border', '--text-1', '--text-2', '--text-3', '--accent', '--success', '--warning-text', '--danger', '--fs-sm', '--s-4', '--r-md', '--shadow-1', '--h-md'];
+ok(tokens.every(t => css.includes(t + ':')), 'tokeny design systemu zdefiniowane');
+ok(/--text-3:#6B6E7A/.test(css) && /--faint:var\(--text-3\)/.test(css), 'tekst pomocniczy z kontrastem AA (5,1:1)');
+ok(/prefers-reduced-motion/.test(css) && /\.tablewrap,\.seg,\.kanban[^{]*\{position:relative\}/.test(css), 'ograniczony ruch i kontenery przewijania');
+done(errs);

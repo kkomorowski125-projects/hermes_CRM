@@ -53,7 +53,7 @@ click('[data-act="rec-reopen"]');ok(E('modalLock'),'reopen asks for step');click
 // stagebar on deal d2
 click('[data-act="go"][data-page="pipeline"]');click('[data-act="open"][data-id="d2"]');click('[data-act="rec-stage"][data-v="Oferta"]');ok(E('modalLock'),'stagebar → step modal');
 click('[data-act="step-skip"]');ok(E("find('deal','d2').stage")==='Oferta','skip keeps stage');
-ok(txt('.crumbs').startsWith('Lejek'),'back crumb from pipeline');
+ok(txt('.crumbs').startsWith('Tablice'),'back crumb from pipeline');
 // Esc back
 d.body.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));ok(E('state.page')==='pipeline','Esc → back');
 // disqualify

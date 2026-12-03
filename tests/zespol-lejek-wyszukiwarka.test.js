@@ -29,7 +29,7 @@ ev('drop',d.querySelector('.kcol[data-status="Kwalifikacja"]'),'lead:l2');ok(E("
 ev('drop',d.querySelector('.kcol[data-status="Skonwertowany"]'),'lead:l2');ok(!!d.querySelector('#convForm'),'drop on Szansa opens convert');E('closeModal()');
 // analytics grid
 click('[data-act="go"][data-page="analytics"]');ok(d.querySelectorAll('.mod').length===8,'8 default modules');
-click('[data-act="aedit"]');ok(!!d.querySelector('.mgrid.editing')&&d.querySelectorAll('[data-act="mod-add"]').length===3,'edit mode with 3 extra modules');
+click('[data-act="aedit"]');ok(!!d.querySelector('.mgrid.editing')&&d.querySelectorAll('[data-act="mod-add"]').length===4,'edit mode with 4 extra modules');
 click('[data-act="mod-add"][data-id="funnel"]');ok(!!d.querySelector('[data-mod="funnel"] .funnel'),'add funnel module');
 click('[data-act="mod-del"][data-id="team"]');ok(!d.querySelector('[data-mod="team"]'),'remove module');
 click('[data-act="mod-w"][data-id="chart"][data-w="12"]');ok(d.querySelector('[data-mod="chart"]').classList.contains('w12'),'resize module');
