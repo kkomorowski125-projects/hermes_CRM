@@ -1,6 +1,6 @@
 # Stan projektu i jak wrócić do pracy
 
-Ostatnia aktualizacja: 2 grudnia 2026, wersja **0.18.2**. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
+Ostatnia aktualizacja: 3 grudnia 2026, wersja **0.19.0**. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
 
 ## Jak wznowić pracę z Claude
 
@@ -28,8 +28,9 @@ Otwórz nową rozmowę i napisz na przykład: „Kontynuujemy Hermes CRM, repozy
 | Instalator macOS | 0.16.2 | `tools/build-installer.sh` buduje zip z aplikacją Hermes CRM, usługą w tle i deinstalatorem |
 | Dialer równoległy | 0.17 | Strona Dzwonienie: 1 do 5 linii naraz, łączenie z pierwszą odebraną, skrypt, wyniki pod klawiszami, spotkania z dostępności, tryb z własnego telefonu, symulacja do czasu podłączenia operatora |
 | Panel boczny | 0.18.2 | Ciemny panel jak w HubSpot w barwach iris, menu CRM z obiektami, zwijanie do ikon (klawisz [) |
+| Wersja mobilna | 0.19 | Nagłówek z powrotem, dolny pasek z plusem, arkusze od dołu z gestem zamykania, karty zamiast tabel, lejek z przewijanymi kolumnami i zmianą etapu przytrzymaniem, przesuwanie zadań, przejścia i wibracje |
 
-Testy: 11 plików jsdom w `tests/` i 36 testów serwera w `server/test/`, zielone na SQLite i PostgreSQL.
+Testy: 12 plików jsdom w `tests/` i 36 testów serwera w `server/test/`, zielone na SQLite i PostgreSQL.
 
 ## Gdzie co leży
 

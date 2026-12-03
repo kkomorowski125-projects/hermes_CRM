@@ -23,7 +23,8 @@ Hermes prowadzi Cię przez sprzedaż od pierwszego kontaktu do wygranej. Ten prz
 16. [Produkty i oferty](#produkty-i-oferty)
 17. [Automatyzacje](#automatyzacje)
 18. [Masowe akcje, widoki i duplikaty](#masowe-akcje-widoki-i-duplikaty)
-19. [Cofanie i bezpieczeństwo danych](#cofanie-i-bezpieczeństwo-danych)
+19. [Hermes na telefonie](#hermes-na-telefonie)
+20. [Cofanie i bezpieczeństwo danych](#cofanie-i-bezpieczeństwo-danych)
 
 ## Pierwsze uruchomienie
 
@@ -252,6 +253,19 @@ Zadanie dostaje opiekun rekordu. Każde zadziałanie reguły jest wpisane w hist
 - **Masowe akcje:** zaznacz wiersze na liście (albo wszystkie widoczne pierwszym polem w nagłówku). Pasek nad tabelą pozwala zmienić opiekuna, etap szans albo status leadów i usunąć zaznaczone. Każdą zmianę cofniesz z powiadomienia.
 - **Zapisane widoki:** ikona flagi w pasku listy zapisuje filtr, opiekuna, wyszukiwanie i sortowanie pod nazwą. Widoki są osobne dla każdej osoby i pojawiają się nad tabelą.
 - **Duplikaty:** na liście firm i kontaktów przycisk **Duplikaty** pokazuje rekordy o tej samej nazwie (dla firm bez formy prawnej, np. „Sp. z o.o.”) albo tym samym emailu. Scalenie zostawia najstarszy rekord, uzupełnia w nim puste pola, przenosi powiązania i historię.
+
+## Hermes na telefonie
+
+Na ekranie do 600 px Hermes przełącza się w układ mobilny. Najlepiej dodać go do ekranu początkowego (Safari: Udostępnij, Do ekranu początkowego), wtedy działa jak aplikacja na pełnym ekranie.
+
+- **Dolny pasek**: Dziś, Lejek, Leady i Więcej. Plus pośrodku otwiera wybór: lead, szansa, firma, kontakt, spotkanie albo dodawanie głosem.
+- **Nagłówek**: na karcie rekordu strzałka wraca tam, skąd przyszedłeś. Po przewinięciu w nagłówku widać tytuł strony, a przy przewijaniu w dół nagłówek się chowa.
+- **Arkusze**: formularze, Hermes AI i karty firm otwierają się od dołu. Zamykasz je ruchem w dół albo krzyżykiem.
+- **Na dziś**: przesuń zadanie w prawo, żeby oznaczyć je jako zrobione.
+- **Lejek**: przewijaj kolumny palcem albo stuknij etap w pasku nad nimi. Przytrzymaj kartę, żeby przenieść ją do innego etapu.
+- **Listy**: rekordy są kartami z wartością, etapem i następnym krokiem.
+
+<p><img src="img/telefon-pulpit.png" alt="Pulpit na telefonie" width="240"> <img src="img/telefon-lejek.png" alt="Lejek na telefonie" width="240"> <img src="img/telefon-dodaj.png" alt="Menu dodawania na telefonie" width="240"></p>
 
 ## Cofanie i bezpieczeństwo danych
 

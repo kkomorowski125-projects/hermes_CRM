@@ -2,6 +2,19 @@
 
 Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje przed 1.0 to etapy prototypu.
 
+## [0.19.0] · 3 grudnia 2026
+
+### Dodane
+- Wersja mobilna na telefon (do 600 px szerokości). Zamiast panelu bocznego jest lekki nagłówek ze szkła: logo albo przycisk powrotu, a po przewinięciu tytuł strony. Nagłówek chowa się przy przewijaniu w dół i wraca przy ruchu w górę.
+- Dolny pasek ze wskaźnikiem w kształcie pigułki i pływającym plusem. Plus otwiera wybór: lead, szansa, firma, kontakt, spotkanie albo dodawanie głosem. Pasek ustępuje miejsca klawiaturze ekranowej.
+- Okna, Hermes AI i karty firm oraz kontaktów otwierają się jako arkusze od dołu. Arkusz zamyka się gestem w dół, a przyciski zapisu są zawsze widoczne na dole.
+- Listy leadów, szans, firm i kontaktów jako karty z wartością, etapem i następnym krokiem zamiast szerokiej tabeli.
+- Lejek: kolumny przewijane jedna po drugiej i przypięte skróty do etapów z licznikami. Przytrzymanie karty otwiera szybką zmianę etapu, bo przeciąganie na telefonie jest niewygodne.
+- Na dziś: przesunięcie zadania w prawo oznacza je jako zrobione.
+- Przejścia między stronami (wejście do karty z prawej, powrót z lewej), reakcja przycisków na dotyk i lekkie wibracje przy ważnych akcjach. Ruch wyłącza się, gdy system prosi o ograniczenie animacji.
+- Wskaźniki jako przewijane kafelki, przewijane rzędy przycisków i etapów na karcie rekordu, pola o rozmiarze 16 px bez powiększania w iOS, obsługa wcięcia ekranu (viewport-fit).
+- Test `tests/mobile.test.js`.
+
 ## [0.18.2] · 2 grudnia 2026
 
 ### Zmienione
