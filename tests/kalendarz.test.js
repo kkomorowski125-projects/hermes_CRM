@@ -83,7 +83,7 @@ ok(a2 && a2.via === 'booking' && a2.at === at2 && a2.text === 'Rozmowa wstępna:
 ok(/Przez link/.test(txt('.agenda')), 'agenda oznacza spotkania z linku');
 
 /* spotkanie dziś w Na dziś, odbyte spotkanie liczy się jako kontakt */
-E(`(() => { const a = db.activity.find(x => x.id === '${a2.id}'); a.at = today + 'T07:00'; a.end = today + 'T07:30'; })()`);
+E(`(() => { const a = db.activity.find(x => x.id === '${a2.id}'); a.at = today + 'T00:00'; a.end = today + 'T00:01'; })()`);
 click('[data-page="overview"]');
 ok(!!d.querySelector('.today-appts .ta') && /Rozmowa wstępna/.test(txt('.today-appts')), 'spotkania dziś nad listą Na dziś');
 click('[data-page="calendar"]');

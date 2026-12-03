@@ -130,6 +130,8 @@ Aktywne projekty to te ze statusem Aktywny albo Wstrzymany. Postęp projektu to 
 | `done`, `doneAt` | tak/nie, data | Wykonanie |
 | `created` | data | Data dodania |
 
+Od wersji 0.20 to jedyny model zadań. Zadania zapisane wcześniej w linii GitHub (`done` jako data, bez typu i priorytetu) są przeliczane przy wczytaniu: `done` staje się tak/nie, data trafia do `doneAt`, brakujący typ to `todo`, brakujący priorytet to 4. Serwer czyta oba formaty.
+
 Następne kroki leadów, szans i projektów nie są zapisywane jako zadania. Moduł Zadania pokazuje je obok zadań z identyfikatorem `s:obiekt:id`.
 
 ## Aktywność (`activity`)
@@ -146,20 +148,6 @@ Następne kroki leadów, szans i projektów nie są zapisywane jako zadania. Mod
 | `who` | tekst | Kontakt, z którym była rozmowa |
 
 Historia rekordu zbiera wpisy z rekordów powiązanych: firma widzi wpisy swoich kontaktów, leadów i szans; szansa widzi wpisy swoich kontaktów i źródłowego leada. Ostatni kontakt liczy się z notatek, telefonów, emaili i spotkań.
-
-## Zadanie (`task`)
-
-| Pole | Typ | Opis |
-| --- | --- | --- |
-| `id` | tekst | Identyfikator |
-| `obj`, `rid` | tekst | Lead albo szansa, której dotyczy zadanie |
-| `title` | tekst | Co jest do zrobienia |
-| `due` | data | Termin; zadania z terminem na dziś lub wcześniej trafiają do listy „Na dziś” i porannego planu |
-| `owner` | tekst | Kto ma to zrobić (opiekun z zespołu) |
-| `done` | data | Dzień wykonania; puste = otwarte |
-| `created` | data | Dzień dodania |
-
-Następny krok zostaje jeden na leada i szansę: to najważniejsza rzecz do zrobienia. Zadania są na wszystko poza nim, np. umowa, faktura, materiały dla klienta.
 
 ## Pola własne
 

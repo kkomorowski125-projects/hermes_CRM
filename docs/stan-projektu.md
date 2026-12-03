@@ -1,6 +1,6 @@
 # Stan projektu i jak wrócić do pracy
 
-Ostatnia aktualizacja: 3 grudnia 2026, wersja **0.19.1**. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
+Ostatnia aktualizacja: 3 grudnia 2026, wersja **0.21.0** na gałęzi `scalenie-0.20` (jeszcze nie w `main`). Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
 
 ## Jak wznowić pracę z Claude
 
@@ -29,8 +29,10 @@ Otwórz nową rozmowę i napisz na przykład: „Kontynuujemy Hermes CRM, repozy
 | Dialer równoległy | 0.17 | Strona Dzwonienie: 1 do 5 linii naraz, łączenie z pierwszą odebraną, skrypt, wyniki pod klawiszami, spotkania z dostępności, tryb z własnego telefonu, symulacja do czasu podłączenia operatora |
 | Panel boczny | 0.18.2 | Ciemny panel jak w HubSpot w barwach iris, menu CRM z obiektami, zwijanie do ikon (klawisz [) |
 | Wersja mobilna | 0.19 | Nagłówek z powrotem, dolny pasek z plusem, arkusze od dołu z gestem zamykania, karty zamiast tabel, lejek z przewijanymi kolumnami i zmianą etapu przytrzymaniem, przesuwanie zadań, przejścia i wibracje |
+| Scalenie dwóch linii | 0.20 | Z linii lokalnej: Projekty (wdrożenia, abonamenty z MRR, tablica faz), moduł Zadania (priorytety, godziny, zadania cykliczne, kolejka), nawyki (cel dnia, seria), waluty PLN, EUR, GBP, USD, telefony z kierunkowym, animacje postępu. Jeden model zadań, poranny plan, oferty i raport tygodniowy rozumieją projekty i waluty |
+| Modern Precision | 0.21 | Nowy design system na tokenach i tryb ciemny |
 
-Testy: 12 plików jsdom w `tests/` i 36 testów serwera w `server/test/`, zielone na SQLite i PostgreSQL.
+Testy: 18 plików jsdom w `tests/` i testy serwera w `server/test/`, zielone na SQLite (PostgreSQL nie był sprawdzany po scaleniu).
 
 ## Gdzie co leży
 
@@ -42,10 +44,12 @@ Testy: 12 plików jsdom w `tests/` i 36 testów serwera w `server/test/`, zielon
 ## Otwarte sprawy
 
 1. **Pierwsza instalacja na prawdziwym Macu.** Instalator przeszedł symulację na Linuksie; trzeba potwierdzić start w tle, ikonę i pobranie Node.js. W razie błędu potrzebny jest plik `~/Library/Application Support/Hermes CRM/hermes.log`.
-2. **Z audytu użyteczności zostały 2 punkty:** zadania z godziną i przypomnieniami oraz powód wygranej, role kontaktów i kryteria wyjścia z etapu.
-3. **Z audytu designu (kolejne iteracje):** scalenie starszych warstw CSS w jeden zestaw komponentów, tryb ciemny, przypięta kolumna nazwy w tabelach, jedna grubość ikon, szkielety ładowania, fonty serwowane lokalnie (RODO).
-4. **Dialer na żywo** czeka na operatora telefonii (np. Twilio) i serwer; do tego czasu działa symulacja i tryb z własnego telefonu. Test `kalendarz.test.js` nie przechodzi przed 7:30 rano, bo ustawia spotkanie na 7:00 dzisiaj i zakłada, że już minęło (do poprawy).
-5. **Umawianie spotkań** nie sprawdza jeszcze zajętości w Kalendarzu Google; czeka na synchronizację z Google (bloker poniżej).
+2. **Z audytu użyteczności zostały 2 punkty:** przypomnienia o zadaniach (zadania z godziną są od 0.20) oraz powód wygranej, role kontaktów i kryteria wyjścia z etapu.
+3. **Z audytu designu (kolejne iteracje):** przypięta kolumna nazwy w tabelach, jedna grubość ikon, szkielety ładowania, fonty serwowane lokalnie (RODO).
+4. **Dialer na żywo** czeka na operatora telefonii (np. Twilio) i serwer; do tego czasu działa symulacja i tryb z własnego telefonu. Test `kalendarz.test.js` ustawia odbyte spotkanie na 0:00 dzisiaj, więc przechodzi o każdej porze (poza pierwszą minutą doby).
+5. **Umawianie spotkań** nie sprawdza jeszcze zajętości w Kalendarzu Google; czeka na synchronizację z Google (bloker poniżej). Na gałęzi `google-integracja` leży niezacommitowany, niedokończony szkic integracji (`server/src/google.ts`, `routes-google.ts`).
+6. **Scalenie do `main`.** Gałąź `scalenie-0.20` czeka na przegląd. Dane zapisane przez 0.20 i nowsze nie otworzą się w starszej wersji (brak typu `project`), więc powrót do 0.19 wymaga kopii sprzed aktualizacji.
+7. **Webhooki** obejmują tylko leady, szanse i oferty; projekty i zadania nie wysyłają zdarzeń.
 
 ## Blokery po stronie foundera
 
@@ -53,7 +57,7 @@ Pełna tabela jest w `docs/roadmapa.md`. Najważniejsze: serwer w UE i domena, d
 
 ## Proponowany następny krok
 
-Najpierw potwierdzić instalację na Macu i zebrać uwagi z codziennego używania. Potem, w zależności od decyzji o blokerach: wdrożenie na serwer w UE z domeną i SMTP (otwiera pilotaż), albo dalsze funkcje z otwartych spraw (zadania z godziną, tryb ciemny).
+Najpierw potwierdzić instalację na Macu i zebrać uwagi z codziennego używania. Potem, w zależności od decyzji o blokerach: wdrożenie na serwer w UE z domeną i SMTP (otwiera pilotaż), albo dalsze funkcje z otwartych spraw (przypomnienia, integracja z Google).
 
 ## Uruchomienie dla programisty
 
