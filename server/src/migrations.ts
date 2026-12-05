@@ -204,5 +204,40 @@ export const MIGRATIONS: { id: number; name: string; up: string[] }[] = [
       "CREATE UNIQUE INDEX bookings_slot ON bookings (user_id, start_at) WHERE status = 'confirmed'",
       'CREATE INDEX bookings_org ON bookings (org_id, start_at)'
     ]
+  },
+  {
+    id: 6,
+    name: 'integracja Google',
+    up: [
+      `CREATE TABLE google_accounts (
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        org_id TEXT NOT NULL REFERENCES orgs(id) ON DELETE CASCADE,
+        email TEXT,
+        scopes TEXT NOT NULL,
+        refresh_token TEXT NOT NULL,
+        access_token TEXT,
+        access_expires TEXT,
+        status TEXT NOT NULL DEFAULT 'ok',
+        last_error TEXT,
+        cal_synced_at TEXT,
+        mail_synced_at TEXT,
+        created_at TEXT NOT NULL
+      )`,
+      `CREATE TABLE google_events (
+        user_id TEXT NOT NULL,
+        gid TEXT NOT NULL,
+        start_at TEXT NOT NULL,
+        end_at TEXT NOT NULL,
+        summary TEXT,
+        busy INTEGER NOT NULL DEFAULT 1,
+        hermes INTEGER NOT NULL DEFAULT 0,
+        PRIMARY KEY (user_id, gid)
+      )`,
+      `CREATE TABLE google_seen (
+        user_id TEXT NOT NULL,
+        mid TEXT NOT NULL,
+        PRIMARY KEY (user_id, mid)
+      )`
+    ]
   }
 ];

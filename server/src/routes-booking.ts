@@ -27,6 +27,9 @@ async function busyFor(db: Db, orgId: string, userId: string, userName: string):
     const e = /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(String(a.end)) ? zoned(a.end.slice(0, 10), a.end.slice(11, 16)) : s + 3600000;
     if (e > Date.now()) out.push({ s, e });
   }
+  /* zajętość z Kalendarza Google (od 0.22); wydarzenia utworzone przez Hermesa są już policzone wyżej */
+  for (const g of await db.all('SELECT start_at, end_at FROM google_events WHERE user_id = ? AND busy = 1 AND hermes = 0 AND end_at > ?', [userId, t]))
+    out.push({ s: Date.parse(g.start_at), e: Date.parse(g.end_at) });
   return out;
 }
 

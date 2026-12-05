@@ -49,6 +49,12 @@ export const config = {
   inboundSecret: process.env.INBOUND_SECRET || '',
   /** Seria powitalna: mail po rejestracji, w dniu 2 i 5 */
   onboardingMails: process.env.ONBOARDING_MAILS !== 'false',
+  /** Klucz szyfrujący tokeny Google w bazie; pusty = losowy klucz w pliku .token-key obok bazy SQLite */
+  tokenKey: process.env.TOKEN_KEY || '',
+  /** Synchronizacja Kalendarza i Gmaila co tyle minut (0 = wyłączona) */
+  googleSyncMinutes: num(process.env.GOOGLE_SYNC_MINUTES, 5),
+  /** Tylko testy: podmiana adresów API Google */
+  googleApiOverride: {} as { cal?: string; gmail?: string; revoke?: string },
   /** Tylko testy: podmiana adresów dostawców logowania */
   oauthOverride: {} as Record<string, { auth?: string; token?: string }>
 };
