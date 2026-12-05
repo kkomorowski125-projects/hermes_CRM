@@ -2,13 +2,15 @@
   "name": "hermes-crm",
   "version": "0.21.0",
   "private": true,
-  "description": "Hermes CRM: prosty, AI-native CRM dla małych i średnich firm. Klikalny prototyp w jednym pliku HTML.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/kkomorowski125-projects/hermes_CRM.git" },
+  "description": "Hermes CRM: prosty, AI-native CRM dla małych i średnich firm. Frontend w jednym pliku HTML, opcjonalny serwer Fastify.",
   "scripts": {
     "test": "node tests/run.js",
     "check": "node tools/check-syntax.js",
     "start": "npx --yes serve -l 4173 ."
   },
-  "engines": { "node": ">=18" },
+  "engines": { "node": ">=22" },
   "devDependencies": {
     "jsdom": "^24.1.0"
   }

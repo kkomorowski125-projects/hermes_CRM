@@ -2,6 +2,15 @@
 
 Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje przed 1.0 to etapy prototypu.
 
+## [Nieopublikowane]
+
+### Dodane
+- Licencja MIT (`LICENSE`).
+- `docs/przewodnik-techniczny.md`: wprowadzenie dla programisty (architektura, uruchomienie, dług techniczny, pierwsze zadania).
+
+### Zmienione
+- Metadane pakietów (licencja, repozytorium, Node.js 22), aktualny stan projektu i roadmapy po scaleniu 0.21 do `main`.
+
 ## [0.21.0] · 3 grudnia 2026
 
 ### Zmienione

@@ -2,6 +2,7 @@
   "name": "hermes-crm-server",
   "version": "0.21.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Serwer Hermes CRM: API, konta, zespoły, synchronizacja danych i proxy AI.",
   "scripts": {

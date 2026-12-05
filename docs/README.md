@@ -2,6 +2,8 @@
 
 | Dokument | Zawartość |
 | --- | --- |
+| [Przewodnik techniczny](przewodnik-techniczny.md) | Start dla programisty: architektura, uruchomienie, dług techniczny |
+| [Stan projektu](stan-projektu.md) | Co jest gotowe, otwarte sprawy, gałęzie |
 | [Przewodnik użytkownika](przewodnik.md) | Wszystkie ekrany i zasady pracy, ze zrzutami |
 | [Architektura](architektura.md) | Budowa aplikacji, przepływ akcji, jak dodać funkcję |
 | [Serwer](serwer.md) | API, konta, role, synchronizacja, RODO |

@@ -6,6 +6,13 @@ Prosty, AI-native CRM dla małych i średnich firm, zaprojektowany dla foundera,
 
 ![Pulpit Hermesa z listą „Na dziś”](docs/img/pulpit.png)
 
+<details>
+<summary>Lejek szans w trybie ciemnym</summary>
+
+![Lejek szans w trybie ciemnym](docs/img/lejek-szans-ciemny.png)
+
+</details>
+
 > **Status:** wersja 0.21 (nowy wygląd Modern Precision z trybem ciemnym; od 0.20 połączenie dwóch linii rozwoju: dialer, umawianie spotkań, oferty, automatyzacje i wersja mobilna z GitHuba oraz Projekty, Zadania, abonamenty z MRR, waluty i animacje postępu z linii lokalnej). Szczegóły w [historii zmian](CHANGELOG.md) i [roadmapie](docs/roadmapa.md).
 
 ## Szybki start
@@ -55,6 +62,7 @@ Szczegóły i zrzuty ekranu są w [przewodniku użytkownika](docs/przewodnik.md)
 
 | Dokument | Dla kogo |
 | --- | --- |
+| [Przewodnik techniczny](docs/przewodnik-techniczny.md) | Dla programisty: architektura w 10 minut, uruchomienie, dług techniczny, od czego zacząć |
 | [Stan projektu](docs/stan-projektu.md) | Co jest gotowe, otwarte sprawy i jak wrócić do pracy |
 | [Przewodnik użytkownika](docs/przewodnik.md) | Jak pracować w Hermesie, ekran po ekranie |
 | [Architektura](docs/architektura.md) | Jak zbudowana jest aplikacja i jak dodać funkcję |
@@ -95,11 +103,13 @@ tests/              testy w jsdom, uruchamiane przez npm test
 installer/macos/    skrypty instalatora i deinstalatora dla macOS z instrukcją
 tools/              sprawdzenie składni, zrzuty ekranu, budowanie instalatora
 .github/            CI (GitHub Actions) i szablony zgłoszeń
+ops/                Caddyfile (HTTPS) i skrypty kopii bazy
+assets/             ikony i manifest PWA, service worker
 ```
 
 ## Technologia
 
-Jeden plik HTML z czystym JavaScriptem, bez frameworka i bez zależności w przeglądarce. Dane w `localStorage`, fonty Inter i Source Serif 4 z Google Fonts. Rozpoznawanie mowy przez Web Speech API przeglądarki. Serwer: Node.js 22, Fastify 5, TypeScript, PostgreSQL 16 albo wbudowany SQLite. Testy w Node.js z jsdom i `node:test`, uruchamiane w GitHub Actions przy każdym pushu na obu bazach.
+Jeden plik HTML z czystym JavaScriptem, bez frameworka i bez zależności w przeglądarce. Dane w `localStorage`, font Inter z Google Fonts. Rozpoznawanie mowy przez Web Speech API przeglądarki. Serwer: Node.js 22, Fastify 5, TypeScript, PostgreSQL 16 albo wbudowany SQLite. Testy w Node.js z jsdom i `node:test`, uruchamiane w GitHub Actions przy każdym pushu na obu bazach.
 
 ## Ograniczenia
 
@@ -110,4 +120,4 @@ Jeden plik HTML z czystym JavaScriptem, bez frameworka i bez zależności w prze
 
 ## Licencja
 
-Wszelkie prawa zastrzeżone. Kod jest publicznie widoczny w celach poglądowych; użycie komercyjne wymaga zgody autora.
+[MIT](LICENSE).

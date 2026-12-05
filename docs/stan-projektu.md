@@ -1,6 +1,6 @@
 # Stan projektu i jak wrócić do pracy
 
-Ostatnia aktualizacja: 3 grudnia 2026, wersja **0.21.0** na gałęzi `scalenie-0.20` (jeszcze nie w `main`). Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
+Ostatnia aktualizacja: 5 grudnia 2026, wersja **0.21.0** w gałęzi `main`. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
 
 ## Jak wznowić pracę z Claude
 
@@ -10,7 +10,7 @@ Otwórz nową rozmowę i napisz na przykład: „Kontynuujemy Hermes CRM, repozy
 
 - Interfejs i dokumentacja po polsku.
 - Bez myślników, półpauz i dywizów jako interpunkcji, także w odpowiedziach; bez wdów i sierot.
-- Lekki, spokojny design z akcentem iris (design system 2.0: Inter do czytania, Source Serif 4 w tytułach).
+- Lekki, precyzyjny design (Modern Precision od 0.21: tokeny kolorów, Inter, akcent `#6757F5`, tryb ciemny), opis w `docs/design-system.md`.
 - Każdą zmianę commitować i wypychać do `main` na GitHubie.
 
 ## Co jest gotowe
@@ -47,9 +47,10 @@ Testy: 18 plików jsdom w `tests/` i testy serwera w `server/test/`, zielone na 
 2. **Z audytu użyteczności zostały 2 punkty:** przypomnienia o zadaniach (zadania z godziną są od 0.20) oraz powód wygranej, role kontaktów i kryteria wyjścia z etapu.
 3. **Z audytu designu (kolejne iteracje):** przypięta kolumna nazwy w tabelach, jedna grubość ikon, szkielety ładowania, fonty serwowane lokalnie (RODO).
 4. **Dialer na żywo** czeka na operatora telefonii (np. Twilio) i serwer; do tego czasu działa symulacja i tryb z własnego telefonu. Test `kalendarz.test.js` ustawia odbyte spotkanie na 0:00 dzisiaj, więc przechodzi o każdej porze (poza pierwszą minutą doby).
-5. **Umawianie spotkań** nie sprawdza jeszcze zajętości w Kalendarzu Google; czeka na synchronizację z Google (bloker poniżej). Na gałęzi `google-integracja` leży niezacommitowany, niedokończony szkic integracji (`server/src/google.ts`, `routes-google.ts`).
-6. **Scalenie do `main`.** Gałąź `scalenie-0.20` czeka na przegląd. Dane zapisane przez 0.20 i nowsze nie otworzą się w starszej wersji (brak typu `project`), więc powrót do 0.19 wymaga kopii sprzed aktualizacji.
-7. **Webhooki** obejmują tylko leady, szanse i oferty; projekty i zadania nie wysyłają zdarzeń.
+5. **Umawianie spotkań** nie sprawdza jeszcze zajętości w Kalendarzu Google; czeka na synchronizację z Google (bloker poniżej). Na gałęzi `google-integracja` leży niedokończony szkic integracji (`server/src/google.ts`, `routes-google.ts`, migracja 6, test), oznaczony jako WIP i nie do scalenia przed weryfikacją aplikacji u Google.
+6. **Zgodność danych.** Wersja 0.21 jest w `main` od 5 grudnia 2026. Dane zapisane przez 0.20 i nowsze nie otworzą się w starszej wersji (brak typu `project`), więc powrót do 0.19 wymaga kopii sprzed aktualizacji.
+7. **Zrzuty ekranu.** Pulpit, lejek szans i karta szansy są w wyglądzie 0.21 (także ciemne wersje); pozostałe zrzuty w `docs/img` pochodzą sprzed 0.21. `tools/screenshots.py` wymaga Playwrighta.
+8. **Webhooki** obejmują tylko leady, szanse i oferty; projekty i zadania nie wysyłają zdarzeń.
 
 ## Blokery po stronie foundera
 
