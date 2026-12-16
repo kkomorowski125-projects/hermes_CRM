@@ -2014,6 +2014,12 @@ strong .amt small,strong small.cur{font-size:.62em}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
 .banner.just{animation:rise .32s var(--ease-out) .12s both}
 .side-bottom .target.hit>b{color:var(--success)}
+/* 0.27: Wstecz w górnym pasku */
+.nav-back{flex:none;width:32px;height:32px;display:grid;place-items:center;margin-right:-2px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--text-3);transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast)}
+.nav-back svg{transform:rotate(180deg)}
+.nav-back:hover:not(:disabled){background:var(--surface-3);color:var(--ink);border-color:var(--border-strong)}
+.nav-back:disabled{opacity:.4;cursor:default}
+@media (max-width:600px){.nav-back{display:none}}
 /* drag a deal: Won / Lost zones rise from the bottom (Pipedrive pattern) */
 #dock{position:fixed;left:50%;bottom:20px;z-index:92;display:flex;gap:12px;transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform var(--dur-2) var(--ease-out),opacity .16s}
 #dock.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
@@ -2444,6 +2450,22 @@ details:not(.rec-more)[open]>:not(summary){animation:d-in var(--t-base) var(--e-
 /* nowa wartość w polu po zapisie: krótki błysk tła */
 @keyframes saved{0%{background-color:color-mix(in srgb,var(--accent) 14%,transparent)}}
 .saved-flash{animation:saved .9s var(--e-out)}
+/* ===== 0.27: czytelny pipeline. Kolumna to przyciemniona tacka, karta leży na niej jasna i lekko uniesiona ===== */
+.kcol{background:var(--surface-3);border-color:transparent}
+.kcol .khead{padding-bottom:6px}
+.kcol .khead em{background:var(--surface)}
+.deal-card{border-color:var(--border);box-shadow:0 1px 2px rgba(16,17,20,.05)}
+.deal-card:hover{border-color:var(--border-strong);box-shadow:0 2px 8px rgba(16,17,20,.07)}
+.deal-card>p.next,.deal-card .next{background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--border-2)}
+.kclosed{background:transparent;border-color:var(--border)}
+.kclosed .kmini{border-color:var(--border);box-shadow:0 1px 2px rgba(16,17,20,.04)}
+html[data-theme=dark] .kcol{background:var(--bg);border-color:var(--border-2)}
+html[data-theme=dark] .kcol .khead em{background:var(--surface-3)}
+html[data-theme=dark] .deal-card{background:var(--surface-3);border-color:var(--border);box-shadow:0 1px 2px rgba(0,0,0,.35)}
+html[data-theme=dark] .deal-card:hover{border-color:var(--border-strong);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+html[data-theme=dark] .deal-card>p.next,html[data-theme=dark] .deal-card .next{background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--border-2)}
+html[data-theme=dark] .kclosed{background:transparent}
+html[data-theme=dark] .kclosed .kmini{background:var(--surface-3)}
 /* ===== 0.25: teksty mieszczą się w kartach ===== */
 .kmini{flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
 .kmini b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3463,7 +3485,9 @@ document.addEventListener('keydown', e => {
 }, true);
 function renderTop() {
   const [obj, label] = addTarget();
+  const prev = navPrev();
   $('#topbar').innerHTML = mHead() + `
+    <button class="nav-back" data-act="nav-back"${prev ? '' : ' disabled'} aria-label="${prev ? 'Wstecz: ' + esc(navLabel(prev)) : 'Wstecz'}" title="${prev ? 'Wstecz: ' + esc(navLabel(prev)) + ' (⌘[)' : 'Wstecz'}">${ic('chevron', 17)}</button>
     <button class="search" data-act="cmdk" aria-label="Szukaj (⌘K lub /)">${ic('search', 18)}<span>Szukaj leadów, szans, firm, kontaktów…</span><kbd>⌘K</kbd></button>
     <div class="top-actions">
       <div class="add-wrap"><div class="split-add"><button class="primary-button add-main" data-act="add-menu" aria-haspopup="menu" aria-expanded="false" aria-controls="addMenu" title="Dodaj (N dodaje: ${esc(label.toLowerCase())})">${ic('plus', 17)}Dodaj<span class="add-caret">${ic('chevron', 14)}</span></button><button class="primary-button split-mic" data-act="voice" aria-label="Dodaj głosem (V)" title="Dodaj głosem: firmę, kontakt, leada albo szansę, także wszystko naraz (V)">${ic('mic', 17)}</button></div>${addMenu(obj)}</div>
@@ -5224,7 +5248,7 @@ function renderMain() {
   if (readOnly()) main.insertAdjacentHTML('afterbegin', `<div class="ro-banner" role="note">${ic('flag', 15)}<span>Masz dostęp tylko do podglądu. Zmiany, które tu zrobisz, nie zapiszą się w danych firmy.</span></div>`);
   save();
 }
-function render() { renderSide(); renderTop(); renderMain(); renderMobileNav(); mobileAfter(); }
+function render() { navTrack(); renderSide(); renderTop(); renderMain(); renderMobileNav(); mobileAfter(); }
 
 /* ================= timeline (shared) ================= */
 function actTitle(a) {
@@ -6549,7 +6573,7 @@ function openAddRec(obj, preset) {
 }
 
 const KEYS = [
-  ['Wszędzie', [[['⌘', 'K'], 'Wyszukiwarka'], [['/'], 'Wyszukiwarka'], [['⌘', 'J'], 'Ask Hermes AI'], [['N'], 'Nowy rekord w bieżącym widoku'], [['V'], 'Dodaj głosem'], [['?'], 'Pomoc i skróty'], [['['], 'Zwiń albo rozwiń panel boczny'], [['Esc'], 'Zamknij okno lub panel, wróć z karty']]],
+  ['Wszędzie', [[['⌘', 'K'], 'Wyszukiwarka'], [['/'], 'Wyszukiwarka'], [['⌘', 'J'], 'Ask Hermes AI'], [['N'], 'Nowy rekord w bieżącym widoku'], [['V'], 'Dodaj głosem'], [['?'], 'Pomoc i skróty'], [['⌘', '['], 'Wstecz: poprzednia karta lub widok'], [['['], 'Zwiń albo rozwiń panel boczny'], [['Esc'], 'Zamknij okno lub panel, wróć z karty']]],
   ['Kolejka zadań', [[['D'], 'Zrobione i dalej'], [['↵'], 'Zrobione i dalej'], [['S'], 'Pomiń'], [['1'], 'Przełóż na jutro'], [['3'], 'Przełóż o 3 dni'], [['7'], 'Przełóż o tydzień'], [['Esc'], 'Zakończ kolejkę']]],
   ['Wyszukiwarka', [[['↑', '↓'], 'Wybór wyniku'], [['↵'], 'Otwórz'], [['Tab'], 'Następny zakres']]],
   ['Karta rekordu', [[['⌘', '↵'], 'Zapisz wpis w historii'], [['↵'], 'Otwórz kartę w lejku (z klawiatury)']]]
@@ -7677,6 +7701,8 @@ function dockShow(d) {
   const t = $('#toast'); if (t) t.classList.remove('show');
 }
 function dockHide() { const k = $('#dock'); if (k) { k.classList.remove('show'); k.querySelectorAll('.over').forEach(x => x.classList.remove('over')); } }
+/* siatka bezpieczeństwa: ruch myszy bez przeciągania albo kliknięcie zawsze chowa strefy */
+['mousemove', 'pointerdown'].forEach(t => document.addEventListener(t, () => { const k = $('#dock'); if (k && k.classList.contains('show')) dockHide(); }, { passive: true }));
 function logEntry(scope) {
   const rec = scope === 'rec', tgt = rec ? state.rec : openRec; if (!tgt) return;
   const ta = $(rec ? '#ract-text' : '#act-text'); if (!ta) return;
@@ -7948,7 +7974,10 @@ document.addEventListener('click', e => {
       renderRows(); break;
     }
     /* record page */
-    case 'rec-back': { const b = state.back || { page: 'list', obj: state.rec ? state.rec.obj : 'lead' }; state.page = b.page; state.obj = b.obj || state.obj; if (b.pView) state.pView = b.pView; state.rec = null; state.picker = null; render(); window.scrollTo(0, 0); break; }
+    case 'nav-back': navBack(); break;
+    case 'rec-back': { const pv = navPrev(); if (isPhone() && pv && pv.page === 'record' && navBack()) break; }
+    // fallthrough: w górę, do listy
+    case 'rec-up': { const b = state.back || { page: 'list', obj: state.rec ? state.rec.obj : 'lead' }; state.page = b.page; state.obj = b.obj || state.obj; if (b.pView) state.pView = b.pView; state.rec = null; state.picker = null; render(); window.scrollTo(0, 0); break; }
     case 'rec-stage': if (!R) break; state.rec.obj === 'deal' ? setStage(R, t.dataset.v) : state.rec.obj === 'project' ? setPhase(R, t.dataset.v) : setLeadStatus(R, t.dataset.v); break;
     case 'proj-status': if (R && state.rec.obj === 'project') setProjectStatus(R, t.dataset.v); break;
     case 'start-project': startProject(t.dataset.id); break;
@@ -8354,6 +8383,7 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'v' || e.key === 'V') && !e.metaKey && !e.ctrlKey && !isModal()) { e.preventDefault(); openVoice(); return; }
   if (e.key === '/' && !isModal()) { e.preventDefault(); openCmd(); return; }
   if (e.key === '?' && !isModal()) { e.preventDefault(); openHelp(); return; }
+  if (((e.metaKey || e.ctrlKey) && e.key === '[') || (e.altKey && e.key === 'ArrowLeft')) { if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) && !e.target.isContentEditable && !isModal()) { e.preventDefault(); navBack(); } return; }
   if (e.key === '[' && !e.metaKey && !e.ctrlKey && !isModal() && window.innerWidth > 820) { e.preventDefault(); toggleSide(); return; }
   if (e.key === 'n' && !e.metaKey && !e.ctrlKey && !isModal()) { e.preventDefault(); openAdd(addTarget()[0]); }
 });
@@ -8405,6 +8435,8 @@ document.addEventListener('dragover', e => {
   el.classList.add('over');
 });
 document.addEventListener('drop', e => {
+  /* karta znika z DOM przy przerysowaniu, więc „dragend” może nie dotrzeć: chowamy strefy przy każdym upuszczeniu */
+  dockHide(); document.querySelectorAll('.dragging').forEach(x => x.classList.remove('dragging'));
   if (dragMod) {
     const m = e.target.closest && e.target.closest('.mgrid .mod'); e.preventDefault();
     if (m && m.dataset.mod !== dragMod) {
@@ -9387,7 +9419,8 @@ function mTitle() {
 }
 function mHead() {
   const rec = state.page === 'record';
-  const back = rec ? (state.back && (BACK_LABEL[state.back.page] || (state.back.page === 'list' && SCHEMA[state.back.obj] ? SCHEMA[state.back.obj].many : ''))) || 'Wróć' : '';
+  const pv = rec && navPrev();
+  const back = rec ? (pv && pv.page === 'record' ? navLabel(pv) : (state.back && (BACK_LABEL[state.back.page] || (state.back.page === 'list' && SCHEMA[state.back.obj] ? SCHEMA[state.back.obj].many : ''))) || 'Wróć') : '';
   return `<div class="m-head">${rec
     ? `<button class="m-back" data-act="rec-back" aria-label="Wróć: ${esc(back)}">${ic('chevron', 20)}<span>${esc(back)}</span></button>`
     : `<button class="m-brand" data-act="go" data-page="overview" aria-label="Hermes, pulpit">${LOGO}</button>`}<span class="m-title" aria-hidden="true">${esc(mTitle())}</span></div>`;
@@ -9409,6 +9442,42 @@ function mCards(o, rows) {
     return `<li><button class="mcard${sales && !live ? ' closed' : ''}" data-act="open" data-obj="${o}" data-id="${r.id}">${avatar(name, sales ? 'company' : o, 40)}<b>${esc(name)}</b>${sales && r.value ? `<span class="mc-val">${kzlC(r.value, curOf(r))}</span>` : `<span class="mc-chev">${ic('chevron', 16)}</span>`}<small>${esc(sub) || '&nbsp;'}</small>${sales && r.value ? '<span></span>' : ''}${meta.length ? `<span class="mc-meta">${meta.join('')}</span>` : ''}</button></li>`;
   }).join('')}</ul>`;
 }
+/* 0.27: historia nawigacji. „Wstecz” wraca do poprzedniej karty albo widoku, z miejscem przewinięcia */
+const nav = { stack: [], cur: null, skip: false };
+const viewKey = v => v.page + '|' + (v.page === 'record' && v.rec ? v.rec.obj + ':' + v.rec.id : v.page === 'list' ? v.obj : v.page === 'pipeline' ? v.pView : v.page === 'settings' ? v.settingsObj : '');
+const viewSnap = () => ({ page: state.page, obj: state.obj, pView: state.pView, settingsObj: state.settingsObj, rec: state.rec ? { ...state.rec } : null, y: 0 });
+const navAlive = v => v.page !== 'record' || (v.rec && find(v.rec.obj, v.rec.id));
+function navTrack() {
+  const v = viewSnap();
+  if (nav.cur && viewKey(nav.cur) !== viewKey(v)) {
+    if (nav.skip) nav.skip = false;
+    else { nav.stack.push(nav.cur); if (nav.stack.length > 40) nav.stack.shift(); }
+  }
+  nav.cur = v;
+  while (nav.stack.length && (!navAlive(nav.stack[nav.stack.length - 1]) || viewKey(nav.stack[nav.stack.length - 1]) === viewKey(v))) nav.stack.pop();
+}
+function navPrev() { for (let i = nav.stack.length - 1; i >= 0; i--) if (navAlive(nav.stack[i])) return nav.stack[i]; return null; }
+function navLabel(v) {
+  if (!v) return '';
+  if (v.page === 'record' && v.rec) { const r = find(v.rec.obj, v.rec.id); return r ? (REC_OBJS.includes(v.rec.obj) ? recLabel(v.rec.obj, r) : r.name) : 'Wróć'; }
+  if (v.page === 'list' && SCHEMA[v.obj]) return SCHEMA[v.obj].many;
+  if (v.page === 'pipeline' && SCHEMA[v.pView]) return SCHEMA[v.pView].many;
+  return BACK_LABEL[v.page] || M_TITLE[v.page] || 'Wróć';
+}
+function navBack() {
+  let v = nav.stack.pop();
+  while (v && !navAlive(v)) v = nav.stack.pop();
+  if (!v) return false;
+  if (isModal() && !modalLock) closeModal();
+  state.page = v.page; state.obj = v.obj; state.pView = v.pView; state.settingsObj = v.settingsObj; state.rec = v.rec ? { ...v.rec } : null;
+  state.picker = null; state.queue = null; state.q = ''; openRec = null;
+  nav.skip = true; renderDrawer(); render();
+  window.scrollTo(0, v.y || 0);
+  return true;
+}
+window.addEventListener('scroll', () => { if (nav.cur) nav.cur.y = window.scrollY; }, { passive: true });
+document.addEventListener('mouseup', e => { if (e.button === 3 && nav.stack.length) { e.preventDefault(); navBack(); } });
+
 /* 0.26: wejście na nowy ekran na komputerze (telefon ma własne przejścia niżej) */
 const desk = { key: null, t: 0 };
 function deskAfter() {

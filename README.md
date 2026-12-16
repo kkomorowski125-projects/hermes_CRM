@@ -19,7 +19,7 @@ Prosty, AI-native CRM dla małych firm, zaprojektowany dla foundera, który sam 
 
 </details>
 
-> **Status:** wersja 0.26, prototyp gotowy do codziennej pracy jednej osoby i do pilotażu z serwerem. Ostatnie wersje upraszczają pracę zamiast dokładać funkcje: nowa nawigacja, bezpieczny zapis, szybkie listy, spójny język i dyskretny ruch. Szczegóły w [historii zmian](CHANGELOG.md), [stanie projektu](docs/stan-projektu.md) i [roadmapie](docs/roadmapa.md).
+> **Status:** wersja 0.27, prototyp gotowy do codziennej pracy jednej osoby i do pilotażu z serwerem. Ostatnie wersje upraszczają pracę zamiast dokładać funkcje: nowa nawigacja, bezpieczny zapis, szybkie listy, spójny język i dyskretny ruch. Szczegóły w [historii zmian](CHANGELOG.md), [stanie projektu](docs/stan-projektu.md) i [roadmapie](docs/roadmapa.md).
 
 ## Szybki start
 
@@ -90,6 +90,7 @@ Szczegóły i zrzuty ekranu są w [przewodniku użytkownika](docs/przewodnik.md)
 | `⌘J` / `Ctrl+J` | Ask Hermes AI |
 | `V` | Dodaj głosem |
 | `N` | Nowy rekord (na liście i w pipeline dany obiekt, w pozostałych miejscach lead) |
+| `⌘[` | Wstecz: poprzednia karta lub widok (także przycisk ‹ w górnym pasku) |
 | `[` | Zwiń lub rozwiń panel boczny |
 | `?` | Pomoc i skróty |
 | `⌘↵` / `Ctrl+Enter` | Zapisz wpis w historii |

@@ -15,6 +15,20 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
 - Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.
 
+## [0.27.0] · 16 grudnia 2026
+
+Nawigacja wstecz i czytelniejszy pipeline.
+
+### Dodane
+- Przycisk **‹ Wstecz** w górnym pasku: wraca do poprzedniej karty albo widoku, razem z miejscem przewinięcia. Podpowiedź mówi, dokąd prowadzi. Skróty `⌘[`, `Alt+←` i boczny przycisk myszy. Usunięte rekordy są w historii pomijane. Na telefonie strzałka na karcie wraca do poprzedniej karty, jeśli z niej przyszedłeś.
+- Test `tests/nawigacja-0.27.test.js`.
+
+### Zmienione
+- Pipeline: kolumna jest przyciemnioną tacką, a karta leży na niej jasna, z cienką ramką i delikatnym cieniem. W trybie ciemnym karty są jaśniejsze od kolumn.
+
+### Naprawione
+- Strefy „Wygrana” i „Przegrana” zostawały na ekranie po upuszczeniu karty na kolumnę i zasłaniały powiadomienie. Teraz znikają przy każdym upuszczeniu, a w razie czego przy pierwszym ruchu myszy lub kliknięciu.
+
 ## [0.26.0] · 16 grudnia 2026
 
 Ruch w codziennej pracy: dyskretne, krótkie animacje, które pokazują, co się właśnie stało. Audyt i zasady są w `docs/raporty/animacje-0.26.md`.

@@ -1,6 +1,6 @@
 # Stan projektu i jak wrócić do pracy
 
-Ostatnia aktualizacja: 16 grudnia 2026, wersja **0.26.0** (gałąź `nawigacja-0.22`, do scalenia z `main`; w `main` jest 0.21.0). Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
+Ostatnia aktualizacja: 16 grudnia 2026, wersja **0.27.0** (gałąź `nawigacja-0.22`, do scalenia z `main`; w `main` jest 0.21.0). Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
 
 ## Jak wznowić pracę z Claude
 
@@ -38,6 +38,7 @@ Otwórz nową rozmowę i napisz na przykład: „Kontynuujemy Hermes CRM, repozy
 | Audyt „Teraz” | 0.24 | Alarm nieudanego zapisu, lista 3 000 szans w 0,16 s zamiast 6,1 s, decyzja na końcu paska etapów, grupy Zaległe / Na dziś / Bez planu, testy z perspektywy handlowca |
 | Język | 0.25 | Audyt językowy, zasady pisania, teksty dopasowane do układu |
 | Ruch | 0.26 | Dyskretne animacje wejścia ekranu, zamykania okien, menu i zapisu w tabeli |
+| Wstecz | 0.27 | Historia nawigacji z przyciskiem ‹ i ⌘[, czytelniejsze kolumny pipeline, naprawione strefy Wygrana / Przegrana |
 
 Testy: 24 pliki jsdom w `tests/` i 37 testów serwera w `server/test/`, zielone na SQLite. PostgreSQL sprawdza CI przy pull requeście.
 

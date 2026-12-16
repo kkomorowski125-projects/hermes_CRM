@@ -67,7 +67,7 @@ Panel boczny ma trzy sekcje:
 | **Sales Activities** | Zadania, Kalendarz, Dzwonienie |
 | **Projects** | Projekty, Abonamenty |
 
-Nad nimi jest **Home**, pod nimi Zespół i Analityka. Twoje imię na dole otwiera **Profil i ustawienia**. Leady, Szanse i Projekty otwierają się w widoku, którego używałeś ostatnio: **Lista** albo **Pipeline**.
+Nad nimi jest **Home**, pod nimi Zespół i Analityka. Przycisk **‹** obok wyszukiwarki (albo `⌘[`) wraca do poprzedniej karty lub widoku, tam gdzie było przewinięcie. Twoje imię na dole otwiera **Profil i ustawienia**. Leady, Szanse i Projekty otwierają się w widoku, którego używałeś ostatnio: **Lista** albo **Pipeline**.
 
 ## Home i lista „Na dziś”
 
@@ -109,7 +109,7 @@ To serce Hermesa. Każdy otwarty lead i każda otwarta szansa ma krok z terminem
 
 ![Pipeline szans](img/lejek-szans.png)
 
-**Pipeline szans** to kanban z kolumną na każdy etap. Kolumna pokazuje sumę wartości i prawdopodobieństwo etapu, a karta następny krok i znacznik, gdy szansa stoi w etapie dłużej niż alarm ustawiony dla tego etapu. Przeciągnięcie karty do innej kolumny zmienia etap i pyta o następny krok. Ostatnio wygrane szanse są w wąskiej kolumnie „Wygrana” po prawej, a upuszczenie na nią karty oznacza wygraną.
+**Pipeline szans** to kanban z kolumną na każdy etap. Kolumny są przyciemnione, a karty jasne i lekko uniesione, więc łatwo je odróżnić także w trybie ciemnym. Kolumna pokazuje sumę wartości i prawdopodobieństwo etapu, a karta następny krok i znacznik, gdy szansa stoi w etapie dłużej niż alarm ustawiony dla tego etapu. Przeciągnięcie karty do innej kolumny zmienia etap i pyta o następny krok. Ostatnio wygrane szanse są w wąskiej kolumnie „Wygrana” po prawej, a upuszczenie na nią karty oznacza wygraną.
 
 Nad tablicą są: przełącznik **Lista / Pipeline**, widok zwarty, wybór opiekuna, **„Przegląd lejka”** i menu **„⋯”** z edycją etapów i pokazywaniem przegranych. Pasek ostrzeżeń w jednej linii mówi, ile kroków jest po terminie i od której szansy zacząć.
 
