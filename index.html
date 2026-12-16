@@ -2414,6 +2414,36 @@ td.ie-on .in{height:32px;min-width:120px;border:1px solid var(--accent);border-r
 .side-sync{margin:0 12px 6px;font-size:12px;color:var(--text-4)}
 @media (max-width:820px){.ie-btn{opacity:1}.quick-bar{padding:0 12px 10px}}
 
+/* ===== 0.26: ruch. Zasady: 120 ms dla drobnych reakcji, 180 ms dla wejścia ekranu, 240 ms dla okien; wejście zwalnia (ease-out), wyjście przyspiesza (ease-in).
+   Wszystko gaśnie przy „ogranicz ruch” w systemie (reguła prefers-reduced-motion wyżej i canAnimate() w kodzie). ===== */
+html{--t-fast:120ms;--t-base:180ms;--t-slow:240ms;--e-out:cubic-bezier(.16,1,.3,1);--e-in:cubic-bezier(.4,0,1,1)}
+@keyframes d-in{from{opacity:0;transform:translateY(4px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes pop{from{opacity:0;transform:translateY(-4px) scale(.97)}}
+@keyframes g-fade{to{opacity:0}}
+@keyframes g-modal{to{opacity:0;transform:translateY(6px) scale(.985)}}
+@keyframes g-drawer{to{opacity:0;transform:translateX(18px)}}
+@keyframes g-sheet{to{transform:translateY(40px);opacity:0}}
+/* zmiana ekranu na komputerze: treść lekko się podnosi, sekcje kolejno co 30 ms */
+#main.d-in>*{animation:d-in var(--t-base) var(--e-out) both}
+#main.d-in>*:nth-child(2){animation-delay:30ms}#main.d-in>*:nth-child(3){animation-delay:60ms}#main.d-in>*:nth-child(n+4){animation-delay:90ms}
+/* paski postępu rosną od zera tylko przy wejściu na ekran, nie przy każdym kliknięciu */
+#main.d-in .goalbar i,#main.d-in .track i,#main.d-in .pbar i{transform-origin:left center;animation:grow .5s var(--e-out) .08s both}
+/* menu „⋯” i rozwijane sekcje */
+details.rec-more[open]>.rec-more-pop{transform-origin:top right;animation:pop var(--t-fast) var(--e-out)}
+details:not(.rec-more)[open]>:not(summary){animation:d-in var(--t-base) var(--e-out)}
+/* przycisk reaguje na wciśnięcie */
+.primary-button,.ghost-button,.icon-button,.chip-btn,.sq-btn,.text-button{transition:background var(--dur-1) var(--ease),border-color var(--dur-1),color var(--dur-1),box-shadow var(--dur-1),transform var(--t-fast) var(--e-out)}
+.primary-button:active,.ghost-button:active,.icon-button:active,.chip-btn:active,.sq-btn:active{transform:scale(.97)}
+/* zamykane okno i panel znikają zamiast gasnąć w jednej klatce (kopia bez interakcji, oryginał jest już usunięty) */
+.ghost,.ghost *{pointer-events:none!important}
+.ghost .mlayer,.ghost .layer{animation:g-fade var(--t-base) var(--e-in) forwards}
+.ghost .modal{animation:g-modal var(--t-base) var(--e-in) forwards}
+.ghost .drawer,.ghost .ai-panel{animation:g-drawer var(--t-base) var(--e-in) forwards}
+@media (max-width:600px){.ghost .modal,.ghost .drawer{animation:g-sheet var(--t-slow) var(--e-in) forwards}}
+/* nowa wartość w polu po zapisie: krótki błysk tła */
+@keyframes saved{0%{background-color:color-mix(in srgb,var(--accent) 14%,transparent)}}
+.saved-flash{animation:saved .9s var(--e-out)}
 /* ===== 0.25: teksty mieszczą się w kartach ===== */
 .kmini{flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
 .kmini b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -4419,14 +4449,16 @@ function ieOpen(td) {
   td.innerHTML = control(f, r[f.key], 'edit', o).replace('data-edit=', 'data-ie-in="1" data-x=').replace(/id="e-[^"]*"/, '') ;
   const i = td.querySelector('input,select'); if (!i) return;
   i.setAttribute('aria-label', f.label); i.focus(); if (i.select && i.type !== 'date') i.select();
-  let done = false;
+  let done = false, flash = false;
   const fin = keep => {
     if (done) return; done = true;
     if (keep) {
       const v = parseVal(f, i.value), old = r[f.key];
-      if (String(v ?? '') !== String(old ?? '')) { r[f.key] = v; if (f.key === 'owner') logAct(o, r.id, 'system', `Opiekun: ${v || 'brak'}`); toast(`Zapisano: ${f.label}`, { label: 'Cofnij', fn: () => { r[f.key] = old; renderRows(); save(); renderSide(); } }); save(); renderSide(); }
+      if (String(v ?? '') !== String(old ?? '')) { r[f.key] = v; if (f.key === 'owner') logAct(o, r.id, 'system', `Opiekun: ${v || 'brak'}`); toast(`Zapisano: ${f.label}`, { label: 'Cofnij', fn: () => { r[f.key] = old; renderRows(); save(); renderSide(); } }); save(); renderSide(); flash = true; }
     }
     renderRows();
+    /* 0.26: zapisana komórka błyska raz, żeby było widać, że zmiana weszła */
+    const c = flash && document.querySelector(`td[data-k="${f.key}"][data-id="${r.id}"]`); if (c) c.classList.add('saved-flash');
   };
   i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); fin(true); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); fin(false); } });
   i.addEventListener('blur', () => fin(true));
@@ -5212,7 +5244,7 @@ function tlItem(a, obj, r, withDate) {
 /* ================= drawer: company & contact ================= */
 function renderDrawer() {
   const L = $('#drawerLayer');
-  if (!openRec) { L.innerHTML = ''; return; }
+  if (!openRec) { ghostOut(L); L.innerHTML = ''; return; }
   const { obj, id } = openRec, S = SCHEMA[obj], r = find(obj, id);
   if (!r) { openRec = null; L.innerHTML = ''; return; }
   const acts = [];
@@ -6414,6 +6446,7 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]):not([typ
 function modal(html, cls = '', opts = {}) {
   modalLock = !!opts.lock;
   if (!isModal()) modalReturn = document.activeElement;
+  document.querySelectorAll('body>.ghost').forEach(g => g.remove());
   $('#modalLayer').innerHTML = `<div class="mlayer"><div class="modal ${cls}" role="dialog" aria-modal="true">${html}</div></div>`;
   /* a11y: name the dialog by its heading, move focus inside unless the caller already did */
   const m = $('#modalLayer .modal'), h = m.querySelector('h2, h1');
@@ -6426,6 +6459,7 @@ function modal(html, cls = '', opts = {}) {
 }
 function closeModal() {
   const had = isModal();
+  if (had) ghostOut($('#modalLayer'));
   $('#modalLayer').innerHTML = ''; imp = null; modalLock = false;
   if (had && modalReturn && modalReturn.isConnected && typeof modalReturn.focus === 'function') modalReturn.focus({ preventScroll: true });
   modalReturn = null;
@@ -9375,7 +9409,28 @@ function mCards(o, rows) {
     return `<li><button class="mcard${sales && !live ? ' closed' : ''}" data-act="open" data-obj="${o}" data-id="${r.id}">${avatar(name, sales ? 'company' : o, 40)}<b>${esc(name)}</b>${sales && r.value ? `<span class="mc-val">${kzlC(r.value, curOf(r))}</span>` : `<span class="mc-chev">${ic('chevron', 16)}</span>`}<small>${esc(sub) || '&nbsp;'}</small>${sales && r.value ? '<span></span>' : ''}${meta.length ? `<span class="mc-meta">${meta.join('')}</span>` : ''}</button></li>`;
   }).join('')}</ul>`;
 }
+/* 0.26: wejście na nowy ekran na komputerze (telefon ma własne przejścia niżej) */
+const desk = { key: null, t: 0 };
+function deskAfter() {
+  if (isPhone()) return;
+  const r = state.rec, key = state.page + '|' + (state.page === 'record' && r ? r.obj + ':' + r.id : state.page === 'list' ? state.obj : state.page === 'pipeline' ? state.pView : state.page === 'settings' ? state.settingsObj : '');
+  const m = $('#main');
+  if (m && desk.key !== null && key !== desk.key && canAnimate()) {
+    m.classList.remove('d-in'); void m.offsetWidth; m.classList.add('d-in');
+    clearTimeout(desk.t); desk.t = setTimeout(() => m.classList.remove('d-in'), 650);
+  }
+  desk.key = key;
+}
+/* zamykane okno lub panel: kopia bez identyfikatorów i bez interakcji gaśnie w 180 ms, oryginał znika od razu, więc logika i testy widzą stan natychmiast */
+function ghostOut(src) {
+  if (!src || !src.firstElementChild || !canAnimate()) return;
+  const g = document.createElement('div'); g.className = 'ghost'; g.setAttribute('aria-hidden', 'true'); g.inert = true;
+  for (const c of src.children) g.appendChild(c.cloneNode(true));
+  g.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  document.body.appendChild(g); setTimeout(() => g.remove(), 320);
+}
 function mobileAfter() {
+  deskAfter();
   if (!isPhone()) return;
   const key = state.page + '|' + (state.page === 'record' && state.rec ? state.rec.id : state.page === 'list' ? state.obj : '');
   const m = $('#main');

@@ -11,6 +11,17 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 ### Zmienione
 - Metadane pakietów (licencja, repozytorium, Node.js 22), aktualny stan projektu i roadmapy po scaleniu 0.21 do `main`.
 
+## [0.26.0] · 16 grudnia 2026
+
+Ruch w codziennej pracy: dyskretne, krótkie animacje, które pokazują, co się właśnie stało. Audyt i zasady są w `docs/animacje-0.26.md`.
+
+### Dodane
+- Zmiana ekranu na komputerze: treść lekko się podnosi i pojawia (180 ms), a paski celu i postępu rosną od zera.
+- Zamykane okno, panel boczny i arkusz na telefonie gasną płynnie, a nie w jednej klatce. Logika nie czeka na animację.
+- Menu „⋯” i rozwijane sekcje wysuwają się, przyciski lekko reagują na wciśnięcie.
+- Zapisana komórka tabeli błyska kolorem akcentu.
+- Jedna skala czasu ruchu (120, 180 i 240 ms) i test `tests/ruch-0.26.test.js`. Przy systemowym „ogranicz ruch” wszystko jest natychmiastowe.
+
 ## [0.25.0] · 16 grudnia 2026
 
 Audyt językowy: prosty, spójny język i teksty, które mieszczą się w układzie. Zasady pisania są w `docs/jezyk-interfejsu.md`.
