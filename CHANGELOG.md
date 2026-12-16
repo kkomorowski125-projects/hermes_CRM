@@ -26,6 +26,18 @@ Sekcja „Teraz” z audytu `docs/audyt-crm-0.23.md`: bezpieczniejszy zapis, szy
 - Home: zaległe zebrane w grupie na górze, na czerwono tylko termin.
 - Słownik pojęć: `docs/slownik.md`.
 
+### Poprawki z testów użytkownika (`docs/testy-uzytkownika-0.24.md`)
+- Zmiana etapu na taki, który wymaga danych, od razu pyta o brakującą datę zamknięcia lub wartość.
+- Konwersja leada przenosi jego następny krok i termin do szansy; brak zaznaczeń podświetla warunki.
+- Po pierwszej rozmowie podpowiedź nie powtarza właśnie zrobionego kroku.
+- „Planowane zamknięcie” na karcie szansy jest klikalne („Ustaw datę”); zamknięta szansa pokazuje datę wygranej lub przegranej.
+- Lead: Konwertuj i Odrzuć na końcu paska statusów, tak jak Wygrana i Przegrana w szansie.
+- Po wygranej jeden przycisk „Rozpocznij projekt” zamiast trzech.
+- Podtytuł Home liczy zaległe, dzisiejsze i bez planu tak samo jak lista.
+- Komunikat „Czysta lista” bez „Seria: 0 dni”.
+- Kanban mieści pięć kolumn na ekranie 1280 px; alert lejka zawija się na telefonie.
+- `npm run check` sprawdza wszystkie bloki skryptu; wcześniej sprawdzał tylko pierwszy, jednolinijkowy skrypt motywu, a główny kod aplikacji pomijał.
+
 ## [0.23.0] · 16 grudnia 2026
 
 Lżej i szybciej: wdrożone punkty audytu (`docs/audyt-crm-0.22.md`), które upraszczają codzienną pracę, bez rozbudowanych funkcji.
