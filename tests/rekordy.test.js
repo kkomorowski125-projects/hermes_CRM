@@ -44,8 +44,8 @@ click('[data-act="unlink-contact"]');ok(E("db.deal[0].contacts.length")===2,'unl
 click('[data-act="pick"][data-kind="company"]');inp('[data-role="pick"]','Meble');click('.pick-row[data-act="pick-link"]');ok(E("db.deal[0].company")==='c1','change company via picker');
 // composer
 click('[data-act="atype"][data-scope="rec"][data-t="call"]');ok(!!d.querySelector('.outcomes'),'outcomes visible');
-click('[data-act="outcome"][data-v="Nie odebrał(a)"]');click('[data-act="log"][data-scope="rec"]');
-ok(E("db.activity[0].outcome")==='Nie odebrał(a)'&&!!E("db.activity[0].who"),'call logged with outcome & who');
+click('[data-act="outcome"][data-v="Nie odebrano"]');click('[data-act="log"][data-scope="rec"]');
+ok(E("db.activity[0].outcome")==='Nie odebrano'&&!!E("db.activity[0].who"),'call logged with outcome & who');
 click('[data-act="tlf"][data-v="call"]');ok([...d.querySelectorAll('#rec-tl .timeline li')].every(li=>li.className==='t-call'),'timeline filter');
 // won / reopen
 const id=nd.id;click('[data-act="rec-won"]');ok(E(`find('deal','${id}').stage`)==='Wygrana'&&!!d.querySelector('.banner.ok'),'won + banner');

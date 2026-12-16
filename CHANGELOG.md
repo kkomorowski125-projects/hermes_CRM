@@ -11,6 +11,26 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 ### Zmienione
 - Metadane pakietów (licencja, repozytorium, Node.js 22), aktualny stan projektu i roadmapy po scaleniu 0.21 do `main`.
 
+## [0.25.0] · 16 grudnia 2026
+
+Audyt językowy: prosty, spójny język i teksty, które mieszczą się w układzie. Zasady pisania są w `docs/jezyk-interfejsu.md`.
+
+### Zmienione
+- Bez form zależnych od płci: „Nie odebrano” zamiast „Nie odebrał(a)”, „Wygrane w tym miesiącu” zamiast „wygrałeś”. Zapisane wcześniej wyniki rozmów zmieniają nazwę przy wczytaniu danych.
+- Komunikaty systemu są bezosobowe („Przywrócono wersję z serwera”), a pierwszej osoby używa tylko Hermes AI w rozmowie.
+- Żargon po polsku: uruchomienie zamiast go-live, faza „Start” zamiast „Kick-off”, utracony MRR zamiast churn, „do poprzedniego miesiąca” zamiast „vs”.
+- Jedna nazwa dla jednej rzeczy: następny krok, zaległe, email, przykładowe dane, „Bez kontaktu 30+ dni”, „Profil i ustawienia”.
+- Kafelek „Na dziś” i podsumowanie Hermes AI liczą zaległe tak samo jak podtytuł Home.
+- Bez wykrzykników w komunikatach; „follow-up” zawsze z łącznikiem.
+
+### Naprawione
+- „Zmiana netto w grudzień” → „Zmiana netto w tym miesiącu”.
+- Pipeline: nazwy w kolumnie „Wygrana” nie są już ucinane do trzech liter, „9 dni w etapie” i opiekun mieszczą się w jednej linii, ostrzeżenie o braku kroku nie jest ucinane.
+- Home na telefonie: stopki kafelków nie rozpadają się na kolumny, a „Cel dnia: 0/5” nie dzieli się między linie.
+
+### Dodane
+- Test `tests/jezyk-0.25.test.js` pilnuje zasad języka.
+
 ## [0.24.0] · 16 grudnia 2026
 
 Sekcja „Teraz” z audytu `docs/audyt-crm-0.23.md`: bezpieczniejszy zapis, szybsze listy i mniej szumu na ekranie.

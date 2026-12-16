@@ -39,14 +39,14 @@ E("db.task.push({ id: 'tc', title: 'Telefon: Ola Kępa', type: 'call', priority:
 ok(E("recordNeedsPlan('deal','d10')") === false, 'otwarte zadanie to plan dla rekordu');
 click('[data-act="task-done"][data-id="tc"]');
 ok(!!d.querySelector('#fuForm') && d.querySelectorAll('#fuForm [name="outcome"]').length === 4, 'rekord bez planu: okno „Zrobione. Co dalej?” z wynikiem rozmowy');
-radio('#fuForm [name="outcome"][value="Nie odebrał(a)"]');
+radio('#fuForm [name="outcome"][value="Nie odebrano"]');
 ok(/^Ponowić telefon/.test(d.querySelector('#fu-title').value) && d.querySelector('#fu-due').value === E('addDays(1)'), '„Nie odebrał” podpowiada ponowny telefon jutro');
 d.querySelector('#fu-note').value = 'Poczta głosowa.'; submit('#fuForm');
-ok(E("db.activity.some(a=>a.obj==='deal'&&a.rid==='d10'&&a.type==='call'&&a.outcome==='Nie odebrał(a)'&&a.text==='Poczta głosowa.')"), 'wynik i notatka w historii');
+ok(E("db.activity.some(a=>a.obj==='deal'&&a.rid==='d10'&&a.type==='call'&&a.outcome==='Nie odebrano'&&a.text==='Poczta głosowa.')"), 'wynik i notatka w historii');
 ok(E("db.task.some(t=>!t.done&&t.obj==='deal'&&t.rid==='d10'&&/^Ponowić telefon/.test(t.title)&&t.due===addDays(1)&&t.type==='call')"), 'kolejne zadanie zaplanowane');
 E("db.task.push({ id: 'td', title: 'Wysłać ofertę', type: 'email', priority: 4, due: today, time: '', obj: 'deal', rid: 'd5', owner: me(), notes: '', recur: '', done: false })"); E('render()');
 click('[data-act="task-done"][data-id="td"]'); click('[data-act="fu-skip"]');
-ok(!d.querySelector('#fuForm') && /bez zaplanowanego działania/.test(txt('#toast')), 'świadome pominięcie follow-upu');
+ok(!d.querySelector('#fuForm') && /nie ma następnego kroku/.test(txt('#toast')), 'świadome pominięcie follow-upu');
 
 /* ---------- zadanie „już zrobione” ---------- */
 click('[data-act="add"][data-obj="task"]');

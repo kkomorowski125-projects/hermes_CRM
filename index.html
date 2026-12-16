@@ -2414,6 +2414,18 @@ td.ie-on .in{height:32px;min-width:120px;border:1px solid var(--accent);border-r
 .side-sync{margin:0 12px 6px;font-size:12px;color:var(--text-4)}
 @media (max-width:820px){.ie-btn{opacity:1}.quick-bar{padding:0 12px 10px}}
 
+/* ===== 0.25: teksty mieszczą się w kartach ===== */
+.kmini{flex-direction:column;align-items:flex-start;gap:2px;text-align:left}
+.kmini b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kmini span{font-size:12px;color:var(--text-3)}
+.deal-card .stale{white-space:nowrap}
+.deal-card footer>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.deal-card footer b{flex:none}
+.next.none span{-webkit-line-clamp:3}
+/* stopka kafelków to zwykły tekst: zawija się słowami zamiast rozpadać na kolumny */
+.metric p{display:block;line-height:1.45}
+.nowrap{white-space:nowrap}
+.metric p .dot{margin:0 6px 1px 0;vertical-align:middle}
 /* ===== 0.24 ===== */
 .assoc-c{align-items:flex-start}
 .assoc-col{flex:1;min-width:0}
@@ -2634,8 +2646,8 @@ const TONE = { gray: '#B2B5C1', teal: '#6E9DAE', olive: '#9A92D2', amber: '#D2A8
 const TYPES = { text: 'Tekst', number: 'Liczba', money: 'Kwota', date: 'Data', select: 'Lista wyboru', email: 'Email', phone: 'Telefon', relation: 'Powiązanie' };
 const CYCLE = ['teal', 'olive', 'amber', 'blue', 'violet', 'green', 'gray'];
 const ACT = { note: ['Notatka', 'note'], call: ['Telefon', 'phone'], email: ['Email', 'mail'], meeting: ['Spotkanie', 'meet'], appt: ['Umówione spotkanie', 'meet'], task: ['Zrobione', 'tick'], time: ['Czas pracy', 'clock'], stage: ['Zmiana etapu', 'arrow'], system: ['Hermes', 'spark'] };
-const ACT_PH = { note: 'Co warto zapamiętać?', call: 'Jak poszła rozmowa? Co ustaliliście?', email: 'Czego dotyczył mail?', meeting: 'Kto był, co ustaliliście?' };
-const OUTCOMES = ['Rozmowa odbyta', 'Nie odebrał(a)', 'Wiadomość głosowa', 'Prosi o kontakt później'];
+const ACT_PH = { note: 'Co warto zapamiętać?', call: 'Jak poszła rozmowa? Co ustaliliście?', email: 'Czego dotyczył email?', meeting: 'Kto był, co ustaliliście?' };
+const OUTCOMES = ['Rozmowa odbyta', 'Nie odebrano', 'Wiadomość głosowa', 'Prosi o kontakt później'];
 const TL_FILTERS = [['all', 'Wszystko'], ['note', 'Notatki'], ['call', 'Telefony'], ['email', 'Emaile'], ['meeting', 'Spotkania'], ['task', 'Zadania'], ['time', 'Czas pracy'], ['change', 'Zmiany']];
 
 /* ================= objects ================= */
@@ -2689,7 +2701,7 @@ const SCHEMA = {
     { key: 'owner', label: 'Opiekun', type: 'select', core: 1, options: [] },
     { key: 'lostReason', label: 'Powód przegranej', type: 'select', core: 1, onlyLost: 1, options: LOST }
   ]},
-  project: { one: 'Projekt', many: 'Projekty', gen: 'projekt', icon: 'project', av: '', dir: 'Wszystkie projekty', sub: 'Wdrożenia i abonamenty klientów. Wdrożenie powstaje z wygranej szansy, a po go-live zamienia się w abonament (MRR).', fields: [
+  project: { one: 'Projekt', many: 'Projekty', gen: 'projekt', icon: 'project', av: '', dir: 'Wszystkie projekty', sub: 'Wdrożenia i abonamenty klientów. Wdrożenie powstaje z wygranej szansy, a po uruchomieniu zamienia się w abonament (MRR).', fields: [
     { key: 'name', label: 'Nazwa projektu', type: 'text', req: 1, core: 1 },
     { key: 'company', label: 'Firma', type: 'relation', to: 'company', core: 1, assoc: 1 },
     { key: 'kind', label: 'Rodzaj', type: 'select', core: 1, options: [['Wdrożenie','olive'],['Abonament','teal']] },
@@ -2703,7 +2715,7 @@ const SCHEMA = {
     { key: 'hoursBudget', label: 'Budżet godzin', type: 'number', core: 1, only: 'impl' },
     { key: 'hoursMonth', label: 'Godziny w pakiecie / mies.', type: 'number', core: 1, only: 'sub' },
     { key: 'start', label: 'Start', type: 'date', core: 1 },
-    { key: 'end', label: 'Planowany go-live', type: 'date', core: 1, only: 'impl' },
+    { key: 'end', label: 'Planowane uruchomienie', type: 'date', core: 1, only: 'impl' },
     { key: 'term', label: 'Okres umowy (mies.)', type: 'number', core: 1, only: 'sub' },
     { key: 'renewal', label: 'Odnowienie', type: 'date', core: 1, only: 'sub' },
     { key: 'churnReason', label: 'Powód rezygnacji', type: 'select', core: 1, only: 'sub', onlyChurn: 1, options: [['Cena','amber'],['Brak efektów','red'],['Przejście do konkurencji','red'],['Koniec potrzeby','gray'],['Budżet klienta','gray'],['Inne','gray']] },
@@ -2718,7 +2730,7 @@ const PRIO = { 1: ['Pilny', 'var(--danger)'], 2: ['Wysoki', 'var(--prio-high)'],
 const RECUR = { '': 'Nie powtarzaj', daily: 'Codziennie', weekly: 'Co tydzień', monthly: 'Co miesiąc' };
 /* projects: delivery phases (editable board) */
 const DEFAULT_PHASES = [
-  { name: 'Kick-off', hint: 'Spotkanie startowe: zakres, harmonogram, osoby kontaktowe', color: 'gray' },
+  { name: 'Start', hint: 'Spotkanie startowe: zakres, harmonogram, osoby kontaktowe', color: 'gray' },
   { name: 'Planowanie', hint: 'Przygotować plan prac i potwierdzić go z klientem', color: 'teal' },
   { name: 'Realizacja', hint: 'Status dla klienta: co zrobione, co dalej', color: 'olive' },
   { name: 'Odbiór', hint: 'Umówić odbiór i podpisać protokół', color: 'amber' }
@@ -2815,7 +2827,7 @@ const contactsOf = r => (r.contacts || []).map(id => find('contact', id)).filter
 const DEFAULT_STAGES = [
   { name: 'Nowe', prob: 10, hint: 'Umówić krótką rozmowę wstępną (20 minut)', color: 'gray', rot: 7 },
   { name: 'Kontakt', prob: 25, hint: 'Wysłać ofertę z wyceną', color: 'teal', rot: 10 },
-  { name: 'Oferta', prob: 50, hint: 'Follow up: zapytać o decyzję i ewentualne wątpliwości', color: 'olive', rot: 14, req: true },
+  { name: 'Oferta', prob: 50, hint: 'Follow-up: zapytać o decyzję i ewentualne wątpliwości', color: 'olive', rot: 14, req: true },
   { name: 'Negocjacje', prob: 75, hint: 'Wysłać umowę do akceptacji', color: 'amber', rot: 21, req: true }
 ];
 const openStages = () => settings.stages.map(x => x.name);
@@ -2916,7 +2928,7 @@ function demoData() {
     })),
     deal: [
       // id, name, company, contacts, value, stage, close, owner, daysInStage, nextStep, nextIn, closedAgo, lostReason
-      ['d1','Wyposażenie salonu','c1',['p1'],54000,'Oferta',16,'Kamil K.',8,'Follow up po ofercie',0],
+      ['d1','Wyposażenie salonu','c1',['p1'],54000,'Oferta',16,'Kamil K.',8,'Follow-up po ofercie',0],
       ['d2','Dostawa opakowań','c2',['p2'],36000,'Kontakt',21,'Kamil K.',12,'Wysłać cennik hurtowy',2],
       ['d3','Druk katalogów 2027','c3',['p3','p16'],61000,'Negocjacje',10,'Monika N.',20,'Potwierdzić rabat z zarządem',1],
       ['d4','Obsługa IT kancelarii','c4',['p4'],22500,'Oferta',28,'Kamil K.',6,'Demo dla wspólników',5],
@@ -2940,7 +2952,7 @@ function demoData() {
       ['j1','Wdrożenie sklepu online','c6',['p6'],'d6','Realizacja','Aktywny','Na torze',29000,-5,25,'Kamil K.','Status dla klienta: integracja płatności',1,2],
       ['j2','Meble biurowe: dostawa i montaż','c4',['p4'],'d12','Odbiór','Aktywny','Zagrożony',11500,-20,-1,'Monika N.','Umówić odbiór i podpisać protokół',0,6],
       ['j3','Strona dla piekarni','c9',['p9'],'d13','Odbiór','Zakończony','Na torze',15000,-44,-12,'Kamil K.','',null,14,10],
-      ['j4','Opieka nad stroną piekarni','c9',['p9'],'','Kick-off','Aktywny','Na torze',6000,2,90,'Kamil K.','Spotkanie startowe: zakres i harmonogram',2,1]
+      ['j4','Opieka nad stroną piekarni','c9',['p9'],'','Start','Aktywny','Na torze',6000,2,90,'Kamil K.','Spotkanie startowe: zakres i harmonogram',2,1]
     ].map(([id,name,company,contacts,dealId,phase,status,health,value,start,end,owner,nextStep,nextIn,phaseDays,closedAgo]) => ({
       id, name, company, contacts, dealId, phase, status, health, value, start: D(start), end: D(end), owner, nextStep, nextDate: nextIn === null ? '' : D(nextIn),
       phaseAt: D(-phaseDays), created: D(Math.min(start, -phaseDays) - 1), closedAt: closedAgo ? D(-closedAgo) : '',
@@ -2994,7 +3006,7 @@ function demoData() {
       ['contact','p4','email','Podziękowanie za współpracę przy meblach biurowych.',-18,'10:00'],
       ['deal','d6','system','Rozpoczęto projekt: Wdrożenie sklepu online',-5,'09:00'],
       ['project','j1','system','Utworzono z szansy: Wdrożenie sklepu online',-5,'09:00'],
-      ['project','j1','meeting','Kick-off z Bartkiem: zakres, integracja płatności i kurierów, start za tydzień.',-5,'11:00'],
+      ['project','j1','meeting','Spotkanie startowe z Bartkiem: zakres, integracja płatności i kurierów, start za tydzień.',-5,'11:00'],
       ['project','j1','stage','Planowanie → Realizacja',-2,'16:00'],
       ['project','j1','task','Konfiguracja domeny i certyfikatu SSL',-2,'17:10'],
       ['project','j2','call','Dostawca opóźnia blaty, montaż przesunięty o tydzień.',-3,'14:20',{ outcome: 'Rozmowa odbyta', who: 'p4' }],
@@ -3035,6 +3047,7 @@ function syncOwners() {
 
 /* ================= persistence ================= */
 const KEY = 'hermes-crm-v3', OLD_KEY = 'hermes-crm-v2';
+const OUTCOME_FIX = { 'Nie odebrał(a)': 'Nie odebrano', 'Odebrał(a) przy zajętej linii': 'Odebrano przy zajętej linii' };
 const LABEL_FIX = { 'E-mail': 'Email', 'E-mail osoby': 'Email osoby' };
 function snapshot() {
   return {
@@ -3100,6 +3113,8 @@ function migrateDb() {
 function applyState(s) {
   if (!s || typeof s !== 'object' || !s.db) return false;
   for (const o of DATA_KEYS) db[o] = Array.isArray(s.db[o]) ? s.db[o] : [];
+  /* 0.25: neutralne formy wyników rozmów zamiast „odebrał(a)” */
+  for (const a of db.activity) if (a.outcome && OUTCOME_FIX[a.outcome]) a.outcome = OUTCOME_FIX[a.outcome];
   Object.assign(settings, s.settings || {});
   if (!Array.isArray(settings.stages) || !settings.stages.length) settings.stages = DEFAULT_STAGES.map(x => ({ ...x }));
   if (!Array.isArray(settings.team)) settings.team = [];
@@ -3488,13 +3503,13 @@ function renderOverview() {
   const empty = !OBJS.some(o => db[o].length);
   const won = deals.filter(d => d.stage === 'Wygrana'), lost = deals.filter(d => d.stage === 'Przegrana');
   const monthWon = sum(wonIn(deals)), att = pct(monthWon, settings.target) || 0;
-  const items = todayItems(), lateN = items.filter(i => i.hot).length;
+  const items = todayItems(), lateN = items.filter(i => i.late).length;
   const noStep = open.filter(d => !d.nextStep).length;
   const wr = pct(won.length, won.length + lost.length);
   const top = [...open].sort((a, b) => vb(b) - vb(a)).slice(0, 5);
   const openLeads = db.lead.filter(isOpenLead), waiting = openLeads.filter(l => leadWait(l) !== null);
   const h = new Date().getHours();
-  main.innerHTML = heading({ eyebrow: dayLabel(), live: true, title: `${h < 5 || h >= 18 ? 'Dobry wieczór' : 'Dzień dobry'}${firstName() ? ', ' : ''}`, accent: firstName() ? firstName() + '.' : '.', sub: empty ? 'Tu zobaczysz zadania na dziś i wyniki sprzedaży. Dodaj pierwszego leada przyciskiem „Dodaj”.' : items.length ? todaySub(items) : 'Wszystko na bieżąco. Dobra robota!' }) + `
+  main.innerHTML = heading({ eyebrow: dayLabel(), live: true, title: `${h < 5 || h >= 18 ? 'Dobry wieczór' : 'Dzień dobry'}${firstName() ? ', ' : ''}`, accent: firstName() ? firstName() + '.' : '.', sub: empty ? 'Tu zobaczysz zadania na dziś i wyniki sprzedaży. Dodaj pierwszego leada przyciskiem „Dodaj”.' : items.length ? todaySub(items) : 'Wszystko na bieżąco.' }) + `
     <div class="dash-grid">
       <section class="panel">
         <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Na dziś</h2><p>Kroki w leadach, szansach i projektach, zadania i rekordy bez planu</p></div>${reviewQueue().length && reviewDue() ? `<button class="text-button" data-act="review-start">${ic('check', 15)}Przegląd lejka · ${reviewQueue().length}</button>` : ''}</div>
@@ -3503,7 +3518,7 @@ function renderOverview() {
           ${it.kind === 'task' ? `<button class="task-check${it.hot ? ' hot' : ''}" data-act="task-done" data-id="${it.tid}" aria-label="Oznacz jako zrobione" title="Zrobione">${ic('tick', 13)}</button>
           <button class="task-body" data-act="task-open" data-id="${it.tid}"><b>${esc(it.title)}</b><small>${esc(it.meta)}${it.when ? `${it.meta ? ' · ' : ''}<span class="${it.late ? 'when-late' : ''}">${esc(it.when)}</span>` : ''}</small></button><span class="kind-pill">Zadanie</span>${it.id ? todayQA(it) : ic('chevron', 16)}` : `<button class="task-check${it.hot ? ' hot' : ''}${it.kind === 'nostep' ? ' plan' : ''}" data-act="done" data-kind="${it.kind}" data-obj="${it.obj}" data-id="${it.id}" aria-label="${it.kind === 'nostep' ? 'Ustal następny krok' : 'Oznacz jako zrobione'}" title="${it.kind === 'nostep' ? 'Ustal krok' : 'Zrobione'}">${ic(it.kind === 'nostep' ? 'plus' : 'tick', 13)}</button>
           <button class="task-body" data-act="open" data-obj="${it.obj}" data-id="${it.id}"><b>${esc(it.title)}</b><small>${esc(it.meta)}${it.when ? `${it.meta ? ' · ' : ''}<span class="${it.late ? 'when-late' : ''}">${esc(it.when)}</span>` : ''}</small></button>${it.obj === 'lead' ? '<span class="kind-pill">Lead</span>' : it.obj === 'project' ? '<span class="kind-pill">Projekt</span>' : ''}${todayQA(it)}`}</div>`).join('')
-        : empty ? `<div class="empty" style="padding:40px 10px"><h3>Pusto, czas na pierwszego klienta</h3><p>Dodaj leada albo obejrzyj Hermesa na przykładowych danych.</p><div class="acts"><button class="ghost-button" data-act="demo-quick">Wczytaj dane demo</button><button class="primary-button" data-act="add" data-obj="lead">${ic('plus', 16)}Dodaj leada</button></div></div>` : '<div class="empty" style="padding:40px 10px"><h3>Czysto!</h3><p>Nic nie zalega. Może czas na nowe leady?</p></div>'}</div>
+        : empty ? `<div class="empty" style="padding:40px 10px"><h3>Pusto, czas na pierwszego klienta</h3><p>Dodaj leada albo obejrzyj Hermesa na przykładowych danych.</p><div class="acts"><button class="ghost-button" data-act="demo-quick">Wczytaj przykładowe dane</button><button class="primary-button" data-act="add" data-obj="lead">${ic('plus', 16)}Dodaj leada</button></div></div>` : '<div class="empty" style="padding:40px 10px"><h3>Czysta lista</h3><p>Nic nie zalega. Może czas na nowe leady?</p></div>'}</div>
       </section>
       <section class="panel">
         <div class="panel-head"><div class="ttl"><span class="idx">02</span><h2>Największe szanse</h2><p>Gdzie leżą największe pieniądze</p></div><button class="text-button" data-act="go-obj" data-obj="deal">Szanse ${ic('arrow', 15)}</button></div>
@@ -3520,7 +3535,7 @@ function renderOverview() {
       </article>`; })()}
       <article class="metric" data-tip="Wartość szans pomnożona przez prawdopodobieństwo etapu: Nowe 10%, Kontakt 25%, Oferta 50%, Negocjacje 75%"><div class="metric-label"><span>Prognoza ważona</span><span class="metric-icon">${ic('pipeline', 17)}</span></div><strong>${moneyH(weighted(open))}</strong><p>${noStep ? `<i class="dot" style="background:var(--amber)"></i><b>${noStep}</b> ${plural(noStep, 'szansa', 'szanse', 'szans')} bez kroku` : `<b>${open.length}</b> otwartych szans, każda z krokiem`}</p></article>
       <article class="metric"><div class="metric-label"><span>Otwarte leady</span><span class="metric-icon">${ic('lead', 17)}</span></div><strong>${openLeads.length}</strong><p>${waiting.length ? `<i class="dot" style="background:var(--lateDot)"></i><b>${waiting.length}</b> ${plural(waiting.length, 'czeka', 'czekają', 'czeka')} na pierwszy kontakt` : `Skuteczność szans: <b>${wr === null ? 'brak' : wr + '%'}</b>`}</p></article>
-      <article class="metric"><div class="metric-label"><span>Na dziś</span><span class="metric-icon">${ic('check', 17)}</span></div><strong>${items.length}</strong><p>${lateN ? `<i class="dot" style="background:var(--lateDot)"></i>${lateN} ${plural(lateN, 'pilna', 'pilne', 'pilnych')} · ` : ''}Cel dnia: <b>${doneOn(today)}/${taskGoal()}</b>${streakDays() ? ` · seria ${streakDays()}` : ''}</p><div class="goalbar"><i style="width:${Math.min(100, doneOn(today) / taskGoal() * 100)}%"></i></div></article>
+      <article class="metric"><div class="metric-label"><span>Na dziś</span><span class="metric-icon">${ic('check', 17)}</span></div><strong>${items.length}</strong><p>${lateN ? `<i class="dot" style="background:var(--lateDot)"></i>${lateN} ${plural(lateN, 'zaległa', 'zaległe', 'zaległych')} · ` : ''}<span class="nowrap">Cel dnia: <b>${doneOn(today)}/${taskGoal()}</b></span>${streakDays() ? ` · seria ${streakDays()}` : ''}</p><div class="goalbar"><i style="width:${Math.min(100, doneOn(today) / taskGoal() * 100)}%"></i></div></article>
     </section>
   `;
 }
@@ -3658,7 +3673,7 @@ function renderProjectBoard(viewSeg, ownerSeg) {
   if (noStep.length) warn.push(`${noStep.length} ${plural(noStep.length, 'projekt', 'projekty', 'projektów')} bez następnego kroku`);
   if (risky.length) warn.push(`${risky.length} ${plural(risky.length, 'zagrożony', 'zagrożone', 'zagrożonych')}`);
   const first = late[0] || noStep[0] || risky[0];
-  main.innerHTML = heading({ eyebrow: `${open.length} ${plural(open.length, 'aktywne wdrożenie', 'aktywne wdrożenia', 'aktywnych wdrożeń')} · ${money(sum(open))} opłat wdrożeniowych · ${money(open.reduce((a, p) => a + toBase(p.mrr, curOf(p)), 0))} MRR po go-live`, title: 'Tablica wdrożeń', accent: '.', sub: 'Delivery od kick-offu po odbiór. Przeciągnij kartę do kolejnej fazy, a Hermes zapyta o następny krok. Abonamenty znajdziesz w zakładce Abonamenty.',
+  main.innerHTML = heading({ eyebrow: `${open.length} ${plural(open.length, 'aktywne wdrożenie', 'aktywne wdrożenia', 'aktywnych wdrożeń')} · ${money(sum(open))} opłat wdrożeniowych · ${money(open.reduce((a, p) => a + toBase(p.mrr, curOf(p)), 0))} MRR po uruchomieniu`, title: 'Tablica wdrożeń', accent: '.', sub: 'Delivery od kick-offu po odbiór. Przeciągnij kartę do kolejnej fazy, a Hermes zapyta o następny krok. Abonamenty znajdziesz w zakładce Abonamenty.',
     actions: `${viewSeg}${ownerSeg}<button class="ghost-button" data-act="go" data-page="settings" data-set="phases">${ic('sliders', 16)}Fazy</button><button class="ghost-button" data-act="lost" aria-pressed="${state.showLost}">${state.showLost ? 'Ukryj' : 'Pokaż'} anulowane · ${cancelN}</button>` }) +
     (warn.length ? `<div class="note kanban-note"><span>!</span><div><b>${warn.join(' · ')}</b><p>Każdy aktywny projekt powinien mieć konkretny krok i termin, a zagrożone projekty plan naprawczy.</p></div><button class="text-button" data-act="open" data-obj="project" data-id="${first.id}">Zacznij od ${esc(recLabel('project', first))} ${ic('arrow', 15)}</button></div>` : '') + `
     <section class="kanban proj-kanban" style="grid-template-columns:repeat(${cols.length},minmax(244px,1fr)) minmax(150px,170px)">${cols.map(c => `<div class="kcol" ${c.attr} aria-label="${esc(c.add ? 'Faza ' + c.label : c.label)}">
@@ -3711,7 +3726,7 @@ function startProject(dealId) {
 function phaseSettingsHTML() {
   const ph = settings.phases;
   return `<section class="panel" style="max-width:1120px">
-      <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Fazy tablicy projektów</h2><p>Kolumny tablicy delivery. Zmień nazwę, kolor i podpowiedź kroku, kolejność ustawisz strzałkami.</p></div><button class="text-button" data-act="go" data-page="pipeline" data-view="project">Zobacz tablicę ${ic('arrow', 15)}</button></div>
+      <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Fazy tablicy projektów</h2><p>Kolumny tablicy projektów. Zmień nazwę, kolor i podpowiedź kroku, kolejność ustawisz strzałkami.</p></div><button class="text-button" data-act="go" data-page="pipeline" data-view="project">Zobacz tablicę ${ic('arrow', 15)}</button></div>
       <div class="tablewrap settings"><table>
         <thead><tr><th scope="col" style="width:44px">#</th><th scope="col">Nazwa fazy</th><th scope="col">Kolor</th><th scope="col">Podpowiedź następnego kroku</th><th scope="col">Projekty</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead>
         <tbody>${ph.map((s, i) => { const n = db.project.filter(p => isOpenProject(p) && p.phase === s.name).length;
@@ -3752,7 +3767,7 @@ function openPhaseAdd() {
     <div class="mbody">
       ${fbox('pq-name', 'Nazwa fazy', '<input class="fin" id="pq-name" name="name" placeholder="np. Szkolenie" autocomplete="off">', 1)}
       ${fbox('pq-hint', 'Podpowiedź następnego kroku', '<input class="fin" id="pq-hint" name="hint" placeholder="np. Przeszkolić zespół klienta" autocomplete="off">')}
-      <p class="hint" id="pqErr" role="alert">Faza pojawi się jako kolumna na końcu tablicy, przed „Zakończone”. Kolejność zmienisz w Ustawieniach.</p>
+      <p class="hint" id="pqErr" role="alert">Faza pojawi się jako kolumna na końcu tablicy, przed „Zakończone”. Kolejność zmienisz w Profilu i ustawieniach, w zakładce Tablica projektów.</p>
     </div>
     <div class="mfoot"><button type="button" class="ghost-button" data-act="close-modal">Anuluj</button><button type="submit" class="primary-button">${ic('plus', 16)}Dodaj fazę</button></div>
   </form>`);
@@ -3800,7 +3815,7 @@ function saveRenewal(form, fd) {
   if (note) logAct('project', p.id, 'note', note);
   closeModal(); render(); refreshDrawer(); queueStepDone(true);
   const added = db.activity.slice(0, db.activity.length - actN).map(a => a.id);
-  toast(dec === 'end' ? `Abonament zakończony · churn ${money(snap.mrr, curOf(snap))} / mies.` : dec === 'renew' ? `Odnowiono do ${fdate(p.renewal)} · ${money(p.mrr, curOf(p))} / mies.` : `Nowy MRR: ${money(p.mrr, curOf(p))} / mies.`, { label: 'Cofnij', fn: () => { Object.keys(p).forEach(k => delete p[k]); Object.assign(p, snap); db.activity = db.activity.filter(a => !added.includes(a.id)); render(); refreshDrawer(); } });
+  toast(dec === 'end' ? `Abonament zakończony · utracony MRR ${money(snap.mrr, curOf(snap))} / mies.` : dec === 'renew' ? `Odnowiono do ${fdate(p.renewal)} · ${money(p.mrr, curOf(p))} / mies.` : `Nowy MRR: ${money(p.mrr, curOf(p))} / mies.`, { label: 'Cofnij', fn: () => { Object.keys(p).forEach(k => delete p[k]); Object.assign(p, snap); db.activity = db.activity.filter(a => !added.includes(a.id)); render(); refreshDrawer(); } });
 }
 function openTimeLog(id, preset = {}) {
   const p = find('project', id); if (!p) return;
@@ -3808,7 +3823,7 @@ function openTimeLog(id, preset = {}) {
   modal(`<form id="timeForm" data-id="${p.id}" novalidate>
     ${mhead(`${esc(p.kind)} · ${esc(recLabel('project', p))}`, 'Zaloguj czas pracy')}
     <div class="mbody">
-      ${cap ? `<div class="tl-cap">${hoursBar(p, true)}</div>` : `<p class="hint">Wykorzystano ${fmtH(used)}${isSub(p) ? ' w tym miesiącu' : ''}. Ustaw ${isSub(p) ? 'pakiet godzin' : 'budżet godzin'} w szczegółach projektu, aby widzieć zużycie.</p>`}
+      ${cap ? `<div class="tl-cap">${hoursBar(p, true)}</div>` : `<p class="hint">Wykorzystano ${fmtH(used)}${isSub(p) ? ' w tym miesiącu' : ''}. Ustaw ${isSub(p) ? 'pakiet godzin' : 'budżet godzin'} w szczegółach projektu, żeby widzieć zużycie.</p>`}
       <div class="form-row">${fbox('tm-h', 'Godziny', `<input class="fin" id="tm-h" name="hours" inputmode="decimal" value="${esc(preset.hours || '')}" placeholder="np. 1,5" autocomplete="off">`, 1)}${fbox('tm-d', 'Dzień', `<input class="fin" id="tm-d" type="date" name="day" value="${today}">`)}</div>
       <div class="date-row">${[0.5, 1, 2, 4, 8].map(h => `<button type="button" class="chip-btn sm" data-act="tm-quick" data-h="${h}">${String(h).replace('.', ',')} h</button>`).join('')}</div>
       ${fbox('tm-t', 'Co zostało zrobione?', `<input class="fin" id="tm-t" name="text" value="${esc(preset.text || '')}" placeholder="np. Konfiguracja płatności" autocomplete="off">`)}
@@ -3860,13 +3875,13 @@ function renderSubs() {
     <section class="dir-stats" aria-label="MRR">
       <article><span>MRR</span><strong>${moneyH(mrr)}</strong><small>ARR ${money(mrr * 12)}</small></article>
       <article><span>Klienci abonamentowi</span><strong>${active.length}</strong><small>Średnio ${money(active.length ? mrr / active.length : 0)} / mies.</small></article>
-      <article class="${m.net < 0 ? 'attention' : ''}"><span>Zmiana netto w ${esc(monthName())}</span><strong>${amtify(esc(sign(m.net)))}</strong><small>nowy ${money(m.new)} · ekspansja ${money(m.exp)} · churn ${money(m.churn + m.con)}</small></article>
+      <article class="${m.net < 0 ? 'attention' : ''}"><span>Zmiana netto w tym miesiącu</span><strong>${amtify(esc(sign(m.net)))}</strong><small>nowy ${money(m.new)} · ekspansja ${money(m.exp)} · utracony ${money(m.churn + m.con)}</small></article>
       <article class="${ren.some(p => dayDiff(p.renewal) <= 30) ? 'attention' : ''}"><span>Odnowienia w 60 dni</span><strong>${ren.length}</strong><small>${money(sum(ren.map(p => ({ value: p.mrr, cur: p.cur }))))} MRR do utrzymania</small></article>
     </section>
     <div class="dash-grid subs-grid">
       <section class="panel"><div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>MRR w ostatnich 6 miesiącach</h2><p>Na koniec każdego miesiąca, z historii zmian abonamentów</p></div></div>
         <div class="rp-body">${mrrBars(mrrSeries())}
-        <div class="mrr-moves">${[['Nowy MRR', m.new, 'ok'], ['Ekspansja', m.exp, 'ok'], ['Kontrakcja', -m.con, 'bad'], ['Churn', -m.churn, 'bad']].map(([l, v, c]) => `<div class="${v ? c : ''}"><span>${l}</span><b>${sign(v)}</b></div>`).join('')}</div></div></section>
+        <div class="mrr-moves">${[['Nowy MRR', m.new, 'ok'], ['Ekspansja', m.exp, 'ok'], ['Kontrakcja', -m.con, 'bad'], ['Utracony', -m.churn, 'bad']].map(([l, v, c]) => `<div class="${v ? c : ''}"><span>${l}</span><b>${sign(v)}</b></div>`).join('')}</div></div></section>
       <section class="panel"><div class="panel-head"><div class="ttl"><span class="idx">02</span><h2>Odnowienia</h2><p>Najbliższe 60 dni. Rozmowę zacznij 30 dni przed terminem.</p></div></div>
         <div class="tasks">${ren.length ? ren.map(p => `<div class="task"><button class="task-body" data-act="open" data-obj="project" data-id="${p.id}"><b>${esc(recLabel('project', p))} · ${money(p.mrr, curOf(p))} / mies.</b><small${dayDiff(p.renewal) <= 30 ? ' style="color:var(--late)"' : ''}>${esc(p.name)} · odnowienie ${esc(rel(p.renewal))}</small></button><button class="ghost-button sm" data-act="renew" data-id="${p.id}">Odnowienie</button></div>`).join('') : '<div class="empty" style="padding:30px 10px"><h3>Spokojnie</h3><p>Żadnych odnowień w najbliższych 60 dniach.</p></div>'}</div></section>
       <section class="panel"><div class="panel-head"><div class="ttl"><span class="idx">03</span><h2>Klienci do uwagi</h2><p>Zła kondycja, brak kontaktu od 45 dni albo przekroczony pakiet godzin</p></div></div>
@@ -4023,7 +4038,7 @@ function recordNeedsPlan(obj, rid) {
   const openT = db.task.some(t => !t.done && t.obj === obj && t.rid === rid);
   return !future && !openT;
 }
-const FU_SUGG = { call: ['Follow-up po rozmowie', 2], email: ['Sprawdzić odpowiedź na maila', 3], meeting: ['Wysłać podsumowanie spotkania', 1], todo: ['', 3] };
+const FU_SUGG = { call: ['Follow-up po rozmowie', 2], email: ['Sprawdzić odpowiedź na email', 3], meeting: ['Wysłać podsumowanie spotkania', 1], todo: ['', 3] };
 function bizDays(n) { const x = new Date(today + 'T12:00:00'); let k = 0; while (k < n) { x.setDate(x.getDate() + 1); if (![0, 6].includes(x.getDay())) k++; } return isoD(x); }
 function nextMonday() { const x = new Date(today + 'T12:00:00'); x.setDate(x.getDate() + ((8 - x.getDay()) % 7 || 7)); return isoD(x); }
 const DUE_CHIPS = () => [['Dziś', today], ['Jutro', addDays(1)], ['Za 3 dni robocze', bizDays(3)], ['Pon. ' + fdate(nextMonday()), nextMonday()]];
@@ -4040,7 +4055,7 @@ function openFollowUp(t, auto) {
       ${t.type === 'call' ? `<div class="f"><span class="flabel">Jak poszło?</span><div class="date-row" role="radiogroup" aria-label="Wynik rozmowy">${OUTCOMES.map(o => `<label class="chip-btn radio sm"><input type="radio" name="outcome" value="${esc(o)}" class="sr">${esc(o)}</label>`).join('')}</div></div>` : ''}
       ${fbox('fu-note', t.type === 'todo' ? 'Notatka do historii (opcjonalnie)' : 'Co ustaliliście? (trafi do historii)', `<textarea id="fu-note" class="fin" name="note" rows="2" style="font:14px var(--ui)" placeholder="${esc(ACT_PH[t.type] || ACT_PH.note)}"></textarea>`)}
       ${proj ? fbox('fu-h', 'Czas pracy (h, opcjonalnie)', `<input class="fin" id="fu-h" name="hours" inputmode="decimal" placeholder="np. 1,5" autocomplete="off">`) : ''}
-      <div class="fu-next"><h3>${auto ? `<i class="dot" style="background:var(--amber)"></i>${esc(recLabel(t.obj, r))} nie ma zaplanowanego działania` : 'Zaplanuj kolejne działanie'}</h3>
+      <div class="fu-next"><h3>${auto ? `<i class="dot" style="background:var(--amber)"></i>${esc(recLabel(t.obj, r))} nie ma następnego kroku` : 'Zaplanuj następny krok'}</h3>
         ${typeTiles('ntype', t.type === 'meeting' ? 'email' : t.type === 'email' ? 'call' : t.type, true)}
         <div class="f"><label for="fu-title">Co dalej?</label><input class="fin" id="fu-title" name="title" value="${esc(sTitle ? sTitle + (who ? ': ' + who.name : '') : '')}" placeholder="np. Zadzwonić po decyzję" autocomplete="off"></div>
         <div class="form-row">${fbox('fu-due', 'Kiedy?', `<input class="fin" id="fu-due" type="date" name="due" value="${t.type === 'call' ? addDays(sDays) : bizDays(sDays)}">`)}${fbox('fu-time', 'Godzina', `<input class="fin" id="fu-time" type="time" name="time" value="">`)}</div>
@@ -4048,7 +4063,7 @@ function openFollowUp(t, auto) {
       </div>
       <p class="hint" id="fuErr" role="alert">${auto ? 'Każdy klient powinien mieć zaplanowane kolejne działanie. Inaczej łatwo o nim zapomnieć.' : 'Wynik i notatka zapiszą się w historii rekordu.'}</p>
     </div>
-    <div class="mfoot"><button type="button" class="ghost-button" data-act="fu-skip">Bez kolejnego działania</button><button type="submit" class="primary-button">${ic('tick', 16)}Zapisz i zaplanuj</button></div>
+    <div class="mfoot"><button type="button" class="ghost-button" data-act="fu-skip">Pomiń planowanie</button><button type="submit" class="primary-button">${ic('tick', 16)}Zapisz i zaplanuj</button></div>
   </form>`);
   setTimeout(() => { const i = $(t.type === 'call' ? '#fu-note' : '#fu-title'); if (i) i.focus(); }, 0);
 }
@@ -4158,7 +4173,7 @@ function openTask(id, preset = {}) {
   const owner = v.owner || (r0 && r0.owner) || me(), owners = [...new Set([...ownerList(), owner])];
   const title = v.title || (t ? '' : autoTitle(v.type, key));
   modal(`<form id="taskForm" data-id="${t ? t.id : ''}" data-auto="${!t && title ? 1 : 0}" novalidate>
-    ${mhead(t ? (t.done ? 'Zadanie · zrobione' : 'Zadanie') : r0 ? `${esc(SCHEMA[v.obj].one)} · ${esc(recLabel(v.obj, r0))}` : 'Nowe zadanie', t ? 'Edytuj zadanie' : 'Zaplanuj działanie')}
+    ${mhead(t ? (t.done ? 'Zadanie · zrobione' : 'Zadanie') : r0 ? `${esc(SCHEMA[v.obj].one)} · ${esc(recLabel(v.obj, r0))}` : 'Nowe zadanie', t ? 'Edytuj zadanie' : 'Zaplanuj zadanie')}
     <div class="mbody">
       ${typeTiles('type', v.type)}
       ${fbox('tk-title', 'Co trzeba zrobić?', `<input class="fin" id="tk-title" name="title" value="${esc(title)}" placeholder="np. Zadzwonić po decyzję" autocomplete="off">`, 1)}
@@ -4259,7 +4274,7 @@ function renderTasks() {
       </div>
       ${state.tDay ? `<div class="tday-chip"><span>${ic('meet', 14)}${state.tDay === today ? 'Dziś i zaległe' : esc(new Date(state.tDay + 'T12:00:00').toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' }))}</span><button class="mini" data-act="tday" data-d="${state.tDay}" aria-label="Pokaż wszystkie dni">${ic('close', 13)}</button></div>` : ''}
       <div class="tgroups">${L.length ? taskGroups(L).map(([label, list]) => `<h4 class="tgroup${label === 'Po terminie' ? ' late' : ''}">${label}<em>${list.length}</em></h4><div class="tlist">${list.map(t => taskRow(t)).join('')}</div>`).join('')
-        : `<div class="empty${state.tView === 'today' && !state.tDay ? ' cleared' : ''}">${state.tView === 'today' && !state.tDay ? `<span class="q-end-ic">${ic('tick', 26)}</span>` : ''}<h3>${state.tView === 'done' ? 'Brak zakończonych zadań' : 'Czysta lista!'}</h3><p>${state.tView === 'today' && !state.tDay ? `Wszystko na dziś zrobione. Seria: ${streakDays()} ${plural(streakDays(), 'dzień', 'dni', 'dni')}. Dobry moment, żeby zaplanować jutro albo dodać nowe leady.` : 'W tym widoku nie ma zadań.'}</p></div>`}</div>
+        : `<div class="empty${state.tView === 'today' && !state.tDay ? ' cleared' : ''}">${state.tView === 'today' && !state.tDay ? `<span class="q-end-ic">${ic('tick', 26)}</span>` : ''}<h3>${state.tView === 'done' ? 'Brak zakończonych zadań' : 'Czysta lista'}</h3><p>${state.tView === 'today' && !state.tDay ? `Wszystko na dziś zrobione. Seria: ${streakDays()} ${plural(streakDays(), 'dzień', 'dni', 'dni')}. Dobry moment, żeby zaplanować jutro albo dodać nowe leady.` : 'W tym widoku nie ma zadań.'}</p></div>`}</div>
     </section>`;
 }
 
@@ -4316,7 +4331,7 @@ function queueSaveComposer(t) {
   if (!text && !outcome && !h) return false;
   if (text || outcome) logAct(t.obj, r.id, state.qatype, text || t.title, outcome ? { outcome } : {});
   if (h && t.obj === 'project') logTime(r, h, text || t.title);
-  if (t.obj === 'lead' && r.status === LEAD_NEW() && state.qatype !== 'note' && (text || outcome) && outcome !== 'Nie odebrał(a)' && outcome !== 'Wiadomość głosowa') { { const fr = r.status; r.status = LEAD_TOUCHED(); r.statusAt = today; logAct('lead', r.id, 'stage', `${fr} → ${r.status}`); } }
+  if (t.obj === 'lead' && r.status === LEAD_NEW() && state.qatype !== 'note' && (text || outcome) && outcome !== 'Nie odebrano' && outcome !== 'Wiadomość głosowa') { { const fr = r.status; r.status = LEAD_TOUCHED(); r.statusAt = today; logAct('lead', r.id, 'stage', `${fr} → ${r.status}`); } }
   state.qoutcome = ''; ta.value = '';
   return true;
 }
@@ -4324,7 +4339,7 @@ function renderQueue() {
   const q = state.queue, t = queueCur(), total = q.ids.length;
   if (t && state.qFor !== t.id) { state.qFor = t.id; state.qatype = t.type === 'todo' ? 'note' : t.type; state.qoutcome = ''; }
   if (!t) {
-    main.innerHTML = `<section class="panel q-end"><span class="q-end-ic">${ic('tick', 28)}</span><h1>Kolejka zakończona</h1><p>${esc(q.view)}: przeszedłeś przez ${total} ${plural(total, 'zadanie', 'zadania', 'zadań')}.</p>
+    main.innerHTML = `<section class="panel q-end"><span class="q-end-ic">${ic('tick', 28)}</span><h1>Kolejka zakończona</h1><p>${esc(q.view)}: ${total} ${plural(total, 'zadanie', 'zadania', 'zadań')} za Tobą.</p>
       <div class="q-sum"><div><strong>${q.done}</strong><span>zrobione</span></div><div><strong>${q.moved}</strong><span>przełożone</span></div><div><strong>${q.skipped}</strong><span>pominięte</span></div></div>
       <div class="acts"><button class="primary-button" data-act="q-exit">${ic('tasks', 16)}Wróć do zadań</button></div></section>`;
     return;
@@ -4373,8 +4388,8 @@ const LIST_FILTERS = {
   lead: [['open', 'Otwarte', isOpenLead], ['conv', 'Skonwertowane', l => l.status === 'Skonwertowany'], ['disq', 'Odrzucone', l => l.status === 'Odrzucony'], ['all', 'Wszystkie', () => true]],
   deal: [['open', 'Otwarte', isOpen], ['won', 'Wygrane', d => d.stage === 'Wygrana'], ['lost', 'Przegrane', d => d.stage === 'Przegrana'], ['all', 'Wszystkie', () => true]],
   project: [['open', 'Aktywne', isOpenProject], ['impl', 'Wdrożenia', p => isOpenProject(p) && isImpl(p)], ['sub', 'Abonamenty', p => isOpenProject(p) && isSub(p)], ['risk', 'Zagrożone', p => isOpenProject(p) && !!p.health && p.health !== 'Na torze'], ['done', 'Zakończone', p => p.status === P_DONE], ['cancel', 'Anulowane', p => p.status === P_CANCEL], ['all', 'Wszystkie', () => true]],
-  company: [['all', 'Wszystkie', () => true], ['pipe', 'Z otwartą szansą', c => db.deal.some(d => isOpen(d) && d.company === c.id)], ['quiet', 'Cisza 30+ dni', r => quietOf('company')(r)]],
-  contact: [['all', 'Wszystkie', () => true], ['active', 'W otwartych szansach', c => db.deal.some(d => isOpen(d) && (d.contacts || []).includes(c.id)) || db.lead.some(l => isOpenLead(l) && (l.contacts || []).includes(c.id))], ['quiet', 'Cisza 30+ dni', r => quietOf('contact')(r)]]
+  company: [['all', 'Wszystkie', () => true], ['pipe', 'Z otwartą szansą', c => db.deal.some(d => isOpen(d) && d.company === c.id)], ['quiet', 'Bez kontaktu 30+ dni', r => quietOf('company')(r)]],
+  contact: [['all', 'Wszystkie', () => true], ['active', 'W otwartych szansach', c => db.deal.some(d => isOpen(d) && (d.contacts || []).includes(c.id)) || db.lead.some(l => isOpenLead(l) && (l.contacts || []).includes(c.id))], ['quiet', 'Bez kontaktu 30+ dni', r => quietOf('contact')(r)]]
 };
 /* list columns: schema keys or virtual keys starting with _ */
 const COLS = {
@@ -4450,11 +4465,11 @@ function dirStats(o) {
   if (o === 'company') {
     const withOpen = L.filter(c => open.some(d => d.company === c.id));
     const quiet = L.filter(quietOf('company'));
-    return [['Wszystkie firmy', L.length, `${L.filter(month).length} dodane w tym miesiącu`], ['Z otwartą szansą', withOpen.length, `${pct(withOpen.length, L.length) ?? 0}% kont`], ['Wartość lejka', kzlC(sum(open)), `${open.length} otwartych szans`], ['Cisza od 30+ dni', quiet.length, quiet.length ? 'Warto się odezwać' : 'Wszyscy zaopiekowani']];
+    return [['Wszystkie firmy', L.length, `${L.filter(month).length} dodane w tym miesiącu`], ['Z otwartą szansą', withOpen.length, `${pct(withOpen.length, L.length) ?? 0}% kont`], ['Wartość lejka', kzlC(sum(open)), `${open.length} otwartych szans`], ['Bez kontaktu 30+ dni', quiet.length, quiet.length ? 'Warto się odezwać' : 'Wszyscy zaopiekowani']];
   }
   if (o === 'contact') {
     const quiet = L.filter(quietOf('contact'));
-    return [['Wszystkie kontakty', L.length, 'Osoby w bazie'], ['Z emailem', L.filter(c => c.email).length, 'Gotowe do wysyłki'], ['Przypisane do firmy', L.filter(c => c.company).length, `${pct(L.filter(c => c.company).length, L.length) ?? 0}% kontaktów`], ['Cisza od 30+ dni', quiet.length, quiet.length ? 'Warto się przypomnieć' : 'Wszyscy zaopiekowani']];
+    return [['Wszystkie kontakty', L.length, 'Osoby w bazie'], ['Z emailem', L.filter(c => c.email).length, 'Gotowe do wysyłki'], ['Przypisane do firmy', L.filter(c => c.company).length, `${pct(L.filter(c => c.company).length, L.length) ?? 0}% kontaktów`], ['Bez kontaktu 30+ dni', quiet.length, quiet.length ? 'Warto się przypomnieć' : 'Wszyscy zaopiekowani']];
   }
   if (o === 'lead') {
     const openL = L.filter(isOpenLead), conv = L.filter(l => l.status === 'Skonwertowany'), closed = conv.length + L.filter(l => l.status === 'Odrzucony').length;
@@ -4597,7 +4612,7 @@ function renderLeadPipeline(viewSeg, ownerSeg) {
   const open = LL.filter(isOpenLead), recentDays = 30;
   const cols = leadCols().filter(c => c[0] !== 'Odrzucony' || state.showLost);
   const disqN = LL.filter(l => l.status === 'Odrzucony').length;
-  main.innerHTML = heading({ eyebrow: `${open.length} ${plural(open.length, 'otwarty lead', 'otwarte leady', 'otwartych leadów')} · ${money(sum(open))} szacowanej wartości`, title: 'Leady', accent: '.', sub: LL.length ? '' : 'Pipeline kwalifikacji. Przeciągnij leada do kolumny „Szansa sprzedaży”, aby go skonwertować.',
+  main.innerHTML = heading({ eyebrow: `${open.length} ${plural(open.length, 'otwarty lead', 'otwarte leady', 'otwartych leadów')} · ${money(sum(open))} szacowanej wartości`, title: 'Leady', accent: '.', sub: LL.length ? '' : 'Pipeline kwalifikacji. Przeciągnij leada do kolumny „Szansa sprzedaży”, żeby go skonwertować.',
     actions: `${viewSeg}${ownerSeg}${boardMore('lead', `${state.showLost ? 'Ukryj' : 'Pokaż'} odrzucone · ${disqN}`)}` }) + `
     <section class="kanban lead-kanban" style="grid-template-columns:repeat(${cols.length},minmax(236px,1fr))">${cols.map(([s, tone, lbl]) => {
       let ls = LL.filter(l => l.status === s);
@@ -4634,7 +4649,7 @@ function stageEdBody() {
   const { o, rows } = stEd, deal = o === 'deal';
   const word = n => deal ? plural(n, 'szansa', 'szanse', 'szans') : plural(n, 'lead', 'leady', 'leadów');
   return `<p class="se-intro">Zmień nazwę, kolejność${deal ? ', prawdopodobieństwo' : ''} i podpowiedź następnego kroku. Etapy zamykające są stałe, bo liczą je raporty.</p>
-  <div class="se-head" aria-hidden="true"><span></span><span>Etap</span>${deal ? '<span>Szansa wygranej</span><span>Alarm po</span>' : ''}<span>Podpowiedź kroku</span>${deal ? '<span title="Szansa w etapie musi mieć wartość i datę zamknięcia">Dane</span>' : ''}<span>W etapie</span><span></span></div>
+  <div class="se-head" aria-hidden="true"><span></span><span>Etap</span>${deal ? '<span>Szansa wygranej</span><span>Alarm po</span>' : ''}<span>Podpowiedź kroku</span>${deal ? '<span title="Szansa w tym etapie musi mieć wartość i datę zamknięcia">Dane</span>' : ''}<span>W etapie</span><span></span></div>
   <div class="se-list${deal ? ' deal' : ''}" role="list">${rows.map((r, i) => {
     const n = r.orig ? recsIn(o, r.orig).length : 0, to = rows[i - 1] || rows[i + 1];
     return `<div class="se-row" role="listitem">
@@ -4858,7 +4873,7 @@ const delta = (cur, prev) => {
   if (!prev && !cur) return '<span class="dl">bez zmian</span>';
   if (!prev) return '<span class="dl up">nowe</span>';
   const v = Math.round((cur - prev) / prev * 100);
-  return `<span class="dl ${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v > 0 ? '+' : ''}${v}%</span>`;
+  return `<span class="dl ${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}%</span>`;
 };
 const niceStep = max => { const raw = Math.max(1, max) / 4, m = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 2.5, 5, 10].map(x => x * m).find(x => x >= raw); };
 
@@ -4923,7 +4938,7 @@ function renderAnalytics() {
   const rkeys = Object.keys(reasons).sort((a, b) => reasons[b].length - reasons[a].length);
   const rmax = Math.max(1, ...rkeys.map(k => reasons[k].length));
   const inPer = !cur ? 'w wybranym okresie' : { day: 'tego dnia', week: 'w tym tygodniu', month: 'w tym miesiącu', quarter: 'w tym kwartale', year: 'w tym roku' }[pt];
-  const prevName = { day: 'dzień', week: 'tydzień', month: 'miesiąc', quarter: 'kwartał', year: 'rok' }[pt];
+  const prevGen = { day: 'dnia', week: 'tygodnia', month: 'miesiąca', quarter: 'kwartału', year: 'roku' }[pt];
 
   /* extra modules data */
   const funnelRows = [['Nowe leady', newL.length], ['Skonwertowane na szanse', convL.length], ['Nowe szanse', newD.length], ['Wygrane szanse', wonL.length]];
@@ -4933,11 +4948,11 @@ function renderAnalytics() {
 
   const M = {
     kpis: () => `<section class="kpis" aria-label="Wyniki sprzedaży">
-      <article class="kpi dark"><div class="h"><span>Wygrane · ${esc(label)}</span><em>${att}% celu</em></div><strong>${moneyH(wonV)}</strong><p class="cmp">${delta(wonV, prevWonV)} vs poprzedni ${prevName}</p>
+      <article class="kpi dark"><div class="h"><span>Wygrane · ${esc(label)}</span><em>${att}% celu</em></div><strong>${moneyH(wonV)}</strong><p class="cmp">${delta(wonV, prevWonV)} do poprzedniego ${prevGen}</p>
         <footer><span>${wonV >= target ? 'Cel osiągnięty' : money(target - wonV) + ' do celu'}</span><b>cel ${kzl(target)}</b></footer>
         <div class="kpi-progress"><i style="width:${Math.min(100, att)}%"></i>${cur && elapsed < 100 ? `<s style="left:${elapsed}%" title="Upłynęło ${elapsed}% okresu"></s>` : ''}</div>
         ${cur && elapsed < 100 ? `<small class="pace${att >= elapsed ? ' ok' : ''}">${att >= elapsed ? 'Tempo przed planem' : 'Tempo poniżej planu'} · upłynęło ${elapsed}% ${PERIOD_GEN[pt]}</small>` : ''}</article>
-      <article class="kpi"><div class="h"><span>Nowe szanse</span><em>${newD.length}</em></div><strong>${moneyH(sum(newD))}</strong><p class="cmp">${delta(sum(newD), sum(prevNewD))} vs poprzedni ${prevName}</p><footer><span>Prognoza ważona lejka</span><b>${kzl(weighted(open))}</b></footer></article>
+      <article class="kpi"><div class="h"><span>Nowe szanse</span><em>${newD.length}</em></div><strong>${moneyH(sum(newD))}</strong><p class="cmp">${delta(sum(newD), sum(prevNewD))} do poprzedniego ${prevGen}</p><footer><span>Prognoza ważona lejka</span><b>${kzl(weighted(open))}</b></footer></article>
       <article class="kpi"><div class="h"><span>Skuteczność</span><em>${wonL.length}/${wonL.length + lostL.length}</em></div><strong>${wr === null ? 'brak' : wr + '%'}</strong><p class="cmp">${money(sum(wonL))} wygrane · ${money(sum(lostL))} przegrane</p><footer><span>Wygrane z zamkniętych ${inPer}</span></footer></article>
       <article class="kpi"><div class="h"><span>Konwersja leadów</span><em>${convL.length}/${convL.length + disqL.length}</em></div><strong>${lc === null ? 'brak' : lc + '%'}</strong><p class="cmp">${convL.length} na szanse · ${disqL.length} odrzucone</p><footer><span>Nowe leady w okresie</span><b>${newL.length}</b></footer></article>
     </section>`,
@@ -4963,7 +4978,7 @@ function renderAnalytics() {
         <div class="panel-head"><div class="ttl"><span class="idx">${idx}</span><h2>Zdrowie lejka</h2><p>Stan na dziś: wartość i liczba szans na każdym etapie</p></div><button class="text-button" data-act="go" data-page="pipeline">Zobacz lejek ${ic('arrow', 15)}</button></div>
         <div style="padding:6px 0">${stageRows.map(o => { const ds = deals.filter(d => d.stage === o[0]), s = sum(ds), avgD = ds.length ? Math.round(ds.reduce((a, d) => a + daysIn(d), 0) / ds.length) : 0, t = `${o[0]} · ${ds.length} ${plural(ds.length, 'szansa', 'szanse', 'szans')} · ${money(s)} · średnio ${avgD} dni w etapie`;
           return `<div class="frow" tabindex="0" data-tip="${esc(t)}" aria-label="${esc(t)}"><div><span>${esc(o[0])}</span><small>${ds.length} ${plural(ds.length, 'szansa', 'szanse', 'szans')} · ~${avgD} dni</small></div><div class="track"><i style="width:${s / smax * 100}%"></i></div><b>${kzl(s)}</b></div>`; }).join('')}</div>
-        <div class="fsum"><div><span>Lejek ÷ brakujący cel</span><b>${(sum(open) / Math.max(1, target - wonV)).toFixed(1).replace('.', ',')}×</b></div><div><span>Bez następnego kroku</span><b class="${open.some(d => !d.nextStep) ? 'warn' : ''}">${open.filter(d => !d.nextStep).length}</b></div><div><span>Średnia szansa</span><b>${kzl(avg)}</b></div></div>
+        <div class="fsum"><div><span>Pokrycie celu</span><b>${(sum(open) / Math.max(1, target - wonV)).toFixed(1).replace('.', ',')}×</b></div><div><span>Bez następnego kroku</span><b class="${open.some(d => !d.nextStep) ? 'warn' : ''}">${open.filter(d => !d.nextStep).length}</b></div><div><span>Średnia szansa</span><b>${kzl(avg)}</b></div></div>
       </section>`,
     team: idx => `<section class="panel">
         <div class="panel-head"><div class="ttl"><span class="idx">${idx}</span><h2>Zespół</h2><p>Wygrane w okresie (${esc(label)}) względem celu</p></div><div class="row-acts"><button class="text-button" data-act="team-csv">${ic('download', 15)}Raport CSV</button><button class="text-button" data-act="go" data-page="settings" data-set="team">Profile ${ic('arrow', 15)}</button></div></div>
@@ -4977,7 +4992,7 @@ function renderAnalytics() {
       </section>`,
     lost: idx => `<section class="panel">
         <div class="panel-head"><div class="ttl"><span class="idx">${idx}</span><h2>Dlaczego przegrywamy</h2><p>Powody szans przegranych w okresie</p></div></div>
-        ${rkeys.length ? `<div class="src">${rkeys.map(k => `<div tabindex="0" data-tip="${esc(`${k} · ${reasons[k].length} ${plural(reasons[k].length, 'szansa', 'szanse', 'szans')} · ${money(sum(reasons[k]))}`)}"><span>${esc(k)}</span><b>${reasons[k].length}</b><div class="track"><i style="width:${reasons[k].length / rmax * 100}%;background:var(--lateDot)"></i></div><small>${kzl(sum(reasons[k]))}</small></div>`).join('')}</div>` : `<div class="empty"><p>Brak przegranych ${inPer}. Oby tak dalej!</p></div>`}
+        ${rkeys.length ? `<div class="src">${rkeys.map(k => `<div tabindex="0" data-tip="${esc(`${k} · ${reasons[k].length} ${plural(reasons[k].length, 'szansa', 'szanse', 'szans')} · ${money(sum(reasons[k]))}`)}"><span>${esc(k)}</span><b>${reasons[k].length}</b><div class="track"><i style="width:${reasons[k].length / rmax * 100}%;background:var(--lateDot)"></i></div><small>${kzl(sum(reasons[k]))}</small></div>`).join('')}</div>` : `<div class="empty"><p>Brak przegranych ${inPer}.</p></div>`}
       </section>`,
     funnel: idx => `<section class="panel">
         <div class="panel-head"><div class="ttl"><span class="idx">${idx}</span><h2>Lejek konwersji</h2><p>Od nowego leada do wygranej w wybranym okresie</p></div></div>
@@ -5006,7 +5021,7 @@ function renderAnalytics() {
     (edit ? `<div class="mod-edit"><div><b>Dostosuj układ</b><span>Przeciągnij moduł w nowe miejsce, zmień jego szerokość albo usuń go z tablicy. Układ dopasuje się do szerokości ekranu.</span></div>
       <div class="mod-add">${hidden.length ? `<span>Dodaj moduł:</span>${hidden.map(k => `<button class="chip-btn sm" data-act="mod-add" data-id="${k}">${ic('plus', 13)}${esc(MODS[k].name)}</button>`).join('')}` : '<span>Wszystkie moduły są na tablicy.</span>'}</div>
       <div class="mod-edit-acts"><button class="text-button" data-act="mod-reset">Przywróć domyślny</button><button class="primary-button sm" data-act="aedit">${ic('tick', 15)}Gotowe</button></div></div>` : '') +
-    `<div class="mgrid${edit ? ' editing' : ''}" id="mgrid">${L.map((m, i) => `<div class="mod w${m.w}" data-mod="${m.id}"${edit ? ' draggable="true"' : ''}>${edit ? `<div class="mod-bar"><span class="grip" title="Przeciągnij, aby przenieść" aria-hidden="true">${ic('grip', 16)}</span><b>${esc(MODS[m.id].name)}</b>
+    `<div class="mgrid${edit ? ' editing' : ''}" id="mgrid">${L.map((m, i) => `<div class="mod w${m.w}" data-mod="${m.id}"${edit ? ' draggable="true"' : ''}>${edit ? `<div class="mod-bar"><span class="grip" title="Przeciągnij, żeby przenieść" aria-hidden="true">${ic('grip', 16)}</span><b>${esc(MODS[m.id].name)}</b>
       <div class="seg xs" role="group" aria-label="Szerokość">${MOD_W.map(([w, l]) => `<button data-act="mod-w" data-id="${m.id}" data-w="${w}" aria-pressed="${m.w === w}" title="Szerokość: ${l}">${l}</button>`).join('')}</div>
       <button class="mini" data-act="mod-move" data-id="${m.id}" data-d="-1" title="Przesuń wcześniej" aria-label="Przesuń moduł ${esc(MODS[m.id].name)} wcześniej"${i === 0 ? ' disabled' : ''}>${ic('chevron', 14)}</button><button class="mini down" data-act="mod-move" data-id="${m.id}" data-d="1" title="Przesuń dalej" aria-label="Przesuń moduł ${esc(MODS[m.id].name)} dalej"${i === L.length - 1 ? ' disabled' : ''}>${ic('chevron', 14)}</button>
       <button class="mini" data-act="mod-del" data-id="${m.id}" title="Usuń moduł" aria-label="Usuń moduł ${esc(MODS[m.id].name)}">${ic('close', 14)}</button></div>` : ''}${M[m.id](pad(i + 1))}</div>`).join('')}
@@ -5015,7 +5030,7 @@ function renderAnalytics() {
 
 /* ================= settings ================= */
 /* ---- settings: team profiles ---- */
-const ROLES = ['Handlowiec', 'Account manager', 'SDR', 'Manager sprzedaży', 'Founder'];
+const ROLES = ['Handlowiec', 'Account manager', 'SDR', 'Menedżer sprzedaży', 'Founder'];
 function teamRows() {
   return [{ id: 'me', name: me(), email: settings.userEmail || '', role: settings.userRole || 'Founder', target: settings.meTarget || '', owner: true }, ...settings.team];
 }
@@ -5135,8 +5150,8 @@ ${SRV.on ? srvAiRow() : `      <div class="set-row"><div><h3>Hermes AI</h3><p>Be
         <div class="acts"><button class="ghost-button" data-act="backup">${ic('download', 16)}Pobierz kopię</button>${isAdmin() ? `<label class="ghost-button" for="backupfile" style="cursor:pointer">${ic('upload', 16)}Wczytaj kopię<input type="file" id="backupfile" accept=".json,application/json" class="sr"></label>` : ''}</div></div>
       <div class="set-row"><div><h3>Eksport do CSV</h3><p>Każdy obiekt osobno, do Excela, Google Sheets albo innego systemu CRM.</p></div>
         <div class="acts">${OBJS.map(x => `<button class="ghost-button sm" data-act="export" data-obj="${x}">${SCHEMA[x].many}</button>`).join('')}</div></div>
-${isAdmin() ? `      <div class="set-row"><div><h3>Dane przykładowe</h3><p>Wczytaj przykładową firmę z lejkiem i historią, żeby obejrzeć Hermesa w akcji, albo wyczyść wszystko i zacznij od zera.</p></div>
-        <div class="acts"><button class="ghost-button" data-act="demo">Wczytaj dane demo</button><button class="ghost-button danger" data-act="wipe">${ic('trash', 16)}Wyczyść wszystko</button></div></div>` : ''}
+${isAdmin() ? `      <div class="set-row"><div><h3>Przykładowe dane</h3><p>Wczytaj przykładową firmę z lejkiem i historią, żeby obejrzeć Hermesa w akcji, albo wyczyść wszystko i zacznij od zera.</p></div>
+        <div class="acts"><button class="ghost-button" data-act="demo">Wczytaj przykładowe dane</button><button class="ghost-button danger" data-act="wipe">${ic('trash', 16)}Wyczyść wszystko</button></div></div>` : ''}
     </section>`;
     return;
   }
@@ -5149,7 +5164,7 @@ ${isAdmin() ? `      <div class="set-row"><div><h3>Dane przykładowe</h3><p>Wczy
   const S = SCHEMA[o];
   main.innerHTML = head + `
     <section class="panel" style="max-width:1040px">
-      <div class="panel-head"><div class="ttl"><span class="idx">${pad(OBJS.indexOf(o) + 1)}</span><h2>Pola obiektu: ${S.one.toLowerCase()}</h2><p>Kliknij nazwę, by ją zmienić</p></div></div>
+      <div class="panel-head"><div class="ttl"><span class="idx">${pad(OBJS.indexOf(o) + 1)}</span><h2>Pola obiektu: ${S.one.toLowerCase()}</h2><p>Kliknij nazwę, żeby ją zmienić</p></div></div>
       <div class="tablewrap settings"><table>
         <thead><tr><th scope="col">Nazwa pola</th><th scope="col">Typ</th><th scope="col">Opcje</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead>
         <tbody>${S.fields.map(f => `<tr>
@@ -5282,7 +5297,7 @@ function stageBar(obj, r) {
   }).join('')}${conv || disq ? `<span class="sb end ${conv ? 'won' : 'lost'}"><span>${conv ? 'Szansa sprzedaży' : 'Odrzucony'}</span></span>` : `<span class="sb-close"><button class="primary-button sm" data-act="rec-convert">${ic('arrow', 15)}Konwertuj</button><button class="ghost-button sm" data-act="rec-disq">${ic('close', 15)}Odrzuć</button></span>`}</div>`;
 }
 function recBanner(obj, r) {
-  if (obj === 'deal' && r.stage === 'Wygrana') { const pj = projectOf(r); return `<div class="banner ok">${ic('tick', 16)}<span><b>Wygrana ${esc(fdate(r.closedAt))}</b> · ${money(r.value, curOf(r))}. ${pj ? `Projekt: ${esc(pj.name)} · ${esc(isOpenProject(pj) ? pj.phase : pj.status)}` : 'Dobra robota! Czas na delivery.'}</span>${pj ? `<button class="text-button" data-act="open" data-obj="project" data-id="${pj.id}">Otwórz projekt ${ic('arrow', 14)}</button>` : `<button class="primary-button sm" data-act="start-project" data-id="${r.id}">${ic('project', 15)}Rozpocznij projekt</button>`}<button class="text-button" data-act="rec-reopen">Otwórz ponownie</button></div>`; }
+  if (obj === 'deal' && r.stage === 'Wygrana') { const pj = projectOf(r); return `<div class="banner ok">${ic('tick', 16)}<span><b>Wygrana ${esc(fdate(r.closedAt))}</b> · ${money(r.value, curOf(r))}. ${pj ? `Projekt: ${esc(pj.name)} · ${esc(isOpenProject(pj) ? pj.phase : pj.status)}` : 'Szansa wygrana. Czas na realizację.'}</span>${pj ? `<button class="text-button" data-act="open" data-obj="project" data-id="${pj.id}">Otwórz projekt ${ic('arrow', 14)}</button>` : `<button class="primary-button sm" data-act="start-project" data-id="${r.id}">${ic('project', 15)}Rozpocznij projekt</button>`}<button class="text-button" data-act="rec-reopen">Otwórz ponownie</button></div>`; }
   if (obj === 'project' && isSub(r)) {
     if (r.status === P_DONE || r.status === P_CANCEL) return `<div class="banner bad">${ic('close', 16)}<span><b>Abonament zakończony ${esc(fdate(r.closedAt))}</b> · powód: ${esc(r.churnReason || 'nie podano')} · ostatni MRR ${money(r.mrr, curOf(r))}</span><button class="text-button" data-act="proj-status" data-v="Aktywny">Przywróć abonament</button></div>`;
     if (r.status === 'Wstrzymany') return `<div class="banner warn">${ic('flag', 16)}<span><b>Abonament wstrzymany.</b> Nie liczy się do bieżącego MRR.</span><button class="text-button" data-act="proj-status" data-v="Aktywny">Wznów</button></div>`;
@@ -5327,9 +5342,9 @@ function recKpis(obj, r) {
   }
   if (obj === 'project') {
     const pr = progressOf(r), open = isOpenProject(r), dd = r.end ? dayDiff(r.end) : null, cap = hoursCap(r), used = hoursUsed(r);
-    return k('Opłata wdrożeniowa', moneyH(r.value, curOf(r)), r.mrr ? `+ ${money(r.mrr, curOf(r))} / mies. po go-live` : '') + k('Postęp zadań', pr.total ? `${pr.pct}%` : 'brak zadań', pr.total ? `${pr.done} z ${pr.total} zrobione` : '') +
+    return k('Opłata wdrożeniowa', moneyH(r.value, curOf(r)), r.mrr ? `+ ${money(r.mrr, curOf(r))} / mies. po uruchomieniu` : '') + k('Postęp zadań', pr.total ? `${pr.pct}%` : 'brak zadań', pr.total ? `${pr.done} z ${pr.total} zrobione` : '') +
       k('Godziny', cap ? `${fmtH(used)} z ${fmtH(cap)}` : fmtH(used), cap ? (burnWarn(r) || used > cap ? `<i class="late-date">${Math.round(used / cap * 100)}% budżetu przy ${pr.pct}% postępu</i>` : `${Math.round(used / cap * 100)}% budżetu`) : 'bez budżetu godzin') +
-      k('Go-live', esc(r.end ? fdate(r.end) : 'brak'), r.end && open ? (dd < 0 ? '<i class="late-date">termin minął</i>' : dd === 0 ? 'dziś' : `za ${dd} ${plural(dd, 'dzień', 'dni', 'dni')}`) : '') +
+      k('Uruchomienie', esc(r.end ? fdate(r.end) : 'brak'), r.end && open ? (dd < 0 ? '<i class="late-date">termin minął</i>' : dd === 0 ? 'dziś' : `za ${dd} ${plural(dd, 'dzień', 'dni', 'dni')}`) : '') +
       k('Kondycja', esc(r.health || 'nie oceniono'));
   }
   const w = leadWait(r);
@@ -5412,7 +5427,7 @@ function applyRules(on, obj, rec, extra, keepOwner) {
 }
 const RULE_TEMPLATES = [
   { on: 'won', do: 'task', title: 'Wystawić fakturę i wysłać umowę', days: 0, label: 'Po wygranej: faktura i umowa' },
-  { on: 'stage', stage: 'Oferta', do: 'task', title: 'Follow up po ofercie', days: 3, label: 'Oferta: follow up po 3 dniach' },
+  { on: 'stage', stage: 'Oferta', do: 'task', title: 'Follow-up po ofercie', days: 3, label: 'Oferta: follow-up po 3 dniach' },
   { on: 'lost', do: 'task', title: 'Wrócić do klienta z nową propozycją', days: 90, label: 'Po przegranej: powrót za 90 dni' },
   { on: 'lead', do: 'owner', owner: '__rr', label: 'Nowe leady: opiekun po kolei' }
 ];
@@ -5706,7 +5721,7 @@ document.addEventListener('submit', e => {
 
 /* ---- wiadomości z szablonów: mail z własnej poczty, wpis w historii ---- */
 const DEFAULT_TEMPLATES = [
-  { id: 'tp1', name: 'Follow up po ofercie', subject: 'Oferta dla {firma}', body: 'Dzień dobry {pan_pani},\n\nwracam do oferty, którą przesłałem. Czy udało się ją przejrzeć? Chętnie odpowiem na pytania i dopasuję szczegóły.\n\nCzy pasuje Panu/Pani krótka rozmowa w tym tygodniu?\n\nPozdrawiam\n{podpis}' },
+  { id: 'tp1', name: 'Follow-up po ofercie', subject: 'Oferta dla {firma}', body: 'Dzień dobry {pan_pani},\n\nwracam do oferty, którą przesłałem. Czy udało się ją przejrzeć? Chętnie odpowiem na pytania i dopasuję szczegóły.\n\nCzy pasuje Panu/Pani krótka rozmowa w tym tygodniu?\n\nPozdrawiam\n{podpis}' },
   { id: 'tp2', name: 'Podsumowanie rozmowy', subject: 'Podsumowanie naszej rozmowy', body: 'Dzień dobry {pan_pani},\n\ndziękuję za rozmowę. Zgodnie z ustaleniami następny krok to: {krok}.\n\nGdyby coś się zmieniło, proszę dać znać.\n\nPozdrawiam\n{podpis}' },
   { id: 'tp3', name: 'Przypomnienie o decyzji', subject: 'Decyzja w sprawie: {szansa}', body: 'Dzień dobry {pan_pani},\n\nczy jest już decyzja w sprawie {szansa}? Jeśli potrzebujecie dodatkowych informacji albo spotkania z zespołem, przygotuję je.\n\nPozdrawiam\n{podpis}' },
   { id: 'tp4', name: 'Pierwszy kontakt', subject: 'Krótka rozmowa o {firma}?', body: 'Dzień dobry {pan_pani},\n\ndziękuję za zainteresowanie. Proponuję 20 minut rozmowy, żeby zrozumieć Państwa potrzeby i sprawdzić, czy możemy pomóc.\n\nCzy pasuje termin w najbliższych dniach?\n\nPozdrawiam\n{podpis}' },
@@ -5731,7 +5746,7 @@ function openMsg(obj, id, tplId) {
       <div class="f"><label for="mg-subj">Temat</label><input id="mg-subj" class="fin" name="subject" value="${esc(fillTpl(tp.subject, obj, r, person))}"></div>
       <div class="f"><label for="mg-body">Treść</label><textarea id="mg-body" class="fin msg-body" name="body" rows="9">${esc(fillTpl(tp.body, obj, r, person))}</textarea></div>
       <label class="close-step"><input type="checkbox" name="log" checked><span>Zapisz w historii jako wysłany email</span></label>
-      <p class="hint">Wiadomość otworzy się w Twoim programie pocztowym, więc wyjdzie z Twojego adresu. Szablony zmienisz w Ustawieniach, w zakładce Szablony.</p>
+      <p class="hint">Wiadomość otworzy się w Twoim programie pocztowym, więc wyjdzie z Twojego adresu. Szablony zmienisz w Profilu i ustawieniach, w zakładce Szablony.</p>
     </div>
     <div class="mfoot"><button type="button" class="ghost-button" data-act="msg-copy">${ic('copy', 16)}Kopiuj treść</button><button type="submit" class="primary-button"${people.length ? '' : ' disabled'}>${ic('mail', 16)}Otwórz w poczcie</button></div></form>`, 'wide');
 }
@@ -5931,7 +5946,7 @@ function bookLocal(o) {
   if (!r) { r = { id: uid('l'), name: comp ? comp.name : person.name, company: comp ? comp.id : '', contacts: [person.id], source: 'Kalendarz', status: LEAD_NEW(), statusAt: today, icp: '', disqReason: '', dealId: '', value: 0, owner: me(), nextStep: '', nextDate: '', created: today }; db.lead.push(r); }
   else if (!(r.contacts || []).includes(person.id)) r.contacts = [...(r.contacts || []), person.id];
   const a = addAppt(obj, r.id, { title: s.title, topic: (o.topic || '').trim(), at: o.at, duration: s.duration, who: person.id, location: s.location, via: 'booking' });
-  logAct(obj, r.id, 'system', `${person.name} umówił(a) spotkanie przez link: ${apptWhen(a)}`);
+  logAct(obj, r.id, 'system', `Spotkanie z linku do umawiania: ${person.name}, ${apptWhen(a)}`);
   return { obj, r, a };
 }
 /** Odwołanie: wpis zostaje w historii jako odwołany, następny krok wraca do ustalenia terminu. */
@@ -6162,7 +6177,7 @@ function renderTemplateSettings(head) {
   const T = templates();
   main.innerHTML = head + `
     <section class="panel" style="max-width:1040px">
-      <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Szablony wiadomości</h2><p>Gotowe maile do klientów. Pola w nawiasach Hermes uzupełni sam: {pan_pani}, {imie}, {osoba}, {firma}, {szansa}, {krok}, {podpis}.</p></div><button class="text-button" data-act="tpl-reset">Przywróć domyślne</button></div>
+      <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Szablony wiadomości</h2><p>Gotowe wiadomości do klientów. Pola w nawiasach Hermes uzupełni sam: {pan_pani}, {imie}, {osoba}, {firma}, {szansa}, {krok}, {podpis}.</p></div><button class="text-button" data-act="tpl-reset">Przywróć domyślne</button></div>
       <div class="tpls">${T.map(t => `<div class="tpl">
         <div class="tpl-row"><label class="sr" for="tp-n-${t.id}">Nazwa</label><input class="in tpl-name" id="tp-n-${t.id}" data-tpl="name" data-id="${esc(t.id)}" value="${esc(t.name)}"><button class="text-button danger" data-act="tpl-del" data-id="${esc(t.id)}">${ic('trash', 15)}Usuń</button></div>
         <label class="sr" for="tp-s-${t.id}">Temat</label><input class="fin" id="tp-s-${t.id}" data-tpl="subject" data-id="${esc(t.id)}" value="${esc(t.subject)}" placeholder="Temat">
@@ -6243,17 +6258,17 @@ document.addEventListener('submit', e => {
 
 /* ---- pomoc w aplikacji: najczęstsze pytania i skróty ---- */
 const HELP = [
-  ['Jak zacząć', 'Kliknij swoje imię na dole panelu, żeby uzupełnić profil i cel na miesiąc. Potem wgraj firmy i kontakty z CSV i dodaj pierwszego leada. Chcesz najpierw obejrzeć Hermesa? Wczytaj dane demo w Profilu i ustawieniach.'],
+  ['Jak zacząć', 'Kliknij swoje imię na dole panelu, żeby uzupełnić profil i cel na miesiąc. Potem wgraj firmy i kontakty z CSV i dodaj pierwszego leada. Chcesz najpierw obejrzeć Hermesa? Wczytaj przykładowe dane w Profilu i ustawieniach.'],
   ['Lead czy szansa?', 'Lead to każdy potencjalny klient, którego dopiero sprawdzasz. Gdy pasuje do ICP i jest zainteresowany, kliknij „Konwertuj na szansę”. Szansa to klient w procesie sprzedaży, z wartością i etapem w lejku.'],
   ['Następny krok', 'Każdy otwarty lead i szansa mają jeden następny krok z terminem. Gdy klikniesz „Zrobione”, Hermes poprosi o kolejny albo o zamknięcie. Kroki na dziś i po terminie są na ekranie Home w „Na dziś”.'],
   ['Zadania', 'Na karcie leada lub szansy, w panelu Zadania, dodasz dowolnie wiele rzeczy do zrobienia z terminem i osobą, np. umowę albo fakturę. Zadania z terminem na dziś pojawiają się w „Na dziś” i w porannym planie.'],
   ['Dodawanie głosem', 'Kliknij mikrofon przy przycisku dodawania albo wciśnij V i opowiedz o kliencie: firma, osoba, telefon, kwota, następny krok. Hermes pokaże pola do sprawdzenia przed zapisem.'],
   ['Import z innego CRM', 'Na liście szans, leadów, firm albo kontaktów kliknij ikonę importu i wybierz plik CSV. Eksporty z Pipedrive, HubSpot i Livespace są rozpoznawane automatycznie, a etapy przypiszesz w jednym oknie.'],
   ['Dane firmy po NIP', 'W formularzu nowej firmy wpisz NIP i kliknij „Pobierz dane z rejestru”. Nazwa, adres i miasto przyjdą z Białej listy Ministerstwa Finansów.'],
-  ['Maile w historii', 'W Ustawieniach znajdziesz adres BCC firmy. Dodawaj go jako ukrytą kopię, gdy piszesz do klienta, albo przekaż na niego mail od klienta. Wiadomość trafi do historii kontaktu i jego szans.'],
-  ['Leady ze strony', 'Administrator tworzy formularz w Ustawieniach i wkleja kod na stronę. Każde zgłoszenie tworzy leada z firmą, kontaktem i krokiem na dziś. Ten sam adres przyjmuje dane z Zapiera i Make.'],
-  ['Zespół i uprawnienia', 'Administrator zaprasza osoby w Ustawieniach, w zakładce Zespół. Handlowiec pracuje na danych, Podgląd tylko czyta, a widoczność „Tylko swoje” ukrywa cudze leady i szanse.'],
-  ['Hermes AI', 'Kliknij „Ask Hermes AI” albo wciśnij ⌘J. Zapytaj, co masz dziś zrobić, które szanse są zagrożone albo poproś o follow up do klienta. Na karcie rekordu pytania dotyczą tego rekordu.'],
+  ['Emaile w historii', 'W Profilu i ustawieniach znajdziesz adres BCC firmy. Dodawaj go jako ukrytą kopię, gdy piszesz do klienta, albo przekaż na niego email od klienta. Wiadomość trafi do historii kontaktu i jego szans.'],
+  ['Leady ze strony', 'Administrator tworzy formularz w Profilu i ustawieniach i wkleja kod na stronę. Każde zgłoszenie tworzy leada z firmą, kontaktem i krokiem na dziś. Ten sam adres przyjmuje dane z Zapiera i Make.'],
+  ['Zespół i uprawnienia', 'Administrator zaprasza osoby w Profilu i ustawieniach, w zakładce Zespół. Handlowiec pracuje na danych, Podgląd tylko czyta, a widoczność „Tylko swoje” ukrywa cudze leady i szanse.'],
+  ['Hermes AI', 'Kliknij „Ask Hermes AI” albo wciśnij ⌘J. Zapytaj, co masz dziś zrobić, które szanse są zagrożone albo poproś o follow-up do klienta. Na karcie rekordu pytania dotyczą tego rekordu.'],
   ['Aplikacja na telefon', 'Otwórz Hermesa w przeglądarce telefonu i wybierz „Dodaj do ekranu początkowego”. Aplikacja otworzy się jak zwykła, z planem dnia i głosem.']
 ];
 function helpList(q = '') {
@@ -6281,7 +6296,7 @@ document.addEventListener('click', e => {
 function recNextBox(obj, r) {
   if (!isLive(obj, r)) return '';
   const late = r.nextDate && r.nextDate < today;
-  return `<section class="nextbox rec-next${late ? ' late' : ''}${r.nextStep ? '' : ' empty-step'}"><div><span class="eyebrow">Następny krok</span><b>${r.nextStep ? esc(r.nextStep) : 'Brak kroku, ustal co dalej'}</b>${r.nextDate ? `<small>${late ? 'Po terminie · ' : ''}${esc(rel(r.nextDate))}${dayDiff(r.nextDate) > 1 || dayDiff(r.nextDate) < -1 ? '' : ' · ' + esc(fdate(r.nextDate))}</small>` : ''}</div>
+  return `<section class="nextbox rec-next${late ? ' late' : ''}${r.nextStep ? '' : ' empty-step'}"><div><span class="eyebrow">Następny krok</span><b>${r.nextStep ? esc(r.nextStep) : 'Brak następnego kroku'}</b>${r.nextDate ? `<small>${late ? 'Po terminie · ' : ''}${esc(rel(r.nextDate))}${dayDiff(r.nextDate) > 1 || dayDiff(r.nextDate) < -1 ? '' : ' · ' + esc(fdate(r.nextDate))}</small>` : ''}</div>
     <div class="nb-acts">${r.nextStep ? `<button class="primary-button sm" data-act="done" data-kind="step" data-obj="${obj}" data-id="${r.id}">${ic('tick', 15)}Zrobione</button>` : ''}<button class="ghost-button sm" data-act="nextstep" data-obj="${obj}" data-id="${r.id}">${r.nextStep ? 'Zmień' : 'Ustal krok'}</button></div></section>`;
 }
 function pickRes(kind) {
@@ -6293,7 +6308,7 @@ function pickRes(kind) {
   const rows = list.slice(0, 6).map(x => `<button class="pick-row" data-act="pick-link" data-kind="${kind}" data-id="${x.id}">${avatar(x.name, kind, 28)}<span><b>${esc(x.name)}</b><small>${esc(subtitle(kind, x) || x.email || '')}</small></span>${kind === 'contact' && r.company && x.company === r.company ? '<em>ta firma</em>' : ''}</button>`).join('');
   const qq = state.picker.q.trim();
   const create = qq ? `<button class="pick-row create" data-act="pick-create" data-kind="${kind}">${ic('plus', 15)}<span><b>Utwórz ${kind === 'company' ? 'firmę' : 'kontakt'} „${esc(qq)}”</b><small>${kind === 'contact' && r.company ? 'w firmie ' + esc(nameOf('company', r.company)) : 'Uzupełnisz szczegóły później'}</small></span></button>` : '';
-  return (rows + create) || `<p class="hint">${db[kind].length ? 'Wszystkie pasujące rekordy są już powiązane.' : 'Wpisz nazwę, aby utworzyć nowy rekord.'}</p>`;
+  return (rows + create) || `<p class="hint">${db[kind].length ? 'Wszystkie pasujące rekordy są już powiązane.' : 'Wpisz nazwę, żeby utworzyć nowy rekord.'}</p>`;
 }
 const pickerHTML = kind => `<div class="picker"><label class="field-search"><span class="sr">Szukaj</span>${ic('search', 15)}<input data-role="pick" placeholder="${kind === 'company' ? 'Szukaj firmy albo wpisz nową…' : 'Szukaj osoby albo wpisz nową…'}" value="${esc(state.picker.q)}" autocomplete="off"></label><div class="pick-res" id="pick-res">${pickRes(kind)}</div><button class="text-button" data-act="pick-close">Anuluj</button></div>`;
 function assocCompany(obj, r) {
@@ -6304,7 +6319,7 @@ function assocCompany(obj, r) {
 function assocContacts(obj, r) {
   const cs = contactsOf(r), picking = state.picker && state.picker.kind === 'contact';
   const sugg = r.company ? db.contact.filter(c => c.company === r.company && !(r.contacts || []).includes(c.id)) : [];
-  /* dane kontaktowe zawsze widoczne: email i telefon jako linki (kliknij, aby napisać lub zadzwonić), obok kopiowanie; brak danych prowadzi do karty osoby */
+  /* dane kontaktowe zawsze widoczne: email i telefon jako linki (kliknij, żeby napisać lub zadzwonić), obok kopiowanie; brak danych prowadzi do karty osoby */
   const cline = (c, kind) => {
     const v = kind === 'email' ? c.email : c.phone;
     if (!v) return `<button class="cline add" data-act="open" data-obj="contact" data-id="${c.id}">${ic('plus', 13)}${kind === 'email' ? 'Dodaj email' : 'Dodaj telefon'}</button>`;
@@ -6480,10 +6495,10 @@ function openAddRec(obj, preset) {
         ? `<div class="form-row">${fbox('n-mrr', 'Abonament miesięczny (MRR)', moneyIn('mrr', mrr0 ? grp(mrr0) : '', srcCur, true), 1)}${fbox('n-plan', 'Pakiet', tin('plan', preset.plan || '', 'np. Standard'))}</div>
       <div class="form-row">${fbox('n-start', 'Start rozliczeń', tin('start', today, '', 'date'))}${fbox('n-term', 'Okres umowy (mies.)', tin('term', '12', '12', 'text', ' inputmode="numeric"'))}</div>
       ${fbox('n-hoursMonth', 'Godziny w pakiecie na miesiąc', tin('hoursMonth', '', 'np. 10 (opcjonalnie)', 'text', ' inputmode="decimal"'))}` + step('Pierwszy krok', 'Spotkanie onboardingowe: cele i raportowanie', addDays(3))
-        : `<div class="form-row">${fbox('n-value', 'Opłata wdrożeniowa', moneyIn('value', fromDeal && fromDeal.value ? grp(fromDeal.value) : '', srcCur, true))}${fbox('n-mrr', 'Abonament po go-live (MRR)', moneyIn('mrr', mrr0 ? grp(mrr0) : '', srcCur, false, 'opcjonalnie'))}</div>
+        : `<div class="form-row">${fbox('n-value', 'Opłata wdrożeniowa', moneyIn('value', fromDeal && fromDeal.value ? grp(fromDeal.value) : '', srcCur, true))}${fbox('n-mrr', 'Abonament po uruchomieniu (MRR)', moneyIn('mrr', mrr0 ? grp(mrr0) : '', srcCur, false, 'opcjonalnie'))}</div>
       <div class="form-row">${fbox('n-phase', 'Faza', `<select class="fin" id="n-phase" name="phase">${ph.map(x => `<option${x === ph0 ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>`)}${fbox('n-hoursBudget', 'Budżet godzin', tin('hoursBudget', '', 'np. 60', 'text', ' inputmode="decimal"'))}</div>
-      <div class="form-row">${fbox('n-start', 'Start', tin('start', today, '', 'date'))}${fbox('n-end', 'Planowany go-live', tin('end', addDays(30), '', 'date'))}</div>` + step('Pierwszy krok', phaseHint(ph0), addDays(1)));
-    hint = sub ? 'Abonament to przychód powtarzalny (MRR). Hermes przypomni o odnowieniu 30 dni wcześniej i policzy MRR, churn i ekspansję.' : 'Wdrożenie to jednorazowa realizacja z fazami na tablicy. Po zakończeniu Hermes zaproponuje uruchomienie abonamentu.';
+      <div class="form-row">${fbox('n-start', 'Start', tin('start', today, '', 'date'))}${fbox('n-end', 'Planowane uruchomienie', tin('end', addDays(30), '', 'date'))}</div>` + step('Pierwszy krok', phaseHint(ph0), addDays(1)));
+    hint = sub ? 'Abonament to przychód powtarzalny (MRR). Hermes przypomni o odnowieniu 30 dni wcześniej i policzy MRR, utracony MRR i ekspansję.' : 'Wdrożenie to jednorazowa realizacja z fazami na tablicy. Po zakończeniu Hermes zaproponuje uruchomienie abonamentu.';
   } else {
     const st = openStages();
     body = fbox('n-name', 'Nazwa szansy', tin('name', '', 'np. Wdrożenie sklepu online'), 1) + person +
@@ -6785,9 +6800,9 @@ const ctxLabel = () => { const c = ctxRec(); return c ? `${SCHEMA[c.obj].one}: $
 function suggestions() {
   const c = ctxRec();
   if (c) {
-    if (c.obj === 'deal') return ['Podsumuj tę szansę', 'Napisz follow up', 'Zasugeruj następny krok'];
+    if (c.obj === 'deal') return ['Podsumuj tę szansę', 'Napisz follow-up', 'Zasugeruj następny krok'];
     if (c.obj === 'lead') return ['Podsumuj tego leada', 'Czy skonwertować go na szansę?', 'Napisz pierwszą wiadomość', 'Zasugeruj następny krok'];
-    return [`Podsumuj ${c.r.name}`, `Napisz follow up do ${c.r.name}`, 'Co mam dziś zrobić?'];
+    return [`Podsumuj ${c.r.name}`, `Napisz follow-up do ${c.r.name}`, 'Co mam dziś zrobić?'];
   }
   return ['Co mam dziś zrobić?', 'Które szanse są zagrożone?', 'Jak idzie sprzedaż w tym miesiącu?', 'Którym leadem zająć się najpierw?'];
 }
@@ -6807,13 +6822,13 @@ function renderAI() {
   <aside class="ai-panel" role="dialog" aria-modal="true" aria-label="Hermes AI">
     <header class="ai-head"><span class="ai-orb">${SPARK(16)}</span><div><b>Hermes AI</b><small>${live ? `Połączono z Claude · ${esc(aiModel())}` : 'Tryb lokalny · bez klucza API'}</small></div>
       <div class="ai-head-acts">${ai.msgs.length ? `<button class="sq-btn" data-act="ai-clear" aria-label="Nowa rozmowa" title="Nowa rozmowa">${ic('plus', 16)}</button>` : ''}<button class="sq-btn" data-act="ai-close" aria-label="Zamknij">${ic('close', 17)}</button></div></header>
-    <div class="ai-body" id="ai-body" aria-live="polite">${ai.msgs.length ? ai.msgs.map(aiMsg).join('') : `<div class="ai-hello"><span class="ai-orb lg">${SPARK(26)}</span><h3>W czym pomóc${firstName() ? ', ' + esc(firstName()) : ''}?</h3><p>Pytaj o lejek, klientów i następne kroki. Hermes zna dane z Twojego CRM i napisze za Ciebie follow up.</p></div>`}
+    <div class="ai-body" id="ai-body" aria-live="polite">${ai.msgs.length ? ai.msgs.map(aiMsg).join('') : `<div class="ai-hello"><span class="ai-orb lg">${SPARK(26)}</span><h3>W czym pomóc${firstName() ? ', ' + esc(firstName()) : ''}?</h3><p>Pytaj o lejek, klientów i następne kroki. Hermes zna dane z Twojego CRM i napisze za Ciebie follow-up.</p></div>`}
       ${ai.busy ? `<div class="ai-msg a"><span class="ai-av">${SPARK(13)}</span><div class="ai-bubble"><span class="ai-typing" aria-label="Hermes pisze"><i></i><i></i><i></i></span></div></div>` : ''}</div>
     <div class="ai-foot">
       ${ai.busy ? '' : `<div class="ai-chips">${suggestions().map(s => `<button class="chip-btn" data-act="ai-ask" data-q="${esc(s)}">${esc(s)}</button>`).join('')}</div>`}
       ${c ? `<div class="ai-ctx"><span>${ic('flag', 13)}Kontekst: ${esc(ctxLabel())}</span><button data-act="ai-ctx-x" aria-label="Usuń kontekst">${ic('close', 13)}</button></div>` : ''}
       <form id="aiForm" class="ai-input"><label class="sr" for="ai-input">Zapytaj Hermesa</label><textarea id="ai-input" rows="1" placeholder="Zapytaj o cokolwiek w CRM…"></textarea><button type="button" class="mic-mini" data-act="dictate" data-target="#ai-input" title="Zadaj pytanie głosem" aria-label="Zadaj pytanie głosem">${ic('mic', 16)}</button><button type="submit" class="ai-send" aria-label="Wyślij"${ai.busy ? ' disabled' : ''}>${ic('arrow', 17)}</button></form>
-      <p class="ai-note">${live ? 'Hermes może się mylić, sprawdzaj ważne informacje.' : SRV.on ? 'Tryb lokalny rozumie najczęstsze pytania. Administrator serwera może włączyć Claude, żeby pytać o wszystko.' : 'Tryb lokalny rozumie najczęstsze pytania. <button class="linkish" data-act="ai-setup">Podłącz Claude API</button>, by pytać o wszystko.'}</p>
+      <p class="ai-note">${live ? 'Hermes może się mylić, sprawdzaj ważne informacje.' : SRV.on ? 'Tryb lokalny rozumie najczęstsze pytania. Administrator serwera może włączyć Claude, żeby pytać o wszystko.' : 'Tryb lokalny rozumie najczęstsze pytania. <button class="linkish" data-act="ai-setup">Podłącz Claude API</button>, żeby pytać o wszystko.'}</p>
     </div>
   </aside>`;
   const b = $('#ai-body'); b.scrollTop = b.scrollHeight;
@@ -6922,7 +6937,7 @@ function localAnswer(q) {
   const has = (...w) => w.some(x => n.includes(x));
   let ref = findMentioned(q);
   if (!ref && ctxRec() && !has('dzis', 'zagroz', 'lejek', 'miesiac', 'ktorym lead')) ref = ctxRec();
-  if (has('follow', 'napisz', 'mail', 'wiadomosc', 'odpisz', 'przypomn')) return ref ? draftAnswer(ref) : '<p>Do kogo mam napisać? Podaj nazwę firmy albo osoby, np. „Napisz follow up do Meble Dębowe”.</p>';
+  if (has('follow', 'napisz', 'mail', 'wiadomosc', 'odpisz', 'przypomn')) return ref ? draftAnswer(ref) : '<p>Do kogo mam napisać? Podaj nazwę firmy albo osoby, np. „Napisz follow-up do Meble Dębowe”.</p>';
   if (ref && has('nastepny krok', 'co dalej', 'zasugeruj', 'zaproponuj')) return stepAnswer(ref);
   if (ref && has('podsumuj', 'strescz', 'status', 'co wiem', 'kim jest', 'opowiedz', 'szczegol', 'skonwert', 'kwalifik')) return summaryAnswer(ref);
   if (has('lead')) return leadAnswer();
@@ -6930,17 +6945,17 @@ function localAnswer(q) {
   if (has('zagroz', 'ryzyk', 'utkn', 'stoi', 'zalega', 'zapomn', 'problem', 'uwagi')) return riskAnswer();
   if (has('lejek', 'prognoz', 'cel', 'miesiac', 'sprzedaz', 'wynik', 'idzie', 'przychod', 'wygran')) return pipelineAnswer();
   if (ref) return summaryAnswer(ref);
-  return `<p>W trybie lokalnym rozumiem takie pytania:</p><ul><li>Co mam dziś zrobić?</li><li>Które szanse są zagrożone?</li><li>Jak idzie sprzedaż w tym miesiącu?</li><li>Którym leadem zająć się najpierw?</li><li>Podsumuj <i>nazwa firmy</i> · Napisz follow up do <i>nazwa firmy</i></li></ul><p>Po podłączeniu Claude API w Ustawieniach zapytasz o wszystko, np. „Porównaj moje szanse z Warszawy i Krakowa”.</p>`;
+  return `<p>W trybie lokalnym rozumiem takie pytania:</p><ul><li>Co mam dziś zrobić?</li><li>Które szanse są zagrożone?</li><li>Jak idzie sprzedaż w tym miesiącu?</li><li>Którym leadem zająć się najpierw?</li><li>Podsumuj <i>nazwa firmy</i> · Napisz follow-up do <i>nazwa firmy</i></li></ul><p>Po podłączeniu Claude API w Profilu i ustawieniach zapytasz o wszystko, np. „Porównaj moje szanse z Warszawy i Krakowa”.</p>`;
 }
 function todayAnswer() {
   const items = todayItems();
-  if (!items.length) return '<p>Nic nie zalega, dobra robota! To dobry moment, żeby dodać nowe leady albo odezwać się do firm, z którymi dawno nie rozmawiałeś.</p>';
+  if (!items.length) return '<p>Nic nie zalega. To dobry moment, żeby dodać nowe leady albo odezwać się do firm, z którymi dawno nie było kontaktu.</p>';
   const steps = items.filter(i => i.kind === 'step' && i.obj === 'deal').map(i => find('deal', i.id)).sort((a, b) => vb(b) - vb(a));
-  const late = items.filter(i => i.hot).length;
-  return `<p>Masz <b>${items.length}</b> ${plural(items.length, 'rzecz', 'rzeczy', 'rzeczy')} na dziś${late ? `, w tym <b>${late}</b> ${plural(late, 'pilną', 'pilne', 'pilnych')}` : ''}:</p>
+  const late = items.filter(i => i.late).length;
+  return `<p>Masz <b>${items.length}</b> ${plural(items.length, 'rzecz', 'rzeczy', 'rzeczy')} na dziś${late ? `, w tym <b>${late}</b> ${plural(late, 'zaległą', 'zaległe', 'zaległych')}` : ''}:</p>
     <ul>${items.slice(0, 7).map(it => `<li><b>${esc(it.title)}</b>: ${esc([it.meta, it.when].filter(Boolean).join(' · '))} ${it.obj ? aiOpen(it.obj, it.id) : ''}</li>`).join('')}</ul>
     ${steps[0] ? `<p>Jeśli masz czas tylko na jedno: <b>${esc(dealLabel(steps[0]))}</b>, bo to największa stawka (${money(steps[0].value, curOf(steps[0]))}).</p>` : ''}
-    <div class="ai-acts">${aiAsk('Które szanse są zagrożone?')}${steps[0] ? aiAsk(`Napisz follow up do ${dealLabel(steps[0])}`) : ''}</div>`;
+    <div class="ai-acts">${aiAsk('Które szanse są zagrożone?')}${steps[0] ? aiAsk(`Napisz follow-up do ${dealLabel(steps[0])}`) : ''}</div>`;
 }
 function riskAnswer() {
   const risky = db.deal.filter(isOpen).map(d => ({ d, why: riskOf(d) })).filter(x => x.why.length).sort((a, b) => (b.why.length - a.why.length) || (vb(b.d) - vb(a.d)));
@@ -6948,7 +6963,7 @@ function riskAnswer() {
   return `<p><b>${risky.length}</b> ${plural(risky.length, 'szansa wymaga', 'szanse wymagają', 'szans wymaga')} uwagi (łącznie ${money(sum(risky.map(x => x.d)))}):</p>
     <ul>${risky.slice(0, 6).map(({ d, why }) => `<li><b>${esc(dealLabel(d))}</b> · ${kzl(d.value)}: ${esc(why.join(', '))} ${aiOpen('deal', d.id)}</li>`).join('')}</ul>
     <p>Zacznij od tych z krokiem po terminie. Im dłużej klient czeka, tym szybciej szansa stygnie. Przy dużych kwotach dotrzyj do więcej niż jednej osoby po stronie klienta.</p>
-    <div class="ai-acts">${aiAsk(`Napisz follow up do ${dealLabel(risky[0].d)}`)}</div>`;
+    <div class="ai-acts">${aiAsk(`Napisz follow-up do ${dealLabel(risky[0].d)}`)}</div>`;
 }
 function pipelineAnswer() {
   const open = db.deal.filter(isOpen), won = sum(wonIn(db.deal)), target = settings.target, gap = Math.max(0, target - won);
@@ -6956,7 +6971,7 @@ function pipelineAnswer() {
   const lost = db.deal.filter(d => d.stage === 'Przegrana' && (d.closedAt || '').slice(0, 7) === thisMonth);
   const byStage = field('deal', 'stage').options.filter(o => !CLOSED.includes(o[0])).map(o => [o[0], open.filter(d => d.stage === o[0])]).sort((a, b) => sum(b[1]) - sum(a[1]));
   const leadsV = sum(db.lead.filter(isOpenLead));
-  return `<p>W tym miesiącu wygrałeś <b>${money(won)}</b> z celu ${money(target)} (<b>${pct(won, target)}%</b>).${gap ? ` Brakuje <b>${money(gap)}</b>.` : ' Cel osiągnięty!'}</p>
+  return `<p>Wygrane w tym miesiącu: <b>${money(won)}</b> z celu ${money(target)} (<b>${pct(won, target)}%</b>).${gap ? ` Brakuje <b>${money(gap)}</b>.` : ' Cel osiągnięty.'}</p>
     <ul><li>Otwarty lejek: <b>${money(sum(open))}</b> w ${open.length} ${plural(open.length, 'szansie', 'szansach', 'szansach')}; prognoza ważona <b>${money(weighted(open))}</b>. Najwięcej w etapie <b>${esc(byStage[0] ? byStage[0][0] : 'brak')}</b> (${kzl(byStage[0] ? sum(byStage[0][1]) : 0)}).</li>
     <li>Planowane na ten miesiąc: <b>${money(sum(closing))}</b> (${closing.length} ${plural(closing.length, 'szansa', 'szanse', 'szans')}).</li>
     ${leadsV ? `<li>W otwartych leadach czeka jeszcze ok. ${money(leadsV)} potencjału.</li>` : ''}
@@ -7010,7 +7025,7 @@ function summaryAnswer({ obj, r }) {
     head = `<p><b>${esc(r.name)}</b>: lead ze źródła ${esc(r.source || 'nieznanego')}, status <b>${esc(r.status || 'brak')}</b>, ICP: ${esc(r.icp || 'nie oceniono')}, dodany ${esc(rel(r.created))}.</p>
       <ul><li>Kontakty: ${esc(ppl(r))}</li>${r.value ? `<li>Szacowana wartość: ${money(r.value, curOf(r))}</li>` : ''}${isOpenLead(r) ? `<li>Następny krok: ${r.nextStep ? `<b>${esc(r.nextStep)}</b> (${esc(rel(r.nextDate))})` : '<b>brak</b>'}</li>` : ''}</ul><p>${advice}</p>`;
   }
-  return head + hist + `<div class="ai-acts">${aiOpen(obj, r.id, 'Otwórz kartę')}${obj !== 'contact' ? aiAsk(obj === 'lead' ? `Napisz pierwszą wiadomość do ${(contactsOf(r)[0] || r).name}` : `Napisz follow up do ${obj === 'deal' ? dealLabel(r) : r.name}`) : ''}</div>`;
+  return head + hist + `<div class="ai-acts">${aiOpen(obj, r.id, 'Otwórz kartę')}${obj !== 'contact' ? aiAsk(obj === 'lead' ? `Napisz pierwszą wiadomość do ${(contactsOf(r)[0] || r).name}` : `Napisz follow-up do ${obj === 'deal' ? dealLabel(r) : r.name}`) : ''}</div>`;
 }
 function stepAnswer({ obj, r }) {
   if (obj === 'lead' && isOpenLead(r)) {
@@ -7028,7 +7043,7 @@ function stepAnswer({ obj, r }) {
   const when = late ? addDays(0) : addDays(base + (openStages().indexOf(d.stage) === openStages().length - 1 ? 1 : 2));
   return `<p>Szansa <b>${esc(dealLabel(d))}</b> jest w etapie <b>${esc(d.stage)}</b> od ${daysIn(d)} dni${d.nextStep ? `, zaplanowany krok: „${esc(d.nextStep)}” (${esc(rel(d.nextDate))})` : ', bez zaplanowanego kroku'}.</p>
     <p>${planned ? `Zaplanowany krok wygląda dobrze. Kiedy go zrobisz, kolejny proponuję: <b>${esc(text)}</b>, ${esc(rel(when))}.` : `Proponuję: <b>${esc(text)}</b>, ${esc(rel(when))}.${late ? ' Krok jest po terminie, więc najlepiej zrobić go dziś.' : ''}`}</p>
-    <div class="ai-acts"><button class="chip-btn" data-act="ai-setstep" data-obj="deal" data-id="${d.id}" data-text="${esc(text)}" data-d="${when}">${ic('tick', 14)}${planned ? 'Zastąp obecny krok' : 'Ustaw jako następny krok'}</button>${aiAsk(`Napisz follow up do ${dealLabel(d)}`)}</div>`;
+    <div class="ai-acts"><button class="chip-btn" data-act="ai-setstep" data-obj="deal" data-id="${d.id}" data-text="${esc(text)}" data-d="${when}">${ic('tick', 14)}${planned ? 'Zastąp obecny krok' : 'Ustaw jako następny krok'}</button>${aiAsk(`Napisz follow-up do ${dealLabel(d)}`)}</div>`;
 }
 function draftAnswer({ obj, r }) {
   const d = obj === 'lead' ? null : primaryDeal(obj, r);
@@ -7233,7 +7248,7 @@ function startListening() {
     const r = new SR(); vc.rec = r;
     r.lang = 'pl-PL'; r.continuous = true; r.interimResults = true;
     r.onresult = e => { let fin = '', mid = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t; else mid += t; } if (fin) vc.text = (vc.text + ' ' + fin).replace(/\s+/g, ' ').trim(); vc.interim = mid; paintTranscript(); };
-    r.onerror = e => { vc.listening = false; vc.err = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Brak dostępu do mikrofonu. Zezwól na mikrofon w przeglądarce albo wpisz tekst poniżej.' : e.error === 'no-speech' ? 'Nic nie usłyszałem. Spróbuj jeszcze raz albo wpisz tekst.' : 'Rozpoznawanie mowy przerwane. Możesz wpisać tekst.'; if (e.error === 'not-allowed' || e.error === 'service-not-allowed') vc.phase = 'type'; renderVoice(); };
+    r.onerror = e => { vc.listening = false; vc.err = e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Brak dostępu do mikrofonu. Zezwól na mikrofon w przeglądarce albo wpisz tekst poniżej.' : e.error === 'no-speech' ? 'Nie słychać głosu. Spróbuj jeszcze raz albo wpisz tekst.' : 'Rozpoznawanie mowy przerwane. Możesz wpisać tekst.'; if (e.error === 'not-allowed' || e.error === 'service-not-allowed') vc.phase = 'type'; renderVoice(); };
     r.onend = () => { vc.listening = false; vc.interim = ''; if (vc.open && vc.phase === 'listen') renderVoice(); };
     r.start(); vc.listening = true; vc.err = '';
   } catch (e) { vc.listening = false; vc.phase = 'type'; vc.err = 'Nie udało się uruchomić mikrofonu. Wpisz tekst poniżej.'; }
@@ -7263,7 +7278,7 @@ async function processVoice() {
   if (!canAI) return;
   const snap = vc.text;
   try { const ai = await aiExtract(snap); if (vc.open && vc.phase === 'review' && vc.text === snap && ai) { readVoiceForm(); vc.data = mergeVoice(vc.data, ai); vc.aiNote = 'Hermes AI uzupełnił pola. Sprawdź je przed zapisem.'; } }
-  catch (e) { vc.aiNote = 'AI niedostępne, użyłem rozpoznawania lokalnego.'; }
+  catch (e) { vc.aiNote = 'AI jest niedostępne, więc Hermes użył rozpoznawania lokalnego.'; }
   vc.aiBusy = false; if (vc.open && vc.phase === 'review') renderVoice();
 }
 const VOICE_FIELDS = {
@@ -7276,7 +7291,7 @@ const VOICE_META = { company: ['Firma', 'building'], contact: ['Kontakt', 'perso
 function voiceMatch(k, d) {
   if (k === 'company' && d.company.name) { const c = db.company.find(x => norm(x.name) === norm(d.company.name)); if (c) return `Istnieje w bazie, powiążę z „${c.name}”`; }
   if (k === 'contact') { const c = (d.contact.email && db.contact.find(x => x.email && norm(x.email) === norm(d.contact.email))) || (d.contact.name && db.contact.find(x => norm(x.name) === norm(d.contact.name))); if (c) return `Istnieje w bazie, powiążę z „${c.name}”`; }
-  if (k === 'lead' && d.want.deal) return 'Utworzę też szansę, więc lead od razu będzie skonwertowany';
+  if (k === 'lead' && d.want.deal) return 'Hermes utworzy też szansę, więc lead od razu będzie skonwertowany';
   return '';
 }
 function voiceInput(k, f, label, type, v) {
@@ -7299,11 +7314,11 @@ function renderVoice() {
     modal(`${head(`Hermes Voice${hintTxt}`, typing ? 'Wpisz lub wklej notatkę' : vc.listening ? 'Słucham…' : 'Powiedz, co dodać')}
       <div class="mbody">
         ${typing ? '' : `<div class="vc-stage"><button class="vc-orb${vc.listening ? ' on' : ''}" data-act="${vc.listening ? 'vc-stop' : 'vc-listen'}" aria-label="${vc.listening ? 'Zatrzymaj nagrywanie' : 'Zacznij mówić'}">${ic('mic', 30)}<i></i><i></i></button>
-          <p class="vc-status">${vc.listening ? '<span class="vc-dot"></span>Nagrywam. Mów naturalnie, możesz podać wiele rzeczy naraz.' : 'Kliknij mikrofon, aby mówić.'}</p></div>
+          <p class="vc-status">${vc.listening ? '<span class="vc-dot"></span>Nagrywam. Mów naturalnie, możesz podać wiele rzeczy naraz.' : 'Kliknij mikrofon, żeby mówić.'}</p></div>
           <div class="vc-tr" id="vc-tr" aria-live="polite"></div>`}
         ${typing ? `<label class="sr" for="vc-text">Treść notatki</label><textarea id="vc-text" class="fin" rows="5" placeholder="np. Nowy lead Kwiaciarnia Róża z Krakowa, kontakt Anna Mazur, telefon 501 300 200, następny krok zadzwonić jutro">${esc(vc.text)}</textarea>` : ''}
         ${vc.err ? `<p class="warn">${esc(vc.err)}</p>` : ''}
-        <div class="vc-ex"><span>Przykłady (kliknij, aby wypróbować):</span>${VOICE_EX.map((x, i) => `<button type="button" class="vc-chip" data-act="vc-example" data-i="${i}">${esc(x.split(',')[0])}…</button>`).join('')}</div>
+        <div class="vc-ex"><span>Przykłady (kliknij, żeby wypróbować):</span>${VOICE_EX.map((x, i) => `<button type="button" class="vc-chip" data-act="vc-example" data-i="${i}">${esc(x.split(',')[0])}…</button>`).join('')}</div>
       </div>
       <div class="mfoot">${typing ? (SR ? `<button type="button" class="text-button" data-act="vc-listen">${ic('mic', 15)}Wróć do mówienia</button>` : '') : `<button type="button" class="text-button" data-act="vc-type">${ic('note', 15)}Wpisz zamiast mówić</button>`}<button type="button" class="ghost-button" data-act="vc-close">Anuluj</button><button type="button" class="primary-button" data-act="vc-process"${(vc.text || vc.interim).trim() || typing ? '' : ' disabled'}>${SPARK(15)}Rozpoznaj dane</button></div>`, 'wide voice');
     if (!typing) paintTranscript(); else setTimeout(() => { const t = $('#vc-text'); if (t) t.focus(); }, 0);
@@ -7399,7 +7414,7 @@ function setStage(d, stage) {
   if (stage === 'Przegrana') openLost(d.id);
   else if (stage === 'Wygrana') {
     const att = pct(sum(wonIn(db.deal)), settings.target) || 0, hit = snap.att < 100 && att >= 100;
-    const goalTxt = settings.target > 0 ? (hit ? ` · Cel na ${monthName()} osiągnięty!` : ` · ${att}% celu na ${monthName()}`) : '';
+    const goalTxt = settings.target > 0 ? (hit ? ` · Cel na ${monthName()} osiągnięty` : ` · ${att}% celu na ${monthName()}`) : '';
     toast(`Wygrana: ${dealLabel(d)} · ${money(d.value, curOf(d))}${goalTxt}`, projectOf(d) ? undefined : { label: 'Rozpocznij projekt', fn: () => startProject(d.id) }); fxWin(d.id);
     if (hit) setTimeout(() => { const t = $('.side-bottom .target'); burst(18, .7, t && t.getBoundingClientRect().width ? centerOf(t) : undefined); }, 380);
   }
@@ -7417,7 +7432,7 @@ function setLeadStatus(l, status) {
   render(); refreshDrawer(); fxLand('lead', l.id);
   openNextStep('lead', l.id, `${status}: co dalej?`, 'stage', meta);
 }
-function completeStep(obj, id) { if (find(obj, id)) openNextStep(obj, id, 'Zrobione! Co dalej?', 'complete'); }
+function completeStep(obj, id) { if (find(obj, id)) openNextStep(obj, id, 'Zrobione. Co dalej?', 'complete'); }
 function stepAction(kind, t) {
   const c = stepCtx; if (!c) return;
   const r = find(c.obj, c.id); if (!r) { closeModal(); return; }
@@ -7436,7 +7451,7 @@ function stepAction(kind, t) {
   }
   if (kind === 'skip') {
     if (c.mode === 'complete') { logAct(c.obj, r.id, 'task', r.nextStep || 'Następny krok'); r.nextStep = ''; r.nextDate = ''; }
-    if (c.mode !== 'edit') logAct(c.obj, r.id, 'system', 'Pominięto planowanie następnego kroku');
+    if (c.mode !== 'edit') logAct(c.obj, r.id, 'system', 'Pominięto następny krok');
     closeModal(); stepCtx = null; render(); refreshDrawer();
     toast(c.mode === 'complete' ? 'Zadanie zamknięte · bez kolejnego kroku' : 'Pominięto następny krok', isLive(c.obj, r) && !r.nextStep ? { label: 'Ustal jednak', fn: () => openNextStep(c.obj, r.id, 'Ustal następny krok', 'edit') } : undefined);
     queueStepDone(c.mode === 'complete');
@@ -7639,7 +7654,7 @@ function logEntry(scope) {
   state.outcome = '';
   const r = find(tgt.obj, tgt.id);
   let extra = '';
-  if (tgt.obj === 'lead' && r.status === LEAD_NEW() && type !== 'note' && outcome !== 'Nie odebrał(a)' && outcome !== 'Wiadomość głosowa') {
+  if (tgt.obj === 'lead' && r.status === LEAD_NEW() && type !== 'note' && outcome !== 'Nie odebrano' && outcome !== 'Wiadomość głosowa') {
     { const fr = r.status; r.status = LEAD_TOUCHED(); r.statusAt = today; logAct('lead', r.id, 'stage', `${fr} → ${r.status}`); } extra = ' · status: W kontakcie';
   }
   if (rec) render(); else { renderDrawer(); renderSide(); renderMain(); }
@@ -7720,7 +7735,7 @@ document.addEventListener('click', e => {
     }
     case 'fu-skip': {
       const f = $('#fuForm'), auto = f && f.dataset.auto === '1'; closeModal(); render();
-      if (auto) toast('Rekord został bez zaplanowanego działania. Znajdziesz go na ekranie Home.');
+      if (auto) toast('Rekord nie ma następnego kroku. Przypomnienie czeka na ekranie Home.');
       queueStepDone(true); break;
     }
     case 'ttype': state.tType = t.dataset.v; renderTasks(); break;
@@ -7867,7 +7882,7 @@ document.addEventListener('click', e => {
       for (const o of [...REC_OBJS, 'task']) db[o].forEach(r => { if (r.owner === 'Kamil K.') r.owner = me(); });
       if (!SRV.on && !settings.team.some(u => u.name === 'Monika N.')) settings.team.push({ id: uid('u'), name: 'Monika N.', email: 'monika@przyklad.pl', role: 'Handlowiec', target: 40000 });
       state.recent = [];
-      render(); toast('Wczytano dane demo', { label: 'Cofnij', fn: () => { applyState(prev); render(); toast(a === 'demo' ? 'Przywrócono poprzednie dane' : 'Wrócono do pustej wersji'); } });
+      render(); toast('Wczytano przykładowe dane', { label: 'Cofnij', fn: () => { applyState(prev); render(); toast(a === 'demo' ? 'Przywrócono poprzednie dane' : 'Wrócono do pustej wersji'); } });
       break;
     }
     case 'onb-hide': settings.onboardingHidden = true; renderMain(); break;
@@ -7985,7 +8000,7 @@ document.addEventListener('submit', e => {
       if (!g('nextStep')) return fail('#addErr', '#n-nextStep', obj === 'deal' ? 'Każda otwarta szansa potrzebuje następnego kroku. Co i kiedy zrobisz?' : obj === 'project' ? 'Każdy projekt potrzebuje pierwszego kroku. Co i kiedy zrobisz?' : 'Każdy lead potrzebuje pierwszego kroku. Co i kiedy zrobisz?');
       if (obj === 'lead' && !form.dataset.force && db.lead.some(l => isOpenLead(l) && (norm(l.name) === norm(name) || (compName && norm(nameOf('company', l.company)) === norm(compName))))) {
         form.dataset.force = '1';
-        return fail('#addErr', null, 'Ten klient ma już otwartego leada. Kliknij „Utwórz” ponownie, aby dodać mimo to.');
+        return fail('#addErr', null, 'Ten klient ma już otwartego leada. Kliknij „Utwórz” ponownie, żeby dodać mimo to.');
       }
       const pc = g('_contact') ? find('contact', g('_contact')) : null;
       const company = resolveCompany(compName) || (pc && pc.company) || '';
@@ -8022,7 +8037,7 @@ document.addEventListener('submit', e => {
     if (!rec.name) return fail('#addErr', '#n-name', `Podaj: ${field(obj, 'name').label.toLowerCase()}.`);
     if (isDup(obj, rec) && !form.dataset.force) {
       form.dataset.force = '1';
-      return fail('#addErr', null, `Taki rekord już istnieje (${rec.email ? 'ten sam email lub ta sama nazwa' : 'ta sama nazwa'}). Kliknij „Utwórz” ponownie, aby dodać mimo to.`);
+      return fail('#addErr', null, `Taki rekord już istnieje (${rec.email ? 'ten sam email lub ta sama nazwa' : 'ta sama nazwa'}). Kliknij „Utwórz” ponownie, żeby dodać mimo to.`);
     }
     if (obj === 'contact' && !rec.company && rec.email) { const cid = companyByEmail(rec.email); if (cid) { rec.company = cid; toast(`Przypięto do firmy ${nameOf('company', cid)} po domenie adresu`); } }
     db[obj].unshift(rec);
@@ -8039,7 +8054,7 @@ document.addEventListener('submit', e => {
       if (note || out) {
         const p = contactsOf(r)[0];
         logAct(obj, r.id, rt, note || out, { ...(out && rt === 'call' ? { outcome: out } : {}), ...(p && rt !== 'note' ? { who: p.id } : {}) });
-        if (obj === 'lead' && r.status === LEAD_NEW() && rt !== 'note' && !['Nie odebrał(a)', 'Wiadomość głosowa'].includes(out)) { { const fr = r.status; r.status = LEAD_TOUCHED(); r.statusAt = today; logAct('lead', r.id, 'stage', `${fr} → ${r.status}`); } }
+        if (obj === 'lead' && r.status === LEAD_NEW() && rt !== 'note' && !['Nie odebrano', 'Wiadomość głosowa'].includes(out)) { { const fr = r.status; r.status = LEAD_TOUCHED(); r.statusAt = today; logAct('lead', r.id, 'stage', `${fr} → ${r.status}`); } }
       }
     }
     if (mode === 'complete') logAct(obj, r.id, 'task', r.nextStep || 'Następny krok');
@@ -8225,10 +8240,10 @@ document.addEventListener('change', e => {
   if (t.closest && t.closest('#fuForm, #nextForm') && (t.name === 'outcome' || t.name === 'ntype')) {
     const nf = !!t.closest('#nextForm');
     t.closest('form').querySelectorAll(`[name="${t.name}"]`).forEach(i => i.closest('label').classList.toggle('on', i.checked));
-    if (nf && t.name === 'outcome' && (t.value === 'Nie odebrał(a)' || t.value === 'Wiadomość głosowa')) { const ti = $('#ns-text'), du = $('#ns-date'); if (ti && !ti.value) ti.value = 'Ponowić telefon'; if (du) du.value = addDays(1); return; }
+    if (nf && t.name === 'outcome' && (t.value === 'Nie odebrano' || t.value === 'Wiadomość głosowa')) { const ti = $('#ns-text'), du = $('#ns-date'); if (ti && !ti.value) ti.value = 'Ponowić telefon'; if (du) du.value = addDays(1); return; }
     if (nf && t.name === 'outcome' && t.value === 'Prosi o kontakt później') { const du = $('#ns-date'); if (du) du.value = bizDays(5); return; }
     if (nf) return;
-    if (t.name === 'outcome' && (t.value === 'Nie odebrał(a)' || t.value === 'Wiadomość głosowa')) { const ti = $('#fu-title'), du = $('#fu-due'); if (ti) ti.value = 'Ponowić telefon' + (ti.value.includes(':') ? ti.value.slice(ti.value.indexOf(':')) : ''); if (du) du.value = addDays(1); const c = $('#fuForm [name="ntype"][value="call"]'); if (c) { c.checked = true; t.closest('form').querySelectorAll('[name="ntype"]').forEach(i => i.closest('label').classList.toggle('on', i.checked)); } }
+    if (t.name === 'outcome' && (t.value === 'Nie odebrano' || t.value === 'Wiadomość głosowa')) { const ti = $('#fu-title'), du = $('#fu-due'); if (ti) ti.value = 'Ponowić telefon' + (ti.value.includes(':') ? ti.value.slice(ti.value.indexOf(':')) : ''); if (du) du.value = addDays(1); const c = $('#fuForm [name="ntype"][value="call"]'); if (c) { c.checked = true; t.closest('form').querySelectorAll('[name="ntype"]').forEach(i => i.closest('label').classList.toggle('on', i.checked)); } }
     if (t.name === 'outcome' && t.value === 'Prosi o kontakt później') { const du = $('#fu-due'); if (du) du.value = bizDays(5); }
     return;
   }
@@ -8416,8 +8431,8 @@ const DL_OUT = [
   ['dnc', 'Nie dzwonić więcej', '7', 'Rozmowa odbyta', 'red']
 ];
 /* wyniki bez rozmowy: w symulacji losuje je Hermes, w trybie telefonu wybierasz sam */
-const DL_MISS = { nb: ['Nie odebrał(a)', 'Nie odebrał(a)', 'gray'], vm: ['Poczta głosowa', 'Wiadomość głosowa', 'blue'], busy: ['Zajęte', 'Nie odebrał(a)', 'amber'], bad: ['Zły numer', 'Nie odebrał(a)', 'red'] };
-const DL_ST = { idle: ['Wolna linia', 'gray'], dial: ['Wybieranie', 'violet'], ring: ['Dzwoni', 'violet'], conn: ['Połączono z Tobą', 'green'], held: ['Rozłączono, wraca do kolejki', 'gray'], drop: ['Odebrał(a) przy zajętej linii', 'red'] };
+const DL_MISS = { nb: ['Nie odebrano', 'Nie odebrano', 'gray'], vm: ['Poczta głosowa', 'Wiadomość głosowa', 'blue'], busy: ['Zajęte', 'Nie odebrano', 'amber'], bad: ['Zły numer', 'Nie odebrano', 'red'] };
+const DL_ST = { idle: ['Wolna linia', 'gray'], dial: ['Wybieranie', 'violet'], ring: ['Dzwoni', 'violet'], conn: ['Połączono z Tobą', 'green'], held: ['Rozłączono, wraca do kolejki', 'gray'], drop: ['Odebrano przy zajętej linii', 'red'] };
 /* prawdopodobieństwa w symulacji: typowa lista B2B na zimno */
 const DL_SIM = [['ans', .24], ['vm', .26], ['nb', .36], ['busy', .08], ['bad', .06]];
 const DIAL = { s: null, timer: null, rng: Math.random, now: () => Date.now(), skip: new Set(), auto: true };
@@ -8549,11 +8564,11 @@ function dlResolve(L, now) {
 function dlRecordMiss(it, res) {
   const S = DIAL.s, l = find('lead', it.lid), p = find('contact', it.cid); if (!l) return;
   const vmDrop = res === 'vm' && dl().vmDrop;
-  const text = res === 'drop' ? 'Odebrał(a), gdy linia była zajęta. Hermes przeprosił nagraniem, oddzwonić.' : res === 'vm' ? (vmDrop ? 'Poczta głosowa, zostawiono nagraną wiadomość.' : 'Poczta głosowa.') : res === 'busy' ? 'Zajęte.' : res === 'bad' ? 'Numer nieczynny albo błędny.' : 'Nie odebrał(a).';
+  const text = res === 'drop' ? 'Odebrano, gdy linia była zajęta. Hermes przeprosił nagraniem. Trzeba oddzwonić.' : res === 'vm' ? (vmDrop ? 'Poczta głosowa, zostawiono nagraną wiadomość.' : 'Poczta głosowa.') : res === 'busy' ? 'Zajęte.' : res === 'bad' ? 'Numer nieczynny albo błędny.' : 'Nie odebrano.';
   logAct('lead', l.id, 'call', text, { outcome: res === 'drop' ? 'Prosi o kontakt później' : DL_MISS[res][1], who: it.cid, via: 'dialer' });
   l.dialN = (l.dialN || 0) + 1;
   if (res === 'bad' && p) p.phoneBad = true;
-  if (!l.nextStep || !l.nextDate || l.nextDate <= today) { l.nextStep = res === 'bad' ? 'Znaleźć właściwy numer telefonu' : res === 'drop' ? 'Oddzwonić, odebrał przy zajętej linii' : 'Ponowić telefon'; l.nextDate = addDays(res === 'vm' ? 2 : 1); }
+  if (!l.nextStep || !l.nextDate || l.nextDate <= today) { l.nextStep = res === 'bad' ? 'Znaleźć właściwy numer telefonu' : res === 'drop' ? 'Oddzwonić: odebrano przy zajętej linii' : 'Ponowić telefon'; l.nextDate = addDays(res === 'vm' ? 2 : 1); }
   S.log.unshift({ it, res, label: res === 'drop' ? 'Porzucone' : DL_MISS[res][0], tone: res === 'drop' ? 'red' : DL_MISS[res][2], at: nowISO() });
 }
 function dialPause(on) {
@@ -8643,7 +8658,7 @@ function renderDialer() {
             </div>
             ${o.mode === 'sim' ? `<div class="f"><span class="flabel">Linie naraz</span><div class="seg sm" role="group" aria-label="Linie naraz">${[1, 2, 3, 4, 5].map(n => seg('lines', n, String(n))).join('')}</div><p class="hint">${o.lines} ${plural(+o.lines, 'linia', 'linie', 'linii')} to około ${perHour} połączeń na godzinę. Więcej linii to więcej rozmów, ale też ryzyko, że ktoś odbierze, gdy już rozmawiasz.</p></div>` : ''}
             ${chk('mine', 'Tylko moje leady', '')}
-            ${chk('skipToday', 'Pomiń, jeśli dziś już dzwoniłem', '')}
+            ${chk('skipToday', 'Pomiń osoby, do których dziś już dzwoniono', '')}
             ${chk('retry', 'Ponów nieodebrane w tej sesji', 'Jeszcze raz na końcu listy, najwyżej dwie próby')}
             ${o.mode === 'sim' ? chk('vmDrop', 'Zostaw nagraną wiadomość na poczcie głosowej', 'Hermes odtworzy nagranie i od razu dzwoni dalej') : ''}
           </div>
@@ -8694,7 +8709,7 @@ function dlPaint(now = DIAL.now()) {
 function dlPaintConn() {
   const S = DIAL.s, el = document.getElementById('dl-conn'); if (!S || !el) return;
   if (!S.conn) {
-    el.innerHTML = `<div class="dl-wait">${S.paused ? `<h3>Pauza</h3><p>Linie są wolne. Wznów, gdy będziesz gotowy.</p>` : `<span class="dl-pulse">${ic('phone', 22)}</span><h3>Hermes dzwoni</h3><p>Połączymy Cię z pierwszą osobą, która odbierze. Zerknij na skrypt i bądź gotowy.</p>`}</div>`;
+    el.innerHTML = `<div class="dl-wait">${S.paused ? `<h3>Pauza</h3><p>Linie są wolne. Wznów sesję, kiedy zechcesz.</p>` : `<span class="dl-pulse">${ic('phone', 22)}</span><h3>Hermes dzwoni</h3><p>Połączymy Cię z pierwszą osobą, która odbierze. Przejrzyj skrypt rozmowy.</p>`}</div>`;
     return;
   }
   const { l, p, comp } = dlLabel(S.conn.it);
@@ -8806,7 +8821,7 @@ const isAdmin = () => !SRV.on || (SRV.s && SRV.s.role === 'admin');
 const readOnly = () => SRV.on && SRV.s && SRV.s.role === 'viewer';
 const aiLive = () => SRV.on ? !!(SRV.s && SRV.s.ai && SRV.s.ai.enabled) : !!aiCfg.key;
 const aiModel = () => SRV.on ? ((SRV.s && SRV.s.ai && SRV.s.ai.model) || 'Claude') : aiCfg.model;
-const SYNC_LABEL = { ok: 'Zsynchronizowano', saving: 'Zapisywanie zmian', error: 'Brak połączenia, ponowię', readonly: 'Tylko podgląd' };
+const SYNC_LABEL = { ok: 'Zsynchronizowano', saving: 'Zapisywanie zmian', error: 'Brak połączenia, ponawianie…', readonly: 'Tylko podgląd' };
 const ROLE_OPTS = [['admin', 'Administrator'], ['sales', 'Handlowiec'], ['viewer', 'Podgląd']];
 const ORG_PICK = s => ({ target: s.target, targetSet: s.targetSet, company: s.company, stages: s.stages, leadStages: s.leadStages, phases: s.phases, currency: s.currency, rates: s.rates, phoneCC: s.phoneCC, labels: s.labels, custom: s.custom, rules: s.rules, products: s.products, offer: s.offer, templates: s.templates, activityTarget: s.activityTarget });
 
@@ -8875,7 +8890,7 @@ async function srvSync() {
     if (body.prefs) SRV.prefShadow = pref;
     SRV.pending = false; setSync('ok');
     if (r.rejected && r.rejected.length) {
-      toast(r.rejected.some(x => x.reason === 'not_owner') ? 'Część zmian dotyczy rekordów innego opiekuna. Przywróciłem wersję z serwera.' : 'Serwer odrzucił część zmian. Przywróciłem wersję z serwera.');
+      toast(r.rejected.some(x => x.reason === 'not_owner') ? 'Część zmian dotyczy rekordów innego opiekuna. Przywrócono wersję z serwera.' : 'Serwer odrzucił część zmian. Przywrócono wersję z serwera.');
       await srvLoad(); srvRender(true);
     }
   } catch (e) {
@@ -8937,12 +8952,12 @@ async function srvPoll() {
 function srvExpired() {
   if (!SRV.on) return;
   clearInterval(SRV.poll); SRV.s = null;
-  showAuth('login', 'Sesja wygasła. Zaloguj się ponownie, Twoje zmiany zapisane do tej chwili są na serwerze.');
+  showAuth('login', 'Sesja wygasła. Zaloguj się ponownie. Zmiany zapisane do tej chwili są na serwerze.');
 }
 
 /* ---- logowanie, rejestracja, zaproszenie, reset hasła ---- */
 const AUTH = { mode: 'login', msg: '', err: '', code: false, invite: null, token: '', link: '', prov: null, pending: null };
-const OAUTH_ERR = { state: 'Logowanie wygasło albo zostało przerwane. Spróbuj jeszcze raz.', cancelled: 'Logowanie zostało anulowane.', provider: 'Dostawca logowania nie potwierdził konta. Spróbuj jeszcze raz.', link_first: 'Konto z tym adresem już istnieje. Zaloguj się hasłem i połącz konto Google lub Microsoft w Ustawieniach.', invite_email: 'Zaproszenie jest na inny adres email. Użyj konta z tym adresem albo dołącz hasłem.', invite_invalid: 'Zaproszenie wygasło albo zostało już użyte.', signup_closed: 'Rejestracja nowych firm jest wyłączona. Poproś administratora o zaproszenie.', no_email: 'Dostawca nie przekazał adresu email.', no_org: 'To konto nie należy do żadnej firmy.', identity_taken: 'To konto Google lub Microsoft jest już połączone z innym użytkownikiem.', session: 'Zaloguj się, żeby połączyć konto.' };
+const OAUTH_ERR = { state: 'Logowanie wygasło albo zostało przerwane. Spróbuj jeszcze raz.', cancelled: 'Logowanie zostało anulowane.', provider: 'Dostawca logowania nie potwierdził konta. Spróbuj jeszcze raz.', link_first: 'Konto z tym adresem już istnieje. Zaloguj się hasłem i połącz konto Google lub Microsoft w Profilu i ustawieniach.', invite_email: 'Zaproszenie jest na inny adres email. Użyj konta z tym adresem albo dołącz hasłem.', invite_invalid: 'Zaproszenie wygasło albo zostało już użyte.', signup_closed: 'Rejestracja nowych firm jest wyłączona. Poproś administratora o zaproszenie.', no_email: 'Dostawca nie przekazał adresu email.', no_org: 'To konto nie należy do żadnej firmy.', identity_taken: 'To konto Google lub Microsoft jest już połączone z innym użytkownikiem.', session: 'Zaloguj się, żeby połączyć konto.' };
 const G_ICON = '<svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.8 6C12.4 13.4 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.8c-.5-1.5-.8-3.1-.8-4.8s.3-3.3.8-4.8l-7.8-6C1 16.5 0 20.1 0 24s1 7.5 2.7 10.8l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-3.9-13.5-9.7l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
 const M_ICON = '<svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><path fill="#F25022" d="M0 0h10.4v10.4H0z"/><path fill="#7FBA00" d="M11.6 0H22v10.4H11.6z"/><path fill="#00A4EF" d="M0 11.6h10.4V22H0z"/><path fill="#FFB900" d="M11.6 11.6H22V22H11.6z"/></svg>';
 function oauthButtons(extra = '') {
@@ -8960,7 +8975,7 @@ function renderAuth() {
   const m = AUTH.mode, inv = AUTH.invite;
   const T = {
     login: ['Zaloguj się', 'Twoje leady, szanse i zespół w jednym miejscu.'],
-    register: ['Załóż konto firmy', 'Zostaniesz administratorem i zaprosisz zespół w Ustawieniach.'],
+    register: ['Załóż konto firmy', 'Zostaniesz administratorem i zaprosisz zespół w Profilu i ustawieniach.'],
     forgot: ['Nie pamiętasz hasła?', 'Podaj email konta, a przygotujemy link do ustawienia nowego hasła.'],
     reset: ['Ustaw nowe hasło', 'Po zmianie zalogujesz się nowym hasłem na wszystkich urządzeniach.'],
     invite: [inv ? `Dołącz do firmy ${esc(inv.org)}` : 'Zaproszenie', inv ? `Rola: ${esc(inv.roleLabel)}. Konto: ${esc(inv.email)}.` : ''],
@@ -9051,7 +9066,7 @@ function srvProfileRows() {
       <div class="set-row"><div><h3>Hasło</h3><p>${SRV.ids && !SRV.ids.hasPassword ? 'Logujesz się przez Google lub Microsoft. Ustaw hasło, żeby logować się także emailem.' : 'Zmiana hasła wyloguje Cię na pozostałych urządzeniach.'}</p></div>
         <form id="srvPass" class="srv-inline acts" novalidate>${SRV.ids && !SRV.ids.hasPassword ? '' : `<label class="sr" for="srv-p1">Obecne hasło</label><input class="fin" id="srv-p1" name="current" type="password" placeholder="Obecne hasło" autocomplete="current-password">`}<label class="sr" for="srv-p2">Nowe hasło</label><input class="fin" id="srv-p2" name="next" type="password" placeholder="Nowe hasło" title="Co najmniej 10 znaków" autocomplete="new-password"><button class="ghost-button sm" type="submit">Zmień hasło</button></form></div>
       ${srvIdentityRow()}
-      <div class="set-row"><div><h3>Poranny plan dnia</h3><p>Codziennie rano mail z zadaniami i krokami na dziś, także tymi po terminie. Wysyłamy go tylko, gdy coś czeka.</p></div>
+      <div class="set-row"><div><h3>Poranny plan dnia</h3><p>Codziennie rano email z zadaniami i krokami na dziś, także tymi po terminie. Wysyłamy go tylko, gdy coś czeka.</p></div>
         <div class="acts"><label class="switch"><input type="checkbox" data-srv="digest"${settings.digest === false ? '' : ' checked'}><span>Wysyłaj mi plan dnia</span></label></div></div>
       ${srvMailboxRow()}
       ${isAdmin() ? srvFormRow() : ''}
@@ -9075,8 +9090,8 @@ function srvHookRow() {
 function srvMailboxRow() {
   const m = SRV.mailbox;
   if (!m) { api('/api/org/mailbox').then(r => { SRV.mailbox = r; if (state.page === 'settings' && state.settingsObj === 'general') renderSettings(); }).catch(() => {}); return ''; }
-  if (!m.enabled) return isAdmin() ? `<div class="set-row"><div><h3>Maile w historii (BCC)</h3><p>Po skonfigurowaniu poczty przychodzącej na serwerze (INBOUND_DOMAIN i INBOUND_SECRET) każda osoba doda adres firmy jako ukrytą kopię, a maile do klientów same trafią do historii.</p></div><div class="acts"><span class="tag"><i class="dot" style="background:var(--amber)"></i>Wyłączone na serwerze</span></div></div>` : '';
-  return `<div class="set-row"><div><h3>Maile w historii (BCC)</h3><p>Dodaj ten adres jako ukrytą kopię (BCC), gdy piszesz do klienta, albo przekaż na niego mail od klienta. Wiadomość trafi do historii kontaktu, a nowego klienta Hermes doda sam i przypisze do firmy po domenie.</p></div>
+  if (!m.enabled) return isAdmin() ? `<div class="set-row"><div><h3>Emaile w historii (BCC)</h3><p>Po skonfigurowaniu poczty przychodzącej na serwerze (INBOUND_DOMAIN i INBOUND_SECRET) każda osoba doda adres firmy jako ukrytą kopię, a emaile do klientów same trafią do historii.</p></div><div class="acts"><span class="tag"><i class="dot" style="background:var(--amber)"></i>Wyłączone na serwerze</span></div></div>` : '';
+  return `<div class="set-row"><div><h3>Emaile w historii (BCC)</h3><p>Dodaj ten adres jako ukrytą kopię (BCC), gdy piszesz do klienta, albo przekaż na niego email od klienta. Wiadomość trafi do historii kontaktu, a nowego klienta Hermes doda sam i przypisze do firmy po domenie.</p></div>
         <div class="acts srv-form">${m.address ? `<div class="auth-link"><label class="sr" for="srv-bcc">Adres BCC</label><input class="fin" id="srv-bcc" readonly value="${esc(m.address)}"><button class="ghost-button sm" data-act="srv-copy" data-src="#srv-bcc">Kopiuj adres</button></div>${isAdmin() ? '<div><button class="ghost-button sm" data-act="srv-bcc-new">Zmień adres</button></div>' : ''}` : isAdmin() ? '<button class="ghost-button sm" data-act="srv-bcc-new">Utwórz adres BCC</button>' : '<span class="mute" style="font-size:13px">Administrator jeszcze nie utworzył adresu.</span>'}</div></div>`;
 }
 function srvFormRow() {
@@ -9133,7 +9148,7 @@ function renderSrvTeam(head) {
           <div class="f"><label for="iv-role">Rola</label><select id="iv-role" class="fin" name="role">${ROLE_OPTS.map(([a, b]) => `<option value="${a}"${a === 'sales' ? ' selected' : ''}>${b}</option>`).join('')}</select></div>
           <div class="f" style="align-self:end"><button class="primary-button" type="submit">${ic('plus', 16)}Utwórz zaproszenie</button></div>
         </div>
-        ${SRV.link ? `<div class="srv-linkbox" role="status"><p><b>${esc(SRV.link.title)}</b> ${esc(SRV.link.note)}</p><div class="auth-link"><label class="sr" for="srv-link">Link</label><input class="fin" id="srv-link" readonly value="${esc(SRV.link.url)}"><button class="ghost-button sm" type="button" data-act="srv-copy" data-src="#srv-link">Kopiuj link</button></div></div>` : `<p class="hint" id="ivErr" role="alert">Hermes wyśle zaproszenie mailem i pokaże link ważny 7 dni.</p>`}
+        ${SRV.link ? `<div class="srv-linkbox" role="status"><p><b>${esc(SRV.link.title)}</b> ${esc(SRV.link.note)}</p><div class="auth-link"><label class="sr" for="srv-link">Link</label><input class="fin" id="srv-link" readonly value="${esc(SRV.link.url)}"><button class="ghost-button sm" type="button" data-act="srv-copy" data-src="#srv-link">Kopiuj link</button></div></div>` : `<p class="hint" id="ivErr" role="alert">Hermes wyśle zaproszenie emailem i pokaże link ważny 7 dni.</p>`}
       </form>
       ${SRV.invites.length ? `<div class="srv-invites"><h3>Oczekujące zaproszenia</h3><ul>${SRV.invites.map(i => `<li><span><b>${esc(i.email)}</b> · ${esc((ROLE_OPTS.find(r => r[0] === i.role) || ['', i.role])[1])} · ważne do ${esc(fdate(String(i.expires_at).slice(0, 10)))}</span><button class="text-button danger" data-act="srv-inv-del" data-id="${esc(i.id)}">Anuluj</button></li>`).join('')}</ul></div>` : ''}` : ''}
     </section>
@@ -9173,7 +9188,7 @@ async function srvAction(a, t) {
       case 'srv-mreset': {
         const m = SRV.s.members.find(x => x.id === t.dataset.id);
         const r = await api(`/api/org/members/${encodeURIComponent(t.dataset.id)}/reset`, 'POST', {});
-        SRV.link = { title: `Link do nowego hasła dla: ${m ? m.name : 'osoby'}${r.sent ? ' wysłany mailem' : ''}.`, note: 'Jest ważny 24 godziny i działa raz.', url: r.link }; renderSettings(); return;
+        SRV.link = { title: `Link do nowego hasła dla: ${m ? m.name : 'osoby'}${r.sent ? ' wysłany emailem' : ''}.`, note: 'Jest ważny 24 godziny i działa raz.', url: r.link }; renderSettings(); return;
       }
       case 'srv-bcc-new': {
         if (SRV.mailbox && SRV.mailbox.address && !t.dataset.armed) { t.dataset.armed = '1'; t.textContent = 'Stary adres przestanie działać. Kliknij ponownie'; return; }
