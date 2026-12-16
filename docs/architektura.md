@@ -38,7 +38,7 @@ Skrypt jest podzielony komentarzami `/* ===== nazwa ===== */`. Kolejność ma zn
 | state | Obiekt `state`: bieżący ekran, filtry, sortowanie, rekord, okresy |
 | atoms | Awatary, tagi, komórki tabel, kontrolki formularzy |
 | shell | Menu, górny pasek, nagłówki stron |
-| overview | Pulpit, `todayItems()`, lista „Zacznij tutaj” |
+| overview | Home, `todayItems()`, grupy Zaległe / Na dziś / Bez planu |
 | pipeline | Kanban szans i karty |
 | directory | Listy obiektów: kolumny, filtry, sortowanie |
 | analytics | Rejestr modułów, lejek leadów, wyszukiwarka, okresy raportowe, `renderAnalytics` |

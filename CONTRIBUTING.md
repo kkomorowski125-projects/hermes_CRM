@@ -19,7 +19,7 @@ Aplikację otwierasz bezpośrednio z pliku `index.html` albo przez lokalny serwe
 2. Wprowadź zmianę w `index.html`. Zasady budowy kodu są w [docs/architektura.md](docs/architektura.md), a zasady wyglądu i pisania w [docs/design-system.md](docs/design-system.md).
 3. Dodaj albo popraw testy w `tests/` ([docs/testy.md](docs/testy.md)).
 4. Uruchom `npm run check` i `npm test`.
-5. Gdy zmienia się wygląd, odśwież zrzuty: `python3 tools/screenshots.py`.
+5. Gdy zmienia się wygląd, odśwież zrzuty: `node tools/screenshots.js` (opis w [docs/testy.md](docs/testy.md#zrzuty-ekranu)).
 6. Dopisz zmianę do [CHANGELOG.md](CHANGELOG.md) w sekcji najbliższej wersji.
 7. Otwórz pull request według szablonu.
 

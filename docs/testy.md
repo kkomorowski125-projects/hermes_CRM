@@ -24,12 +24,12 @@ Wynik pokazuje każdy przypadek (✓ albo ✗) i podsumowanie pliku. Polecenie k
 
 | Plik | Co sprawdza |
 | --- | --- |
-| `tests/rekordy.test.js` | Puste listy, dane demo, filtry i sortowanie list, karta leada i szansy, powiązania kontaktów i firmy, następny krok z pominięciem, konwersja i odrzucenie leada, wygrana i ponowne otwarcie, aktywności z wynikiem rozmowy, usuwanie z cofaniem, szybkie dodawanie, import CSV z osobą kontaktową, Hermes AI, migracja danych z wersji 2 |
+| `tests/rekordy.test.js` | Puste listy, przykładowe dane, filtry i sortowanie list, karta leada i szansy, powiązania kontaktów i firmy, następny krok z pominięciem, konwersja i odrzucenie leada, wygrana i ponowne otwarcie, aktywności z wynikiem rozmowy, usuwanie z cofaniem, szybkie dodawanie, import CSV z osobą kontaktową, Hermes AI, migracja danych z wersji 2 |
 | `tests/zespol-lejek-wyszukiwarka.test.js` | Profile handlowców, filtry opiekuna, edycja etapów lejka, lejek leadów z przeciąganiem, moduły analityki, wyszukiwarka z klawiaturą i zakresami, twarde spacje i brak myślników |
 | `tests/projekty-zadania.test.js` | Tablica projektów i przeciąganie, fazy w ustawieniach, szansa → projekt, karta projektu, usuwanie z zadaniami, parser szybkiego dodawania, widoki i filtry zadań, zadania cykliczne, formularz, kolejka, Pulpit, wyszukiwarka, zapis i stare kopie |
 | `tests/uslugi-nawyki.test.js` | Cel dnia, seria, tydzień, przekładanie, follow-up po zadaniu, „Już zrobione”, wynik rozmowy w kroku, kolejka ze skrótami, MRR i ruchy miesiąca, widok Abonamenty, odnowienia i churn, wdrożenie → abonament, czas pracy, rodzaj projektu |
 | `tests/waluty-telefony.test.js` | Format kwot, waluty i kursy, zmiana waluty podstawowej, waluta w formularzach i konwersjach, MRR w obcej walucie, normalizacja telefonów, numer kierunkowy, migracja starych danych |
-| `tests/design-system.test.js` | Panel skrótów `?`, zwijanie listy „Zacznij tutaj”, tokeny design systemu, kontrast, ograniczony ruch |
+| `tests/design-system.test.js` | Panel skrótów `?`, ukrywanie listy startowej, tokeny design systemu, kontrast, ograniczony ruch |
 | `tests/animacje.test.js` | Animacja odhaczenia zadania (logika po animacji, odporność na podwójny klik), świętowanie wygranej, cel dnia, kolejka, przełącznik świętowania, ograniczony ruch w systemie, fokus i nazwa okien dialogowych, nazwa „Tablice” w menu |
 | `tests/analityka.test.js` | Okresy od dnia do roku, nawigacja po okresach, cel kwartału, filtr opiekuna |
 | `server/test/api.test.ts` | Rejestracja, CSRF, synchronizacja i zmiany, zaproszenia, role i widoczność, podgląd, ostatni administrator, 2FA i limit logowania, reset hasła, RODO, kopia i import, AI z limitem |
@@ -54,7 +54,7 @@ const w = boot();                      // świeża aplikacja w jsdom
 const { d, errs, click, E } = kit(w);  // narzędzia do klikania i odczytu
 
 click('[data-act="demo-quick"]');                       // klik jak użytkownik
-ok(E('db.deal.length') === 14, 'dane demo wczytane');   // asercja z opisem
+ok(E('db.deal.length') === 14, 'przykładowe dane wczytane');   // asercja z opisem
 done(errs);                                             // podsumowanie i kod wyjścia
 ```
 
@@ -73,12 +73,14 @@ Nazwy przypadków piszemy krótko, tak żeby z wyniku było jasne, co nie dział
 
 ## Zrzuty ekranu
 
-`tools/screenshots.py` odtwarza zrzuty z `docs/img` w Playwright (Chromium, 1440 × 900):
+`tools/screenshots.js` odtwarza wszystkie zrzuty z `docs/img` w trybie headless Chrome, bez dodatkowych zależności. Każdy zrzut to scenariusz w mapie `SHOTS`: rozmiar okna (1440 × 900, wysoki 1440 × 1400 albo telefon 390 × 844) i kroki wykonywane w aplikacji. Animacje i powiadomienia są na czas zrzutu wyłączone.
 
 ```bash
-pip install playwright && playwright install chromium
-python3 tools/screenshots.py
+node tools/screenshots.js              # wszystkie zrzuty
+node tools/screenshots.js pulpit       # tylko wybrane, po nazwie pliku
 ```
+
+Potrzebny jest Chrome (na Macu wykrywany automatycznie, gdzie indziej ścieżka w zmiennej `CHROME`). Gdy scenariusz się nie uda, zrzut dostaje czerwony pasek z błędem.
 
 Po zmianach wyglądu odśwież zrzuty, żeby dokumentacja pokazywała aktualny interfejs.
 

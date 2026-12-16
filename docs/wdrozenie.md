@@ -61,7 +61,7 @@ Potem ustaw `PUBLIC_URL=https://crm.twojafirma.pl` i `SECURE_COOKIES=true`.
 
 - **Baza:** usługa `backup` co noc (domyślnie o 1:00 UTC, `BACKUP_HOUR`) zapisuje do `./backups` zrzut bazy skompresowany i zaszyfrowany AES 256 hasłem z `BACKUP_PASSPHRASE`. Przechowuje 14 dni (`BACKUP_KEEP_DAYS`). Bez hasła kopie są wyłączone. Kopię na żądanie robi `docker compose run --rm backup now`. Folder `backups` kopiuj regularnie poza serwer (np. do magazynu obiektów w UE).
 - **Odtworzenie:** `openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:BACKUP_PASSPHRASE -in plik.sql.gz.enc | gunzip | docker compose exec -T db psql -U hermes hermes`. Sprawdzaj odtworzenie raz w miesiącu na kopii testowej.
-- **Kopia z aplikacji:** administrator pobiera plik JSON w Ustawieniach → Ogólne. Ten sam format wczytuje się w prototypie i na serwerze (`POST /api/import`).
+- **Kopia z aplikacji:** administrator pobiera plik JSON w Profilu i ustawieniach, w zakładce Ogólne. Ten sam format wczytuje się w prototypie i na serwerze (`POST /api/import`).
 
 ## Maile
 
@@ -96,6 +96,6 @@ Migracje bazy uruchamiają się same przy starcie serwera.
 
 ## Przejście z prototypu
 
-1. W prototypie pobierz kopię zapasową (Ustawienia → Ogólne → Pobierz kopię).
+1. W prototypie pobierz kopię zapasową (Profil i ustawienia → Ogólne → Pobierz kopię).
 2. Na serwerze zaloguj się jako administrator i wczytaj tę kopię w tym samym miejscu.
 3. Zaproś zespół. Opiekunowie rekordów to imiona i nazwiska, więc osoby powinny przy zaproszeniu podać takie same, jak w profilach handlowców w prototypie.

@@ -7,13 +7,17 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 ### Dodane
 - Licencja MIT (`LICENSE`).
 - `docs/przewodnik-techniczny.md`: wprowadzenie dla programisty (architektura, uruchomienie, dług techniczny, pierwsze zadania).
+- `tools/screenshots.js`: odtwarza wszystkie 33 zrzuty z `docs/img` w headless Chrome, bez dodatkowych zależności. Zastępuje `tools/screenshots.py` (Playwright).
+- Dependabot: cotygodniowe aktualizacje zależności aplikacji i serwera, comiesięczne GitHub Actions i obrazu Docker.
 
 ### Zmienione
-- Metadane pakietów (licencja, repozytorium, Node.js 22), aktualny stan projektu i roadmapy po scaleniu 0.21 do `main`.
+- Metadane pakietów (licencja, repozytorium, Node.js 22), aktualny stan projektu i roadmapy.
+- Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
+- Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.
 
 ## [0.26.0] · 16 grudnia 2026
 
-Ruch w codziennej pracy: dyskretne, krótkie animacje, które pokazują, co się właśnie stało. Audyt i zasady są w `docs/animacje-0.26.md`.
+Ruch w codziennej pracy: dyskretne, krótkie animacje, które pokazują, co się właśnie stało. Audyt i zasady są w `docs/raporty/animacje-0.26.md`.
 
 ### Dodane
 - Zmiana ekranu na komputerze: treść lekko się podnosi i pojawia (180 ms), a paski celu i postępu rosną od zera.
@@ -44,7 +48,7 @@ Audyt językowy: prosty, spójny język i teksty, które mieszczą się w układ
 
 ## [0.24.0] · 16 grudnia 2026
 
-Sekcja „Teraz” z audytu `docs/audyt-crm-0.23.md`: bezpieczniejszy zapis, szybsze listy i mniej szumu na ekranie.
+Sekcja „Teraz” z audytu `docs/raporty/audyt-crm-0.23.md`: bezpieczniejszy zapis, szybsze listy i mniej szumu na ekranie.
 
 ### Naprawione
 - Nieudany zapis w przeglądarce nie jest już cichy: Hermes pokazuje alarm z przyciskiem „Pobierz kopię”, a od 80% zajętego miejsca ostrzega wcześniej. W Profilu widać zajęte miejsce.
@@ -57,7 +61,7 @@ Sekcja „Teraz” z audytu `docs/audyt-crm-0.23.md`: bezpieczniejszy zapis, szy
 - Home: zaległe zebrane w grupie na górze, na czerwono tylko termin.
 - Słownik pojęć: `docs/slownik.md`.
 
-### Poprawki z testów użytkownika (`docs/testy-uzytkownika-0.24.md`)
+### Poprawki z testów użytkownika (`docs/raporty/testy-uzytkownika-0.24.md`)
 - Zmiana etapu na taki, który wymaga danych, od razu pyta o brakującą datę zamknięcia lub wartość.
 - Konwersja leada przenosi jego następny krok i termin do szansy; brak zaznaczeń podświetla warunki.
 - Po pierwszej rozmowie podpowiedź nie powtarza właśnie zrobionego kroku.
@@ -72,7 +76,7 @@ Sekcja „Teraz” z audytu `docs/audyt-crm-0.23.md`: bezpieczniejszy zapis, szy
 
 ## [0.23.0] · 16 grudnia 2026
 
-Lżej i szybciej: wdrożone punkty audytu (`docs/audyt-crm-0.22.md`), które upraszczają codzienną pracę, bez rozbudowanych funkcji.
+Lżej i szybciej: wdrożone punkty audytu (`docs/raporty/audyt-crm-0.22.md`), które upraszczają codzienną pracę, bez rozbudowanych funkcji.
 
 ### Zmienione
 - Panel boczny bez bloku „Moja firma”. Imię i firma są w Profilu i ustawieniach; status synchronizacji (tryb serwera) jest nad profilem.
@@ -304,7 +308,7 @@ Wdrożenie audytu użyteczności dla foundera, handlowca i managera sprzedaży.
 - **Świętowanie sukcesów:** krótka animacja przy wygranej szansie (wzorem Pipedrive), zakończonym projekcie, konwersji leada, osiągniętym celu dnia, czystej liście i końcu kolejki. Powiadomienie o wygranej jest zielone.
 - Przełącznik **„Świętowanie sukcesów”** w Ustawieniach → Ogólne (preferencja użytkownika, synchronizowana z serwerem).
 - Okna dialogowe: fokus przechodzi do pierwszego pola, Tab nie wychodzi poza okno, po zamknięciu fokus wraca do przycisku, który je otworzył; okno ma nazwę z nagłówka (`aria-labelledby`).
-- Raport: `docs/animacje.md`. Testy: `tests/animacje.test.js`.
+- Raport: `docs/raporty/animacje-0.16.md`. Testy: `tests/animacje.test.js`.
 
 ### Zmienione
 - Menu: „Lejek” → **„Tablice”** (sekcja obejmuje lejek leadów, lejek szans i tablicę projektów). Nazwy samych widoków („Lejek szans”, „Lejek leadów”) bez zmian.
@@ -317,7 +321,7 @@ Wdrożenie audytu użyteczności dla foundera, handlowca i managera sprzedaży.
 - **Design system:** tokeny kolorów (powierzchnie, obramowania, tekst, akcent, semantyka), typografii, odstępów, promieni, cieni i wysokości kontrolek w jednej warstwie; stare zmienne wskazują na tokeny.
 - **Panel skrótów klawiszowych** pod klawiszem `?` (wszystkie skróty w jednym miejscu), podpowiedź w wyszukiwarce.
 - „Zwiń” dla listy „Zacznij tutaj” w każdym momencie.
-- Raport audytu UX/UI: `docs/audyt-ux-ui.md`.
+- Raport audytu UX/UI: `docs/raporty/audyt-ux-ui-0.14.md`.
 - Testy: `tests/design-system.test.js`.
 
 ### Zmienione

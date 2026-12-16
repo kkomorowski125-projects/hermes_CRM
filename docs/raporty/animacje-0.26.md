@@ -1,6 +1,6 @@
 # Ruch w Hermes CRM: audyt i zasady (0.26)
 
-Kontynuacja [`animacje.md`](animacje.md) (0.16). Tamten dokument opisuje animacje ukończenia i sukcesu. Ten obejmuje ruch w codziennej pracy na komputerze.
+Kontynuacja [`animacje-0.16.md`](animacje-0.16.md) (0.16). Tamten dokument opisuje animacje ukończenia i sukcesu. Ten obejmuje ruch w codziennej pracy na komputerze.
 
 ## Wnioski
 
