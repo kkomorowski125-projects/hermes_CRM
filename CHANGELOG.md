@@ -11,6 +11,21 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 ### Zmienione
 - Metadane pakietów (licencja, repozytorium, Node.js 22), aktualny stan projektu i roadmapy po scaleniu 0.21 do `main`.
 
+## [0.24.0] · 16 grudnia 2026
+
+Sekcja „Teraz” z audytu `docs/audyt-crm-0.23.md`: bezpieczniejszy zapis, szybsze listy i mniej szumu na ekranie.
+
+### Naprawione
+- Nieudany zapis w przeglądarce nie jest już cichy: Hermes pokazuje alarm z przyciskiem „Pobierz kopię”, a od 80% zajętego miejsca ostrzega wcześniej. W Profilu widać zajęte miejsce.
+- Okruszki na rekordzie nie powtarzają już „Szanse / Szanse”.
+
+### Zmienione
+- Listy rysują wiersze po 100 („Pokaż jeszcze”), a historia i powiązania są liczone z indeksu. Przy 3 000 szans lista otwiera się w 0,2 s zamiast 6 s.
+- Rekord szansy: Wygrana i Przegrana na końcu paska etapów (zamiast „Zamknięcie”), usuwanie w menu „⋯”.
+- Pipeline: opis tylko przy pustym lejku, opiekun w jednym polu, „Edytuj etapy” i przegrane w menu „⋯”, alert w jednej linii.
+- Home: zaległe zebrane w grupie na górze, na czerwono tylko termin.
+- Słownik pojęć: `docs/slownik.md`.
+
 ## [0.23.0] · 16 grudnia 2026
 
 Lżej i szybciej: wdrożone punkty audytu (`docs/audyt-crm-0.22.md`), które upraszczają codzienną pracę, bez rozbudowanych funkcji.
