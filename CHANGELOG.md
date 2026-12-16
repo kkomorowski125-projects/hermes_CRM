@@ -15,6 +15,22 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
 - Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.
 
+## [0.29.3] · 16 grudnia 2026
+
+Test QA umawiania spotkań: raport w `docs/raporty/testy-qa-umawianie-0.29.md`.
+
+### Poprawione
+- Strona dla klienta na telefonie przewija do listy godzin po wyborze dnia i do początku karty po „Dalej” oraz po potwierdzeniu. Wcześniej godziny pojawiały się pod krawędzią ekranu.
+- Podgląd strony dla klienta nie wychodzi już 30 px poza ekran.
+- Błąd w formularzu klienta pokazuje się przy polu (czerwona ramka, komunikat pod spodem), kursor trafia do błędnego pola, a poprawianie od razu zdejmuje błąd.
+- Miesiąc bez wolnych terminów pokazuje komunikat zamiast godzin z innego miesiąca.
+- Link telefonu w karcie spotkania ma numer kierunkowy.
+
+### Dodane
+- Podpowiedź literówki w popularnej domenie emaila („Czy chodziło o jan@gmail.com?”), poprawka jednym kliknięciem.
+- „Cofnij” po odwołaniu spotkania i po oznaczeniu „Nie odbyło się”. Odwołanie rezerwacji z linku (z serwerem) wymaga drugiego kliknięcia, bo wysyła email do klienta.
+- Fokus na nagłówku „Spotkanie umówione” dla czytników ekranu.
+
 ## [0.29.2] · 16 grudnia 2026
 
 ### Poprawione

@@ -88,7 +88,7 @@ ok(!!d.querySelector('.agenda [data-act="appt-move"]'), 'lista ma Przełóż');
   ok(d.querySelector('#bkPrev [name="phone"]').required, 'telefon wymagany przy rozmowie telefonicznej');
   d.querySelector('#bkPrev [name="name"]').value = 'Ewa Tel'; d.querySelector('#bkPrev [name="email"]').value = 'ewa@tel.pl';
   submit('#bkPrev form');
-  ok(/numer telefonu/.test(txt('#bkPrev .bkp-err')), 'bez numeru prosi o telefon');
+  ok(/numer telefonu/.test(txt('#bkPrev .bkp-ferr')), 'bez numeru prosi o telefon');
   d.querySelector('#bkPrev [name="phone"]').value = '600 100 200';
   submit('#bkPrev form');
   await tick();

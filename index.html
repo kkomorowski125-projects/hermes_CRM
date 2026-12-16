@@ -2568,7 +2568,7 @@ button.cal-share{padding-right:12px;cursor:pointer}button.cal-share:hover{border
 .bkprev-bar em{font-style:normal;color:rgba(255,255,255,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bkprev-bar .icon-button{background:transparent;border-color:rgba(255,255,255,.18);color:#fff}
 .bkprev-bar .icon-button:hover{background:rgba(255,255,255,.08)}
-.bkprev-body{flex:1;overflow:auto}
+.bkprev-body{flex:1;min-height:0!important;overflow:auto;overscroll-behavior:contain}
 body.bkprev-open{overflow:hidden}
 @media (max-width:900px){.av-grid{grid-template-columns:1fr}.cal-share{margin-left:0}.bt-state{display:none}}
 @media (max-width:600px){.bt-row{flex-wrap:wrap;padding:14px 16px 14px 20px}.bt-acts{width:100%;justify-content:flex-end}.av-name{width:auto;flex:1}.av-day{flex-wrap:wrap;padding:8px 0}.av-hours{width:100%}.av-copy{opacity:1}.bkprev-bar em{display:none}}
@@ -6124,6 +6124,11 @@ textarea.bkp-in{height:auto;min-height:84px;padding:10px 12px;resize:vertical}
 .bkp-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .bkp-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
 .bkp-err{margin:0;padding:10px 12px;border-radius:10px;background:#FCEEEA;color:var(--k-err)}
+.bkp-in[aria-invalid="true"]{border-color:var(--k-err);box-shadow:0 0 0 3px rgba(180,67,47,.1)}
+.bkp-ferr{margin:0;color:var(--k-err);font-size:12.5px;font-weight:500}
+.bkp-hint{margin:0;color:var(--k-mute);font-size:12.5px;font-weight:500}
+.bkp-hint button{padding:0;border:0;background:none;color:var(--k-accent-ink)!important;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.bkp-done h1:focus{outline:0}
 .bkp-note{margin:0;color:var(--k-mute);font-size:13px}
 .bkp-done{padding:40px 36px 32px;text-align:center}
 .bkp-ok{width:52px;height:52px;display:grid;place-items:center;margin:0 auto 16px;border-radius:50%;background:var(--k-ok-bg);color:var(--k-ok)}
@@ -6202,9 +6207,10 @@ const BKV = (() => {
       const d = `${ym}-${String(i).padStart(2, '0')}`, av = !!(days[d] && days[d].length);
       cells += `<button type="button" class="bkp-day${av ? ' bkp-d-av' : ''}${d === m.day ? ' bkp-d-on' : ''}${d === today ? ' bkp-d-today' : ''}" ${av ? `data-bk="day" data-v="${d}" aria-pressed="${d === m.day}"` : 'disabled'} aria-label="${esc(dayLong(d))}${av ? `, ${days[d].length} wolnych terminów` : ', brak terminów'}">${i}</button>`;
     }
-    const times = m.day && days[m.day] || [];
+    const times = m.day && m.day.slice(0, 7) === ym && days[m.day] || [];
     const list = m.days === null ? '<p class="bkp-empty">Wczytuję wolne terminy…</p>'
       : !keys.length ? '<p class="bkp-empty">Brak wolnych terminów w najbliższym czasie. Napisz bezpośrednio, a ustalimy termin.</p>'
+      : !keys.some(d => d.slice(0, 7) === ym) ? '<p class="bkp-empty">W tym miesiącu nie ma już wolnych terminów.</p>'
       : !times.length ? '<p class="bkp-empty">Wybierz dzień w kalendarzu.</p>'
       : times.map(x => x === m.time ? `<div class="bkp-pair"><span class="bkp-t">${hhmm(x)}</span><button type="button" class="bkp-btn" data-bk="next" data-autofocus>Dalej</button></div>` : `<button type="button" class="bkp-t" data-bk="time" data-v="${esc(x)}">${hhmm(x)}</button>`).join('');
     const mName = fmt({ month: 'long' }, noon(ym + '-15')), yName = ym.slice(0, 4);
@@ -6215,14 +6221,16 @@ const BKV = (() => {
       <section class="bkp-times" aria-label="Wybór godziny">${m.day ? `<h3>${esc(fmt({ weekday: 'short' }, noon(m.day)))} <span>${esc(fmt({ day: 'numeric', month: 'long' }, noon(m.day)))}</span></h3>` : '<h3>&nbsp;</h3>'}<div class="bkp-list">${list}</div></section></div>`;
   }
   function viewForm(m, t) {
-    const f = m.form || {}, v = k => esc(f[k] || '');
+    const f = m.form || {}, v = k => esc(f[k] || ''), ef = m.errField;
+    const bad = k => ef === k ? ` aria-invalid="true" aria-describedby="bkp-e-${k}" data-autofocus` : '';
+    const msg = k => ef === k ? `<p class="bkp-ferr" id="bkp-e-${k}" role="alert">${esc(m.err)}</p>` : '';
     const when = `<li class="bkp-when">${I.cal}<span>${esc(dayLong(m.day))}<br>${hhmm(m.time)} do ${plusMin(m.time, t.duration)}</span></li>`;
     return `<div class="bkp-card bkp-c2">${info(m, t, when)}
       <form class="bkp-form" data-bk-form novalidate><h2>Twoje dane</h2>
-        ${m.err ? `<p class="bkp-err" role="alert">${esc(m.err)}</p>` : ''}
-        <label class="bkp-f">Imię i nazwisko<input class="bkp-in" name="name" autocomplete="name" maxlength="120" required value="${v('name')}" data-autofocus></label>
-        <div class="bkp-two"><label class="bkp-f">Email<input class="bkp-in" name="email" type="email" autocomplete="email" maxlength="160" required value="${v('email')}"></label>
-        <label class="bkp-f"><span>Telefon${t.loc === 'phone' ? ' <em>(zadzwonimy na ten numer)</em>' : ''}</span><input class="bkp-in" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" required value="${v('phone')}"></label></div>
+        ${m.err && !ef ? `<p class="bkp-err" role="alert">${esc(m.err)}</p>` : ''}
+        <label class="bkp-f">Imię i nazwisko<input class="bkp-in" name="name" autocomplete="name" maxlength="120" required value="${v('name')}"${ef ? bad('name') : ' data-autofocus'}>${msg('name')}</label>
+        <div class="bkp-two"><label class="bkp-f">Email<input class="bkp-in" name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" required value="${v('email')}"${bad('email')}>${msg('email')}</label>
+        <label class="bkp-f"><span>Telefon${t.loc === 'phone' ? ' <em>(zadzwonimy na ten numer)</em>' : ''}</span><input class="bkp-in" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" required value="${v('phone')}"${bad('phone')}>${msg('phone')}</label></div>
         <label class="bkp-f"><span>Krótki opis <em>(opcjonalnie)</em></span><textarea class="bkp-in" name="topic" rows="3" maxlength="1000" placeholder="Czego ma dotyczyć spotkanie?">${v('topic')}</textarea></label>
         <label class="bkp-hp" aria-hidden="true">Strona<input name="website" tabindex="-1" autocomplete="off"></label>
         <p class="bkp-note">Potwierdzenie z zaproszeniem do kalendarza przyjdzie na podany email.</p>
@@ -6231,7 +6239,7 @@ const BKV = (() => {
   }
   function viewDone(m, t) {
     const r = m.result || {};
-    return `<div class="bkp-card bkp-c1"><div class="bkp-done"><div class="bkp-ok">${I.ok}</div><h1>Spotkanie umówione</h1>
+    return `<div class="bkp-card bkp-c1"><div class="bkp-done"><div class="bkp-ok">${I.ok}</div><h1 tabindex="-1" data-autofocus>Spotkanie umówione</h1>
       <p>${r.preview ? 'To był podgląd. Spotkanie zapisaliśmy w Twoim CRM.' : `Wysłaliśmy potwierdzenie na ${esc((m.form || {}).email || '')}.`}</p>
       <dl class="bkp-sum"><dt>Spotkanie</dt><dd>${esc(t.title)}</dd><dt>Kiedy</dt><dd>${esc(dayLong(m.day))}, ${hhmm(m.time)} do ${plusMin(m.time, t.duration)}</dd><dt>Z kim</dt><dd>${esc(m.owner)}${m.org ? `, ${esc(m.org)}` : ''}</dd>${t.location ? `<dt>Gdzie</dt><dd>${esc(t.location)}</dd>` : ''}</dl>
       <div class="bkp-acts">${r.icsUrl ? `<a class="bkp-btn" href="${esc(r.icsUrl)}">${I.cal}Dodaj do kalendarza</a>` : ''}${r.cancelUrl ? `<a class="bkp-btn bkp-ghost" href="${esc(r.cancelUrl)}">Odwołaj</a>` : ''}${r.preview ? '<button type="button" class="bkp-btn" data-bk="open-crm">Otwórz w CRM</button>' : ''}</div></div></div>`;
@@ -6249,6 +6257,9 @@ const BKV = (() => {
     const m = { owner: cfg.owner, org: cfg.org, active: cfg.active !== false, types: cfg.types.filter(t => t.active !== false), type: null, step: 'pick', days: null, month: todayIso().slice(0, 7), day: '', time: '', form: {}, err: '', busy: false };
     root.classList.add('bkp');
     let shown = '';
+    /* na wąskim ekranie kolejny krok bywa pod spodem: przewiń do niego */
+    const narrow = () => window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
+    const reveal = sel => { const el = root.querySelector(sel); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
     const draw = () => { root.innerHTML = view(m); const k = (m.type || '') + '|' + m.step, c = root.querySelector('.bkp-card'); if (c && k !== shown) c.classList.add('bkp-anim'); shown = k; const f = root.querySelector('[data-autofocus]'); if (f && cfg.focus !== false) f.focus({ preventScroll: true }); };
     const load = (msg) => {
       m.days = null; draw();
@@ -6258,7 +6269,7 @@ const BKV = (() => {
         if (!m.days[m.day]) m.day = keys[0] || '';
         m.month = (m.day || todayIso()).slice(0, 7); m.time = '';
         if (msg) { m.step = 'pick'; } draw();
-        if (msg) { const h = root.querySelector('.bkp-times h3'); if (h) h.insertAdjacentHTML('afterend', `<p class="bkp-err" role="alert">${esc(msg)}</p>`); }
+        if (msg) { const h = root.querySelector('.bkp-times h3'); if (h) h.insertAdjacentHTML('afterend', `<p class="bkp-err" role="alert">${esc(msg)}</p>`); if (narrow()) reveal('.bkp-times'); }
       }).catch(() => { m.days = {}; draw(); });
     };
     const pick = slug => { m.type = slug; m.step = 'pick'; m.day = ''; m.time = ''; m.err = ''; load(); };
@@ -6267,11 +6278,12 @@ const BKV = (() => {
       const a = b.dataset.bk, v = b.dataset.v;
       if (a === 'type') pick(v);
       else if (a === 'types') { m.type = null; draw(); }
-      else if (a === 'month') { m.month = ymAdd(m.month, +v); const first = Object.keys(m.days || {}).sort().find(d => d.slice(0, 7) === m.month); if (first) { m.day = first; m.time = ''; } draw(); }
-      else if (a === 'day') { m.day = v; m.time = ''; draw(); }
+      else if (a === 'month') { m.month = ymAdd(m.month, +v); const first = Object.keys(m.days || {}).sort().find(d => d.slice(0, 7) === m.month); m.day = first || ''; m.time = ''; draw(); }
+      else if (a === 'day') { m.day = v; m.time = ''; draw(); if (narrow()) reveal('.bkp-times'); }
       else if (a === 'time') { m.time = v; draw(); }
-      else if (a === 'next') { m.step = 'form'; m.err = ''; draw(); }
-      else if (a === 'back') { const f = root.querySelector('[data-bk-form]'); if (f) ['name', 'email', 'phone', 'topic'].forEach(k => { m.form[k] = f.elements[k].value; }); m.step = 'pick'; draw(); }
+      else if (a === 'next') { m.step = 'form'; m.err = ''; m.errField = ''; draw(); if (narrow()) reveal('.bkp-card'); }
+      else if (a === 'back') { const f = root.querySelector('[data-bk-form]'); if (f) ['name', 'email', 'phone', 'topic'].forEach(k => { m.form[k] = f.elements[k].value; }); m.step = 'pick'; m.err = ''; m.errField = ''; draw(); if (narrow()) reveal('.bkp-times'); }
+      else if (a === 'fix-email') { const i = root.querySelector('[name=email]'); if (i) { i.value = v; i.focus(); } const h = root.querySelector('.bkp-hint'); if (h) h.remove(); }
       else if (a === 'open-crm' && cfg.onOpen) cfg.onOpen();
     });
     root.addEventListener('submit', e => {
@@ -6279,14 +6291,32 @@ const BKV = (() => {
       e.preventDefault();
       const o = {}; ['name', 'email', 'phone', 'topic', 'website'].forEach(k => { o[k] = f.elements[k].value.trim(); });
       m.form = o;
-      if (o.name.length < 2) { m.err = 'Podaj imię i nazwisko.'; draw(); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)) { m.err = 'Podaj poprawny adres email.'; draw(); return; }
       const T = m.types.find(x => x.slug === m.type) || {};
-      if (!o.phone) { m.err = T.loc === 'phone' ? 'Podaj numer telefonu, pod którym będziesz dostępny.' : 'Podaj numer telefonu.'; draw(); return; }
-      if (o.phone.replace(/\D/g, '').length < 7) { m.err = 'Numer telefonu wygląda na niepełny.'; draw(); return; }
-      m.busy = true; m.err = ''; draw();
-      Promise.resolve(cfg.book(Object.assign({ start: m.time, type: m.type }, o))).then(r => { m.busy = false; m.result = r || {}; m.step = 'done'; draw(); })
-        .catch(err => { m.busy = false; if (err && err.taken) load('Ten termin właśnie się zajął. Wybierz inny.'); else { m.err = (err && err.message) || 'Nie udało się umówić spotkania. Spróbuj ponownie.'; draw(); } });
+      const fail = (k, msg) => { m.err = msg; m.errField = k; draw(); };
+      if (o.name.length < 2) return fail('name', 'Podaj imię i nazwisko.');
+      if (!o.email) return fail('email', 'Podaj adres email, wyślemy na niego potwierdzenie.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(o.email)) return fail('email', 'Ten adres email wygląda na niepełny.');
+      if (!o.phone) return fail('phone', T.loc === 'phone' ? 'Podaj numer telefonu, pod którym będziesz dostępny.' : 'Podaj numer telefonu.');
+      if (o.phone.replace(/\D/g, '').length < 7) return fail('phone', 'Numer telefonu wygląda na niepełny.');
+      m.busy = true; m.err = ''; m.errField = ''; draw();
+      Promise.resolve(cfg.book(Object.assign({ start: m.time, type: m.type }, o))).then(r => { m.busy = false; m.result = r || {}; m.step = 'done'; draw(); if (narrow()) reveal('.bkp-card'); })
+        .catch(err => { m.busy = false; if (err && err.taken) load('Ten termin właśnie się zajął. Wybierz inny.'); else { m.err = (err && err.message) || 'Nie udało się umówić spotkania. Spróbuj ponownie.'; m.errField = ''; draw(); } });
+    });
+    /* poprawione pole traci czerwoną ramkę od razu */
+    root.addEventListener('input', e => {
+      const i = e.target; if (!i.matches || !i.matches('.bkp-in[aria-invalid="true"]')) return;
+      i.removeAttribute('aria-invalid'); const p = root.querySelector('#bkp-e-' + i.name); if (p) p.remove(); m.err = ''; m.errField = '';
+    });
+    /* literówka w popularnej domenie: podpowiedź, bez blokowania */
+    const DOMS = ['gmail.com', 'wp.pl', 'o2.pl', 'onet.pl', 'interia.pl', 'op.pl', 'poczta.fm', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com', 'gazeta.pl', 'tlen.pl', 'proton.me'];
+    const dist = (a, b) => { const d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };
+    root.addEventListener('focusout', e => {
+      const i = e.target; if (!i.matches || !i.matches('.bkp-form [name=email]')) return;
+      const old = root.querySelector('.bkp-hint'); if (old) old.remove();
+      const v = i.value.trim().toLowerCase(), at = v.lastIndexOf('@'); if (at < 1) return;
+      const dom = v.slice(at + 1); if (!dom || DOMS.includes(dom)) return;
+      const best = DOMS.map(x => [x, dist(dom, x)]).sort((a, b) => a[1] - b[1])[0];
+      if (best && best[1] > 0 && best[1] <= (dom.length > 6 ? 2 : 1)) { const fix = v.slice(0, at + 1) + best[0]; i.insertAdjacentHTML('afterend', `<p class="bkp-hint">Czy chodziło o <button type="button" data-bk="fix-email" data-v="${esc(fix)}">${esc(fix)}</button>?</p>`); }
     });
     if (cfg.type && m.types.some(t => t.slug === cfg.type)) pick(cfg.type);
     else if (m.types.length === 1) pick(m.types[0].slug);
@@ -6557,7 +6587,7 @@ function openAppt(id) {
     : `<button type="button" class="text-button danger" data-act="appt-cancel" data-id="${a.id}" style="margin-right:auto">Odwołaj</button>${p && p.email ? `<button type="button" class="ghost-button" data-act="appt-ics" data-id="${a.id}" title="Pobierz zaproszenie .ics">${ic('download', 16)}Zaproszenie</button>` : ''}<button type="button" class="ghost-button" data-act="appt-move" data-id="${a.id}">${ic('clock', 16)}Przełóż</button>${go}`;
   modal(`<div id="apptCard">${mhead(r ? esc(recLabel(a.obj, r)) : 'Kalendarz', done ? 'Spotkanie odbyło się' : gone ? 'Spotkanie do podsumowania' : 'Spotkanie')}
     <div class="mbody"><div class="appt-card"><span class="t-ic">${ic('meet', 18)}</span><div><b>${esc(a.text)}</b><span>${esc(apptWhen(a))}</span>${a.location ? `<small>${esc(a.location)}</small>` : ''}</div>${a.via === 'booking' ? '<span class="tag">Przez link</span>' : ''}</div>
-      ${p ? `<div class="ap-who"><span class="ap-av">${esc(initials(p.name))}</span><div><b>${esc(p.name)}</b><span>${[p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '', p.phone ? `<a href="tel:${esc(String(p.phone).replace(/\s/g, ''))}">${esc(fmtPhone(p.phone))}</a>` : ''].filter(Boolean).join(' · ') || 'Brak danych kontaktowych'}</span></div></div>` : ''}
+      ${p ? `<div class="ap-who"><span class="ap-av">${esc(initials(p.name))}</span><div><b>${esc(p.name)}</b><span>${[p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '', p.phone ? `<a href="${esc(telHref(p.phone))}">${esc(fmtPhone(p.phone))}</a>` : ''].filter(Boolean).join(' · ') || 'Brak danych kontaktowych'}</span></div></div>` : ''}
       ${gone ? '<p class="hint">Spotkanie minęło. Zapisz, czy się odbyło, a Hermes zapyta o kolejny krok.</p>' : ''}
     </div>
     <div class="mfoot">${foot}</div></div>`);
@@ -6805,9 +6835,15 @@ document.addEventListener('click', e => {
   }
   if (a === 'appt-cancel' || a === 'appt-noshow') {
     const x = find2(t.dataset.id); if (!x) return;
+    const remote = a === 'appt-cancel' && x.bookingId && SRV.on;
+    /* odwołanie rezerwacji z linku wysyła klientowi email: drugi klik potwierdza */
+    if (remote && t.dataset.sure !== '1') { const html = t.innerHTML, had = t.classList.contains('danger'); t.dataset.sure = '1'; t.classList.add('danger'); t.textContent = 'Odwołać? Klient dostanie email'; setTimeout(() => { if (t.isConnected) { delete t.dataset.sure; if (!had) t.classList.remove('danger'); t.innerHTML = html; } }, 4000); return; }
     if ($('#apptCard')) closeModal();
+    const r = apptRec(x), snapR = r ? { nextStep: r.nextStep, nextDate: r.nextDate } : null, n0 = db.activity.length;
     cancelAppt(x, a === 'appt-noshow'); save(); render(); refreshDrawer();
-    toast(a === 'appt-noshow' ? 'Zapisano: spotkanie się nie odbyło' : x.bookingId && SRV.on ? 'Odwołano spotkanie, klient dostanie wiadomość' : 'Odwołano spotkanie');
+    const added = db.activity.slice(0, db.activity.length - n0).map(y => y.id);
+    const undo = remote ? null : { label: 'Cofnij', fn: () => { delete x.cancelled; delete x.noshow; if (r && snapR) Object.assign(r, snapR); db.activity = db.activity.filter(y => !added.includes(y.id)); save(); render(); refreshDrawer(); toast('Spotkanie wróciło do kalendarza'); } };
+    toast(a === 'appt-noshow' ? 'Zapisano: spotkanie się nie odbyło' : remote ? 'Odwołano spotkanie, klient dostanie wiadomość' : 'Odwołano spotkanie', undo);
     return;
   }
   if (a === 'appt-ics') { const x = find2(t.dataset.id); if (x) downloadText('spotkanie.ics', apptIcs(x, apptPerson(x)), 'text/calendar'); return; }
