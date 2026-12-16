@@ -11,6 +11,28 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 ### Zmienione
 - Metadane pakietów (licencja, repozytorium, Node.js 22), aktualny stan projektu i roadmapy po scaleniu 0.21 do `main`.
 
+## [0.23.0] · 16 grudnia 2026
+
+Lżej i szybciej: wdrożone punkty audytu (`docs/audyt-crm-0.22.md`), które upraszczają codzienną pracę, bez rozbudowanych funkcji.
+
+### Zmienione
+- Panel boczny bez bloku „Moja firma”. Imię i firma są w Profilu i ustawieniach; status synchronizacji (tryb serwera) jest nad profilem.
+- Leady mają własną ikonę (tarcza); iskra jest zarezerwowana dla Hermes AI. Automatyzacje mają ikonę błyskawicy.
+- Ostrzejsze pismo: Inter z osią optyczną i pełnym zakresem grubości, bez sztucznych pogrubień, rozmiary w całych pikselach (zamiast 12,5 i 13,5 px), `text-rendering: optimizeLegibility`.
+- Home: kafel „Cel miesiąca” z brakującą kwotą i pokryciem (prognoza ważona do brakującej kwoty) zamiast samej wartości lejka.
+- Nowa szansa nie dostaje już sztucznej daty zamknięcia za 30 dni.
+- Notatka nie liczy się jako kontakt z klientem (ostatni kontakt, czas oczekiwania leada).
+
+### Dodane
+- Pipeline: wskaźnik aktywności na karcie (po terminie, na dziś, zaplanowany, brak), karty kompaktowe, „Pokaż jeszcze” w kolumnach powyżej 25 kart.
+- Edytor etapów: alarm „za długo w etapie” per etap, wymagane dane (wartość i data zamknięcia) z flagą na karcie i w przeglądzie lejka, podpowiedź prawdopodobieństwa z historii zamkniętych szans.
+- Listy: edycja w komórce (ołówek po najechaniu, Enter zapisuje, Esc anuluje, Cofnij w komunikacie) i szybkie filtry „Wymaga uwagi”.
+- Czas reakcji na nowego leada w minutach i godzinach.
+- Kontakt z adresem w domenie firmy sam przypina się do tej firmy (bez skrzynek publicznych).
+- Przypomnienia o zadaniach z godziną i 10 minut przed spotkaniem, opcjonalnie jako powiadomienie systemowe.
+- Lista „Pierwsze kroki” w Profilu oraz „Wczytaj dane demo” w pustym Home.
+- Test `tests/lekkosc-0.23.test.js`.
+
 ## [0.22.0] · 16 grudnia 2026
 
 ### Zmienione
