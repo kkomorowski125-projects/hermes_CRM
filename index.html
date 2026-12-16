@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hermes CRM</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236757F5'/%3E%3Cpath fill='%23fff' transform='translate%282.4 3.9%29 scale%28.85%29' d='M3 21.5h7.2L24.8 7h-7.2L3 21.5Zm10.2 0h6.3L29 12h-6.3l-9.5 9.5ZM3 14.9h6.1L17 7h-6.1L3 14.9Z'/%3E%3C/svg%3E">
+<link rel="alternate icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#F7F7F5">
 <meta name="apple-mobile-web-app-title" content="Hermes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -9199,7 +9202,7 @@ document.addEventListener('click', e => { if (e.target.closest('[data-act="srv-r
 /* aplikacja do zainstalowania: manifest i service worker tylko w trybie serwera */
 function srvInstallable() {
   if (!document.querySelector('link[rel="manifest"]')) {
-    document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml">');
+    document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png">');
   }
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 }
