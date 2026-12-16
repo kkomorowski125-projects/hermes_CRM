@@ -9,7 +9,7 @@ export type BookingDay = { on: boolean; from: string; to: string };
 export type BookingSettings = {
   title: string; duration: number; buffer: number; days: number[]; from: string; to: string;
   notice: number; horizon: number; location: string; intro: string; active: boolean;
-  week: BookingDay[]; types: BookingType[];
+  week: BookingDay[]; types: BookingType[]; holidays: boolean;
 };
 const DUR = [15, 20, 30, 45, 60, 90];
 const DEFAULT_TYPES: BookingType[] = [
@@ -51,8 +51,19 @@ export function cleanBooking(raw: any): BookingSettings {
     title: t0.title, duration: t0.duration, location: t0.location, intro: t0.intro,
     buffer: num(b.buffer, 0, 60, D.buffer), notice: num(b.notice, 0, 168, D.notice), horizon: num(b.horizon, 1, 60, D.horizon),
     days: week.map((w, i) => (w.on ? i + 1 : 0)).filter(Boolean), from: onW.length ? onW.map(w => w.from).sort()[0] : from, to: onW.length ? onW.map(w => w.to).sort().pop()! : to,
-    active: b.active !== false, week, types
+    active: b.active !== false, week, types, holidays: b.holidays !== false
   };
+}
+/** Dni wolne od pracy w Polsce (z Wigilią od 2025). Ta sama lista co w aplikacji (plHolidays). */
+const holCache = new Map<number, Map<string, string>>();
+export function plHolidays(y: number) {
+  const hit = holCache.get(y); if (hit) return hit;
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+  const E = Date.UTC(y, mo - 1, da), add = (n: number) => new Date(E + n * 864e5).toISOString().slice(0, 10);
+  const out = new Map<string, string>([['01-01', 'Nowy Rok'], ['01-06', 'Trzech Króli'], ['05-01', 'Święto Pracy'], ['05-03', 'Święto Konstytucji 3 Maja'], ['08-15', 'Wniebowzięcie NMP'], ['11-01', 'Wszystkich Świętych'], ['11-11', 'Święto Niepodległości'], ['12-25', 'Boże Narodzenie'], ['12-26', 'Drugi dzień świąt'], ...(y >= 2025 ? [['12-24', 'Wigilia']] as [string, string][] : [])].map(([md, n]) => [`${y}-${md}`, n]));
+  out.set(add(0), 'Wielkanoc'); out.set(add(1), 'Poniedziałek Wielkanocny'); out.set(add(49), 'Zielone Świątki'); out.set(add(60), 'Boże Ciało');
+  holCache.set(y, out); return out;
 }
 export const typeOf = (s: BookingSettings, slug: unknown) => s.types.find(t => t.active && t.slug === slug) || (slug ? undefined : s.types.find(t => t.active));
 
@@ -83,7 +94,7 @@ export function freeSlots(s: BookingSettings, busy: Busy[], nowMs = Date.now(), 
   for (let i = 0; i < s.horizon; i++) {
     const day = addDay(first, i);
     const w = s.week[isoDow(day) - 1];
-    if (!w || !w.on) continue;
+    if (!w || !w.on || (s.holidays !== false && plHolidays(+day.slice(0, 4)).has(day))) continue;
     const end = zoned(day, w.to), times: string[] = [];
     for (let t = zoned(day, w.from); t + dur <= end; t += step) {
       if (t < earliest) continue;
@@ -103,14 +114,14 @@ export const whenLabel = (startIso: string, endIso: string) => `${PL.format(new 
 const icsDate = (iso: string) => new Date(iso).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 const icsText = (s: string) => String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
 /** Zaproszenie .ics (METHOD:REQUEST) albo odwołanie (METHOD:CANCEL) zgodne z Google, Outlook i Apple. */
-export function ics(o: { uid: string; start: string; end: string; title: string; description?: string; location?: string; organizer: { name: string; email: string }; attendee: { name: string; email: string }; cancel?: boolean }) {
+export function ics(o: { uid: string; start: string; end: string; title: string; description?: string; location?: string; organizer: { name: string; email: string }; attendee: { name: string; email: string }; cancel?: boolean; sequence?: number }) {
   const lines = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hermes CRM//PL', 'CALSCALE:GREGORIAN', `METHOD:${o.cancel ? 'CANCEL' : 'REQUEST'}`,
     'BEGIN:VEVENT', `UID:${o.uid}@hermes-crm`, `DTSTAMP:${icsDate(new Date().toISOString())}`, `DTSTART:${icsDate(o.start)}`, `DTEND:${icsDate(o.end)}`,
     `SUMMARY:${icsText(o.title)}`, o.description ? `DESCRIPTION:${icsText(o.description)}` : '', o.location ? `LOCATION:${icsText(o.location)}` : '',
     `ORGANIZER;CN=${icsText(o.organizer.name)}:mailto:${o.organizer.email}`,
     `ATTENDEE;CN=${icsText(o.attendee.name)};ROLE=REQ-PARTICIPANT;PARTSTAT=ACCEPTED;RSVP=FALSE:mailto:${o.attendee.email}`,
-    `SEQUENCE:${o.cancel ? 1 : 0}`, `STATUS:${o.cancel ? 'CANCELLED' : 'CONFIRMED'}`, 'END:VEVENT', 'END:VCALENDAR'
+    `SEQUENCE:${o.sequence ?? (o.cancel ? 1 : 0)}`, `STATUS:${o.cancel ? 'CANCELLED' : 'CONFIRMED'}`, 'END:VEVENT', 'END:VCALENDAR'
   ].filter(Boolean);
   /* linie dłuższe niż 75 bajtów zawijamy zgodnie z RFC 5545 */
   return lines.map(l => { const out: string[] = []; let rest = l; while (Buffer.byteLength(rest) > 74) { let cut = 74; while (Buffer.byteLength(rest.slice(0, cut)) > 74) cut--; out.push(rest.slice(0, cut)); rest = ' ' + rest.slice(cut); } out.push(rest); return out.join('\r\n'); }).join('\r\n') + '\r\n';

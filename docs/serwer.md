@@ -188,7 +188,7 @@ Każda osoba z rolą administratora lub handlowca ma własną stronę `/umow/<id
 1. Kontakt po adresie email (bez względu na wielkość liter) albo nowy kontakt; firma po nazwie, po domenie adresu (z pominięciem darmowych skrzynek) albo nowa.
 2. Spotkanie trafia do otwartej szansy tej osoby lub jej firmy, a gdy jej nie ma, do otwartego leada. Bez obu Hermes zakłada leada ze źródłem „Kalendarz” i opiekunem właścicielem strony.
 3. W historii powstaje wpis `appt` (umówione spotkanie z godziną końca, miejscem i `bookingId`) oraz notatka systemowa, a następny krok zmienia się na spotkanie, jeśli był pusty albo późniejszy.
-4. Klient i handlowiec dostają potwierdzenie z zaproszeniem `.ics` (METHOD:REQUEST), a webhooki zdarzenie `meeting.booked`.
+4. Klient i handlowiec dostają potwierdzenie z zaproszeniem `.ics` (METHOD:REQUEST), a webhooki zdarzenie `meeting.booked`. Przełożenie przez handlowca wysyła klientowi zaktualizowane zaproszenie (ten sam UID, wyższy SEQUENCE) i zdarzenie `meeting.moved`.
 
 **Odwołanie** z linku w mailu albo przez handlowca w Kalendarzu oznacza spotkanie jako odwołane, ustawia krok „Ustalić nowy termin spotkania”, wysyła drugiej stronie odwołanie `.ics` (METHOD:CANCEL) i zdarzenie `meeting.cancelled`. Limity: 10 rezerwacji na godzinę z jednego adresu IP na stronę, ukryte pole `website` przeciw botom. Usunięcie osoby na żądanie RODO czyści też jej dane w rezerwacjach.
 

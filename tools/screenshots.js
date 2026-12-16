@@ -53,7 +53,21 @@ const SHOTS = {
   'kalendarz': [TALL, `H.demo(); const open = db.deal.filter(isOpen), sl = bkSlots();
     addAppt('deal', open[0].id, { title: 'Rozmowa wstępna', topic: 'Cennik dla 20 osób', at: sl[0].times[2], duration: 30, who: (contactsOf(open[0])[0] || {}).id, location: 'Google Meet', via: 'booking' });
     addAppt('deal', open[1].id, { title: 'Demo produktu', at: sl[1].times[4], duration: 45, who: (contactsOf(open[1])[0] || {}).id, location: 'Biuro klienta' });
-    H.page('calendar', { calTab: 'meet' })`],
+    H.page('calendar', { calTab: 'meet', calView: 'list' })`],
+  'kalendarz-tydzien': [D, `H.demo(); const open = db.deal.filter(isOpen), mon = wkMon(addDays(7)), at = (n, h) => wkAdd(mon, n) + 'T' + h, who = r => (contactsOf(r)[0] || {}).id;
+    addAppt('deal', open[0].id, { title: 'Rozmowa wstępna', at: at(0, '09:30'), duration: 15, who: who(open[0]), location: 'Telefon', via: 'booking' });
+    addAppt('deal', open[1].id, { title: 'Demo produktu', topic: 'Wdrożenie', at: at(1, '10:00'), duration: 60, who: who(open[1]), location: 'Biuro klienta' });
+    addAppt('deal', open[2].id, { title: 'Spotkanie online', at: at(1, '10:30'), duration: 30, who: who(open[2]), location: 'Google Meet' });
+    addAppt('deal', open[3].id, { title: 'Spotkanie online', topic: 'Oferta', at: at(2, '13:00'), duration: 45, who: who(open[3]), location: 'Google Meet', via: 'booking' });
+    addAppt('deal', open[4].id, { title: 'Rozmowa wstępna', at: at(3, '11:00'), duration: 15, who: who(open[4]), location: 'Telefon' });
+    addAppt('deal', open[5].id, { title: 'Prezentacja oferty', at: at(4, '14:00'), duration: 90, who: who(open[5]), location: 'Biuro klienta' });
+    H.page('calendar', { calTab: 'meet', calView: 'week', calWeek: mon })`],
+  'kalendarz-spotkanie': [D, `H.demo(); const r = db.deal.filter(isOpen)[1], mon = wkMon(addDays(7));
+    const a = addAppt('deal', r.id, { title: 'Demo produktu', topic: 'Wdrożenie', at: wkAdd(mon, 1) + 'T10:00', duration: 60, who: (contactsOf(r)[0] || {}).id, location: 'Biuro klienta' });
+    H.page('calendar', { calTab: 'meet', calView: 'week', calWeek: mon }); openAppt(a.id)`],
+  'kalendarz-przeloz': [D, `H.demo(); const r = db.deal.filter(isOpen)[1], mon = wkMon(addDays(7));
+    const a = addAppt('deal', r.id, { title: 'Demo produktu', topic: 'Wdrożenie', at: wkAdd(mon, 1) + 'T10:00', duration: 60, who: (contactsOf(r)[0] || {}).id, location: 'Biuro klienta' });
+    H.page('calendar', { calTab: 'meet', calView: 'week', calWeek: mon }); openSchedule('', '', '', a.id)`],
   'kalendarz-typy': [D, "H.demo(); H.page('calendar', { calTab: 'types' })"],
   'kalendarz-dostepnosc': [D, "H.demo(); H.page('calendar', { calTab: 'avail' })"],
   'strona-klienta': [D, "H.demo(); H.page('calendar'); openBookPreview()"],

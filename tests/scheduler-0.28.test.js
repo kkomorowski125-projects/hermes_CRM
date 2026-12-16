@@ -7,7 +7,9 @@ click('[data-page="calendar"]');
 
 /* trzy zakładki */
 ok(d.querySelectorAll('.cal-tabs [data-act="cal-tab"]').length === 3, 'zakładki Spotkania, Typy spotkań, Dostępność');
-ok(/Typy spotkań/.test(txt('main')) && /Najbliższe wolne terminy/.test(txt('main')), 'Spotkania: agenda, typy i wolne terminy obok');
+ok(!!d.querySelector('.wk-panel'), 'Spotkania: domyślnie tydzień');
+click('[data-act="cal-view"][data-v="list"]');
+ok(/Typy spotkań/.test(txt('main')) && /Najbliższe wolne terminy/.test(txt('main')), 'lista: agenda, typy i wolne terminy obok');
 
 /* domyślne typy i migracja starych ustawień */
 ok(E('bk().types.length') === 2 && E('bk().types.map(t => t.slug).join()') === 'rozmowa,spotkanie', 'dwa gotowe typy spotkań');

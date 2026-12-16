@@ -15,6 +15,24 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
 - Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.
 
+## [0.29.0] · 16 grudnia 2026
+
+Kalendarz jak w prawdziwym kalendarzu: tydzień na siatce godzin, przekładanie spotkań i dopracowany proces umawiania po testach z perspektywy handlowca i klienta. Spotkania zapisują się w Kalendarzu Hermesa; synchronizacja z Kalendarzem Google to kolejny etap.
+
+### Dodane
+- **Widok tygodnia** w zakładce Spotkania: siatka godzin z Twoimi godzinami pracy w tle, spotkania jako bloki (umówione przez link na zielono, odbyte wyszarzone), linia „teraz”, święta w nagłówku dnia. Kliknięcie wolnego miejsca otwiera „Umów spotkanie” na tę godzinę, a podgląd pod kursorem pokazuje, jaka to godzina. Przełącznik Tydzień / Lista; na telefonie domyślnie lista.
+- **Karta spotkania**: kliknięcie spotkania pokazuje termin, miejsce, osobę z emailem i telefonem oraz działania: Przełóż, Zaproszenie, Odwołaj, Otwórz kartę, a po terminie Odbyło się / Nie odbyło się.
+- **Przełóż spotkanie**: nowy termin z Twojej dostępności albo dowolny. Następny krok przesuwa się razem ze spotkaniem, w historii zostaje wpis, a zaproszenie `.ics` ma ten sam identyfikator i wyższy numer wersji, więc kalendarz klienta przesuwa wpis zamiast dodać nowy. Na serwerze klient spotkania z linku dostaje mailem nowe zaproszenie (`POST /api/bookings/:id/move`, webhook `meeting.moved`).
+- **Święta**: dni wolne od pracy w Polsce (z Wielkanocą, Bożym Ciałem i Wigilią od 2025) są zamknięte na stronie klienta i w podpowiedziach. Przełącznik „Bez świąt” w zasadach rezerwacji.
+- Test `tests/kalendarz-0.29.test.js` i test serwera dla świąt, telefonu i przełożenia. Zrzuty `kalendarz-tydzien`, `kalendarz-spotkanie`, `kalendarz-przeloz`.
+
+### Zmienione
+- „Umów spotkanie” zaczyna od rodzaju spotkania: typ wypełnia nazwę, czas i miejsce, „Inne” zostawia pola wolne. Doszło pole Temat. Zmiana czasu nie gubi wybranej godziny.
+- Ostrzeżenia przy wyborze terminu: kolizja z innym spotkaniem, dzień wolny, poza godzinami pracy. Termin z przeszłości nie zapisuje się.
+- Strona klienta: przy rozmowie telefonicznej numer jest wymagany i stoi na pierwszym miejscu; serwer też go sprawdza. Niepełny numer jest odrzucany.
+- Lista spotkań ma przycisk Przełóż i nie powtarza nazwy, gdy lead nazywa się tak samo jak osoba.
+- Teksty potwierdzeń nie odmieniają imion (zamiast „do kalendarza Marta”: „Marta Lis dostanie plik .ics”).
+
 ## [0.28.0] · 16 grudnia 2026
 
 Meeting scheduler w Kalendarzu, jak w Cal.com: kilka rodzajów spotkań, godziny na każdy dzień i nowa strona dla klienta.

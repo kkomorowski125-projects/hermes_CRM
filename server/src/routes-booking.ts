@@ -94,10 +94,10 @@ export default async function bookingRoutes(app: FastifyInstance) {
   const cancelUrl = (t: string) => `${cfg.publicUrl}/umow/anuluj/${t}`;
   const icsUrl = (t: string) => `${cfg.publicUrl}/api/public/booking/ics/${t}`;
   /** Nazwa i miejsce spotkania z jego wpisu w CRM (typ mógł się potem zmienić); awaryjnie z ustawień strony. */
-  async function meetingOf(b: any): Promise<{ title: string; location: string }> {
+  async function meetingOf(b: any): Promise<{ title: string; location: string; seq?: number }> {
     const a = await db.one("SELECT data FROM records WHERE org_id = ? AND type = 'activity' AND id = ?", [b.org_id, b.activity_id]);
     const d = parseJson<any>(a?.data, {});
-    if (d.text) return { title: String(d.text).split(':')[0], location: String(d.location || '') };
+    if (d.text) return { title: String(d.text).split(':')[0], location: String(d.location || ''), seq: +d.seq || 0 };
     const page = await db.one('SELECT settings FROM booking_pages WHERE id = ?', [b.page_id]);
     const s = cleanBooking(parseJson(page?.settings, {}));
     return { title: s.title, location: s.location };
@@ -129,6 +129,46 @@ export default async function bookingRoutes(app: FastifyInstance) {
     if (!b) throw new HttpError(404, 'not_found', 'Nie ma takiego spotkania.');
     await cancelBooking(b, 'owner');
     return { ok: true };
+  });
+
+  /** Przełożenie spotkania z linku przez handlowca: nowy termin w rezerwacji i w CRM, klient dostaje zaktualizowane zaproszenie. */
+  app.post('/api/bookings/:id/move', async req => {
+    const c = need(req);
+    if (c.role === 'viewer') throw new HttpError(403, 'read_only', 'Masz dostęp tylko do podglądu.');
+    const b = await db.one('SELECT * FROM bookings WHERE org_id = ? AND id = ?', [c.org.id, (req.params as any).id]);
+    if (!b || b.status !== 'confirmed') throw new HttpError(404, 'not_found', 'Nie ma takiego spotkania.');
+    const body = (req.body || {}) as any, at = String(body.at || ''), dur = Math.round(Number(body.duration));
+    if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(at)) throw bad('at', 'Podaj dzień i godzinę.');
+    const startMs = zoned(at.slice(0, 10), at.slice(11, 16)), len = dur >= 5 && dur <= 480 ? dur * 60000 : Date.parse(b.end_at) - Date.parse(b.start_at);
+    if (startMs < Date.now()) throw bad('at', 'Ten termin już minął.');
+    const start = new Date(startMs).toISOString(), end = new Date(startMs + len).toISOString(), t = now(), oldDay = localAt(b.start_at).slice(0, 10), oldWhen = whenLabel(b.start_at, b.end_at);
+    const m = await meetingOf(b), seq = (m.seq || 0) + 1;
+    try {
+      await db.tx(async tx => {
+        await tx.run('UPDATE bookings SET start_at = ?, end_at = ? WHERE id = ?', [start, end, b.id]);
+        const a = await tx.one("SELECT data FROM records WHERE org_id = ? AND type = 'activity' AND id = ?", [b.org_id, b.activity_id]);
+        if (a) await tx.run("UPDATE records SET data = ?, updated_at = ? WHERE org_id = ? AND type = 'activity' AND id = ?", [JSON.stringify({ ...parseJson<any>(a.data, {}), at: localAt(start), end: localAt(end), seq, ...(typeof body.location === 'string' ? { location: body.location.slice(0, 200) } : {}) }), t, b.org_id, b.activity_id]);
+        const r = await tx.one('SELECT data FROM records WHERE org_id = ? AND type = ? AND id = ? AND deleted = 0', [b.org_id, b.record_obj, b.record_id]);
+        if (r) {
+          const d = parseJson<any>(r.data, {});
+          if (String(d.nextStep || '').startsWith(m.title + ':') && d.nextDate === oldDay) { d.nextDate = localAt(start).slice(0, 10); await tx.run('UPDATE records SET data = ?, updated_at = ? WHERE org_id = ? AND type = ? AND id = ?', [JSON.stringify(d), t, b.org_id, b.record_obj, b.record_id]); }
+        }
+        const id = newId('a');
+        await tx.run('INSERT INTO records (org_id, type, id, data, owner, updated_at, updated_by, deleted) VALUES (?, ?, ?, ?, ?, ?, ?, 0)', [b.org_id, 'activity', id, JSON.stringify({ id, obj: b.record_obj, rid: b.record_id, type: 'system', text: `Przełożono spotkanie: ${oldWhen} na ${whenLabel(start, end)}`, at: warsaw().at }), null, t, null]);
+        await audit(tx, { orgId: b.org_id }, 'meeting_moved', b.record_obj, b.record_id, { from: b.start_at, start });
+      });
+    } catch (e: any) {
+      if (/unique|duplicate/i.test(String(e?.message))) throw new HttpError(409, 'slot_taken', 'Ten termin jest już zajęty.');
+      throw e;
+    }
+    const owner = await db.one('SELECT name, email FROM users WHERE id = ?', [b.user_id]);
+    const when = whenLabel(start, end);
+    if (owner) {
+      const att = [{ filename: 'spotkanie.ics', content: ics({ uid: b.id, start, end, title: `${m.title}: ${b.name} i ${owner.name}`, description: [b.topic, `Odwołanie: ${cancelUrl(b.cancel_token)}`].filter(Boolean).join('\n\n'), location: typeof body.location === 'string' ? body.location : m.location, organizer: { name: owner.name, email: owner.email }, attendee: { name: b.name, email: b.email }, sequence: seq }), contentType: 'text/calendar; charset=utf-8; method=REQUEST' }];
+      void app.mail.send({ to: b.email, subject: `Nowy termin spotkania: ${when}`, attachments: att, ...layout([`Dzień dobry ${String(b.name).split(' ')[0]},`, `${owner.name} przełożył(a) spotkanie „${m.title}” z ${oldWhen} na nowy termin.`, `Nowy termin: ${when}.`, 'Zaproszenie w załączniku zaktualizuje wpis w Twoim kalendarzu.']) }).catch(() => {});
+    }
+    void dispatch(app, b.org_id, [{ event: 'meeting.moved', data: { bookingId: b.id, start, end, contact: { name: b.name, email: b.email }, record: { type: b.record_obj, id: b.record_id } } }]).catch(() => {});
+    return { ok: true, at: localAt(start), end: localAt(end), seq };
   });
 
   /* ---- strona publiczna ---- */
@@ -168,6 +208,7 @@ export default async function bookingRoutes(app: FastifyInstance) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw bad('email', 'Podaj poprawny adres email.');
     const T = typeOf(p.s, v('type', 60));
     if (!T) throw new HttpError(404, 'not_found', 'Nie ma takiego rodzaju spotkania.');
+    if (T.loc === 'phone' && phone.replace(/\D/g, '').length < 7) throw bad('phone', 'Podaj numer telefonu, pod którym będziesz dostępny.');
     const free = freeSlots(p.s, await busyFor(db, p.org_id, p.user_id, p.owner_name), Date.now(), T.duration);
     if (!free.some(d => d.times.includes(start))) throw new HttpError(409, 'slot_taken', 'Ten termin nie jest już dostępny.');
     const end = new Date(Date.parse(start) + T.duration * 60000).toISOString();
@@ -260,7 +301,7 @@ export default async function bookingRoutes(app: FastifyInstance) {
       await tx.run('INSERT INTO records (org_id, type, id, data, owner, updated_at, updated_by, deleted) VALUES (?, ?, ?, ?, ?, ?, ?, 0)', [b.org_id, 'activity', id, JSON.stringify({ id, obj: b.record_obj, rid: b.record_id, type: 'system', text: `${by === 'client' ? b.name + ' odwołał(a)' : 'Odwołano'} spotkanie: ${when}`, at: w.at }), null, t, null]);
       await audit(tx, { orgId: b.org_id }, 'meeting_cancelled', b.record_obj, b.record_id, { start: b.start_at, by });
     });
-    const att = owner ? [{ filename: 'odwolanie.ics', content: ics({ uid: b.id, start: b.start_at, end: b.end_at, title: `${s.title}: ${b.name} i ${owner.name}`, organizer: { name: owner.name, email: owner.email }, attendee: { name: b.name, email: b.email }, cancel: true }), contentType: 'text/calendar; charset=utf-8; method=CANCEL' }] : [];
+    const att = owner ? [{ filename: 'odwolanie.ics', content: ics({ uid: b.id, start: b.start_at, end: b.end_at, title: `${s.title}: ${b.name} i ${owner.name}`, organizer: { name: owner.name, email: owner.email }, attendee: { name: b.name, email: b.email }, cancel: true, sequence: (s.seq || 0) + 1 }), contentType: 'text/calendar; charset=utf-8; method=CANCEL' }] : [];
     if (by === 'client' && owner) void app.mail.send({ to: owner.email, subject: `Odwołane spotkanie: ${b.name}, ${when}`, attachments: att, ...layout([`${b.name} odwołał(a) spotkanie zaplanowane na ${when}.`, 'Hermes ustawił następny krok: ustalić nowy termin spotkania.'], { label: 'Otwórz Hermesa', url: cfg.publicUrl + '/' }) }).catch(() => {});
     if (by === 'owner' && owner) void app.mail.send({ to: b.email, subject: `Odwołane spotkanie: ${when}`, attachments: att, ...layout([`Dzień dobry ${String(b.name).split(' ')[0]},`, `${owner.name} odwołał(a) spotkanie zaplanowane na ${when}. Odezwiemy się, żeby ustalić nowy termin.`]) }).catch(() => {});
     void dispatch(app, b.org_id, [{ event: 'meeting.cancelled', data: { bookingId: b.id, start: b.start_at, end: b.end_at, by, contact: { name: b.name, email: b.email }, record: { type: b.record_obj, id: b.record_id } } }]).catch(() => {});

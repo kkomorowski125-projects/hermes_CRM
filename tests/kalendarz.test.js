@@ -58,6 +58,7 @@ ok(E(`lastTouch('deal', find('deal', '${id}'))`) !== appt.at, 'zaplanowane spotk
 /* kalendarz pokazuje spotkanie */
 click('[data-page="calendar"]');
 click('[data-act="cal-tab"][data-v="meet"]');
+click('[data-act="cal-view"][data-v="list"]');
 ok(/Demo produktu/.test(txt('.agenda')), 'spotkanie w agendzie');
 
 /* odbyło się: zamienia się w spotkanie w historii i pyta o kolejny krok */
@@ -80,6 +81,7 @@ d.querySelector('#bkPrev [name="name"]').value = 'Ola Testowa';
 d.querySelector('#bkPrev [name="email"]').value = 'ola@nowafirma.pl';
 d.querySelector('#bkPrev [name="company"]').value = 'Nowa Firma';
 d.querySelector('#bkPrev [name="topic"]').value = 'Cennik';
+d.querySelector('#bkPrev [name="phone"]').value = '+48 600 100 200';
 submit('#bkPrev form');
 await tick();
 ok(/Spotkanie umówione/.test(txt('#bkPrev')), 'potwierdzenie dla klienta');

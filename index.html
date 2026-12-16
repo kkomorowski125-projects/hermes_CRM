@@ -2450,6 +2450,55 @@ details:not(.rec-more)[open]>:not(summary){animation:d-in var(--t-base) var(--e-
 /* nowa wartość w polu po zapisie: krótki błysk tła */
 @keyframes saved{0%{background-color:color-mix(in srgb,var(--accent) 14%,transparent)}}
 .saved-flash{animation:saved .9s var(--e-out)}
+/* ===== 0.29: tydzień w Kalendarzu, karta spotkania, przekładanie ===== */
+.cal-wide{display:grid;gap:16px}.cal-wide .wk-scroll{max-height:none}
+.wk-panel{padding:0;overflow:hidden}
+.wk-top{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line2)}
+.wk-nav{display:flex;gap:4px;align-items:center}.wk-nav .ghost-button.sm{margin-left:4px}
+.wk-ttl{flex:1;min-width:0}.wk-ttl h2{margin:0;font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.01em}.wk-ttl p{margin:1px 0 0;color:var(--mute);font-size:12.5px}
+.seg.sm button{padding:5px 10px;font-size:12.5px}
+.wk-scroll{max-height:620px;overflow:auto;overscroll-behavior:contain}
+.wk{min-width:640px}
+.wk-head,.wk-body{display:grid;grid-template-columns:52px repeat(7,minmax(0,1fr))}
+.wk-head{position:sticky;top:0;z-index:3;background:var(--surface);border-bottom:1px solid var(--line2)}
+.wk-dh{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 2px 7px;border-left:1px solid var(--line2);min-width:0}
+.wk-dh small{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.wk-dh b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.wk-dh.today b{background:var(--accent);color:#fff}
+.wk-dh.past b,.wk-dh.past small{color:var(--faint)}
+.wk-dh em{font-style:normal;font-size:10.5px;color:var(--late);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.wk-hours{position:relative}
+.wk-hours span{position:absolute;right:8px;transform:translateY(-50%);font-size:11px;color:var(--mute);font-variant-numeric:tabular-nums}
+.wk-col{position:relative;border-left:1px solid var(--line2);cursor:pointer;background-image:linear-gradient(var(--line2) 1px,transparent 1px);background-size:100% 48px}
+.wk-av{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--accent) 5%,transparent);pointer-events:none}
+.wk-past{position:absolute;left:0;right:0;top:0;background:repeating-linear-gradient(135deg,transparent 0 6px,color-mix(in srgb,var(--ink) 3%,transparent) 6px 7px);pointer-events:none}
+.wk-now{position:absolute;left:-1px;right:0;height:2px;background:var(--late);z-index:2;pointer-events:none}
+.wk-now::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:inherit}
+.wk-ghost{position:absolute;left:3px;right:3px;height:22px;border:1px dashed var(--accent);border-radius:6px;background:var(--surface);color:var(--accent);font-size:11.5px;font-weight:600;padding:3px 7px;opacity:0;pointer-events:none;transition:opacity .12s;font-variant-numeric:tabular-nums}
+.wk-ghost.on{opacity:1}
+.wk-ev{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;padding:4px 7px;border:0;border-left:3px solid var(--accent);border-radius:6px;background:color-mix(in srgb,var(--accent) 13%,var(--surface));color:var(--ink);text-align:left;font:inherit;font-size:12px;line-height:1.3;cursor:pointer;box-shadow:0 0 0 1px var(--surface);transition:box-shadow .12s}
+.wk-ev:hover{box-shadow:0 0 0 1px var(--surface),0 4px 12px rgba(20,20,30,.12);z-index:2}
+.wk-ev b{font-weight:600;font-size:11px;color:color-mix(in srgb,var(--accent) 80%,var(--ink));font-variant-numeric:tabular-nums}
+.wk-ev span,.wk-ev small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk-ev span{font-weight:550}.wk-ev small{color:var(--mute);font-size:11px}
+.wk-ev.short{flex-direction:row;align-items:center;gap:5px;padding:2px 7px}
+.wk-ev.via{border-left-color:var(--ok);background:color-mix(in srgb,var(--ok) 13%,var(--surface))}.wk-ev.via b{color:color-mix(in srgb,var(--ok) 80%,var(--ink))}
+.wk-ev.done{border-left-color:var(--line);background:var(--soft);color:var(--mute)}.wk-ev.done b{color:var(--mute)}
+.wk-ev.due{background:var(--surface);outline:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:-1px}
+.wk-legend{display:flex;flex-wrap:wrap;gap:16px;padding:10px 18px;border-top:1px solid var(--line2);font-size:12px;color:var(--mute)}
+.wk-legend span{display:inline-flex;align-items:center;gap:6px}
+.lg{width:10px;height:10px;border-radius:3px;display:inline-block}.lg.av{background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent)}.lg.ev{background:var(--accent)}.lg.via{background:var(--ok)}.lg.done{background:var(--line)}
+.ap-who{display:flex;gap:12px;align-items:center;padding:12px 2px 4px}
+.ap-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--ink);font-size:12px;font-weight:600;flex:none}
+.ap-who b{display:block;color:var(--ink);font-weight:600}.ap-who span{font-size:13px;color:var(--mute)}.ap-who a{color:var(--text);text-decoration:none}.ap-who a:hover{color:var(--accent);text-decoration:underline}
+#apptCard .appt-card .tag{margin-left:auto}
+.sch-types{flex-wrap:wrap}.sch-types button{display:inline-flex;align-items:center;gap:6px}.sch-types em{font-style:normal;color:var(--mute);font-size:12px}
+.sch-warn{display:none;align-items:center;gap:8px;margin:-4px 0 12px;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--late) 9%,transparent);color:color-mix(in srgb,var(--late) 85%,var(--ink));font-size:13px}
+.sch-warn.on{display:flex}
+.sch-was{margin-bottom:16px}
+@media (max-width:700px){.wk-top{flex-wrap:wrap}.wk-ttl{order:3;flex-basis:100%}.wk-scroll{max-height:none}}
+@media (prefers-reduced-motion:reduce){.wk-ev,.wk-ghost{transition:none}}
+
 /* ===== 0.28: meeting scheduler w Kalendarzu ===== */
 .cal-bar{display:flex;align-items:center;gap:12px;margin:0 0 16px;flex-wrap:wrap}
 .cal-tabs button{display:inline-flex;align-items:center;gap:6px}
@@ -2737,6 +2786,10 @@ const P = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
   chevron: '<path d="m9 18 6-6-6-6"/>',
+  left: '<path d="m15 18-6-6 6-6"/>',
+  right: '<path d="m9 18 6-6-6-6"/>',
+  open: '<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+  alert: '<circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   upload: '<path d="M12 15V3m-5 5 5-5 5 5"/><path d="M5 21h14"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 20h14"/>',
@@ -6169,8 +6222,9 @@ const BKV = (() => {
         ${m.err ? `<p class="bkp-err" role="alert">${esc(m.err)}</p>` : ''}
         <label class="bkp-f">Imię i nazwisko<input class="bkp-in" name="name" autocomplete="name" maxlength="120" required value="${v('name')}" data-autofocus></label>
         <label class="bkp-f">Email<input class="bkp-in" name="email" type="email" autocomplete="email" maxlength="160" required value="${v('email')}"></label>
-        <div class="bkp-two"><label class="bkp-f"><span>Firma <em>(opcjonalnie)</em></span><input class="bkp-in" name="company" autocomplete="organization" maxlength="160" value="${v('company')}"></label>
-        <label class="bkp-f"><span>Telefon <em>(opcjonalnie)</em></span><input class="bkp-in" name="phone" type="tel" autocomplete="tel" maxlength="40" value="${v('phone')}"></label></div>
+        <div class="bkp-two">${t.loc === 'phone' ? `<label class="bkp-f"><span>Telefon <em>(zadzwonimy na ten numer)</em></span><input class="bkp-in" name="phone" type="tel" autocomplete="tel" maxlength="40" required value="${v('phone')}"></label>
+        <label class="bkp-f"><span>Firma <em>(opcjonalnie)</em></span><input class="bkp-in" name="company" autocomplete="organization" maxlength="160" value="${v('company')}"></label>` : `<label class="bkp-f"><span>Firma <em>(opcjonalnie)</em></span><input class="bkp-in" name="company" autocomplete="organization" maxlength="160" value="${v('company')}"></label>
+        <label class="bkp-f"><span>Telefon <em>(opcjonalnie)</em></span><input class="bkp-in" name="phone" type="tel" autocomplete="tel" maxlength="40" value="${v('phone')}"></label>`}</div>
         <label class="bkp-f"><span>O czym chcesz porozmawiać? <em>(opcjonalnie)</em></span><textarea class="bkp-in" name="topic" rows="3" maxlength="1000">${v('topic')}</textarea></label>
         <label class="bkp-hp" aria-hidden="true">Strona<input name="website" tabindex="-1" autocomplete="off"></label>
         <p class="bkp-note">Potwierdzenie z zaproszeniem do kalendarza przyjdzie na podany email.</p>
@@ -6229,6 +6283,9 @@ const BKV = (() => {
       m.form = o;
       if (o.name.length < 2) { m.err = 'Podaj imię i nazwisko.'; draw(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)) { m.err = 'Podaj poprawny adres email.'; draw(); return; }
+      const T = m.types.find(x => x.slug === m.type) || {};
+      if (T.loc === 'phone' && o.phone.replace(/\D/g, '').length < 7) { m.err = 'Podaj numer telefonu, pod którym będziesz dostępny.'; draw(); return; }
+      if (o.phone && o.phone.replace(/\D/g, '').length < 7) { m.err = 'Numer telefonu wygląda na niepełny.'; draw(); return; }
       m.busy = true; m.err = ''; draw();
       Promise.resolve(cfg.book(Object.assign({ start: m.time, type: m.type }, o))).then(r => { m.busy = false; m.result = r || {}; m.step = 'done'; draw(); })
         .catch(err => { m.busy = false; if (err && err.taken) load('Ten termin właśnie się zajął. Wybierz inny.'); else { m.err = (err && err.message) || 'Nie udało się umówić spotkania. Spróbuj ponownie.'; draw(); } });
@@ -6252,6 +6309,18 @@ const BK_TYPES_DEF = [
   { id: 'bt1', slug: 'rozmowa', title: 'Rozmowa wstępna', duration: 15, loc: 'phone', location: 'Telefon', intro: 'Krótka rozmowa, żeby poznać Twoje potrzeby.', active: true },
   { id: 'bt2', slug: 'spotkanie', title: 'Spotkanie online', duration: 30, loc: 'video', location: 'Google Meet', intro: 'Omówimy szczegóły i pokażę, jak możemy pomóc.', active: true }
 ];
+/** Dni wolne od pracy w Polsce (z Wigilią od 2025): data → nazwa. Ta sama lista co na serwerze (plHolidays w booking.ts). */
+const PL_HOL = {};
+function plHolidays(y) {
+  if (PL_HOL[y]) return PL_HOL[y];
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1;
+  const E = Date.UTC(y, mo - 1, da), add = n => new Date(E + n * 864e5).toISOString().slice(0, 10);
+  const out = new Map([['01-01', 'Nowy Rok'], ['01-06', 'Trzech Króli'], ['05-01', 'Święto Pracy'], ['05-03', 'Święto Konstytucji 3 Maja'], ['08-15', 'Wniebowzięcie NMP'], ['11-01', 'Wszystkich Świętych'], ['11-11', 'Święto Niepodległości'], ['12-25', 'Boże Narodzenie'], ['12-26', 'Drugi dzień świąt'], ...(y >= 2025 ? [['12-24', 'Wigilia']] : [])].map(([md, n]) => [`${y}-${md}`, n]));
+  out.set(add(0), 'Wielkanoc'); out.set(add(1), 'Poniedziałek Wielkanocny'); out.set(add(49), 'Zielone Świątki'); out.set(add(60), 'Boże Ciało');
+  return (PL_HOL[y] = out);
+}
+const holidayOf = day => plHolidays(+day.slice(0, 4)).get(day) || '';
 const bkHm = (v, d) => (typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : d);
 const bkSlug = (t, taken = []) => { let b = String(t || 'spotkanie').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'spotkanie', x = b, i = 2; while (taken.includes(x)) x = `${b}-${i++}`; return x; };
 function bkNorm(raw) {
@@ -6264,7 +6333,7 @@ function bkNorm(raw) {
   const seen = [];
   types = types.slice(0, 12).map((t, i) => { const slug = bkSlug(t.slug || t.title, seen); seen.push(slug); return { id: t.id || 'bt' + (i + 1), slug, title: String(t.title || 'Spotkanie').trim().slice(0, 80) || 'Spotkanie', duration: BK_DUR.includes(+t.duration) ? +t.duration : 30, loc: BK_LOC[t.loc] ? t.loc : 'video', location: String(t.location ?? '').trim().slice(0, 200), intro: String(t.intro || '').trim().slice(0, 600), active: t.active !== false }; });
   const t0 = types.find(t => t.active) || types[0], on = week.map((w, i) => (w.on ? i + 1 : 0)).filter(Boolean), onW = week.filter(w => w.on);
-  return { active: !b || b.active !== false, buffer: b && b.buffer != null && Number.isFinite(+b.buffer) ? +b.buffer : D.buffer, notice: b && b.notice != null && Number.isFinite(+b.notice) ? +b.notice : D.notice, horizon: b && +b.horizon > 0 ? +b.horizon : D.horizon, week, types,
+  return { active: !b || b.active !== false, holidays: !b || b.holidays !== false, buffer: b && b.buffer != null && Number.isFinite(+b.buffer) ? +b.buffer : D.buffer, notice: b && b.notice != null && Number.isFinite(+b.notice) ? +b.notice : D.notice, horizon: b && +b.horizon > 0 ? +b.horizon : D.horizon, week, types,
     title: t0.title, duration: t0.duration, location: t0.location, intro: t0.intro, days: on, from: onW.length ? onW.map(w => w.from).sort()[0] : D.from, to: onW.length ? onW.map(w => w.to).sort().pop() : D.to };
 }
 const bk = () => bkNorm(settings.booking);
@@ -6291,14 +6360,14 @@ function daysLabel(days) {
   return run ? `${BK_DOW[d[0] - 1]} do ${BK_DOW[d[d.length - 1] - 1]}` : d.map(x => BK_DOW[x - 1]).join(', ');
 }
 /** Zajęte przedziały: zaplanowane spotkania moje albo bez opiekuna. */
-const bkBusy = () => db.activity.filter(a => isAppt(a) && (!a.by || a.by === me())).map(a => ({ s: +atDate(a.at), e: +atDate(apptEnd(a)) }));
+const bkBusy = skip => db.activity.filter(a => isAppt(a) && a.id !== skip && (!a.by || a.by === me())).map(a => ({ s: +atDate(a.at), e: +atDate(apptEnd(a)) }));
 /** Wolne terminy z ustawień dostępności, w czasie lokalnym (ta sama zasada co na serwerze). */
 function bkSlots(s = bk(), busy = bkBusy(), now = Date.now()) {
   const out = [], dur = s.duration * 6e4, buf = s.buffer * 6e4, step = (s.duration <= 15 ? 15 : 30) * 6e4, earliest = now + s.notice * 36e5;
   for (let i = 0; i < s.horizon; i++) {
     const d = new Date(now); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i);
     const w = s.week ? s.week[(d.getDay() || 7) - 1] : { on: s.days.includes(d.getDay() || 7), from: s.from, to: s.to };
-    if (!w || !w.on) continue;
+    if (!w || !w.on || (s.holidays !== false && holidayOf(isoD(d)))) continue;
     const from = new Date(d), to = new Date(d);
     from.setHours(+w.from.slice(0, 2), +w.from.slice(3, 5), 0, 0); to.setHours(+w.to.slice(0, 2), +w.to.slice(3, 5), 0, 0);
     const times = [];
@@ -6314,7 +6383,7 @@ function bkSlots(s = bk(), busy = bkBusy(), now = Date.now()) {
 function apptIcs(a, person) {
   const z = at => atDate(at).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
   const tx = s => String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1');
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hermes CRM//PL', 'METHOD:REQUEST', 'BEGIN:VEVENT', `UID:${a.id}@hermes-crm`, `DTSTAMP:${z(nowISO())}`, `DTSTART:${z(a.at)}`, `DTEND:${z(apptEnd(a))}`,
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hermes CRM//PL', 'METHOD:REQUEST', 'BEGIN:VEVENT', `UID:${a.id}@hermes-crm`, `DTSTAMP:${z(nowISO())}`, `DTSTART:${z(a.at)}`, `DTEND:${z(apptEnd(a))}`, `SEQUENCE:${a.seq || 0}`,
     `SUMMARY:${tx(a.text)}`, a.location ? `LOCATION:${tx(a.location)}` : '', settings.userEmail ? `ORGANIZER;CN=${tx(me())}:mailto:${settings.userEmail}` : '',
     person && person.email ? `ATTENDEE;CN=${tx(person.name)};RSVP=TRUE:mailto:${person.email}` : '', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n') + '\r\n';
 }
@@ -6392,20 +6461,24 @@ function calMeetings(s, upcoming, nowAt) {
   const row = (a, done) => {
     const p = apptPerson(a), r = apptRec(a);
     return `<div class="ag-row${a.via === 'booking' ? ' via' : ''}"><div class="ag-time"><b>${a.at.slice(11, 16)}</b><small>do ${apptEnd(a).slice(11, 16)}</small></div>
-      <button class="ag-body" data-act="open" data-obj="${a.obj}" data-id="${a.rid}"><b>${esc(a.text)}</b><span>${esc([p && p.name, r && recLabel(a.obj, r)].filter(Boolean).join(' · ') || 'Bez powiązania')}</span>${a.location ? `<small>${esc(a.location)}</small>` : ''}</button>
+      <button class="ag-body" data-act="open" data-obj="${a.obj}" data-id="${a.rid}"><b>${esc(a.text)}</b><span>${esc([...new Set([p && p.name, r && recLabel(a.obj, r)].filter(Boolean))].join(' · ') || 'Bez powiązania')}</span>${a.location ? `<small>${esc(a.location)}</small>` : ''}</button>
       ${a.via === 'booking' ? '<span class="tag ag-tag">Przez link</span>' : ''}
       <span class="ag-acts">${done ? `<button class="qa-b qa-done" data-act="appt-done" data-id="${a.id}">${ic('tick', 15)}<span>Odbyło się</span></button><button class="qa-b" data-act="appt-noshow" data-id="${a.id}" title="Nie odbyło się" aria-label="Nie odbyło się">${ic('close', 15)}</button>`
-        : `${p && p.email ? `<button class="qa-b" data-act="appt-ics" data-id="${a.id}" title="Zaproszenie do kalendarza" aria-label="Pobierz zaproszenie">${ic('download', 15)}</button>` : ''}<button class="qa-b" data-act="appt-cancel" data-id="${a.id}">Odwołaj</button>`}</span></div>`;
+        : `${p && p.email ? `<button class="qa-b" data-act="appt-ics" data-id="${a.id}" title="Zaproszenie do kalendarza" aria-label="Pobierz zaproszenie">${ic('download', 15)}</button>` : ''}<button class="qa-b" data-act="appt-move" data-id="${a.id}">Przełóż</button><button class="qa-b" data-act="appt-cancel" data-id="${a.id}">Odwołaj</button>`}</span></div>`;
   };
   let agenda = '', day = '';
   for (const a of upcoming) { const d = a.at.slice(0, 10); if (d !== day) { day = d; agenda += `<h4 class="ag-day">${esc(dayName(d))}</h4>`; } agenda += row(a, false); }
   const live = s.types.filter(t => t.active);
+  const view = (state.calView || (window.innerWidth < 760 ? 'list' : 'week')) === 'list' ? 'list' : 'week';
+  const vseg = `<div class="seg sm wk-view" role="group" aria-label="Widok">${[['week', 'Tydzień'], ['list', 'Lista']].map(([k, l]) => `<button data-act="cal-view" data-v="${k}" aria-pressed="${view === k}">${l}</button>`).join('')}</div>`;
+  const pastPanel = past.length ? `<section class="panel"><div class="panel-head"><div class="ttl"><h2>Do podsumowania</h2><p>Spotkania, które minęły. Zapisz wynik i kolejny krok.</p></div></div><div class="agenda">${past.map(a => `<h4 class="ag-day">${esc(dayName(a.at.slice(0, 10)))}</h4>` + row(a, true)).join('')}</div></section>` : '';
+  if (view === 'week') return `<div class="cal-wide">${calWeek(s, vseg)}${pastPanel}</div>`;
   return `<div class="cal-grid">
       <div class="cal-main">
-        <section class="panel">
-          <div class="panel-head"><div class="ttl"><h2>Nadchodzące spotkania</h2><p>${upcoming.length ? `${upcoming.length} ${plural(upcoming.length, 'spotkanie', 'spotkania', 'spotkań')} w kalendarzu` : 'Na razie pusto'}</p></div></div>
+        ${`<section class="panel">
+          <div class="panel-head"><div class="ttl"><h2>Nadchodzące spotkania</h2><p>${upcoming.length ? `${upcoming.length} ${plural(upcoming.length, 'spotkanie', 'spotkania', 'spotkań')} w kalendarzu` : 'Na razie pusto'}</p></div>${vseg}</div>
           <div class="agenda">${agenda || `<div class="empty"><h3>Brak zaplanowanych spotkań</h3><p>Wyślij klientowi link do umawiania albo umów spotkanie sam. Pojawi się tutaj i na karcie klienta.</p></div>`}</div>
-        </section>
+        </section>`}
         ${past.length ? `<section class="panel"><div class="panel-head"><div class="ttl"><h2>Do podsumowania</h2><p>Spotkania, które minęły. Zapisz wynik i kolejny krok.</p></div></div><div class="agenda">${past.map(a => `<h4 class="ag-day">${esc(dayName(a.at.slice(0, 10)))}</h4>` + row(a, true)).join('')}</div></section>` : ''}
       </div>
       <aside class="cal-side">
@@ -6418,6 +6491,81 @@ function calMeetings(s, upcoming, nowAt) {
       </aside>
     </div>`;
 }
+/* ---- widok tygodnia: spotkania na siatce godzin, Twoje godziny pracy w tle, klik w wolne miejsce umawia ---- */
+const WK_H = 48;
+const wkAdd = (day, n) => { const x = atDate(day + 'T12:00'); x.setDate(x.getDate() + n); return isoD(x); };
+const wkMon = day => wkAdd(day, -((atDate(day + 'T12:00').getDay() || 7) - 1));
+const hmMin = hm => +hm.slice(0, 2) * 60 + +hm.slice(3, 5);
+const isCalEv = a => isAppt(a) || (a.type === 'meeting' && a.held);
+function calWeek(s, vseg) {
+  const mon = state.calWeek || wkMon(today), days = [0, 1, 2, 3, 4, 5, 6].map(i => wkAdd(mon, i)), nowAt = nowISO();
+  const evs = db.activity.filter(a => isCalEv(a) && a.at && days.includes(a.at.slice(0, 10)));
+  const onW = s.week.filter(w => w.on);
+  let lo = onW.length ? Math.min(...onW.map(w => hmMin(w.from))) : 9 * 60, hi = onW.length ? Math.max(...onW.map(w => hmMin(w.to))) : 17 * 60;
+  evs.forEach(a => { lo = Math.min(lo, hmMin(a.at.slice(11, 16))); const e = apptEnd(a); hi = Math.max(hi, e.slice(0, 10) > a.at.slice(0, 10) ? 1440 : hmMin(e.slice(11, 16))); });
+  lo = Math.max(0, Math.floor(lo / 60) * 60 - 60); hi = Math.min(1440, Math.ceil(hi / 60) * 60 + 60);
+  const px = m => ((m - lo) / 60) * WK_H, H = px(hi);
+  const d0 = atDate(days[0] + 'T12:00'), d6 = atDate(days[6] + 'T12:00');
+  const range = d0.getMonth() === d6.getMonth() ? `${d0.getDate()} do ${d6.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}` : `${d0.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long' })} do ${d6.toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+  const head = days.map((d, i) => { const hol = holidayOf(d); return `<div class="wk-dh${d === today ? ' today' : ''}${d < today ? ' past' : ''}"><small>${BK_DOW[i]}</small><b>${+d.slice(8, 10)}</b>${hol ? `<em title="${esc(hol)}">${esc(hol)}</em>` : ''}</div>`; }).join('');
+  const hours = []; for (let m = lo + 60; m < hi; m += 60) hours.push(`<span style="top:${px(m)}px">${pad(m / 60)}:00</span>`);
+  const cols = days.map((d, i) => {
+    const w = s.week[i], hol = s.holidays !== false && holidayOf(d);
+    const band = w.on && !hol ? `<i class="wk-av" style="top:${px(hmMin(w.from))}px;height:${px(hmMin(w.to)) - px(hmMin(w.from))}px"></i>` : '';
+    const past = d < today ? `<i class="wk-past" style="height:${H}px"></i>` : d === today ? `<i class="wk-past" style="height:${Math.max(0, Math.min(H, px(hmMin(nowAt.slice(11, 16)))))}px"></i>` : '';
+    const now = d === today && hmMin(nowAt.slice(11, 16)) > lo && hmMin(nowAt.slice(11, 16)) < hi ? `<i class="wk-now" style="top:${px(hmMin(nowAt.slice(11, 16)))}px"></i>` : '';
+    /* nakładające się spotkania dzielą szerokość kolumny */
+    const list = evs.filter(a => a.at.slice(0, 10) === d).map(a => { const st = hmMin(a.at.slice(11, 16)), e = apptEnd(a); return { a, st, en: Math.max(st + 15, e.slice(0, 10) > d ? 1440 : hmMin(e.slice(11, 16))) }; }).sort((x, y) => x.st - y.st || y.en - x.en);
+    let group = [], gEnd = -1; const lanesOf = [];
+    const flush = () => { const n = Math.max(...group.map(g => g.lane)) + 1; group.forEach(g => { g.n = n; }); group = []; };
+    list.forEach(ev => { if (ev.st >= gEnd && group.length) flush(); const used = group.filter(g => g.en > ev.st).map(g => g.lane); let l = 0; while (used.includes(l)) l++; ev.lane = l; group.push(ev); lanesOf.push(ev); gEnd = Math.max(gEnd, ev.en); });
+    if (group.length) flush();
+    const blocks = lanesOf.map(({ a, st, en, lane, n }) => {
+      const p = apptPerson(a), h = Math.max(18, px(en) - px(st) - 2), short = h < 40, done = a.type === 'meeting', gone = !done && apptEnd(a) < nowAt;
+      return `<button class="wk-ev${a.via === 'booking' ? ' via' : ''}${done ? ' done' : ''}${gone ? ' due' : ''}${short ? ' short' : ''}" data-act="appt-open" data-id="${a.id}" style="top:${px(st) + 1}px;height:${h}px;left:calc(${(lane / n) * 100}% + 2px);width:calc(${100 / n}% - 4px)" title="${esc(`${a.at.slice(11, 16)} do ${apptEnd(a).slice(11, 16)} · ${a.text}${p ? ' · ' + p.name : ''}`)}"><b>${a.at.slice(11, 16)}</b><span>${esc(a.text)}</span>${!short && p ? `<small>${esc(p.name)}</small>` : ''}</button>`;
+    }).join('');
+    return `<div class="wk-col${d === today ? ' today' : ''}" data-act="wk-slot" data-d="${d}" data-lo="${lo}" style="height:${H}px">${band}${past}${blocks}${now}<i class="wk-ghost" aria-hidden="true"></i></div>`;
+  }).join('');
+  const cnt = evs.filter(isAppt).length;
+  return `<section class="panel wk-panel">
+      <div class="wk-top"><div class="wk-nav"><button class="icon-button sm" data-act="wk-nav" data-v="-1" aria-label="Poprzedni tydzień">${ic('left', 16)}</button><button class="icon-button sm" data-act="wk-nav" data-v="1" aria-label="Następny tydzień">${ic('right', 16)}</button><button class="ghost-button sm" data-act="wk-nav" data-v="0"${mon === wkMon(today) ? ' disabled' : ''}>Dziś</button></div>
+        <div class="wk-ttl"><h2>${esc(range)}</h2><p>${cnt ? `${cnt} ${plural(cnt, 'spotkanie', 'spotkania', 'spotkań')}` : 'Brak spotkań'} · kliknij wolne miejsce, żeby umówić</p></div>${vseg}</div>
+      <div class="wk-scroll"><div class="wk">
+        <div class="wk-head"><span></span>${head}</div>
+        <div class="wk-body"><div class="wk-hours" style="height:${H}px">${hours.join('')}</div>${cols}</div>
+      </div></div>
+      <div class="wk-legend"><span><i class="lg av"></i>Twoje godziny pracy</span><span><i class="lg ev"></i>Spotkanie</span><span><i class="lg via"></i>Umówione przez link</span><span><i class="lg done"></i>Odbyło się</span></div>
+    </section>`;
+}
+/** Karta spotkania: szczegóły i wszystkie działania w jednym miejscu (z tygodnia i z listy). */
+function openAppt(id) {
+  const a = db.activity.find(x => x.id === id); if (!a) return;
+  const p = apptPerson(a), r = apptRec(a), done = a.type === 'meeting', gone = !done && apptEnd(a) < nowISO();
+  const go = r ? `<button type="button" class="${done || !gone ? 'primary-button' : 'ghost-button'}" data-act="appt-go" data-id="${a.id}">${ic('open', 16)}Otwórz kartę</button>` : '';
+  const foot = done ? go
+    : gone ? `<button type="button" class="text-button" data-act="appt-noshow" data-id="${a.id}" style="margin-right:auto">Nie odbyło się</button>${go}<button type="button" class="primary-button" data-act="appt-done" data-id="${a.id}">${ic('tick', 16)}Odbyło się</button>`
+    : `<button type="button" class="text-button danger" data-act="appt-cancel" data-id="${a.id}" style="margin-right:auto">Odwołaj</button>${p && p.email ? `<button type="button" class="ghost-button" data-act="appt-ics" data-id="${a.id}" title="Pobierz zaproszenie .ics">${ic('download', 16)}Zaproszenie</button>` : ''}<button type="button" class="ghost-button" data-act="appt-move" data-id="${a.id}">${ic('clock', 16)}Przełóż</button>${go}`;
+  modal(`<div id="apptCard">${mhead(r ? esc(recLabel(a.obj, r)) : 'Kalendarz', done ? 'Spotkanie odbyło się' : gone ? 'Spotkanie do podsumowania' : 'Spotkanie')}
+    <div class="mbody"><div class="appt-card"><span class="t-ic">${ic('meet', 18)}</span><div><b>${esc(a.text)}</b><span>${esc(apptWhen(a))}</span>${a.location ? `<small>${esc(a.location)}</small>` : ''}</div>${a.via === 'booking' ? '<span class="tag">Przez link</span>' : ''}</div>
+      ${p ? `<div class="ap-who"><span class="ap-av">${esc(initials(p.name))}</span><div><b>${esc(p.name)}</b><span>${[p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '', p.phone ? `<a href="tel:${esc(String(p.phone).replace(/\s/g, ''))}">${esc(fmtPhone(p.phone))}</a>` : ''].filter(Boolean).join(' · ') || 'Brak danych kontaktowych'}</span></div></div>` : ''}
+      ${gone ? '<p class="hint">Spotkanie minęło. Zapisz, czy się odbyło, a Hermes zapyta o kolejny krok.</p>' : ''}
+    </div>
+    <div class="mfoot">${foot}</div></div>`);
+}
+
+/** Ostrzeżenie przy wyborze terminu: przeszłość, kolizja, święto, poza godzinami pracy. Nie blokuje poza przeszłością. */
+function schWarn(at, dur, skip) {
+  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(at)) return '';
+  if (at < nowISO()) return 'Ten termin już minął.';
+  const st = +atDate(at), en = st + dur * 6e4;
+  const c = db.activity.find(a => isAppt(a) && a.id !== skip && (!a.by || a.by === me()) && st < +atDate(apptEnd(a)) && en > +atDate(a.at));
+  if (c) return `Koliduje z: ${c.text}, ${c.at.slice(11, 16)} do ${apptEnd(c).slice(11, 16)}.`;
+  const hol = holidayOf(at.slice(0, 10)); if (hol) return `To dzień wolny: ${hol}.`;
+  const w = bk().week[(atDate(at).getDay() || 7) - 1], endAt = toAt(new Date(en));
+  if (!w.on || at.slice(11, 16) < w.from || endAt.slice(0, 10) !== at.slice(0, 10) || endAt.slice(11, 16) > w.to) return 'Poza Twoimi godzinami pracy.';
+  return '';
+}
+
 function calTypes(s) {
   const link = bkUrl();
   const row = t => `<div class="bt-row${t.active ? '' : ' off'}">
@@ -6448,6 +6596,7 @@ function calAvail(s) {
     <section class="panel"><div class="panel-head"><div class="ttl"><h2>Zasady rezerwacji</h2><p>Wspólne dla wszystkich typów spotkań</p></div></div>
       <div class="av-rules">
         <div class="av-rule"><div><b>Umawianie przez link</b><span>${s.active ? 'Klienci widzą wolne terminy' : 'Strona pokazuje, że umawianie jest wyłączone'}</span></div><button type="button" class="switch" role="switch" aria-checked="${s.active}" aria-label="Umawianie przez link" data-act="bk-active"></button></div>
+        <div class="av-rule"><div><b>Bez świąt</b><span>Dni wolne od pracy w Polsce są zamknięte</span></div><button type="button" class="switch" role="switch" aria-checked="${s.holidays !== false}" aria-label="Bez świąt" data-act="bk-hol"></button></div>
         <div class="av-rule"><div><label for="av-buf"><b>Przerwa po spotkaniu</b></label><span>Czas na notatki i przygotowanie</span></div><select class="fin" id="av-buf" data-bk-rule="buffer">${opt([0, 5, 10, 15, 30], s.buffer, x => +x ? x + ' min' : 'bez przerwy')}</select></div>
         <div class="av-rule"><div><label for="av-not"><b>Najwcześniej za</b></label><span>Nikt nie umówi się na za chwilę</span></div><select class="fin" id="av-not" data-bk-rule="notice">${opt([0, 1, 2, 4, 12, 24, 48], s.notice, x => +x ? x + ' h' : 'od razu')}</select></div>
         <div class="av-rule"><div><label for="av-hor"><b>Ile dni naprzód</b></label><span>Dalej kalendarz jest zamknięty</span></div><select class="fin" id="av-hor" data-bk-rule="horizon">${opt([7, 14, 21, 30, 60], s.horizon, x => x + ' dni')}</select></div>
@@ -6458,41 +6607,61 @@ function calAvail(s) {
 }
 /* ---- okno „Umów spotkanie” ---- */
 let schCtx = null;
-function openSchedule(obj, id, at) {
-  const s = bk();
-  schCtx = { obj: obj || '', id: id || '', at: at || '', dur: schCtx && schCtx.keep ? schCtx.dur : s.duration };
-  drawSchedule();
+function openSchedule(obj, id, at, move) {
+  const s = bk(), live = s.types.filter(t => t.active), t0 = live[0] || null, mv = move ? db.activity.find(a => a.id === move) : null;
+  const dur = mv ? Math.max(5, Math.round((+atDate(apptEnd(mv)) - +atDate(mv.at)) / 6e4)) : t0 ? t0.duration : s.duration;
+  schCtx = { obj: mv ? mv.obj : obj || '', id: mv ? mv.rid : id || '', at: at || '', dur, type: mv ? '' : t0 ? t0.slug : '', move: mv ? mv.id : '' };
+  drawSchedule(mv ? { loc: mv.location || '' } : t0 ? { title: t0.title, loc: t0.location } : {});
 }
 function drawSchedule(vals = {}) {
-  const s = bk(), C = schCtx, r = C.obj ? find(C.obj, C.id) : null;
-  const slots = bkSlots({ ...s, duration: C.dur, notice: 0 });
-  if (!C.at && slots[0]) C.at = slots[0].times[0];
+  const s = bk(), C = schCtx, r = C.obj ? find(C.obj, C.id) : null, mv = C.move ? db.activity.find(a => a.id === C.move) : null;
+  const slots = bkSlots({ ...s, duration: C.dur, notice: 0 }, bkBusy(C.move));
+  if (!C.at) { const pref = mv && slots.find(d => d.day === mv.at.slice(0, 10)); C.at = (pref || slots[0] || { times: [''] }).times[0]; }
   const dsel = C.at ? C.at.slice(0, 10) : (slots[0] ? slots[0].day : today);
   const dayTimes = (slots.find(d => d.day === dsel) || { times: [] }).times;
-  const people = r ? (C.obj === 'contact' ? [r] : C.obj === 'company' ? db.contact.filter(c => c.company === r.id) : contactsOf(r)) : [];
+  const people = r && !mv ? (C.obj === 'contact' ? [r] : C.obj === 'company' ? db.contact.filter(c => c.company === r.id) : contactsOf(r)) : [];
   const recs = [...db.deal.filter(isOpen).map(d => ['deal', d]), ...db.lead.filter(isOpenLead).map(l => ['lead', l])];
-  modal(`<form id="schForm" novalidate>${mhead(r ? esc(recLabel(C.obj, r)) : 'Kalendarz', 'Umów spotkanie')}
+  const live = s.types.filter(t => t.active), warn = schWarn(C.at, C.dur, C.move);
+  const durs = [...new Set([...BK_DUR, C.dur])].sort((a, b) => a - b);
+  modal(`<form id="schForm" novalidate>${mhead(r ? esc(recLabel(C.obj, r)) : 'Kalendarz', mv ? 'Przełóż spotkanie' : 'Umów spotkanie')}
     <div class="mbody">
-      ${r ? '' : `<div class="f"><label for="sch-rec">Z kim</label><select id="sch-rec" class="fin" name="rec" data-role="sch-rec"><option value="">Wybierz szansę albo leada…</option>${recs.map(([o, x]) => `<option value="${o}:${x.id}">${esc(recLabel(o, x))} · ${o === 'deal' ? 'szansa' : 'lead'}</option>`).join('')}</select></div>`}
+      ${mv ? `<div class="appt-card sch-was"><span class="t-ic">${ic('meet', 18)}</span><div><b>${esc(mv.text)}</b><span>Teraz: ${esc(apptWhen(mv))}</span></div></div>` : ''}
+      ${r || mv ? '' : `<div class="f"><label for="sch-rec">Z kim</label><select id="sch-rec" class="fin" name="rec" data-role="sch-rec"><option value="">Wybierz szansę albo leada…</option>${recs.map(([o, x]) => `<option value="${o}:${x.id}">${esc(recLabel(o, x))} · ${o === 'deal' ? 'szansa' : 'lead'}</option>`).join('')}</select></div>`}
       ${people.length ? `<div class="f"><label for="sch-who">Osoba</label><select id="sch-who" class="fin" name="who">${people.map(c => `<option value="${c.id}"${vals.who === c.id ? ' selected' : ''}>${esc(c.name)}${c.email ? ' · ' + esc(c.email) : ''}</option>`).join('')}</select></div>` : ''}
-      <div class="sch-row"><div class="f"><label for="sch-title">Temat</label><input id="sch-title" class="fin" name="title" value="${esc(vals.title ?? s.title)}" maxlength="80"></div>
-      <div class="f"><label for="sch-dur">Czas</label><select id="sch-dur" class="fin" name="dur" data-role="sch-dur">${[15, 20, 30, 45, 60, 90].map(m => `<option value="${m}"${m === C.dur ? ' selected' : ''}>${m} min</option>`).join('')}</select></div></div>
-      <div class="f"><span class="flabel">Termin z Twojej dostępności</span>
+      ${mv ? '' : `${live.length ? `<div class="f"><span class="flabel">Rodzaj spotkania</span><div class="seg sch-types" role="group" aria-label="Rodzaj spotkania">${live.map(t => `<button type="button" data-act="sch-type" data-v="${esc(t.slug)}" aria-pressed="${C.type === t.slug}">${ic(BK_LOC[t.loc][1], 14)}${esc(t.title)}<em>${t.duration} min</em></button>`).join('')}<button type="button" data-act="sch-type" data-v="" aria-pressed="${!C.type}">Inne</button></div></div>` : ''}
+      <div class="sch-row"><div class="f"><label for="sch-title">Nazwa</label><input id="sch-title" class="fin" name="title" value="${esc(vals.title ?? s.title)}" maxlength="80"></div>
+      <div class="f"><label for="sch-dur">Czas</label><select id="sch-dur" class="fin" name="dur" data-role="sch-dur">${durs.map(m => `<option value="${m}"${m === C.dur ? ' selected' : ''}>${m} min</option>`).join('')}</select></div></div>
+      <div class="f"><label for="sch-topic">Temat <em class="opt">(opcjonalnie)</em></label><input id="sch-topic" class="fin" name="topic" value="${esc(vals.topic || '')}" maxlength="200" placeholder="Np. cennik dla 20 osób"></div>`}
+      ${mv ? `<div class="f"><label for="sch-dur">Czas</label><select id="sch-dur" class="fin" name="dur" data-role="sch-dur" style="max-width:160px">${durs.map(m => `<option value="${m}"${m === C.dur ? ' selected' : ''}>${m} min</option>`).join('')}</select></div>` : ''}
+      <div class="f"><span class="flabel">${mv ? 'Nowy termin z Twojej dostępności' : 'Termin z Twojej dostępności'}</span>
         <div class="sch-days" role="group" aria-label="Dzień">${slots.slice(0, 10).map(d => `<button type="button" class="day-chip" data-act="sch-day" data-d="${d.day}" aria-pressed="${d.day === dsel}"><small>${esc(atDate(d.day + 'T12:00').toLocaleDateString('pl-PL', { weekday: 'short' }))}</small><b>${esc(atDate(d.day + 'T12:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' }))}</b></button>`).join('') || '<p class="hint">Brak wolnych terminów w ustawieniach dostępności.</p>'}</div>
         <div class="sch-times" role="group" aria-label="Godzina">${dayTimes.map(t => `<button type="button" class="chip-btn sm${t === C.at ? ' on' : ''}" data-act="sch-time" data-t="${t}">${t.slice(11, 16)}</button>`).join('')}</div>
       </div>
-      <div class="sch-row"><div class="f"><label for="sch-d">Albo inny dzień</label><input id="sch-d" type="date" class="fin" name="d" value="${esc(C.at ? C.at.slice(0, 10) : dsel)}"></div><div class="f"><label for="sch-t">Godzina</label><input id="sch-t" type="time" class="fin" name="t" step="300" value="${esc(C.at ? C.at.slice(11, 16) : s.from)}"></div></div>
+      <div class="sch-row"><div class="f"><label for="sch-d">Albo inny dzień</label><input id="sch-d" type="date" class="fin" name="d" min="${today}" value="${esc(C.at ? C.at.slice(0, 10) : dsel)}" data-role="sch-when"></div><div class="f"><label for="sch-t">Godzina</label><input id="sch-t" type="time" class="fin" name="t" step="300" value="${esc(C.at ? C.at.slice(11, 16) : s.from)}" data-role="sch-when"></div></div>
+      <p class="sch-warn${warn ? ' on' : ''}" id="sch-warn" role="status">${ic('alert', 15)}<span>${esc(warn)}</span></p>
       <div class="f"><label for="sch-loc">Miejsce lub link</label><input id="sch-loc" class="fin" name="loc" value="${esc(vals.loc ?? s.location)}" maxlength="200"></div>
-      ${!r || C.obj === 'deal' || C.obj === 'lead' ? '<label class="close-step"><input type="checkbox" name="step" checked><span>Ustaw jako następny krok w dniu spotkania</span></label>' : ''}
+      ${!mv && (!r || C.obj === 'deal' || C.obj === 'lead') ? '<label class="close-step"><input type="checkbox" name="step" checked><span>Ustaw jako następny krok w dniu spotkania</span></label>' : ''}
     </div>
-    <div class="mfoot"><button type="button" class="ghost-button" data-act="msg-pick-cal"${r ? ` data-obj="${C.obj}" data-id="${C.id}"` : ''}>${ic('mail', 16)}Niech klient wybierze sam</button><button type="submit" class="primary-button">${ic('meet', 16)}Zapisz spotkanie</button></div></form>`, 'wide');
+    <div class="mfoot">${mv ? `<button type="button" class="ghost-button" data-act="close-modal">Anuluj</button><button type="submit" class="primary-button">${ic('clock', 16)}Przełóż spotkanie</button>` : `<button type="button" class="ghost-button" data-act="msg-pick-cal"${r ? ` data-obj="${C.obj}" data-id="${C.id}"` : ''}>${ic('mail', 16)}Niech klient wybierze sam</button><button type="submit" class="primary-button">${ic('meet', 16)}Zapisz spotkanie</button>`}</div></form>`, 'wide');
 }
-function schVals() { const f = $('#schForm'); if (!f) return {}; const g = n => { const e = f.elements.namedItem(n); return e ? e.value : undefined; }; return { who: g('who'), title: g('title'), loc: g('loc') }; }
-function apptSaved(a) {
+function schVals() { const f = $('#schForm'); if (!f) return {}; const g = n => { const e = f.elements.namedItem(n); return e ? e.value : undefined; }; return { who: g('who'), title: g('title'), topic: g('topic'), loc: g('loc') }; }
+function schWarnUpdate() {
+  const f = $('#schForm'), w = $('#sch-warn'); if (!f || !w || !schCtx) return;
+  const msg = schWarn(`${f.elements.namedItem('d').value}T${f.elements.namedItem('t').value}`, schCtx.dur, schCtx.move);
+  w.classList.toggle('on', !!msg); w.querySelector('span').textContent = msg;
+}
+function apptSaved(a, moved) {
   const p = apptPerson(a), r = apptRec(a);
+  if (moved) {
+    modal(`${mhead(esc(r ? recLabel(a.obj, r) : 'Kalendarz'), 'Spotkanie przełożone')}
+    <div class="mbody"><div class="appt-card"><span class="t-ic">${ic('meet', 18)}</span><div><b>${esc(a.text)}</b><span>${esc(apptWhen(a))}</span>${a.location ? `<small>${esc(a.location)}</small>` : ''}</div></div>
+    <p class="hint">${a.bookingId && SRV.on ? `${p ? esc(p.name) : 'Klient'} dostanie mailem nowe zaproszenie, które przesunie wpis w kalendarzu.` : p && p.email ? `Wyślij nowe zaproszenie: ${esc(p.name)} dostanie plik .ics, który przesunie wpis w kalendarzu.` : 'Daj znać klientowi o nowym terminie.'}</p></div>
+    <div class="mfoot"><button type="button" class="ghost-button" data-act="close-modal">Gotowe</button>${p && p.email && !(a.bookingId && SRV.on) ? `<button type="button" class="primary-button" data-act="appt-invite" data-id="${a.id}">${ic('mail', 16)}Wyślij nowe zaproszenie</button>` : ''}</div>`);
+    return;
+  }
   modal(`${mhead(esc(r ? recLabel(a.obj, r) : 'Kalendarz'), 'Spotkanie zapisane')}
     <div class="mbody"><div class="appt-card"><span class="t-ic">${ic('meet', 18)}</span><div><b>${esc(a.text)}</b><span>${esc(apptWhen(a))}</span>${a.location ? `<small>${esc(a.location)}</small>` : ''}</div></div>
-    <p class="hint">Spotkanie jest w Kalendarzu i w historii klienta${r && r.nextDate === a.at.slice(0, 10) ? ', a następny krok ustawiliśmy na dzień spotkania' : ''}. Wyślij zaproszenie, żeby trafiło też do kalendarza ${p ? esc(p.name.split(' ')[0]) : 'klienta'}.</p></div>
+    <p class="hint">Spotkanie jest w Kalendarzu i w historii klienta${r && r.nextDate === a.at.slice(0, 10) ? ', a następny krok ustawiliśmy na dzień spotkania' : ''}. ${p && p.email ? `Wyślij zaproszenie: ${esc(p.name)} dostanie plik .ics i doda spotkanie do swojego kalendarza.` : 'Dodaj osobie kontaktowej email, żeby wysłać jej zaproszenie do kalendarza.'}</p></div>
     <div class="mfoot"><button type="button" class="ghost-button" data-act="close-modal">Gotowe</button>${p && p.email ? `<button type="button" class="primary-button" data-act="appt-invite" data-id="${a.id}">${ic('mail', 16)}Wyślij zaproszenie</button>` : ''}</div>`);
 }
 
@@ -6544,6 +6713,16 @@ function closeBookPreview(silent) {
   if (!silent) { render(); if (bkPrevFocus && bkPrevFocus.isConnected) bkPrevFocus.focus(); }
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#bkPrev')) { e.stopImmediatePropagation(); closeBookPreview(); } }, true);
+document.addEventListener('mousemove', e => {
+  const c = e.target.closest && e.target.closest('.wk-col');
+  const old = document.querySelector('.wk-ghost.on'); if (old && (!c || old.parentNode !== c)) old.classList.remove('on');
+  if (!c) return;
+  const g = c.querySelector('.wk-ghost'); if (!g) return;
+  if (e.target.closest('.wk-ev')) { g.classList.remove('on'); return; }
+  const r = c.getBoundingClientRect(), m = +c.dataset.lo + Math.floor(((e.clientY - r.top) / WK_H) * 2) * 30, at = `${c.dataset.d}T${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+  if (at < nowISO()) { g.classList.remove('on'); return; }
+  g.style.top = ((m - +c.dataset.lo) / 60) * WK_H + 'px'; g.textContent = at.slice(11, 16); g.classList.add('on');
+});
 document.addEventListener('input', e => { if (e.target.id === 'bt-title') { const sl = $('#bt-slug'); if (sl) sl.placeholder = bkSlug(e.target.value || 'spotkanie'); } });
 /* dostępność: zmiana godzin i zasad zapisuje się od razu */
 document.addEventListener('change', e => {
@@ -6561,8 +6740,20 @@ document.addEventListener('change', e => {
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t) return;
   const a = t.dataset.act, find2 = id => db.activity.find(x => x.id === id);
-  if (a === 'appt-new') { if (t.dataset.at) schCtx = null; openSchedule(t.dataset.obj, t.dataset.id, t.dataset.at); return; }
-  if (a === 'sch-day' && schCtx) { const s = bk(); const d = bkSlots({ ...s, duration: schCtx.dur, notice: 0 }).find(x => x.day === t.dataset.d); schCtx.at = d ? d.times[0] : ''; drawSchedule(schVals()); return; }
+  if (a === 'appt-new') { openSchedule(t.dataset.obj, t.dataset.id, t.dataset.at); return; }
+  if (a === 'appt-open') { openAppt(t.dataset.id); return; }
+  if (a === 'appt-move') { const x = find2(t.dataset.id); if (x) openSchedule('', '', '', x.id); return; }
+  if (a === 'appt-go') { const x = find2(t.dataset.id); closeModal(); if (x) openRecord(x.obj, x.rid); return; }
+  if (a === 'wk-slot') {
+    const r = t.getBoundingClientRect(), m = +t.dataset.lo + Math.floor(((e.clientY - r.top) / WK_H) * 2) * 30, at = `${t.dataset.d}T${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+    if (at < nowISO()) { toast('Ten termin już minął'); return; }
+    openSchedule('', '', at); return;
+  }
+  if (a === 'wk-nav') { const v = +t.dataset.v; state.calWeek = v ? wkAdd(state.calWeek || wkMon(today), 7 * v) : ''; renderMain(); return; }
+  if (a === 'cal-view') { state.calView = t.dataset.v; renderMain(); return; }
+  if (a === 'sch-type' && schCtx) { const tp = t.dataset.v && bkType(t.dataset.v), v = schVals(); schCtx.type = t.dataset.v; if (tp) { schCtx.dur = tp.duration; v.title = tp.title; v.loc = tp.location; schCtx.at = schCtx.at && !schWarn(schCtx.at, tp.duration, schCtx.move) ? schCtx.at : ''; } else { v.title = ''; } drawSchedule(v); if (!tp) setTimeout(() => { const i = $('#sch-title'); if (i) i.focus(); }, 0); return; }
+  if (a === 'bk-hol') { const s = bk(); s.holidays = s.holidays === false; bkSave(s, true); renderMain(); savedHint(); return; }
+  if (a === 'sch-day' && schCtx) { const s = bk(); const d = bkSlots({ ...s, duration: schCtx.dur, notice: 0 }, bkBusy(schCtx.move)).find(x => x.day === t.dataset.d); schCtx.at = d ? d.times[0] : ''; drawSchedule(schVals()); return; }
   if (a === 'sch-time' && schCtx) { schCtx.at = t.dataset.t; drawSchedule(schVals()); return; }
   if (a === 'cal-tab') { state.calTab = t.dataset.v; renderMain(); return; }
   if (a === 'cal-settings') { state.calTab = 'avail'; if (state.page !== 'calendar') { state.page = 'calendar'; render(); } else renderMain(); return; }
@@ -6586,6 +6777,7 @@ document.addEventListener('click', e => {
   }
   if (a === 'appt-done') {
     const x = find2(t.dataset.id); if (!x) return;
+    if ($('#apptCard')) closeModal();
     x.type = 'meeting'; x.held = true; x.by = x.by || me();
     const r = apptRec(x);
     save(); render(); refreshDrawer();
@@ -6595,6 +6787,7 @@ document.addEventListener('click', e => {
   }
   if (a === 'appt-cancel' || a === 'appt-noshow') {
     const x = find2(t.dataset.id); if (!x) return;
+    if ($('#apptCard')) closeModal();
     cancelAppt(x, a === 'appt-noshow'); save(); render(); refreshDrawer();
     toast(a === 'appt-noshow' ? 'Zapisano: spotkanie się nie odbyło' : x.bookingId && SRV.on ? 'Odwołano spotkanie, klient dostanie wiadomość' : 'Odwołano spotkanie');
     return;
@@ -6613,7 +6806,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const r = e.target.dataset && e.target.dataset.role;
-  if (r === 'sch-dur' && schCtx) { schCtx.dur = +e.target.value; schCtx.at = ''; drawSchedule(schVals()); }
+  if (r === 'sch-dur' && schCtx) { const f = $('#schForm'), keep = f ? `${f.elements.namedItem('d').value}T${f.elements.namedItem('t').value}` : ''; schCtx.dur = +e.target.value; schCtx.at = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(keep) ? keep : ''; drawSchedule(schVals()); }
+  if (r === 'sch-when' && schCtx) schWarnUpdate();
   if (r === 'sch-rec' && schCtx) { const [o, id] = e.target.value.split(':'); schCtx.obj = o || ''; schCtx.id = id || ''; drawSchedule(schVals()); }
 });
 document.addEventListener('submit', e => {
@@ -6624,8 +6818,25 @@ document.addEventListener('submit', e => {
     if (!schCtx.obj || !find(schCtx.obj, schCtx.id)) { toast('Wybierz szansę albo leada'); return; }
     const d = g('d'), tm = g('t');
     if (!/^\d{4}-\d\d-\d\d$/.test(d) || !/^\d\d:\d\d$/.test(tm)) { toast('Podaj dzień i godzinę'); return; }
+    if (`${d}T${tm}` < nowISO()) { toast('Ten termin już minął. Wybierz późniejszy'); schWarnUpdate(); return; }
+    if (schCtx.move) {
+      const x = db.activity.find(y => y.id === schCtx.move); if (!x) { closeModal(); return; }
+      const at = `${d}T${tm}`, end = toAt(new Date(+atDate(at) + schCtx.dur * 6e4)), loc = g('loc').trim();
+      if (x.bookingId && SRV.on) {
+        api(`/api/bookings/${encodeURIComponent(x.bookingId)}/move`, 'POST', { at, duration: schCtx.dur, location: loc })
+          .then(j => { x.at = j.at; x.end = j.end; x.seq = j.seq; x.location = loc; save(); render(); refreshDrawer(); apptSaved(x, true); if (typeof srvPoll === 'function') srvPoll(); })
+          .catch(err => toast(err.message || 'Nie udało się przełożyć spotkania'));
+        return;
+      }
+      const oldDay = x.at.slice(0, 10), was = apptWhen(x), rec = apptRec(x);
+      x.at = at; x.end = end; x.location = loc; x.seq = (x.seq || 0) + 1;
+      if (rec && String(rec.nextStep || '').startsWith(apptStepPrefix(x)) && rec.nextDate === oldDay) rec.nextDate = at.slice(0, 10);
+      logAct(x.obj, x.rid, 'system', `Przełożono spotkanie: ${was} na ${apptWhen(x)}`);
+      save(); render(); refreshDrawer(); apptSaved(x, true);
+      return;
+    }
     const stepEl = f.elements.namedItem('step');
-    const x = addAppt(schCtx.obj, schCtx.id, { title: g('title').trim() || bk().title, at: `${d}T${tm}`, duration: schCtx.dur, who: g('who'), location: g('loc').trim(), step: stepEl ? stepEl.checked : false });
+    const x = addAppt(schCtx.obj, schCtx.id, { title: g('title').trim() || bk().title, topic: g('topic').trim(), at: `${d}T${tm}`, duration: schCtx.dur, who: g('who'), location: g('loc').trim(), step: stepEl ? stepEl.checked : false });
     logAct(schCtx.obj, schCtx.id, 'system', `Umówiono spotkanie: ${apptWhen(x)}`);
     save(); render(); refreshDrawer(); apptSaved(x);
     return;

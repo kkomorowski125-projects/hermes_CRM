@@ -215,17 +215,25 @@ Otwierasz ją polem w górnym pasku, skrótem `⌘K` albo klawiszem `/`.
 
 ![Kalendarz](img/kalendarz.png)
 
-Strona **Kalendarz** ma trzy zakładki. **Spotkania** zbiera spotkania z klientami: nadchodzące według dni i te, które minęły, a czekają na podsumowanie. Obok widać typy spotkań z linkami i najbliższe wolne terminy. Spotkania na dziś widać też nad listą „Na dziś” na ekranie Home.
+Strona **Kalendarz** ma trzy zakładki. **Spotkania** pokazuje tydzień na siatce godzin: Twoje godziny pracy w tle, spotkania jako bloki, święta w nagłówku dnia. Strzałki zmieniają tydzień, „Dziś” wraca do bieżącego. Kliknij wolne miejsce, żeby umówić spotkanie na tę godzinę. Przełącznik **Lista** pokazuje nadchodzące spotkania według dni, typy spotkań z linkami i najbliższe wolne terminy; na telefonie lista jest domyślna. Pod spodem są spotkania, które minęły i czekają na podsumowanie. Spotkania na dziś widać też nad listą „Na dziś” na ekranie Home.
+
+![Tydzień w Kalendarzu](img/kalendarz-tydzien.png)
+
+**Karta spotkania.** Kliknięcie spotkania pokazuje termin, miejsce i osobę z emailem i telefonem. Stąd przełożysz albo odwołasz spotkanie, pobierzesz zaproszenie i przejdziesz do karty klienta. Po terminie zapiszesz, czy spotkanie się odbyło.
+
+**Przełóż.** Wybierz nowy dzień i godzinę z dostępności albo wpisz dowolne. Następny krok przesuwa się razem ze spotkaniem, a w historii zostaje wpis. Nowe zaproszenie ma ten sam identyfikator, więc kalendarz klienta przesunie wpis zamiast dodać drugi. Klient, który umówił się przez link, dostaje je mailem sam.
+
+![Przełożenie spotkania](img/kalendarz-przeloz.png)
 
 **Typy spotkań.** Każdy rodzaj rozmowy (np. 15 minut przez telefon na start, 60 minut demo w biurze) to osobny typ: nazwa, czas, miejsce, opis dla klienta i własny adres. Przełącznikiem ukrywasz typ, ikoną oka widzisz go oczami klienta, ikoną linku kopiujesz adres.
 
 ![Typy spotkań](img/kalendarz-typy.png)
 
-**Dostępność.** Godziny pracy ustawiasz dla każdego dnia osobno; przycisk przy godzinach kopiuje je na pozostałe dni pracy. Obok są zasady wspólne dla wszystkich typów: przerwa po spotkaniu, najwcześniejszy możliwy termin, ile dni naprzód i wyłącznik umawiania. Zmiany zapisują się od razu. Hermes pokazuje tylko terminy, w których nie masz innego spotkania w CRM.
+**Dostępność.** Godziny pracy ustawiasz dla każdego dnia osobno; przycisk przy godzinach kopiuje je na pozostałe dni pracy. Obok są zasady wspólne dla wszystkich typów: dni wolne od pracy w Polsce zamknięte (przełącznik „Bez świąt”), przerwa po spotkaniu, najwcześniejszy możliwy termin, ile dni naprzód i wyłącznik umawiania. Zmiany zapisują się od razu. Hermes pokazuje tylko terminy, w których nie masz innego spotkania w CRM.
 
 ![Dostępność](img/kalendarz-dostepnosc.png)
 
-**Strona dla klienta.** Klient otwiera Twój link, wybiera rodzaj spotkania, dzień i godzinę, podaje imię i email (firma, telefon i temat są opcjonalne), a Hermes sam:
+**Strona dla klienta.** Klient otwiera Twój link, wybiera rodzaj spotkania, dzień i godzinę, podaje imię i email (przy rozmowie telefonicznej także numer; firma i temat są opcjonalne), a Hermes sam:
 
 - znajduje kontakt po adresie email albo go zakłada, razem z firmą;
 - zapisuje spotkanie przy otwartej szansie tej osoby, a gdy jej nie ma, przy leadzie; bez obu zakłada nowego leada ze źródłem „Kalendarz”;
@@ -236,7 +244,9 @@ Strona **Kalendarz** ma trzy zakładki. **Spotkania** zbiera spotkania z klienta
 
 Link ogólny pokazuje wszystkie włączone typy, a link typu prowadzi od razu do kalendarza. Klient może odwołać spotkanie z emaila. Wtedy następnym krokiem staje się „Ustalić nowy termin spotkania”. Link wyślesz szablonem „Wybór terminu” albo przyciskiem „Wyślij klientowi”. Bez serwera link nie działa, ale „Strona dla klienta” otwiera podgląd, w którym możesz przetestować rezerwację.
 
-**Umów spotkanie sam.** Przycisk „Umów” na karcie szansy, leada, firmy lub kontaktu otwiera okno z wolnymi terminami. Wybierasz osobę, temat, czas i godzinę (albo wpisujesz dowolną), a potem wysyłasz zaproszenie mailem z plikiem `.ics`.
+**Umów spotkanie sam.** Przycisk „Umów” na karcie szansy, leada, firmy lub kontaktu albo kliknięcie w tydzień otwiera okno z wolnymi terminami. Zacznij od rodzaju spotkania: typ wypełni nazwę, czas i miejsce („Inne” zostawia je wolne). Wybierz osobę, dzień i godzinę albo wpisz dowolną. Hermes ostrzeże, gdy termin koliduje z innym spotkaniem, wypada w święto albo poza Twoimi godzinami pracy; terminu z przeszłości nie zapisze. Na koniec wyślesz zaproszenie mailem z plikiem `.ics`.
+
+Spotkania zapisują się w Kalendarzu Hermesa i blokują te godziny na stronie klienta. Synchronizacja z Kalendarzem Google (zajętość i wpisy w obie strony) to kolejny etap.
 
 **Po spotkaniu** kliknij „Odbyło się”: wpis zamienia się w spotkanie w historii, liczy się jako kontakt w analityce, a Hermes od razu pyta o kolejny krok. „Odwołaj” i krzyżyk „Nie odbyło się” zostawiają ślad w historii.
 
