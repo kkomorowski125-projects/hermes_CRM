@@ -15,6 +15,15 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
 - Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.
 
+## [0.29.2] · 16 grudnia 2026
+
+### Poprawione
+- Podgląd strony dla klienta: po wyborze terminu karta z formularzem zwijała się do paska wysokiego na 36 px. Przyczyną była klasa `in` karty, którą CRM stylował jak pole tekstowe. Klasy stanu strony klienta mają teraz prefiks `bkp-`. Strona na serwerze nie miała tego błędu.
+- Formularz klienta jest krótszy: imię i nazwisko, email, telefon i krótki opis (opcjonalnie). Telefon jest wymagany przy każdym typie spotkania, w aplikacji i na serwerze. Pole Firma zniknęło z formularza (API dalej je przyjmuje).
+
+### Dodane
+- `tools/podglad.py`: lokalny podgląd z nagłówkiem `Cache-Control: no-store`. Przeglądarka nie trzyma już starej wersji `index.html` po zmianach.
+
 ## [0.29.1] · 16 grudnia 2026
 
 ### Poprawione

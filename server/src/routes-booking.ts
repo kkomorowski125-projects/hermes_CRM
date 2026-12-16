@@ -208,7 +208,7 @@ export default async function bookingRoutes(app: FastifyInstance) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw bad('email', 'Podaj poprawny adres email.');
     const T = typeOf(p.s, v('type', 60));
     if (!T) throw new HttpError(404, 'not_found', 'Nie ma takiego rodzaju spotkania.');
-    if (T.loc === 'phone' && phone.replace(/\D/g, '').length < 7) throw bad('phone', 'Podaj numer telefonu, pod którym będziesz dostępny.');
+    if (phone.replace(/\D/g, '').length < 7) throw bad('phone', T.loc === 'phone' ? 'Podaj numer telefonu, pod którym będziesz dostępny.' : 'Podaj numer telefonu.');
     const free = freeSlots(p.s, await busyFor(db, p.org_id, p.user_id, p.owner_name), Date.now(), T.duration);
     if (!free.some(d => d.times.includes(start))) throw new HttpError(409, 'slot_taken', 'Ten termin nie jest już dostępny.');
     const end = new Date(Date.parse(start) + T.duration * 60000).toISOString();

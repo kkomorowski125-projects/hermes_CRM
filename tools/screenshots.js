@@ -72,6 +72,7 @@ const SHOTS = {
   'kalendarz-dostepnosc': [D, "H.demo(); H.page('calendar', { calTab: 'avail' })"],
   'strona-klienta': [D, "H.demo(); H.page('calendar'); openBookPreview()"],
   'strona-klienta-termin': [D, "H.demo(); H.page('calendar'); openBookPreview('spotkanie'); setTimeout(() => { const t = document.querySelector('#bkPrev [data-bk=time]'); if (t) t.click(); }, 150)"],
+  'strona-klienta-formularz': [D, "H.demo(); H.page('calendar'); openBookPreview('spotkanie'); setTimeout(() => { const t = document.querySelector('#bkPrev [data-bk=time]'); if (t) t.click(); const n = document.querySelector('#bkPrev [data-bk=next]'); if (n) n.click(); }, 150)"],
   'strona-klienta-telefon': [PHONE, "H.demo(); H.page('calendar'); openBookPreview('spotkanie')"],
   'projekty-tablica': [D, "H.demo(); H.obj('project', 'board')"],
   'abonamenty': [D, "H.demo(); H.page('subs')"],

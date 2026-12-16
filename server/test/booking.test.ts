@@ -61,10 +61,10 @@ test('link do umawiania: rezerwacja trafia do CRM jako spotkanie przy szansie', 
   const slots = await anon.get(`/api/public/booking/${id}/slots`);
   assert.ok(slots.json.days.length >= 13, 'wolne dni na dwa tygodnie');
   const start = slots.json.days[1].times[3];
-  const res = await anon.raw('POST', `/api/public/booking/${id}`, { start, name: 'Anna Nowak', email: 'Anna@alfa.pl', topic: 'Cennik dla 20 osób' }, {});
+  const res = await anon.raw('POST', `/api/public/booking/${id}`, { start, name: 'Anna Nowak', email: 'Anna@alfa.pl', topic: 'Cennik dla 20 osób', phone: '600 100 200' }, {});
   assert.equal(res.status, 200, JSON.stringify(res.json));
   assert.match(res.json.when, /\d{1,2}:\d\d do \d{1,2}:\d\d/);
-  const again = await anon.raw('POST', `/api/public/booking/${id}`, { start, name: 'Ktoś', email: 'k@beta.pl' }, {});
+  const again = await anon.raw('POST', `/api/public/booking/${id}`, { start, name: 'Ktoś', email: 'k@beta.pl', phone: '600 100 200' }, {});
   assert.equal(again.status, 409, 'termin zajęty');
   const after1 = await anon.get(`/api/public/booking/${id}/slots`);
   assert.ok(!after1.json.days.some((d: any) => d.times.includes(start)), 'termin znika z listy');
@@ -123,9 +123,10 @@ test('nowa osoba bez szansy: nowy kontakt, firma i lead ze źródłem Kalendarz;
   const appt = recs.find((r: any) => r.t === 'activity' && r.type === 'appt' && r.rid === lead.id);
   assert.ok(appt);
   mail.outbox.length = 0;
-  const bad = await anon.raw('POST', `/api/public/booking/${page.id}`, { start: '2020-01-01T10:00:00.000Z', name: 'X Y', email: 'x@y.pl' }, {});
+  const bad = await anon.raw('POST', `/api/public/booking/${page.id}`, { start: '2020-01-01T10:00:00.000Z', name: 'X Y', email: 'x@y.pl', phone: '600 100 200' }, {});
   assert.equal(bad.status, 409, 'termin spoza listy');
-  assert.equal((await anon.raw('POST', `/api/public/booking/${page.id}`, { start, name: 'X', email: 'zly' }, {})).status, 400);
+  const noTel = await anon.raw('POST', `/api/public/booking/${page.id}`, { start, name: 'Xenia Y', email: 'x@y.pl' }, {});
+  assert.equal(noTel.status, 400, 'telefon wymagany przy każdym typie');
   const c = await A.post(`/api/bookings/${appt.bookingId}/cancel`);
   assert.equal(c.status, 200);
   await settle();
@@ -173,7 +174,7 @@ test('0.28: strona z wyborem typu, adres /umow/<id>/<typ> i rezerwacja wybranego
   const demo = (await anon.get(`/api/public/booking/${id}/slots?type=demo-produktu`)).json;
   assert.equal(demo.duration, 60);
   const start = demo.days[1].times[0];
-  const res = await anon.raw('POST', `/api/public/booking/${id}`, { start, type: 'demo-produktu', name: 'Ewa Demo', email: 'ewa@gamma.pl' }, {});
+  const res = await anon.raw('POST', `/api/public/booking/${id}`, { start, type: 'demo-produktu', name: 'Ewa Demo', email: 'ewa@gamma.pl', phone: '600 100 200' }, {});
   assert.equal(res.status, 200);
   const acts = (await A.get('/api/changes?since=2000-01-01')).json.changes.filter((c: any) => c.type === 'activity' && c.data.via === 'booking' && c.data.who).map((c: any) => c.data);
   const a = acts.find((x: any) => /^Demo produktu/.test(x.text));
@@ -202,7 +203,7 @@ test('0.29: święta zamknięte, telefon wymagany przy rozmowie telefonicznej, p
 
   const demo = (await anon.get(`/api/public/booking/${id}/slots?type=demo`)).json;
   const start = demo.days[3].times[4];
-  const res = await anon.raw('POST', `/api/public/booking/${id}`, { start, type: 'demo', name: 'Piotr Move', email: 'piotr@move.pl' }, {});
+  const res = await anon.raw('POST', `/api/public/booking/${id}`, { start, type: 'demo', name: 'Piotr Move', email: 'piotr@move.pl', phone: '600 100 200' }, {});
   assert.equal(res.status, 200);
   const acts = () => A.get('/api/changes?since=2000-01-01').then(r => r.json.changes.filter((c: any) => c.type === 'activity').map((c: any) => c.data));
   const appt = (await acts()).find((a: any) => a.bookingId && a.text === 'Demo');

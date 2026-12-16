@@ -233,14 +233,16 @@ Strona **Kalendarz** ma trzy zakładki. **Spotkania** pokazuje tydzień na siatc
 
 ![Dostępność](img/kalendarz-dostepnosc.png)
 
-**Strona dla klienta.** Klient otwiera Twój link, wybiera rodzaj spotkania, dzień i godzinę, podaje imię i email (przy rozmowie telefonicznej także numer; firma i temat są opcjonalne), a Hermes sam:
+**Strona dla klienta.** Klient otwiera Twój link, wybiera rodzaj spotkania, dzień i godzinę, wypełnia krótki formularz: imię i nazwisko, email, telefon i opcjonalnie krótki opis. Wtedy Hermes sam:
 
-- znajduje kontakt po adresie email albo go zakłada, razem z firmą;
+- znajduje kontakt po adresie email albo go zakłada;
 - zapisuje spotkanie przy otwartej szansie tej osoby, a gdy jej nie ma, przy leadzie; bez obu zakłada nowego leada ze źródłem „Kalendarz”;
 - ustawia następny krok na dzień spotkania;
 - wysyła Tobie i klientowi potwierdzenie z zaproszeniem do kalendarza (Google, Outlook, Apple).
 
 ![Strona dla klienta](img/strona-klienta-termin.png)
+
+![Formularz klienta](img/strona-klienta-formularz.png)
 
 Link ogólny pokazuje wszystkie włączone typy, a link typu prowadzi od razu do kalendarza. Klient może odwołać spotkanie z emaila. Wtedy następnym krokiem staje się „Ustalić nowy termin spotkania”. Link wyślesz szablonem „Wybór terminu” albo przyciskiem „Wyślij klientowi”. Bez serwera link nie działa, ale „Strona dla klienta” otwiera podgląd, w którym możesz przetestować rezerwację.
 
