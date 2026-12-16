@@ -33,6 +33,7 @@ Sekcja „Teraz” z audytu `docs/audyt-crm-0.23.md`: bezpieczniejszy zapis, szy
 - „Planowane zamknięcie” na karcie szansy jest klikalne („Ustaw datę”); zamknięta szansa pokazuje datę wygranej lub przegranej.
 - Lead: Konwertuj i Odrzuć na końcu paska statusów, tak jak Wygrana i Przegrana w szansie.
 - Po wygranej jeden przycisk „Rozpocznij projekt” zamiast trzech.
+- Kontakty na karcie leada i szansy pokazują email i telefon jako klikalne linki z kopiowaniem; brakujące dane mają skrót „Dodaj email” lub „Dodaj telefon”.
 - Podtytuł Home liczy zaległe, dzisiejsze i bez planu tak samo jak lista.
 - Komunikat „Czysta lista” bez „Seria: 0 dni”.
 - Kanban mieści pięć kolumn na ekranie 1280 px; alert lejka zawija się na telefonie.

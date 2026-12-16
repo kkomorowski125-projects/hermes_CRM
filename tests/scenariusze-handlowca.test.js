@@ -33,6 +33,16 @@ submit('#convForm');
 const did = E("db.deal.find(x => x.leadId === 'L1').id");
 ok(!!did && E(`find('deal','${did}').nextStep`) === 'Wysłać ofertę', 'szansa powstała z krokiem z leada');
 
+/* dane kontaktowe przy szansie i leadzie */
+E(`state.rec={obj:'deal',id:'${did}'}; render()`);
+const ci = d.querySelector('.assoc-c .cinfo');
+ok(!!ci && !!ci.querySelector('a[href="mailto:anna@pracownialipa.pl"]'), 'szansa: email kontaktu widoczny i klikalny');
+ok(!!ci.querySelector('[data-act="open"][data-obj="contact"]') && /Dodaj telefon/.test(ci.textContent), 'brak telefonu: „Dodaj telefon” otwiera kartę osoby');
+E("db.contact.find(c => c.name === 'Anna Lis').phone = '600100200'; render()");
+ok(!!d.querySelector('.assoc-c .cinfo a[href^="tel:"]') && /600 100 200|600100200/.test(d.querySelector('.assoc-c .cinfo').textContent), 'telefon widoczny i klikalny');
+E("openRecord('lead','L1')");
+ok(!!d.querySelector('.assoc-c .cinfo a[href^="mailto:"]') && !!d.querySelector('.assoc-c .cinfo a[href^="tel:"]'), 'lead: email i telefon kontaktu widoczne');
+
 /* etap z wymaganymi danymi */
 E(`state.rec={obj:'deal',id:'${did}'}; render()`);
 ok(/Ustaw datę/.test(d.querySelector('main').textContent) && !!d.querySelector('[data-act="focus-field"][data-f="e-close"]'), 'brak daty zamknięcia: „Ustaw datę” prowadzi do pola');
