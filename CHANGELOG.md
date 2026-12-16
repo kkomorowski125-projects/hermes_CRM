@@ -11,6 +11,19 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 ### Zmienione
 - Metadane pakietów (licencja, repozytorium, Node.js 22), aktualny stan projektu i roadmapy po scaleniu 0.21 do `main`.
 
+## [0.22.0] · 16 grudnia 2026
+
+### Zmienione
+- **Home zamiast Pulpitu.** Ekran startowy to powitanie po imieniu, lista „Na dziś” i podstawowe wskaźniki sprzedaży. Usunięta lista „Zacznij tutaj”; dane demo wczytasz w Profilu i ustawieniach.
+- **Nowy panel boczny.** Home na górze, oddzielony mocniejszą linią, potem sekcje: CRM (Kontakty, Firmy, Leady, Szanse), Sales Activities (Zadania, Kalendarz, Dzwonienie) i Projects (Projekty, Abonamenty). Pozycje „Tablice” i „Ustawienia” zniknęły z menu.
+- **Ustawienia w profilu.** Kliknięcie swojego imienia na dole panelu otwiera ekran profilu (karta z wynikami) z ustawieniami pod spodem.
+- **Leady, Szanse i Projekty: Lista albo Pipeline.** Każdy obiekt ma przełącznik widoku, a wybór jest zapamiętany. Domyślnie otwiera się pipeline (kanban).
+
+### Dodane
+- **Edycja etapów prosto z pipeline** (wzorem HubSpot): zmiana nazwy, kolejność, prawdopodobieństwo, podpowiedź kroku, dodawanie i usuwanie etapów. Rekordy idą razem z etapem; z usuniętego etapu trafiają do etapu powyżej. Zmianę można cofnąć.
+- Etapy leadów są edytowalne (`settings.leadStages`, synchronizowane z serwerem). „Skonwertowany” i „Odrzucony” zostają systemowe. Logika pierwszego kontaktu działa na pierwszym i drugim etapie, niezależnie od nazw.
+- Test `tests/etapy-pipeline.test.js`.
+
 ## [0.21.0] · 3 grudnia 2026
 
 ### Zmienione

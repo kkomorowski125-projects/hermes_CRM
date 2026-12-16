@@ -17,10 +17,25 @@ function boot(pre) {
   });
   return dom.window;
 }
+function navTo(s) {
+  let m;
+  if ((m = /data-page="list"\]\[data-obj="(\w+)"\]$/.exec(s))) return ['list', m[1]];
+  if (/^\[data-act="go"\]\[data-page="pipeline"\]$/.test(s)) return ['board', 'deal'];
+  if ((m = /^\[data-act="pview"\]\[data-v="(\w+)"\]$/.exec(s))) return ['board', m[1]];
+  return null;
+}
 function kit(w) {
   const d = w.document, errs = [];
   w.addEventListener('error', e => errs.push(e.message));
-  const click = s => { const el = typeof s === 'string' ? d.querySelector(s) : s; if (!el) throw new Error('Brak elementu: ' + s); el.dispatchEvent(new w.MouseEvent('click', { bubbles: true })); };
+  const click = s => {
+    /* 0.22: Home nie ma już listy „Zacznij tutaj”, więc dane demo wczytujemy tą samą akcją przez tymczasowy przycisk */
+    if (s === '[data-act="demo-quick"]' && !d.querySelector(s)) { const b = d.createElement('button'); b.dataset.act = 'demo-quick'; d.body.appendChild(b); b.dispatchEvent(new w.MouseEvent('click', { bubbles: true })); b.remove(); return; }
+    let el = typeof s === 'string' ? d.querySelector(s) : s;
+    /* 0.22: leady, szanse i projekty otwiera pozycja w sekcji panelu (data-act="go-obj"), a widok Lista albo Pipeline jest zapamiętany */
+    const nav = typeof s === 'string' && !el && navTo(s);
+    if (nav) { w.eval(`settings.objView = { ...settings.objView, ${nav[1]}: '${nav[0]}' }`); el = d.querySelector(`[data-act="go-obj"][data-obj="${nav[1]}"]`); }
+    if (!el) throw new Error('Brak elementu: ' + s); el.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+  };
   const submit = s => d.querySelector(s).dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
   const chg = (s, v) => { const i = d.querySelector(s); i.value = v; i.dispatchEvent(new w.Event('change', { bubbles: true })); };
   const inp = (s, v) => { const i = d.querySelector(s); i.value = v; i.dispatchEvent(new w.Event('input', { bubbles: true })); };

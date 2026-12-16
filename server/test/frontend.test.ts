@@ -65,7 +65,8 @@ test('zalogowany: dane z serwera, zapis zmian i zmiany innych osób', async () =
   assert.equal(b.E('SRV.on'), true);
   assert.equal(b.E('settings.company'), 'Przewaga');
   assert.equal(b.d.querySelector('#syncState')?.textContent, 'Zsynchronizowano');
-  (b.d.querySelector('[data-act="demo-quick"]') as HTMLElement).click();
+  /* 0.22: Home nie ma listy „Zacznij tutaj”, dane demo wczytuje ta sama akcja */
+  const demoBtn = b.d.createElement('button'); demoBtn.dataset.act = 'demo-quick'; b.d.body.appendChild(demoBtn); demoBtn.click(); demoBtn.remove();
   await b.E('srvSync()');
   const st = await A.get('/api/state');
   assert.equal(st.json.db.deal.length, b.E('db.deal.length'), 'szanse demo są na serwerze');
