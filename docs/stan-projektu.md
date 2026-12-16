@@ -1,6 +1,6 @@
 # Stan projektu i jak wrócić do pracy
 
-Ostatnia aktualizacja: 16 grudnia 2026, wersja **0.27.0** (gałąź `nawigacja-0.22`, do scalenia z `main`; w `main` jest 0.21.0). Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
+Ostatnia aktualizacja: 16 grudnia 2026, wersja **0.28.0** (gałąź `nawigacja-0.22`, do scalenia z `main`; w `main` jest 0.21.0). Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
 
 ## Jak wznowić pracę z Claude
 
@@ -25,7 +25,7 @@ Otwórz nową rozmowę i napisz na przykład: „Kontynuujemy Hermes CRM, repozy
 | Wzrost | 0.13 | Produkty i oferty z akceptacją online, automatyzacje, masowe akcje, widoki, duplikaty, webhooki, raport tygodniowy |
 | Audyt użyteczności | 0.14 | Na dziś na górze, szybkie akcje, szablony wiadomości, przegląd lejka, strona Zespół z prognozą, dolny pasek na telefonie |
 | Design system 2.0 | 0.15 | Nowa typografia i kolory, lżejsze panele i tabele, wyrównane akcje, płaski pasek etapów |
-| Umawianie spotkań | 0.16 | Link `/umow/<id>` jak Calendly, rezerwacja zapisana w CRM, .ics, odwołanie, strona Kalendarz, „Umów” na kartach |
+| Umawianie spotkań | 0.16, 0.28 | Link `/umow/<id>` jak Cal.com, typy spotkań z adresami `/umow/<id>/<typ>`, godziny na każdy dzień, rezerwacja zapisana w CRM, .ics, odwołanie, strona Kalendarz z zakładkami, „Umów” na kartach |
 | Przycisk Dodaj | 0.16.1 | Uniwersalne menu dodawania z klawiszami, uporządkowany pasek list |
 | Instalator macOS | 0.16.2 | `tools/build-installer.sh` buduje zip z aplikacją Hermes CRM, usługą w tle i deinstalatorem |
 | Dialer równoległy | 0.17 | Strona Dzwonienie: 1 do 5 linii naraz, łączenie z pierwszą odebraną, skrypt, wyniki pod klawiszami, spotkania z dostępności, tryb z własnego telefonu, symulacja do czasu podłączenia operatora |
@@ -39,6 +39,7 @@ Otwórz nową rozmowę i napisz na przykład: „Kontynuujemy Hermes CRM, repozy
 | Język | 0.25 | Audyt językowy, zasady pisania, teksty dopasowane do układu |
 | Ruch | 0.26 | Dyskretne animacje wejścia ekranu, zamykania okien, menu i zapisu w tabeli |
 | Wstecz | 0.27 | Historia nawigacji z przyciskiem ‹ i ⌘[, czytelniejsze kolumny pipeline, naprawione strefy Wygrana / Przegrana |
+| Meeting scheduler | 0.28 | Typy spotkań, dostępność na każdy dzień, nowa strona dla klienta wspólna dla podglądu i serwera |
 
 Testy: 24 pliki jsdom w `tests/` i 37 testów serwera w `server/test/`, zielone na SQLite. PostgreSQL sprawdza CI przy pull requeście.
 

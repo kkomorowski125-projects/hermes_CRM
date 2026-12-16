@@ -2450,6 +2450,79 @@ details:not(.rec-more)[open]>:not(summary){animation:d-in var(--t-base) var(--e-
 /* nowa wartość w polu po zapisie: krótki błysk tła */
 @keyframes saved{0%{background-color:color-mix(in srgb,var(--accent) 14%,transparent)}}
 .saved-flash{animation:saved .9s var(--e-out)}
+/* ===== 0.28: meeting scheduler w Kalendarzu ===== */
+.cal-bar{display:flex;align-items:center;gap:12px;margin:0 0 16px;flex-wrap:wrap}
+.cal-tabs button{display:inline-flex;align-items:center;gap:6px}
+.cal-tabs em{font-style:normal;font-size:11px;font-weight:600;color:var(--text-4)}
+.cal-share{margin-left:auto;display:inline-flex;align-items:center;gap:8px;max-width:100%;height:32px;padding:0 4px 0 12px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--text-3);font-size:13px}
+button.cal-share{padding-right:12px;cursor:pointer}button.cal-share:hover{border-color:var(--border-strong);color:var(--text-1)}
+.cal-share.off b{color:var(--accent-ink);font-weight:600}
+.cal-url{min-width:0;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-2);font-variant-numeric:tabular-nums}
+.cal-share-b{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 8px;border:0;border-radius:var(--r-xs);background:var(--surface-3);color:var(--text-1);font-size:12px;font-weight:550}
+.cal-share-b:hover{background:var(--surface-4)}
+.icon-button.sm{width:30px;height:30px;border-radius:var(--r-xs)}
+.bt-dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--accent)}
+.bt-dot.phone,.bt-bar.phone{background:#2F9E72}.bt-dot.place,.bt-bar.place{background:#D08A2E}
+.bt-mini{display:grid;padding:0 8px 10px}
+.bt-mini-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-sm)}
+.bt-mini-row:hover{background:var(--surface-2)}
+.bt-mini-row div{flex:1;min-width:0;display:grid}
+.bt-mini-row b{font-weight:600;color:var(--text-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-mini-row span{font-size:12px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-panel{max-width:none}
+.bt-list{display:grid;padding:0 0 4px}
+.bt-row{position:relative;display:flex;align-items:center;gap:14px;padding:16px 20px 16px 24px;border-top:1px solid var(--border-2);transition:background var(--t-fast)}
+.bt-row:hover{background:var(--surface-2)}
+.bt-bar{position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.bt-row.off .bt-bar{opacity:.3}
+.bt-main{flex:1;min-width:0;display:grid;gap:4px;padding:0;border:0;background:none;text-align:left}
+.bt-main b{font-size:15px;font-weight:600;color:var(--text-1);letter-spacing:-.01em}
+.bt-main:hover b{color:var(--accent-ink)}
+.bt-row.off .bt-main b{color:var(--text-3)}
+.bt-path{font-size:12px;color:var(--text-4);font-variant-numeric:tabular-nums}
+.bt-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.bt-chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:6px;background:var(--surface-3);color:var(--text-2);font-size:12px;font-weight:500}
+.bt-chip svg{color:var(--text-4)}
+.bt-state{font-size:12px;color:var(--text-4);min-width:64px;text-align:right}
+.bt-acts{display:flex;gap:6px}
+.bt-seg{display:inline-flex;flex-wrap:wrap}
+.bt-seg button{display:inline-flex;align-items:center;gap:6px}
+.bt-slug{display:flex;align-items:center;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface-3);overflow:hidden}
+.bt-slug span{padding:0 4px 0 12px;color:var(--text-4);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.bt-slug .fin{flex:1;min-width:0;border:0;border-radius:0;border-left:1px solid var(--border)}
+.f .opt{font-style:normal;font-weight:400;color:var(--text-4)}
+.av-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:start}
+.av-week{display:grid;padding:0 20px 12px}
+.av-day{display:flex;align-items:center;gap:14px;min-height:52px;border-top:1px solid var(--border-2)}
+.av-name{width:112px;font-weight:550;color:var(--text-1)}
+.av-day.off .av-name{color:var(--text-3)}
+.av-hours{display:flex;align-items:center;gap:8px}
+.av-t{width:104px;height:34px;font-variant-numeric:tabular-nums}
+.av-dash{color:var(--text-4);font-size:13px}
+.av-offtxt{color:var(--text-4);font-size:13px}
+.av-copy{margin-left:auto;opacity:0;transition:opacity var(--t-fast)}
+.av-day:hover .av-copy,.av-copy:focus-visible{opacity:1}
+.av-saved{display:inline-flex;align-items:center;gap:5px;color:var(--success);font-size:12px;font-weight:550;opacity:0}
+.av-saved.on{animation:av-saved 1.6s var(--e-out)}
+@keyframes av-saved{0%{opacity:0;transform:translateY(2px)}12%,70%{opacity:1;transform:none}100%{opacity:0}}
+.av-rules{display:grid;padding:0 20px 4px}
+.av-rule{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;border-top:1px solid var(--border-2)}
+.av-rule div{display:grid;gap:1px}
+.av-rule b{font-weight:550;color:var(--text-1)}
+.av-rule span{font-size:12px;color:var(--text-3)}
+.av-rule select{width:140px}
+.av-hint{display:flex;gap:8px;align-items:flex-start;margin:0;padding:12px 20px 16px;border-top:1px solid var(--border-2)}
+.av-hint svg{flex:none;margin-top:2px;color:var(--text-4)}
+#bkPrev{position:fixed;inset:0;z-index:130;display:flex;flex-direction:column;background:#F6F6F4;animation:g-fade var(--t-base) var(--e-out) reverse}
+.bkprev-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:48px;padding:0 12px 0 20px;background:#16171B;color:#fff;font-size:13px}
+.bkprev-bar span{display:flex;align-items:center;gap:10px;min-width:0}
+.bkprev-bar em{font-style:normal;color:rgba(255,255,255,.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bkprev-bar .icon-button{background:transparent;border-color:rgba(255,255,255,.18);color:#fff}
+.bkprev-bar .icon-button:hover{background:rgba(255,255,255,.08)}
+.bkprev-body{flex:1;overflow:auto}
+body.bkprev-open{overflow:hidden}
+@media (max-width:900px){.av-grid{grid-template-columns:1fr}.cal-share{margin-left:0}.bt-state{display:none}}
+@media (max-width:600px){.bt-row{flex-wrap:wrap;padding:14px 16px 14px 20px}.bt-acts{width:100%;justify-content:flex-end}.av-name{width:auto;flex:1}.av-day{flex-wrap:wrap;padding:8px 0}.av-hours{width:100%}.av-copy{opacity:1}.bkprev-bar em{display:none}}
 /* ===== 0.27: czytelny pipeline. Kolumna to przyciemniona tacka, karta leży na niej jasna i lekko uniesiona ===== */
 .kcol{background:var(--surface-3);border-color:transparent}
 .kcol .khead{padding-bottom:6px}
@@ -2689,7 +2762,12 @@ const P = {
   flame: '<path d="M12 3c.5 3.5 4.5 5.2 4.5 10a4.5 4.5 0 0 1-9 0c0-2.2 1-3.6 2.3-4.8.2 1.6.9 2.6 2 3.1C11.4 8.8 11 6 12 3Z"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
   moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
-  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',
+  pin: '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'
 };
 const ic = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
 const LOGO = `<span class="logo-mark"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path fill="#FFFFFF" d="M3 21.5h7.2L24.8 7h-7.2L3 21.5Zm10.2 0h6.3L29 12h-6.3l-9.5 9.5ZM3 14.9h6.1L17 7h-6.1L3 14.9Z"/></svg></span>`;
@@ -5929,9 +6007,277 @@ document.addEventListener('click', e => {
 });
 
 
+/* <booking-view> Strona rezerwacji dla klienta (jak Cal.com). Jedno źródło: serwer wycina ten blok z index.html
+   i wstawia na stronę /umow/<id>, a CRM używa go w podglądzie. Blok nie korzysta z niczego spoza siebie. */
+const BKV_CSS = `
+.bkp{--k-bg:#F6F6F4;--k-surface:#FFFFFF;--k-ink:#16171B;--k-text:#3A3C44;--k-mute:#6B6E78;--k-faint:#9A9CA5;--k-line:#E4E6EA;--k-line2:#EEEFF1;--k-soft:#F3F3F1;--k-accent:#6757F5;--k-accent-h:#5847E8;--k-accent-soft:#F0EEFF;--k-accent-ink:#4B3BD6;--k-ok:#2F7A55;--k-ok-bg:#EDF7F1;--k-err:#B4432F;
+  min-height:100%;padding:48px 20px 28px;background:var(--k-bg);color:var(--k-text);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+.bkp *{box-sizing:border-box}
+.bkp button{font:inherit;color:inherit;cursor:pointer}
+.bkp-card{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:300px minmax(0,1fr) 260px;background:var(--k-surface);border:1px solid var(--k-line);border-radius:16px;box-shadow:0 1px 2px rgba(16,17,20,.04),0 12px 40px rgba(16,17,20,.06);overflow:hidden}
+.bkp-card.in{animation:bkp-in .24s cubic-bezier(.16,1,.3,1)}
+.bkp-card.two{max-width:820px;grid-template-columns:300px minmax(0,1fr)}
+.bkp-card.one{max-width:560px;grid-template-columns:1fr}
+@keyframes bkp-in{from{opacity:0;transform:translateY(6px)}}
+.bkp-info{padding:28px;border-right:1px solid var(--k-line2);display:flex;flex-direction:column;gap:6px}
+.bkp-back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:-6px 0 10px -8px;padding:5px 8px;border:0;border-radius:8px;background:none;color:var(--k-mute)!important;font-size:13px!important}
+.bkp-back:hover{background:var(--k-soft);color:var(--k-ink)!important}
+.bkp-av{width:40px;height:40px;display:grid;place-items:center;margin-bottom:8px;border-radius:50%;background:var(--k-accent-soft);color:var(--k-accent-ink);font-size:14px;font-weight:600;letter-spacing:.02em}
+.bkp-owner{margin:0;color:var(--k-mute);font-size:14px;font-weight:500}
+.bkp-info h1{margin:0 0 10px;color:var(--k-ink);font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
+.bkp-meta{display:grid;gap:10px;margin:4px 0 0;padding:0;list-style:none;color:var(--k-text);font-weight:500}
+.bkp-meta li{display:flex;align-items:flex-start;gap:10px}
+.bkp-meta svg{flex:none;margin-top:2px;color:var(--k-faint)}
+.bkp-meta .bkp-when{color:var(--k-ink)}
+.bkp-intro{margin:14px 0 0;color:var(--k-mute);white-space:pre-line}
+.bkp-cal{padding:24px 28px 28px}
+.bkp-mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.bkp-mhead h2{margin:0;color:var(--k-ink);font-size:16px;font-weight:600;letter-spacing:-.01em}
+.bkp-mhead h2 span{color:var(--k-mute);font-weight:500}
+.bkp-nav{display:flex;gap:4px}
+.bkp-nav button{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--k-text)}
+.bkp-nav button:hover:not(:disabled){background:var(--k-soft)}
+.bkp-nav button:disabled{opacity:.3;cursor:default}
+.bkp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.bkp-dow{padding:0 0 8px;color:var(--k-faint);font-size:11px;font-weight:600;letter-spacing:.06em;text-align:center;text-transform:uppercase}
+.bkp-day{position:relative;aspect-ratio:1;max-height:64px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--k-faint);font-size:15px;font-variant-numeric:tabular-nums}
+.bkp-day:disabled{cursor:default}
+.bkp-day.av{background:var(--k-soft);color:var(--k-ink);font-weight:600;transition:background .12s,box-shadow .12s}
+.bkp-day.av:hover{box-shadow:inset 0 0 0 1.5px var(--k-ink)}
+.bkp-day.on{background:var(--k-ink);color:#fff}
+.bkp-day.today::after{content:"";position:absolute;bottom:7px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor;opacity:.6}
+.bkp-times{padding:24px 20px 28px 0;display:flex;flex-direction:column;min-height:0}
+.bkp-times h3{margin:6px 0 16px;color:var(--k-ink);font-size:15px;font-weight:600}
+.bkp-times h3 span{color:var(--k-mute);font-weight:500}
+.bkp-list{display:grid;gap:8px;max-height:430px;overflow:auto;padding:1px 2px 2px 1px}
+.bkp-t{height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-ink)!important;font-weight:600!important;font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s}
+.bkp-t:hover{border-color:var(--k-ink)}
+.bkp-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;animation:bkp-in .18s cubic-bezier(.16,1,.3,1)}
+.bkp-pair .bkp-t{background:var(--k-soft);border-color:var(--k-soft);color:var(--k-mute)!important;cursor:default}
+.bkp-btn{height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;border:0;border-radius:10px;background:var(--k-ink);color:#fff!important;font-weight:600!important;text-decoration:none;transition:background .12s,transform .12s}
+.bkp-btn:hover{background:#000}.bkp-btn:active{transform:scale(.98)}
+.bkp-btn:disabled{opacity:.5;cursor:default}
+.bkp-ghost{background:var(--k-surface);color:var(--k-ink)!important;box-shadow:inset 0 0 0 1px var(--k-line)}
+.bkp-ghost:hover{background:var(--k-soft)}
+.bkp-empty{margin:4px 0 0;color:var(--k-mute)}
+.bkp-form{padding:28px;display:grid;gap:14px;align-content:start}
+.bkp-form h2{margin:0 0 2px;color:var(--k-ink);font-size:16px;font-weight:600}
+.bkp-f{display:grid;gap:6px;color:var(--k-ink);font-size:13px;font-weight:600}
+.bkp-f em{font-style:normal;color:var(--k-faint);font-weight:500}
+.bkp-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bkp-in{width:100%;height:42px;padding:0 12px;border:1px solid var(--k-line);border-radius:10px;background:var(--k-surface);color:var(--k-ink);font:inherit;font-weight:400;transition:border-color .12s,box-shadow .12s}
+textarea.bkp-in{height:auto;min-height:84px;padding:10px 12px;resize:vertical}
+.bkp-in:focus{outline:0;border-color:var(--k-ink);box-shadow:0 0 0 3px rgba(22,23,27,.08)}
+.bkp-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bkp-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.bkp-err{margin:0;padding:10px 12px;border-radius:10px;background:#FCEEEA;color:var(--k-err)}
+.bkp-note{margin:0;color:var(--k-mute);font-size:13px}
+.bkp-done{padding:40px 36px 32px;text-align:center}
+.bkp-ok{width:52px;height:52px;display:grid;place-items:center;margin:0 auto 16px;border-radius:50%;background:var(--k-ok-bg);color:var(--k-ok)}
+.bkp-done h1{margin:0 0 6px;color:var(--k-ink);font-size:22px;font-weight:600;letter-spacing:-.02em}
+.bkp-done>p{margin:0 auto;max-width:380px;color:var(--k-mute)}
+.bkp-sum{display:grid;grid-template-columns:96px 1fr;gap:10px 16px;margin:24px 0;padding:20px 0;border-top:1px solid var(--k-line2);border-bottom:1px solid var(--k-line2);text-align:left}
+.bkp-sum dt{color:var(--k-mute)}.bkp-sum dd{margin:0;color:var(--k-ink);font-weight:500}
+.bkp-done .bkp-acts{justify-content:center;flex-wrap:wrap}
+.bkp-types{padding:32px}
+.bkp-types header{display:flex;flex-direction:column;align-items:center;gap:4px;margin-bottom:24px;text-align:center}
+.bkp-types header h1{margin:0;color:var(--k-ink);font-size:20px;font-weight:600;letter-spacing:-.02em}
+.bkp-types header p{margin:0;color:var(--k-mute)}
+.bkp-type{width:100%;display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--k-line);border-radius:12px;background:var(--k-surface);text-align:left;transition:border-color .12s,box-shadow .12s}
+.bkp-type+.bkp-type{margin-top:8px}
+.bkp-type:hover{border-color:var(--k-ink)}
+.bkp-type div{flex:1;min-width:0;display:grid;gap:4px}
+.bkp-type b{color:var(--k-ink);font-size:15px;font-weight:600}
+.bkp-type small{color:var(--k-mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bkp-type>svg{flex:none;color:var(--k-faint)}
+.bkp-chips{display:flex;gap:6px;flex-wrap:wrap}
+.bkp-chip svg{width:13px;height:13px;color:var(--k-faint)}
+.bkp-chip{display:inline-flex;align-items:center;gap:5px;justify-self:start;padding:2px 8px;border-radius:6px;background:var(--k-soft);color:var(--k-text);font-size:12px;font-weight:500}
+.bkp-foot{margin:18px 0 0;color:var(--k-faint);font-size:12px;text-align:center}
+.bkp-off{padding:36px;text-align:center}.bkp-off h1{margin:0 0 6px;color:var(--k-ink);font-size:20px}
+.bkp :focus-visible{outline:2px solid var(--k-accent);outline-offset:2px}
+@media (max-width:980px){.bkp-card{grid-template-columns:260px minmax(0,1fr)}.bkp-times{grid-column:2;padding:0 28px 28px}.bkp-list{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));max-height:none}.bkp-pair{grid-column:1/-1}}
+@media (max-width:700px){.bkp{padding:0}.bkp-card,.bkp-card.two{grid-template-columns:1fr;border:0;border-radius:0;box-shadow:none}.bkp-info{border-right:0;border-bottom:1px solid var(--k-line2);padding:22px}.bkp-cal{padding:20px 16px}.bkp-times{grid-column:auto;padding:0 16px 24px}.bkp-form{padding:22px}.bkp-two{grid-template-columns:1fr}.bkp-day{border-radius:50%}.bkp-foot{padding-bottom:16px}}
+@media (prefers-reduced-motion:reduce){.bkp *{animation:none!important;transition:none!important}}
+`;
+const BKV = (() => {
+  const TZ = 'Europe/Warsaw';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const svg = (p, n = 16) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const I = {
+    clock: svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    video: svg('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/>'),
+    phone: svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
+    place: svg('<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>'),
+    globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+    cal: svg('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+    left: svg('<path d="m15 18-6-6 6-6"/>'), right: svg('<path d="m9 18 6-6-6-6"/>'),
+    ok: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 24)
+  };
+  const locIc = k => I[k === 'phone' ? 'phone' : k === 'place' ? 'place' : 'video'];
+  const initials = n => String(n || '').split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase() || 'H';
+  const noon = day => new Date(day + 'T12:00:00Z');
+  const fmt = (o, d) => new Intl.DateTimeFormat('pl-PL', Object.assign({ timeZone: TZ }, o)).format(d);
+  /* godzina: z serwera przychodzi chwila UTC (…Z), w podglądzie czas lokalny „RRRR-MM-DDTHH:MM” */
+  const tAt = t => /Z$/.test(t) ? new Date(t) : null;
+  const hhmm = t => tAt(t) ? fmt({ hour: '2-digit', minute: '2-digit' }, tAt(t)) : t.slice(11, 16);
+  const plusMin = (t, m) => { if (tAt(t)) return fmt({ hour: '2-digit', minute: '2-digit' }, new Date(+tAt(t) + m * 6e4)); const x = (+t.slice(11, 13)) * 60 + (+t.slice(14, 16)) + m; return String(Math.floor(x / 60) % 24).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
+  const dayLong = day => fmt({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }, noon(day));
+  const ymAdd = (ym, n) => { const d = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1 + n, 1)); return d.toISOString().slice(0, 7); };
+  const todayIso = () => fmt({ year: 'numeric', month: '2-digit', day: '2-digit' }, new Date()).split('.').reverse().join('-');
+
+  function info(m, t, extra = '') {
+    const multi = m.types.length > 1 && m.step !== 'done';
+    return `<aside class="bkp-info">${multi ? `<button type="button" class="bkp-back" data-bk="types">${I.left}Wszystkie spotkania</button>` : ''}
+      <div class="bkp-av" aria-hidden="true">${esc(initials(m.owner))}</div>
+      <p class="bkp-owner">${esc(m.owner)}${m.org ? ` · ${esc(m.org)}` : ''}</p>
+      <h1>${esc(t.title)}</h1>
+      <ul class="bkp-meta">${extra}<li>${I.clock}${t.duration} min</li>${t.location ? `<li>${locIc(t.loc)}<span>${esc(t.location)}</span></li>` : ''}<li>${I.globe}Czas polski (${TZ})</li></ul>
+      ${t.intro ? `<p class="bkp-intro">${esc(t.intro)}</p>` : ''}</aside>`;
+  }
+  function viewTypes(m) {
+    return `<div class="bkp-card one"><div class="bkp-types"><header><div class="bkp-av">${esc(initials(m.owner))}</div><h1>${esc(m.owner)}</h1>${m.org ? `<p>${esc(m.org)}</p>` : ''}<p>Wybierz rodzaj spotkania</p></header>
+      ${m.types.map(t => `<button type="button" class="bkp-type" data-bk="type" data-v="${esc(t.slug)}"><div><b>${esc(t.title)}</b><span class="bkp-chips"><span class="bkp-chip">${I.clock}${t.duration} min</span>${t.location ? `<span class="bkp-chip">${locIc(t.loc)}${esc(t.location)}</span>` : ''}</span>${t.intro ? `<small>${esc(t.intro.split('\n')[0])}</small>` : ''}</div>${I.right}</button>`).join('')}</div></div>`;
+  }
+  function viewPick(m, t) {
+    const days = m.days || {}, keys = Object.keys(days).sort(), today = todayIso();
+    const ym = m.month, first = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1)), lead = (first.getUTCDay() + 6) % 7;
+    const len = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0)).getUTCDate();
+    const canPrev = ym > today.slice(0, 7), canNext = keys.length && ym < keys[keys.length - 1].slice(0, 7);
+    let cells = ['pon', 'wt', 'śr', 'czw', 'pt', 'sob', 'niedz'].map(d => `<span class="bkp-dow">${d}</span>`).join('') + '<span></span>'.repeat(lead);
+    for (let i = 1; i <= len; i++) {
+      const d = `${ym}-${String(i).padStart(2, '0')}`, av = !!(days[d] && days[d].length);
+      cells += `<button type="button" class="bkp-day${av ? ' av' : ''}${d === m.day ? ' on' : ''}${d === today ? ' today' : ''}" ${av ? `data-bk="day" data-v="${d}" aria-pressed="${d === m.day}"` : 'disabled'} aria-label="${esc(dayLong(d))}${av ? `, ${days[d].length} wolnych terminów` : ', brak terminów'}">${i}</button>`;
+    }
+    const times = m.day && days[m.day] || [];
+    const list = m.days === null ? '<p class="bkp-empty">Wczytuję wolne terminy…</p>'
+      : !keys.length ? '<p class="bkp-empty">Brak wolnych terminów w najbliższym czasie. Napisz bezpośrednio, a ustalimy termin.</p>'
+      : !times.length ? '<p class="bkp-empty">Wybierz dzień w kalendarzu.</p>'
+      : times.map(x => x === m.time ? `<div class="bkp-pair"><span class="bkp-t">${hhmm(x)}</span><button type="button" class="bkp-btn" data-bk="next" data-autofocus>Dalej</button></div>` : `<button type="button" class="bkp-t" data-bk="time" data-v="${esc(x)}">${hhmm(x)}</button>`).join('');
+    const mName = fmt({ month: 'long' }, noon(ym + '-15')), yName = ym.slice(0, 4);
+    return `<div class="bkp-card">${info(m, t)}
+      <section class="bkp-cal" aria-label="Wybór dnia"><div class="bkp-mhead"><h2>${esc(mName.charAt(0).toUpperCase() + mName.slice(1))} <span>${yName}</span></h2>
+        <div class="bkp-nav"><button type="button" data-bk="month" data-v="-1" aria-label="Poprzedni miesiąc"${canPrev ? '' : ' disabled'}>${I.left}</button><button type="button" data-bk="month" data-v="1" aria-label="Następny miesiąc"${canNext ? '' : ' disabled'}>${I.right}</button></div></div>
+        <div class="bkp-grid">${cells}</div></section>
+      <section class="bkp-times" aria-label="Wybór godziny">${m.day ? `<h3>${esc(fmt({ weekday: 'short' }, noon(m.day)))} <span>${esc(fmt({ day: 'numeric', month: 'long' }, noon(m.day)))}</span></h3>` : '<h3>&nbsp;</h3>'}<div class="bkp-list">${list}</div></section></div>`;
+  }
+  function viewForm(m, t) {
+    const f = m.form || {}, v = k => esc(f[k] || '');
+    const when = `<li class="bkp-when">${I.cal}<span>${esc(dayLong(m.day))}<br>${hhmm(m.time)} do ${plusMin(m.time, t.duration)}</span></li>`;
+    return `<div class="bkp-card two">${info(m, t, when)}
+      <form class="bkp-form" data-bk-form novalidate><h2>Twoje dane</h2>
+        ${m.err ? `<p class="bkp-err" role="alert">${esc(m.err)}</p>` : ''}
+        <label class="bkp-f">Imię i nazwisko<input class="bkp-in" name="name" autocomplete="name" maxlength="120" required value="${v('name')}" data-autofocus></label>
+        <label class="bkp-f">Email<input class="bkp-in" name="email" type="email" autocomplete="email" maxlength="160" required value="${v('email')}"></label>
+        <div class="bkp-two"><label class="bkp-f"><span>Firma <em>(opcjonalnie)</em></span><input class="bkp-in" name="company" autocomplete="organization" maxlength="160" value="${v('company')}"></label>
+        <label class="bkp-f"><span>Telefon <em>(opcjonalnie)</em></span><input class="bkp-in" name="phone" type="tel" autocomplete="tel" maxlength="40" value="${v('phone')}"></label></div>
+        <label class="bkp-f"><span>O czym chcesz porozmawiać? <em>(opcjonalnie)</em></span><textarea class="bkp-in" name="topic" rows="3" maxlength="1000">${v('topic')}</textarea></label>
+        <label class="bkp-hp" aria-hidden="true">Strona<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="bkp-note">Potwierdzenie z zaproszeniem do kalendarza przyjdzie na podany email.</p>
+        <div class="bkp-acts"><button type="button" class="bkp-btn bkp-ghost" data-bk="back">Wstecz</button><button type="submit" class="bkp-btn"${m.busy ? ' disabled' : ''}>${m.busy ? 'Zapisuję…' : 'Potwierdź spotkanie'}</button></div>
+      </form></div>`;
+  }
+  function viewDone(m, t) {
+    const r = m.result || {};
+    return `<div class="bkp-card one"><div class="bkp-done"><div class="bkp-ok">${I.ok}</div><h1>Spotkanie umówione</h1>
+      <p>${r.preview ? 'To był podgląd. Spotkanie zapisaliśmy w Twoim CRM.' : `Wysłaliśmy potwierdzenie na ${esc((m.form || {}).email || '')}.`}</p>
+      <dl class="bkp-sum"><dt>Spotkanie</dt><dd>${esc(t.title)}</dd><dt>Kiedy</dt><dd>${esc(dayLong(m.day))}, ${hhmm(m.time)} do ${plusMin(m.time, t.duration)}</dd><dt>Z kim</dt><dd>${esc(m.owner)}${m.org ? `, ${esc(m.org)}` : ''}</dd>${t.location ? `<dt>Gdzie</dt><dd>${esc(t.location)}</dd>` : ''}</dl>
+      <div class="bkp-acts">${r.icsUrl ? `<a class="bkp-btn" href="${esc(r.icsUrl)}">${I.cal}Dodaj do kalendarza</a>` : ''}${r.cancelUrl ? `<a class="bkp-btn bkp-ghost" href="${esc(r.cancelUrl)}">Odwołaj</a>` : ''}${r.preview ? '<button type="button" class="bkp-btn" data-bk="open-crm">Otwórz w CRM</button>' : ''}</div></div></div>`;
+  }
+  function view(m) {
+    if (!m.active || !m.types.length) return `<div class="bkp-card one"><div class="bkp-off"><h1>Umawianie jest wyłączone</h1><p class="bkp-empty">Napisz bezpośrednio do ${esc(m.owner)}, a ustalicie termin.</p></div></div>`;
+    const t = m.types.find(x => x.slug === m.type);
+    const body = !t ? viewTypes(m) : m.step === 'form' ? viewForm(m, t) : m.step === 'done' ? viewDone(m, t) : viewPick(m, t);
+    return body + `<p class="bkp-foot">Umawianie przez Hermes CRM</p>`;
+  }
+
+  /** Strona rezerwacji: cfg = { owner, org, active, types, type, slots(slug) → Promise<[{day, times}]>, book(dane) → Promise<{icsUrl?, cancelUrl?, preview?}>, onOpen? } */
+  function mount(root, cfg) {
+    if (!document.getElementById('bkv-css')) { const st = document.createElement('style'); st.id = 'bkv-css'; st.textContent = BKV_CSS; document.head.appendChild(st); }
+    const m = { owner: cfg.owner, org: cfg.org, active: cfg.active !== false, types: cfg.types.filter(t => t.active !== false), type: null, step: 'pick', days: null, month: todayIso().slice(0, 7), day: '', time: '', form: {}, err: '', busy: false };
+    root.classList.add('bkp');
+    let shown = '';
+    const draw = () => { root.innerHTML = view(m); const k = (m.type || '') + '|' + m.step, c = root.querySelector('.bkp-card'); if (c && k !== shown) c.classList.add('in'); shown = k; const f = root.querySelector('[data-autofocus]'); if (f && cfg.focus !== false) f.focus({ preventScroll: true }); };
+    const load = (msg) => {
+      m.days = null; draw();
+      Promise.resolve(cfg.slots(m.type)).then(list => {
+        m.days = {}; (list || []).forEach(d => { m.days[d.day] = d.times; });
+        const keys = Object.keys(m.days).sort();
+        if (!m.days[m.day]) m.day = keys[0] || '';
+        m.month = (m.day || todayIso()).slice(0, 7); m.time = '';
+        if (msg) { m.step = 'pick'; } draw();
+        if (msg) { const h = root.querySelector('.bkp-times h3'); if (h) h.insertAdjacentHTML('afterend', `<p class="bkp-err" role="alert">${esc(msg)}</p>`); }
+      }).catch(() => { m.days = {}; draw(); });
+    };
+    const pick = slug => { m.type = slug; m.step = 'pick'; m.day = ''; m.time = ''; m.err = ''; load(); };
+    root.addEventListener('click', e => {
+      const b = e.target.closest('[data-bk]'); if (!b || !root.contains(b)) return;
+      const a = b.dataset.bk, v = b.dataset.v;
+      if (a === 'type') pick(v);
+      else if (a === 'types') { m.type = null; draw(); }
+      else if (a === 'month') { m.month = ymAdd(m.month, +v); const first = Object.keys(m.days || {}).sort().find(d => d.slice(0, 7) === m.month); if (first) { m.day = first; m.time = ''; } draw(); }
+      else if (a === 'day') { m.day = v; m.time = ''; draw(); }
+      else if (a === 'time') { m.time = v; draw(); }
+      else if (a === 'next') { m.step = 'form'; m.err = ''; draw(); }
+      else if (a === 'back') { const f = root.querySelector('[data-bk-form]'); if (f) ['name', 'email', 'company', 'phone', 'topic'].forEach(k => { m.form[k] = f.elements[k].value; }); m.step = 'pick'; draw(); }
+      else if (a === 'open-crm' && cfg.onOpen) cfg.onOpen();
+    });
+    root.addEventListener('submit', e => {
+      const f = e.target.closest('[data-bk-form]'); if (!f) return;
+      e.preventDefault();
+      const o = {}; ['name', 'email', 'company', 'phone', 'topic', 'website'].forEach(k => { o[k] = f.elements[k].value.trim(); });
+      m.form = o;
+      if (o.name.length < 2) { m.err = 'Podaj imię i nazwisko.'; draw(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email)) { m.err = 'Podaj poprawny adres email.'; draw(); return; }
+      m.busy = true; m.err = ''; draw();
+      Promise.resolve(cfg.book(Object.assign({ start: m.time, type: m.type }, o))).then(r => { m.busy = false; m.result = r || {}; m.step = 'done'; draw(); })
+        .catch(err => { m.busy = false; if (err && err.taken) load('Ten termin właśnie się zajął. Wybierz inny.'); else { m.err = (err && err.message) || 'Nie udało się umówić spotkania. Spróbuj ponownie.'; draw(); } });
+    });
+    if (cfg.type && m.types.some(t => t.slug === cfg.type)) pick(cfg.type);
+    else if (m.types.length === 1) pick(m.types[0].slug);
+    else draw();
+    return m;
+  }
+  return { mount, view };
+})();
+/* </booking-view> */
+
 /* ---- kalendarz i umawianie spotkań: link dla klientów, wolne terminy, spotkania zapisane w CRM ---- */
+/* 0.28: typy spotkań (jak w Cal.com) i godziny pracy osobno dla każdego dnia. Starsze ustawienia (jeden typ, dni + od/do) przechodzą same.
+   Pola title, duration, location, intro, days, from, to zostają jako skrót do pierwszego aktywnego typu i całego tygodnia (dialer, „Umów spotkanie”). */
 const BK_DEF = { title: 'Rozmowa', duration: 30, buffer: 10, days: [1, 2, 3, 4, 5], from: '09:00', to: '16:00', notice: 4, horizon: 21, location: 'Google Meet albo telefon', intro: '', active: true };
-const bk = () => ({ ...BK_DEF, ...(settings.booking || {}) });
+const BK_DUR = [15, 20, 30, 45, 60, 90];
+const BK_LOC = { video: ['Wideo', 'video', 'np. Google Meet, Zoom albo link'], phone: ['Telefon', 'phone', 'np. Zadzwonię na podany numer'], place: ['Na miejscu', 'pin', 'Adres spotkania'] };
+const BK_TYPES_DEF = [
+  { id: 'bt1', slug: 'rozmowa', title: 'Rozmowa wstępna', duration: 15, loc: 'phone', location: 'Telefon', intro: 'Krótka rozmowa, żeby poznać Twoje potrzeby.', active: true },
+  { id: 'bt2', slug: 'spotkanie', title: 'Spotkanie online', duration: 30, loc: 'video', location: 'Google Meet', intro: 'Omówimy szczegóły i pokażę, jak możemy pomóc.', active: true }
+];
+const bkHm = (v, d) => (typeof v === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : d);
+const bkSlug = (t, taken = []) => { let b = String(t || 'spotkanie').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'spotkanie', x = b, i = 2; while (taken.includes(x)) x = `${b}-${i++}`; return x; };
+function bkNorm(raw) {
+  const b = raw && typeof raw === 'object' ? raw : null, D = BK_DEF;
+  const legacyDays = b && Array.isArray(b.days) ? b.days : D.days;
+  const week = b && Array.isArray(b.week) && b.week.length === 7
+    ? b.week.map(w => { let from = bkHm(w && w.from, D.from), to = bkHm(w && w.to, D.to); if (to <= from) { from = D.from; to = D.to; } return { on: !!(w && w.on), from, to }; })
+    : [1, 2, 3, 4, 5, 6, 7].map(d => ({ on: legacyDays.includes(d), from: bkHm(b && b.from, D.from), to: bkHm(b && b.to, D.to) }));
+  let types = b && Array.isArray(b.types) && b.types.length ? b.types : b && (b.title || b.duration) ? [{ id: 'bt1', slug: bkSlug(b.title || D.title), title: b.title || D.title, duration: b.duration || D.duration, loc: 'video', location: b.location ?? D.location, intro: b.intro || '', active: true }] : BK_TYPES_DEF;
+  const seen = [];
+  types = types.slice(0, 12).map((t, i) => { const slug = bkSlug(t.slug || t.title, seen); seen.push(slug); return { id: t.id || 'bt' + (i + 1), slug, title: String(t.title || 'Spotkanie').trim().slice(0, 80) || 'Spotkanie', duration: BK_DUR.includes(+t.duration) ? +t.duration : 30, loc: BK_LOC[t.loc] ? t.loc : 'video', location: String(t.location ?? '').trim().slice(0, 200), intro: String(t.intro || '').trim().slice(0, 600), active: t.active !== false }; });
+  const t0 = types.find(t => t.active) || types[0], on = week.map((w, i) => (w.on ? i + 1 : 0)).filter(Boolean), onW = week.filter(w => w.on);
+  return { active: !b || b.active !== false, buffer: b && b.buffer != null && Number.isFinite(+b.buffer) ? +b.buffer : D.buffer, notice: b && b.notice != null && Number.isFinite(+b.notice) ? +b.notice : D.notice, horizon: b && +b.horizon > 0 ? +b.horizon : D.horizon, week, types,
+    title: t0.title, duration: t0.duration, location: t0.location, intro: t0.intro, days: on, from: onW.length ? onW.map(w => w.from).sort()[0] : D.from, to: onW.length ? onW.map(w => w.to).sort().pop() : D.to };
+}
+const bk = () => bkNorm(settings.booking);
+const bkType = slug => { const s = bk(); return s.types.find(t => t.slug === slug) || null; };
+/** Zapis ustawień: lokalnie od razu, na serwerze po chwili (kilka zmian = jedno zapytanie). */
+let bkSaveT = 0;
+function bkSave(next, quiet) {
+  const { title, duration, location, intro, days, from, to, ...keep } = bkNorm(next);
+  settings.booking = keep; save();
+  if (!quiet) savedHint();
+  if (SRV.on) { clearTimeout(bkSaveT); bkSaveT = setTimeout(() => api('/api/booking', 'PUT', { settings: settings.booking }).then(j => { SRV.booking = j.page; }).catch(() => toast('Nie udało się zapisać ustawień na serwerze')), 600); }
+}
+function savedHint() { const h = $('#bk-saved'); if (!h) return; h.classList.remove('on'); void h.offsetWidth; h.classList.add('on'); }
 const BK_DOW = ['pon.', 'wt.', 'śr.', 'czw.', 'pt.', 'sob.', 'niedz.'];
 const atDate = at => new Date(+at.slice(0, 4), +at.slice(5, 7) - 1, +at.slice(8, 10), +at.slice(11, 13) || 0, +at.slice(14, 16) || 0);
 const toAt = d => `${isoD(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -5951,9 +6297,10 @@ function bkSlots(s = bk(), busy = bkBusy(), now = Date.now()) {
   const out = [], dur = s.duration * 6e4, buf = s.buffer * 6e4, step = (s.duration <= 15 ? 15 : 30) * 6e4, earliest = now + s.notice * 36e5;
   for (let i = 0; i < s.horizon; i++) {
     const d = new Date(now); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i);
-    if (!s.days.includes(d.getDay() || 7)) continue;
+    const w = s.week ? s.week[(d.getDay() || 7) - 1] : { on: s.days.includes(d.getDay() || 7), from: s.from, to: s.to };
+    if (!w || !w.on) continue;
     const from = new Date(d), to = new Date(d);
-    from.setHours(+s.from.slice(0, 2), +s.from.slice(3, 5), 0, 0); to.setHours(+s.to.slice(0, 2), +s.to.slice(3, 5), 0, 0);
+    from.setHours(+w.from.slice(0, 2), +w.from.slice(3, 5), 0, 0); to.setHours(+w.to.slice(0, 2), +w.to.slice(3, 5), 0, 0);
     const times = [];
     for (let t = +from; t + dur <= +to; t += step) {
       if (t < earliest || busy.some(b => t - buf < b.e && t + dur + buf > b.s)) continue;
@@ -5975,6 +6322,7 @@ function downloadText(name, text, type) {
   try { const u = URL.createObjectURL(new Blob([text], { type })); const l = document.createElement('a'); l.href = u; l.download = name; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); } catch (err) {}
 }
 const bkUrl = () => (SRV.on && SRV.booking && SRV.booking.url) || '';
+const bkTypeUrl = t => (bkUrl() ? `${bkUrl()}/${t.slug}` : '');
 function apptStepPrefix(a) { return String(a.text || '').split(':')[0] + ':'; }
 function apptPerson(a) { return find('contact', a.who); }
 function apptRec(a) { return find(a.obj, a.rid); }
@@ -5990,7 +6338,7 @@ function addAppt(obj, id, o) {
 }
 /** Rezerwacja przez stronę klienta w trybie bez serwera (podgląd): ta sama logika co na serwerze. */
 function bookLocal(o) {
-  const low = s => String(s || '').trim().toLowerCase(), email = low(o.email), s = bk();
+  const low = s => String(s || '').trim().toLowerCase(), email = low(o.email), s = (o.type && bkType(o.type)) || bk();
   let person = db.contact.find(c => low(c.email) === email);
   let comp = person && person.company ? find('company', person.company) : null;
   if (!comp && o.company) comp = db.company.find(c => low(c.name) === low(o.company));
@@ -6014,16 +6362,33 @@ function cancelAppt(a, noshow) {
   logAct(a.obj, a.rid, 'system', `${noshow ? 'Spotkanie nie odbyło się' : 'Odwołano spotkanie'}: ${apptWhen(a)}`);
 }
 
+const BK_DAYS = ['Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota', 'Niedziela'];
 function renderCalendar() {
   if (SRV.on && SRV.booking === undefined) {
     SRV.booking = null;
     api('/api/booking').then(j => { SRV.booking = j.page || false; if (j.page) settings.booking = j.page.settings; if (state.page === 'calendar') renderMain(); }).catch(() => { SRV.booking = false; });
   }
-  const s = bk(), nowAt = nowISO();
+  const s = bk(), nowAt = nowISO(), tab = ['meet', 'types', 'avail'].includes(state.calTab) ? state.calTab : 'meet';
   const appts = db.activity.filter(isAppt);
   const upcoming = appts.filter(a => apptEnd(a) >= nowAt).sort((a, b) => a.at.localeCompare(b.at));
-  const past = appts.filter(a => apptEnd(a) < nowAt).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 8);
-  const slots = bkSlots(s), week = upcoming.filter(a => dayDiff(a.at.slice(0, 10)) < 7).length;
+  const week = upcoming.filter(a => dayDiff(a.at.slice(0, 10)) < 7).length;
+  const live = s.types.filter(t => t.active);
+  const tabs = `<div class="seg cal-tabs" role="tablist" aria-label="Kalendarz">${[['meet', 'Spotkania', upcoming.length], ['types', 'Typy spotkań', live.length], ['avail', 'Dostępność', '']].map(([k, l, n]) => `<button role="tab" data-act="cal-tab" data-v="${k}" aria-selected="${tab === k}" aria-pressed="${tab === k}">${l}${n !== '' ? `<em>${n}</em>` : ''}</button>`).join('')}</div>`;
+  const body = tab === 'types' ? calTypes(s) : tab === 'avail' ? calAvail(s) : calMeetings(s, upcoming, nowAt);
+  main.innerHTML = heading({ eyebrow: `${week} ${plural(week, 'spotkanie', 'spotkania', 'spotkań')} w najbliższym tygodniu`, title: 'Kalendarz', accent: '.', sub: 'Klienci umawiają się sami przez Twój link, a Hermes zapisuje spotkanie przy szansie albo leadzie i ustawia następny krok.',
+    actions: `<button class="ghost-button" data-act="cal-preview">${ic('eye', 16)}Strona dla klienta</button><button class="primary-button" data-act="appt-new">${ic('plus', 16)}Umów spotkanie</button>` }) + `<div class="cal-bar">${tabs}${calShare(s)}</div>` + body;
+}
+/** Pasek udostępniania: link (z serwerem) albo podgląd (bez serwera). */
+function calShare(s) {
+  if (!s.active) return `<button class="cal-share off" data-act="cal-settings">${ic('link', 15)}<span>Umawianie wyłączone</span><b>Włącz</b></button>`;
+  const link = bkUrl();
+  if (SRV.on && !link) return SRV.booking === null ? '' : `<button class="cal-share" data-act="cal-create">${ic('link', 15)}<span>Utwórz swój link do umawiania</span></button>`;
+  return link ? `<div class="cal-share">${ic('link', 15)}<span class="cal-url" title="${esc(link)}">${esc(link.replace(/^https?:\/\//, ''))}</span><button class="cal-share-b" data-act="cal-copy">${ic('copy', 14)}Kopiuj</button></div>`
+    : `<button class="cal-share" data-act="cal-preview">${ic('link', 15)}<span>Link zadziała z serwerem. Sprawdź podgląd</span></button>`;
+}
+function calMeetings(s, upcoming, nowAt) {
+  const past = db.activity.filter(isAppt).filter(a => apptEnd(a) < nowAt).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 8);
+  const slots = bkSlots(s);
   const row = (a, done) => {
     const p = apptPerson(a), r = apptRec(a);
     return `<div class="ag-row${a.via === 'booking' ? ' via' : ''}"><div class="ag-time"><b>${a.at.slice(11, 16)}</b><small>do ${apptEnd(a).slice(11, 16)}</small></div>
@@ -6034,15 +6399,8 @@ function renderCalendar() {
   };
   let agenda = '', day = '';
   for (const a of upcoming) { const d = a.at.slice(0, 10); if (d !== day) { day = d; agenda += `<h4 class="ag-day">${esc(dayName(d))}</h4>`; } agenda += row(a, false); }
-  const link = bkUrl();
-  const linkBox = SRV.on
-    ? (link ? `<div class="cal-link"><input class="fin" id="cal-url" readonly value="${esc(link)}" aria-label="Twój link do umawiania"><button class="ghost-button sm" data-act="cal-copy">${ic('copy', 15)}Kopiuj</button></div>
-        <div class="cal-link-acts"><a class="text-button" href="${esc(link)}" target="_blank" rel="noopener">Otwórz stronę ${ic('arrow', 14)}</a><button class="text-button" data-act="msg-pick-cal">${ic('mail', 14)}Wyślij klientowi</button></div>`
-      : SRV.booking === null ? '<p class="hint">Wczytuję…</p>' : `<button class="primary-button sm" data-act="cal-create">${ic('plus', 15)}Utwórz link</button>`)
-    : `<p class="hint">Link działa, gdy Hermes jest uruchomiony na serwerze. Tutaj sprawdzisz, jak zobaczy go klient, i przetestujesz rezerwację.</p><button class="ghost-button sm" data-act="cal-preview">${ic('meet', 15)}Podgląd strony dla klienta</button>`;
-  main.innerHTML = heading({ eyebrow: `${week} ${plural(week, 'spotkanie', 'spotkania', 'spotkań')} w najbliższym tygodniu`, title: 'Kalendarz', accent: '.', sub: 'Klienci umawiają się sami przez Twój link, a Hermes zapisuje spotkanie przy szansie albo leadzie i ustawia następny krok.',
-    actions: `<button class="ghost-button" data-act="cal-settings">${ic('sliders', 16)}Dostępność</button><button class="primary-button" data-act="appt-new">${ic('plus', 16)}Umów spotkanie</button>` }) + `
-    <div class="cal-grid">
+  const live = s.types.filter(t => t.active);
+  return `<div class="cal-grid">
       <div class="cal-main">
         <section class="panel">
           <div class="panel-head"><div class="ttl"><h2>Nadchodzące spotkania</h2><p>${upcoming.length ? `${upcoming.length} ${plural(upcoming.length, 'spotkanie', 'spotkania', 'spotkań')} w kalendarzu` : 'Na razie pusto'}</p></div></div>
@@ -6051,19 +6409,53 @@ function renderCalendar() {
         ${past.length ? `<section class="panel"><div class="panel-head"><div class="ttl"><h2>Do podsumowania</h2><p>Spotkania, które minęły. Zapisz wynik i kolejny krok.</p></div></div><div class="agenda">${past.map(a => `<h4 class="ag-day">${esc(dayName(a.at.slice(0, 10)))}</h4>` + row(a, true)).join('')}</div></section>` : ''}
       </div>
       <aside class="cal-side">
-        <section class="panel"><div class="panel-head"><div class="ttl"><h2>Link do umawiania</h2><p>${s.active ? 'Klienci wybierają wolny termin' : 'Wyłączony'}</p></div><button class="text-button" data-act="cal-settings">Zmień</button></div>
-          <div class="cal-box">
-            <div class="cal-sum"><b>${esc(s.title)}</b><span>${s.duration} min · ${esc(daysLabel(s.days))}, ${esc(s.from)} do ${esc(s.to)}</span>${s.location ? `<span>${esc(s.location)}</span>` : ''}<small>Przerwa między spotkaniami ${s.buffer} min · ${s.notice ? `najwcześniej za ${s.notice} h` : 'bez wyprzedzenia'} · do ${s.horizon} dni naprzód</small></div>
-            ${linkBox}
-          </div>
+        <section class="panel"><div class="panel-head"><div class="ttl"><h2>Typy spotkań</h2><p>${live.length ? 'Klient wybiera jedno z nich' : 'Żaden nie jest włączony'}</p></div><button class="text-button" data-act="cal-tab" data-v="types">Zarządzaj</button></div>
+          <div class="bt-mini">${live.map(t => `<div class="bt-mini-row"><i class="bt-dot ${t.loc}"></i><div><b>${esc(t.title)}</b><span>${t.duration} min · ${esc(t.location || BK_LOC[t.loc][0])}</span></div><button class="icon-button sm" data-act="cal-copy" data-slug="${esc(t.slug)}" title="${bkUrl() ? 'Kopiuj link' : 'Podgląd'}" aria-label="${bkUrl() ? 'Kopiuj link' : 'Podgląd'}: ${esc(t.title)}">${ic(bkUrl() ? 'copy' : 'eye', 15)}</button></div>`).join('') || '<p class="hint" style="padding:0 20px 16px">Włącz typ spotkania, żeby klienci mogli się umawiać.</p>'}</div>
         </section>
         <section class="panel"><div class="panel-head"><div class="ttl"><h2>Najbliższe wolne terminy</h2><p>Kliknij godzinę, żeby umówić spotkanie</p></div></div>
-          <div class="cal-box free">${slots.slice(0, 5).map(d => `<div class="free-day"><span>${esc(dayName(d.day))}</span><div>${d.times.slice(0, 4).map(t => `<button class="chip-btn sm" data-act="appt-new" data-at="${t}">${t.slice(11, 16)}</button>`).join('')}${d.times.length > 4 ? `<em>+${d.times.length - 4}</em>` : ''}</div></div>`).join('') || '<p class="hint">Brak wolnych terminów. Zmień dostępność.</p>'}</div>
+          <div class="cal-box free">${slots.slice(0, 5).map(d => `<div class="free-day"><span>${esc(dayName(d.day))}</span><div>${d.times.slice(0, 4).map(t => `<button class="chip-btn sm" data-act="appt-new" data-at="${t}">${t.slice(11, 16)}</button>`).join('')}${d.times.length > 4 ? `<em>+${d.times.length - 4}</em>` : ''}</div></div>`).join('') || `<p class="hint">Brak wolnych terminów. <button class="text-button" data-act="cal-tab" data-v="avail">Zmień dostępność</button></p>`}</div>
         </section>
       </aside>
     </div>`;
 }
-
+function calTypes(s) {
+  const link = bkUrl();
+  const row = t => `<div class="bt-row${t.active ? '' : ' off'}">
+      <i class="bt-bar ${t.loc}" aria-hidden="true"></i>
+      <button class="bt-main" data-act="bt-edit" data-id="${t.id}"><b>${esc(t.title)}</b><span class="bt-path">/${esc(t.slug)}</span>
+        <span class="bt-meta"><span class="bt-chip">${ic('clock', 13)}${t.duration} min</span><span class="bt-chip">${ic(BK_LOC[t.loc][1], 13)}${esc(t.location || BK_LOC[t.loc][0])}</span></span></button>
+      <span class="bt-state">${t.active ? 'Włączony' : 'Ukryty'}</span>
+      <button type="button" class="switch" role="switch" aria-checked="${t.active}" aria-label="${t.active ? 'Ukryj' : 'Włącz'}: ${esc(t.title)}" data-act="bt-toggle" data-id="${t.id}"></button>
+      <span class="bt-acts"><button class="icon-button sm" data-act="cal-preview" data-slug="${esc(t.slug)}" title="Podgląd" aria-label="Podgląd: ${esc(t.title)}">${ic('eye', 15)}</button>${link ? `<button class="icon-button sm" data-act="cal-copy" data-slug="${esc(t.slug)}" title="Kopiuj link" aria-label="Kopiuj link: ${esc(t.title)}">${ic('copy', 15)}</button>` : ''}<button class="icon-button sm" data-act="bt-edit" data-id="${t.id}" title="Edytuj" aria-label="Edytuj: ${esc(t.title)}">${ic('sliders', 15)}</button></span>
+    </div>`;
+  return `<section class="panel bt-panel">
+      <div class="panel-head"><div class="ttl"><h2>Typy spotkań</h2><p>Każdy typ ma własny link. Klient widzi tylko włączone.</p></div><button class="primary-button sm" data-act="bt-new">${ic('plus', 15)}Nowy typ</button></div>
+      <div class="bt-list">${s.types.map(row).join('')}</div>
+    </section>`;
+}
+function calAvail(s) {
+  const opt = (list, v, f) => list.map(x => `<option value="${x}"${+x === +v ? ' selected' : ''}>${f(x)}</option>`).join('');
+  const sum = (() => { const on = s.week.map((w, i) => w.on ? i : -1).filter(i => i >= 0); if (!on.length) return 'Brak dni pracy'; const same = on.every(i => s.week[i].from === s.week[on[0]].from && s.week[i].to === s.week[on[0]].to); return `${daysLabel(on.map(i => i + 1))}${same ? `, ${s.week[on[0]].from} do ${s.week[on[0]].to}` : ', różne godziny'}`; })();
+  return `<div class="av-grid">
+    <section class="panel"><div class="panel-head"><div class="ttl"><h2>Godziny pracy</h2><p>${esc(sum)} · czas polski</p></div><span class="av-saved" id="bk-saved" aria-live="polite">${ic('tick', 14)}Zapisano</span></div>
+      <div class="av-week">${s.week.map((w, i) => `<div class="av-day${w.on ? '' : ' off'}">
+        <button type="button" class="switch" role="switch" aria-checked="${w.on}" aria-label="${BK_DAYS[i]}" data-act="bk-day" data-i="${i}"></button>
+        <span class="av-name">${BK_DAYS[i]}</span>
+        ${w.on ? `<span class="av-hours"><label class="sr" for="av-f${i}">${BK_DAYS[i]} od</label><input type="time" class="fin av-t" id="av-f${i}" step="900" value="${w.from}" data-bk-week="${i}" data-k="from"><span class="av-dash">do</span><label class="sr" for="av-t${i}">${BK_DAYS[i]} do</label><input type="time" class="fin av-t" id="av-t${i}" step="900" value="${w.to}" data-bk-week="${i}" data-k="to"></span>
+          <button type="button" class="icon-button sm av-copy" data-act="bk-copyday" data-i="${i}" title="Te same godziny we wszystkie dni pracy" aria-label="Skopiuj godziny z dnia ${BK_DAYS[i]} na pozostałe dni">${ic('copy', 14)}</button>` : '<span class="av-offtxt">Niedostępny</span>'}
+      </div>`).join('')}</div>
+    </section>
+    <section class="panel"><div class="panel-head"><div class="ttl"><h2>Zasady rezerwacji</h2><p>Wspólne dla wszystkich typów spotkań</p></div></div>
+      <div class="av-rules">
+        <div class="av-rule"><div><b>Umawianie przez link</b><span>${s.active ? 'Klienci widzą wolne terminy' : 'Strona pokazuje, że umawianie jest wyłączone'}</span></div><button type="button" class="switch" role="switch" aria-checked="${s.active}" aria-label="Umawianie przez link" data-act="bk-active"></button></div>
+        <div class="av-rule"><div><label for="av-buf"><b>Przerwa po spotkaniu</b></label><span>Czas na notatki i przygotowanie</span></div><select class="fin" id="av-buf" data-bk-rule="buffer">${opt([0, 5, 10, 15, 30], s.buffer, x => +x ? x + ' min' : 'bez przerwy')}</select></div>
+        <div class="av-rule"><div><label for="av-not"><b>Najwcześniej za</b></label><span>Nikt nie umówi się na za chwilę</span></div><select class="fin" id="av-not" data-bk-rule="notice">${opt([0, 1, 2, 4, 12, 24, 48], s.notice, x => +x ? x + ' h' : 'od razu')}</select></div>
+        <div class="av-rule"><div><label for="av-hor"><b>Ile dni naprzód</b></label><span>Dalej kalendarz jest zamknięty</span></div><select class="fin" id="av-hor" data-bk-rule="horizon">${opt([7, 14, 21, 30, 60], s.horizon, x => x + ' dni')}</select></div>
+      </div>
+      <p class="hint av-hint">${ic('meet', 14)}Hermes pokazuje tylko terminy, w których nie masz innego spotkania w CRM, z przerwą przed i po.</p>
+    </section>
+  </div>`;
+}
 /* ---- okno „Umów spotkanie” ---- */
 let schCtx = null;
 function openSchedule(obj, id, at) {
@@ -6104,55 +6496,88 @@ function apptSaved(a) {
     <div class="mfoot"><button type="button" class="ghost-button" data-act="close-modal">Gotowe</button>${p && p.email ? `<button type="button" class="primary-button" data-act="appt-invite" data-id="${a.id}">${ic('mail', 16)}Wyślij zaproszenie</button>` : ''}</div>`);
 }
 
-/* ---- ustawienia dostępności ---- */
-function openBookingSettings() {
-  const s = bk(), opt = (list, v, f = x => x) => list.map(x => `<option value="${x}"${x === v ? ' selected' : ''}>${f(x)}</option>`).join('');
-  modal(`<form id="bkSetForm" novalidate>${mhead('Kalendarz', 'Dostępność do umawiania')}
+/* ---- typ spotkania: dodawanie i edycja ---- */
+let btCtx = null;
+function openTypeEditor(id) {
+  const s = bk(), t = s.types.find(x => x.id === id) || { id: '', title: '', duration: 30, loc: 'video', location: 'Google Meet', intro: '', slug: '', active: true };
+  btCtx = { id: t.id, duration: t.duration, loc: t.loc, active: t.active };
+  const base = bkUrl() ? bkUrl().replace(/^https?:\/\//, '') : 'twoj-link/umow';
+  modal(`<form id="btForm" novalidate>${mhead('Kalendarz', t.id ? 'Typ spotkania' : 'Nowy typ spotkania')}
     <div class="mbody">
-      <div class="sch-row"><div class="f"><label for="bk-title">Nazwa spotkania</label><input id="bk-title" class="fin" name="title" value="${esc(s.title)}" maxlength="80"></div>
-      <div class="f"><label for="bk-dur">Czas</label><select id="bk-dur" class="fin" name="duration">${opt([15, 20, 30, 45, 60, 90], s.duration, x => x + ' min')}</select></div></div>
-      <div class="f"><span class="flabel">Dni</span><div class="bk-days">${BK_DOW.map((d, i) => `<label class="day-tog"><input type="checkbox" name="days" value="${i + 1}"${s.days.includes(i + 1) ? ' checked' : ''}><span>${d}</span></label>`).join('')}</div></div>
-      <div class="sch-row"><div class="f"><label for="bk-from">Od</label><input id="bk-from" type="time" class="fin" name="from" value="${esc(s.from)}" step="900"></div><div class="f"><label for="bk-to">Do</label><input id="bk-to" type="time" class="fin" name="to" value="${esc(s.to)}" step="900"></div></div>
-      <div class="sch-row three"><div class="f"><label for="bk-buf">Przerwa po spotkaniu</label><select id="bk-buf" class="fin" name="buffer">${opt([0, 5, 10, 15, 30], s.buffer, x => x + ' min')}</select></div>
-      <div class="f"><label for="bk-not">Najwcześniej za</label><select id="bk-not" class="fin" name="notice">${opt([0, 1, 2, 4, 12, 24, 48], s.notice, x => x ? x + ' h' : 'od razu')}</select></div>
-      <div class="f"><label for="bk-hor">Ile dni naprzód</label><select id="bk-hor" class="fin" name="horizon">${opt([7, 14, 21, 30, 60], s.horizon, x => x + ' dni')}</select></div></div>
-      <div class="f"><label for="bk-loc">Miejsce lub link do rozmowy</label><input id="bk-loc" class="fin" name="location" value="${esc(s.location)}" maxlength="200"></div>
-      <div class="f"><label for="bk-intro">Opis dla klienta (opcjonalnie)</label><textarea id="bk-intro" class="fin" name="intro" rows="3" maxlength="600" placeholder="Np. 30 minut, żeby poznać Twoje potrzeby i pokazać, jak możemy pomóc.">${esc(s.intro)}</textarea></div>
-      <label class="close-step"><input type="checkbox" name="active"${s.active ? ' checked' : ''}><span>Link do umawiania jest włączony</span></label>
-      <p class="hint">Hermes pokazuje tylko terminy, w których nie masz innego spotkania w CRM, z przerwą przed i po.</p>
+      <div class="f"><label for="bt-title">Nazwa</label><input id="bt-title" class="fin" name="title" value="${esc(t.title)}" maxlength="80" placeholder="Np. Demo produktu" data-role="bt-title"></div>
+      <div class="f"><span class="flabel">Czas trwania</span><div class="seg bt-seg" role="group" aria-label="Czas trwania">${BK_DUR.map(m => `<button type="button" data-act="bt-dur" data-v="${m}" aria-pressed="${m === t.duration}">${m} min</button>`).join('')}</div></div>
+      <div class="f"><span class="flabel">Gdzie</span><div class="seg bt-seg" role="group" aria-label="Rodzaj spotkania">${Object.entries(BK_LOC).map(([k, [l, i]]) => `<button type="button" data-act="bt-loc" data-v="${k}" aria-pressed="${k === t.loc}">${ic(i, 14)}${l}</button>`).join('')}</div>
+        <label class="sr" for="bt-where">Szczegóły miejsca</label><input id="bt-where" class="fin" name="where" value="${esc(t.location)}" maxlength="200" placeholder="${esc(BK_LOC[t.loc][2])}" style="margin-top:8px"></div>
+      <div class="f"><label for="bt-intro">Opis dla klienta <em class="opt">(opcjonalnie)</em></label><textarea id="bt-intro" class="fin" name="intro" rows="3" maxlength="600" placeholder="Np. Pokażę, jak Hermes porządkuje sprzedaż. Przygotuj listę pytań.">${esc(t.intro)}</textarea></div>
+      <div class="f"><label for="bt-slug">Adres linku</label><div class="bt-slug"><span>${esc(base)}/</span><input id="bt-slug" class="fin" name="slug" value="${esc(t.slug)}" maxlength="40" placeholder="${esc(bkSlug(t.title || 'spotkanie'))}" autocomplete="off" spellcheck="false"></div></div>
     </div>
-    <div class="mfoot"><button type="button" class="ghost-button" data-act="close-modal">Anuluj</button><button type="submit" class="primary-button">Zapisz dostępność</button></div></form>`, 'wide');
+    <div class="mfoot">${t.id && s.types.length > 1 ? `<button type="button" class="text-button danger" data-act="bt-del" data-id="${t.id}" style="margin-right:auto">${ic('trash', 15)}Usuń</button>` : ''}<button type="button" class="ghost-button" data-act="close-modal">Anuluj</button><button type="submit" class="primary-button">${t.id ? 'Zapisz' : 'Dodaj typ'}</button></div></form>`);
+  setTimeout(() => { const i = $('#bt-title'); if (i && !t.id) i.focus(); }, 0);
 }
 
-/* ---- podgląd strony dla klienta (bez serwera) ---- */
-let bkPrev = null;
-function openBookPreview() {
-  const s = bk(), slots = bkSlots(s);
-  if (!bkPrev) bkPrev = { day: slots[0] ? slots[0].day : '', at: '' };
-  const cur = slots.find(d => d.day === bkPrev.day) || slots[0];
-  modal(`<form id="bkPrevForm" novalidate>${mhead('Podgląd strony dla klienta', esc(s.title))}
-    <div class="mbody bk-prev">
-      <p class="bk-meta">${esc(me())}${settings.company ? ' · ' + esc(settings.company) : ''} · ${s.duration} min${s.location ? ' · ' + esc(s.location) : ''}</p>${s.intro ? `<p class="hint">${esc(s.intro)}</p>` : ''}
-      ${slots.length ? `<div class="sch-days" role="group" aria-label="Dzień">${slots.slice(0, 10).map(d => `<button type="button" class="day-chip" data-act="bkp-day" data-d="${d.day}" aria-pressed="${cur && d.day === cur.day}"><small>${esc(atDate(d.day + 'T12:00').toLocaleDateString('pl-PL', { weekday: 'short' }))}</small><b>${esc(atDate(d.day + 'T12:00').toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' }))}</b></button>`).join('')}</div>
-      <div class="sch-times">${cur.times.map(t => `<button type="button" class="chip-btn sm${t === bkPrev.at ? ' on' : ''}" data-act="bkp-time" data-t="${t}">${t.slice(11, 16)}</button>`).join('')}</div>` : '<p class="hint">Brak wolnych terminów. Zmień dostępność.</p>'}
-      ${bkPrev.at ? `<div class="sch-row"><div class="f"><label for="bkp-name">Imię i nazwisko</label><input id="bkp-name" class="fin" name="name" autocomplete="off"></div><div class="f"><label for="bkp-email">Email</label><input id="bkp-email" class="fin" name="email" type="email" autocomplete="off"></div></div>
-      <div class="sch-row"><div class="f"><label for="bkp-co">Firma</label><input id="bkp-co" class="fin" name="company" autocomplete="off"></div><div class="f"><label for="bkp-ph">Telefon</label><input id="bkp-ph" class="fin" name="phone" autocomplete="off"></div></div>
-      <div class="f"><label for="bkp-topic">O czym chcesz porozmawiać?</label><textarea id="bkp-topic" class="fin" name="topic" rows="2"></textarea></div>` : ''}
-    </div>
-    <div class="mfoot"><span class="hint" style="margin-right:auto">Rezerwacja z podglądu trafi do Twoich danych.</span><button type="submit" class="primary-button"${bkPrev.at ? '' : ' disabled'}>Umów spotkanie</button></div></form>`, 'wide');
+/* ---- strona dla klienta: podgląd w CRM tym samym widokiem co na serwerze ---- */
+function openBookPreview(slug) {
+  closeBookPreview(true);
+  const s = bk(), L = document.createElement('div');
+  L.id = 'bkPrev'; L.setAttribute('role', 'dialog'); L.setAttribute('aria-modal', 'true'); L.setAttribute('aria-label', 'Podgląd strony dla klienta');
+  L.innerHTML = `<div class="bkprev-bar"><span>${ic('eye', 15)}<b>Podgląd strony dla klienta</b><em>Rezerwacja z podglądu zapisze się w Twoim CRM</em></span><button class="icon-button sm" data-act="bk-prev-x" aria-label="Zamknij podgląd">${ic('close', 16)}</button></div><div class="bkprev-body"></div>`;
+  document.body.appendChild(L); document.body.classList.add('bkprev-open');
+  bkPrevFocus = document.activeElement;
+  BKV.mount(L.querySelector('.bkprev-body'), {
+    owner: (settings.userName || '').trim() || 'Twoje imię', org: settings.company, active: s.active, types: s.types, type: slug,
+    slots: sl => { const t = bkType(sl) || s; return bkSlots({ ...s, duration: t.duration }); },
+    book: o => {
+      if (!o.type || !bkType(o.type)) return Promise.reject(new Error('Wybierz typ spotkania.'));
+      if (!bkSlots({ ...s, duration: bkType(o.type).duration }).some(d => d.times.includes(o.start))) return Promise.reject({ taken: true });
+      const res = bookLocal({ at: o.start, type: o.type, name: o.name, email: o.email, company: o.company, phone: o.phone, topic: o.topic });
+      bkPrevRes = res; save(); if (state.page === 'calendar') renderMain();
+      return { preview: true };
+    },
+    onOpen: () => { const r = bkPrevRes; closeBookPreview(); if (r) openRecord(r.obj, r.r.id); }
+  });
+  setTimeout(() => { const b = L.querySelector('.bkprev-body button, .bkprev-body input'); if (b) b.focus({ preventScroll: true }); }, 0);
 }
-
+let bkPrevRes = null, bkPrevFocus = null;
+function closeBookPreview(silent) {
+  const L = $('#bkPrev'); if (!L) return;
+  L.remove(); document.body.classList.remove('bkprev-open');
+  if (!silent) { render(); if (bkPrevFocus && bkPrevFocus.isConnected) bkPrevFocus.focus(); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#bkPrev')) { e.stopImmediatePropagation(); closeBookPreview(); } }, true);
+document.addEventListener('input', e => { if (e.target.id === 'bt-title') { const sl = $('#bt-slug'); if (sl) sl.placeholder = bkSlug(e.target.value || 'spotkanie'); } });
+/* dostępność: zmiana godzin i zasad zapisuje się od razu */
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.bkWeek != null) {
+    const s = bk(), w = s.week[+t.dataset.bkWeek], v = bkHm(t.value, w[t.dataset.k]);
+    const next = { ...w, [t.dataset.k]: v };
+    if (next.to <= next.from) { toast('Koniec musi być po początku'); t.value = w[t.dataset.k]; return; }
+    s.week[+t.dataset.bkWeek] = next; bkSave(s);
+    const p = t.closest('.panel'), sub = p && p.querySelector('.ttl p'); if (sub) { const tmp = document.createElement('div'); tmp.innerHTML = calAvail(bk()); const n = tmp.querySelector('.ttl p'); if (n) sub.textContent = n.textContent; }
+    return;
+  }
+  if (t.dataset && t.dataset.bkRule) { const s = bk(); s[t.dataset.bkRule] = +t.value; bkSave(s); }
+});
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t) return;
   const a = t.dataset.act, find2 = id => db.activity.find(x => x.id === id);
   if (a === 'appt-new') { if (t.dataset.at) schCtx = null; openSchedule(t.dataset.obj, t.dataset.id, t.dataset.at); return; }
   if (a === 'sch-day' && schCtx) { const s = bk(); const d = bkSlots({ ...s, duration: schCtx.dur, notice: 0 }).find(x => x.day === t.dataset.d); schCtx.at = d ? d.times[0] : ''; drawSchedule(schVals()); return; }
   if (a === 'sch-time' && schCtx) { schCtx.at = t.dataset.t; drawSchedule(schVals()); return; }
-  if (a === 'cal-settings') { openBookingSettings(); return; }
-  if (a === 'cal-preview') { bkPrev = null; openBookPreview(); return; }
-  if (a === 'bkp-day' && bkPrev) { bkPrev.day = t.dataset.d; bkPrev.at = ''; openBookPreview(); return; }
-  if (a === 'bkp-time' && bkPrev) { bkPrev.at = t.dataset.t; openBookPreview(); setTimeout(() => { const n = $('#bkp-name'); if (n) n.focus(); }, 0); return; }
-  if (a === 'cal-copy') { const u = bkUrl(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).catch(() => {}); toast('Skopiowano link do umawiania'); return; }
+  if (a === 'cal-tab') { state.calTab = t.dataset.v; renderMain(); return; }
+  if (a === 'cal-settings') { state.calTab = 'avail'; if (state.page !== 'calendar') { state.page = 'calendar'; render(); } else renderMain(); return; }
+  if (a === 'cal-preview') { openBookPreview(t.dataset.slug || ''); return; }
+  if (a === 'bk-prev-x') { closeBookPreview(); return; }
+  if (a === 'cal-copy') { const tp = t.dataset.slug && bkType(t.dataset.slug), u = tp ? bkTypeUrl(tp) : bkUrl(); if (!u) { openBookPreview(t.dataset.slug || ''); return; } (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).catch(() => {}); toast(tp ? `Skopiowano link: ${tp.title}` : 'Skopiowano link do umawiania'); return; }
+  if (a === 'bt-new') { openTypeEditor(''); return; }
+  if (a === 'bt-edit') { openTypeEditor(t.dataset.id); return; }
+  if (a === 'bt-loc' && btCtx) { btCtx.loc = t.dataset.v; t.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === t))); const i = $('#bt-where'); if (i) { i.placeholder = BK_LOC[btCtx.loc][2]; if (!i.value || Object.values(BK_LOC).some(([l]) => l === i.value) || i.value === 'Google Meet') i.value = btCtx.loc === 'video' ? 'Google Meet' : btCtx.loc === 'phone' ? 'Telefon' : ''; } return; }
+  if (a === 'bt-dur' && btCtx) { btCtx.duration = +t.dataset.v; t.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === t))); return; }
+  if (a === 'bt-toggle') { const s = bk(), x = s.types.find(y => y.id === t.dataset.id); if (!x) return; x.active = !x.active; bkSave(s, true); renderMain(); toast(x.active ? `Włączono: ${x.title}` : `Wyłączono: ${x.title}. Klienci go nie zobaczą`); return; }
+  if (a === 'bt-del') { const s = bk(), x = s.types.find(y => y.id === t.dataset.id); if (!x || s.types.length < 2) return; const before = JSON.parse(JSON.stringify(settings.booking || null)); s.types = s.types.filter(y => y !== x); bkSave(s, true); closeModal(); renderMain(); toast(`Usunięto typ: ${x.title}`, { label: 'Cofnij', fn: () => { settings.booking = before; bkSave(bk(), true); renderMain(); } }); return; }
+  if (a === 'bk-day') { const s = bk(), w = s.week[+t.dataset.i]; w.on = !w.on; bkSave(s, true); renderMain(); savedHint(); return; }
+  if (a === 'bk-active') { const s = bk(); s.active = !s.active; bkSave(s, true); renderMain(); savedHint(); return; }
+  if (a === 'bk-copyday') { const s = bk(), w = s.week[+t.dataset.i]; s.week.forEach(x => { if (x.on) { x.from = w.from; x.to = w.to; } }); bkSave(s, true); renderMain(); savedHint(); toast('Te same godziny we wszystkich dniach pracy'); return; }
   if (a === 'cal-create') { api('/api/booking', 'PUT', { settings: bk() }).then(j => { SRV.booking = j.page; toast('Link do umawiania jest gotowy'); render(); }).catch(err => toast(err.message || 'Nie udało się utworzyć linku')); return; }
   if (a === 'msg-pick-cal') {
     const obj = t.dataset.obj || (schCtx && schCtx.obj), id = t.dataset.id || (schCtx && schCtx.id);
@@ -6205,25 +6630,15 @@ document.addEventListener('submit', e => {
     save(); render(); refreshDrawer(); apptSaved(x);
     return;
   }
-  if (f.id === 'bkSetForm') {
-    e.preventDefault();
-    const g = n => f.elements.namedItem(n).value;
-    const days = [...f.querySelectorAll('input[name="days"]:checked')].map(x => +x.value);
-    let from = g('from') || BK_DEF.from, to = g('to') || BK_DEF.to;
-    if (!days.length) { toast('Zaznacz co najmniej jeden dzień'); return; }
-    if (to <= from) { toast('Godzina końca musi być po godzinie początku'); return; }
-    settings.booking = { title: g('title').trim() || BK_DEF.title, duration: +g('duration'), days, from, to, buffer: +g('buffer'), notice: +g('notice'), horizon: +g('horizon'), location: g('location').trim(), intro: g('intro').trim(), active: f.elements.namedItem('active').checked };
-    save(); closeModal(); render(); toast('Zapisano dostępność');
-    if (SRV.on) api('/api/booking', 'PUT', { settings: settings.booking }).then(j => { SRV.booking = j.page; if (state.page === 'calendar') renderMain(); }).catch(() => toast('Nie udało się zapisać dostępności na serwerze'));
-    return;
-  }
-  if (f.id === 'bkPrevForm' && bkPrev) {
+  if (f.id === 'btForm' && btCtx) {
     e.preventDefault();
     const g = n => { const x = f.elements.namedItem(n); return x ? x.value.trim() : ''; };
-    if (g('name').length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g('email'))) { toast('Podaj imię i nazwisko oraz poprawny email'); return; }
-    const res = bookLocal({ at: bkPrev.at, name: g('name'), email: g('email'), company: g('company'), phone: g('phone'), topic: g('topic') });
-    bkPrev = null; save(); closeModal(); render();
-    toast(`Umówione. Spotkanie jest przy: ${recLabel(res.obj, res.r)}`, { label: 'Otwórz', fn: () => openRecord(res.obj, res.r.id) });
+    const S = bk(), others = S.types.filter(x => x.id !== btCtx.id).map(x => x.slug);
+    if (g('title').length < 2) { toast('Podaj nazwę spotkania'); return; }
+    const x = { id: btCtx.id || uid('bt'), title: g('title'), duration: btCtx.duration, loc: btCtx.loc, location: g('where'), intro: g('intro'), slug: bkSlug(g('slug') || g('title'), others), active: btCtx.active !== false };
+    const i = S.types.findIndex(y => y.id === x.id);
+    if (i >= 0) S.types[i] = x; else S.types.push(x);
+    bkSave(S, true); closeModal(); state.calTab = 'types'; renderMain(); toast(i >= 0 ? 'Zapisano typ spotkania' : `Dodano: ${x.title}`);
     return;
   }
 });

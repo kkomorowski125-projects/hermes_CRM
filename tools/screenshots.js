@@ -53,7 +53,12 @@ const SHOTS = {
   'kalendarz': [TALL, `H.demo(); const open = db.deal.filter(isOpen), sl = bkSlots();
     addAppt('deal', open[0].id, { title: 'Rozmowa wstępna', topic: 'Cennik dla 20 osób', at: sl[0].times[2], duration: 30, who: (contactsOf(open[0])[0] || {}).id, location: 'Google Meet', via: 'booking' });
     addAppt('deal', open[1].id, { title: 'Demo produktu', at: sl[1].times[4], duration: 45, who: (contactsOf(open[1])[0] || {}).id, location: 'Biuro klienta' });
-    H.page('calendar')`],
+    H.page('calendar', { calTab: 'meet' })`],
+  'kalendarz-typy': [D, "H.demo(); H.page('calendar', { calTab: 'types' })"],
+  'kalendarz-dostepnosc': [D, "H.demo(); H.page('calendar', { calTab: 'avail' })"],
+  'strona-klienta': [D, "H.demo(); H.page('calendar'); openBookPreview()"],
+  'strona-klienta-termin': [D, "H.demo(); H.page('calendar'); openBookPreview('spotkanie'); setTimeout(() => { const t = document.querySelector('#bkPrev [data-bk=time]'); if (t) t.click(); }, 150)"],
+  'strona-klienta-telefon': [PHONE, "H.demo(); H.page('calendar'); openBookPreview('spotkanie')"],
   'projekty-tablica': [D, "H.demo(); H.obj('project', 'board')"],
   'abonamenty': [D, "H.demo(); H.page('subs')"],
   'ustawienia-etapy': [D, "H.demo(); H.page('settings', { settingsObj: 'stages' })"],

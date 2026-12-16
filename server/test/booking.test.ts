@@ -143,3 +143,42 @@ test('spotkanie zaplanowane w CRM blokuje termin na stronie', async () => {
   assert.ok(!after2 || !after2.times.includes(t), 'termin zajęty przez spotkanie z CRM');
   assert.equal((await anon.get('/umow/nieistnieje')).status, 404);
 });
+
+test('0.28: godziny osobno na dzień i typy spotkań z własną długością', () => {
+  const week = [1, 2, 3, 4, 5, 6, 7].map(d => ({ on: d <= 2, from: d === 1 ? '09:00' : '13:00', to: d === 1 ? '10:00' : '14:00' }));
+  const s = cleanBooking({ week, buffer: 0, notice: 0, horizon: 7, types: [{ title: 'Rozmowa wstępna', duration: 15 }, { title: 'Demo produktu', duration: 60 }, { title: 'Demo produktu', duration: 30, active: false }] });
+  assert.deepEqual(s.types.map(t => t.slug), ['rozmowa-wstepna', 'demo-produktu', 'demo-produktu-2'], 'adresy z nazw, bez polskich znaków i bez powtórzeń');
+  const nowMs = Date.parse('2026-11-01T20:00:00Z'); /* niedziela wieczór */
+  const short = freeSlots(s, [], nowMs, 15), long = freeSlots(s, [], nowMs, 60);
+  assert.deepEqual(short.map(d => d.day), ['2026-11-02', '2026-11-03'], 'tylko poniedziałek i wtorek');
+  assert.equal(short[0].times.length, 4, 'poniedziałek 9:00 do 10:00 co 15 min');
+  assert.deepEqual(long.map(d => d.times.length), [1, 1], 'godzinne demo mieści się raz dziennie');
+  assert.equal(new Date(long[1].times[0]).toISOString().slice(11, 16), '12:00', 'wtorek od 13:00 czasu polskiego');
+  const legacy = cleanBooking({ title: 'Rozmowa', duration: 45, days: [1, 3], from: '10:00', to: '12:00' });
+  assert.equal(legacy.types.length, 1); assert.equal(legacy.types[0].duration, 45);
+  assert.deepEqual(legacy.week.map(w => w.on), [true, false, true, false, false, false, false], 'stare ustawienia przechodzą na tydzień');
+});
+
+test('0.28: strona z wyborem typu, adres /umow/<id>/<typ> i rezerwacja wybranego typu', async () => {
+  const week = [1, 2, 3, 4, 5, 6, 7].map(() => ({ on: true, from: '00:00', to: '23:30' }));
+  const put = await A.raw('PUT', '/api/booking', { settings: { week, buffer: 0, notice: 0, horizon: 14, types: [{ title: 'Rozmowa wstępna', duration: 15, loc: 'phone', location: 'Telefon' }, { title: 'Demo produktu', duration: 60, loc: 'video', location: 'Google Meet' }, { title: 'Ukryte', duration: 30, active: false }] } });
+  const id = put.json.page.id;
+  const page = await anon.get(`/umow/${id}`);
+  assert.equal(page.status, 200);
+  assert.match(page.body, /BKV\.mount/, 'strona używa widoku z index.html');
+  assert.ok(page.body.includes('"demo-produktu"') && !page.body.includes('"ukryte"'), 'klient widzi tylko włączone typy');
+  assert.ok(!/<\/script>[^]*<\/script>[^]*<\/script>/.test(page.body.replace(/<script>[^]*?<\/script>/, '')), 'dane nie zamykają skryptu');
+  assert.equal((await anon.get(`/umow/${id}/demo-produktu`)).status, 200);
+  assert.equal((await anon.get(`/umow/${id}/ukryte`)).status, 404, 'wyłączony typ nie ma strony');
+  const demo = (await anon.get(`/api/public/booking/${id}/slots?type=demo-produktu`)).json;
+  assert.equal(demo.duration, 60);
+  const start = demo.days[1].times[0];
+  const res = await anon.raw('POST', `/api/public/booking/${id}`, { start, type: 'demo-produktu', name: 'Ewa Demo', email: 'ewa@gamma.pl' }, {});
+  assert.equal(res.status, 200);
+  const acts = (await A.get('/api/changes?since=2000-01-01')).json.changes.filter((c: any) => c.type === 'activity' && c.data.via === 'booking' && c.data.who).map((c: any) => c.data);
+  const a = acts.find((x: any) => /^Demo produktu/.test(x.text));
+  assert.ok(a, 'spotkanie ma nazwę wybranego typu');
+  assert.equal(a.location, 'Google Meet');
+  assert.equal(Date.parse(a.end + ':00Z') - Date.parse(a.at + ':00Z'), 3600000, 'trwa 60 minut');
+  assert.equal((await anon.raw('POST', `/api/public/booking/${id}`, { start, type: 'ukryte', name: 'X Y', email: 'x@y.pl' }, {})).status, 404);
+});

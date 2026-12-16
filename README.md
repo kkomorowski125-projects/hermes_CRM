@@ -19,7 +19,7 @@ Prosty, AI-native CRM dla małych firm, zaprojektowany dla foundera, który sam 
 
 </details>
 
-> **Status:** wersja 0.27, prototyp gotowy do codziennej pracy jednej osoby i do pilotażu z serwerem. Ostatnie wersje upraszczają pracę zamiast dokładać funkcje: nowa nawigacja, bezpieczny zapis, szybkie listy, spójny język i dyskretny ruch. Szczegóły w [historii zmian](CHANGELOG.md), [stanie projektu](docs/stan-projektu.md) i [roadmapie](docs/roadmapa.md).
+> **Status:** wersja 0.28, prototyp gotowy do codziennej pracy jednej osoby i do pilotażu z serwerem. Ostatnie wersje upraszczają pracę zamiast dokładać funkcje: nowa nawigacja, bezpieczny zapis, szybkie listy, spójny język i dyskretny ruch. Szczegóły w [historii zmian](CHANGELOG.md), [stanie projektu](docs/stan-projektu.md) i [roadmapie](docs/roadmapa.md).
 
 ## Szybki start
 
@@ -54,6 +54,7 @@ Albo bez Dockera: `cd server && npm install && npm run dev` (baza SQLite w pliku
 | Pipeline | Kanban szans z etapami edytowanymi jak w HubSpocie (prawdopodobieństwo, alarm po N dniach, wymagane dane), kanban leadów i tablica projektów, przeciąganie, widok zwarty, filtr opiekuna. |
 | Projekty | Wdrożenia na tablicy z edytowalnymi fazami i budżetem godzin, abonamenty z MRR, odnowieniami i pakietem godzin, logowanie czasu pracy. |
 | Abonamenty | MRR, ARR, zmiana netto (nowy, ekspansja, utracony MRR), odnowienia z decyzją, klienci do uwagi. |
+| Kalendarz i umawianie | Meeting scheduler jak Cal.com: typy spotkań z własnymi linkami, godziny pracy na każdy dzień, strona dla klienta z kalendarzem miesiąca, rezerwacja trafia do CRM jako spotkanie przy szansie albo leadzie, z zaproszeniem .ics. |
 | Zadania | Wszystkie zadania i następne kroki w jednym miejscu, kolejka ze skrótami jak w HubSpocie, pętla follow-up jak w Pipedrive, cel dnia i seria, szybkie dodawanie jak w Todoist. |
 | Design | Modern Precision: tokeny kolorów, Inter, tryb jasny, ciemny i systemowy, dyskretny ruch, wersja mobilna (PWA), spójny język według [zasad pisania](docs/jezyk-interfejsu.md). |
 | Hermes Voice | Dodawanie firmy, kontaktu, leada i szansy głosem, także wszystko naraz, z podglądem przed zapisem. |

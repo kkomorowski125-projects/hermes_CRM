@@ -15,6 +15,22 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
 - Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.
 
+## [0.28.0] · 16 grudnia 2026
+
+Meeting scheduler w Kalendarzu, jak w Cal.com: kilka rodzajów spotkań, godziny na każdy dzień i nowa strona dla klienta.
+
+### Dodane
+- **Typy spotkań**: każdy ma nazwę, czas (15 do 90 min), miejsce (wideo, telefon, na miejscu), opis i własny adres `/umow/<id>/<typ>`. Typ można ukryć, skopiować jego link albo obejrzeć jak klient. Na start są dwa: „Rozmowa wstępna” i „Spotkanie online”.
+- **Dostępność**: godziny pracy osobno na każdy dzień tygodnia, z kopiowaniem godzin na pozostałe dni. Zasady rezerwacji (przerwa, wyprzedzenie, ile dni naprzód, włączenie umawiania) wspólne dla wszystkich typów. Zmiany zapisują się od razu.
+- **Strona dla klienta**: wybór rodzaju spotkania, kalendarz miesiąca z dniami, w których są wolne terminy, lista godzin z przyciskiem „Dalej” przy wybranej, krótki formularz i potwierdzenie z dodaniem do kalendarza. Działa na telefonie, w czasie polskim, z obsługą klawiatury i ograniczonym ruchem.
+- Ten sam kod strony klienta działa w podglądzie w CRM i na serwerze: serwer wycina blok `<booking-view>` z `index.html`.
+- Testy `tests/scheduler-0.28.test.js` i dwa nowe testy serwera. Zrzuty `kalendarz-typy`, `kalendarz-dostepnosc`, `strona-klienta`, `strona-klienta-termin`, `strona-klienta-telefon`.
+
+### Zmienione
+- Kalendarz ma trzy zakładki: Spotkania, Typy spotkań i Dostępność. Okno „Dostępność” zastąpiła zakładka.
+- Spotkanie z linku dostaje nazwę, długość i miejsce wybranego typu. Zaproszenie `.ics` i odwołanie biorą je z wpisu w CRM.
+- Stare ustawienia (jeden rodzaj spotkania, wspólne godziny) przechodzą na nowy układ automatycznie, w aplikacji i na serwerze.
+
 ## [0.27.0] · 16 grudnia 2026
 
 Nawigacja wstecz i czytelniejszy pipeline.
