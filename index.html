@@ -6406,18 +6406,30 @@ function addAppt(obj, id, o) {
   return a;
 }
 /** Rezerwacja przez stronę klienta w trybie bez serwera (podgląd): ta sama logika co na serwerze. */
-function bookLocal(o) {
-  const low = s => String(s || '').trim().toLowerCase(), email = low(o.email), s = (o.type && bkType(o.type)) || bk();
-  let person = db.contact.find(c => low(c.email) === email);
+/** Osoba ze spotkania: istniejący kontakt (po emailu) albo nowy, z firmą; spotkanie trafia do jej otwartej szansy, leada albo nowego leada. */
+function bkPerson(o, source = 'Kalendarz') {
+  const low = s => String(s || '').trim().toLowerCase(), email = low(o.email);
+  let person = email ? db.contact.find(c => low(c.email) === email) : null;
   let comp = person && person.company ? find('company', person.company) : null;
   if (!comp && o.company) comp = db.company.find(c => low(c.name) === low(o.company));
   if (!comp && o.company) { comp = { id: uid('c'), name: o.company.trim(), domain: email.split('@')[1] || '', created: today }; db.company.push(comp); }
   if (!person) { person = { id: uid('p'), name: o.name.trim(), email, phone: o.phone || '', company: comp ? comp.id : '', role: '', created: today }; db.contact.push(person); }
+  else if (o.phone && !person.phone) person.phone = o.phone;
+  const { obj, r } = bkRecFor(person, comp, source);
+  return { obj, r, person };
+}
+/** Otwarta szansa albo lead osoby (lub jej firmy); bez nich nowy lead. */
+function bkRecFor(person, comp, source = 'Kalendarz') {
+  comp = comp || (person.company ? find('company', person.company) : null);
   const linked = r => (r.contacts || []).includes(person.id) || (comp && r.company === comp.id);
   let obj = 'deal', r = db.deal.find(d => isOpen(d) && linked(d));
   if (!r) { obj = 'lead'; r = db.lead.find(l => isOpenLead(l) && linked(l)); }
-  if (!r) { r = { id: uid('l'), name: comp ? comp.name : person.name, company: comp ? comp.id : '', contacts: [person.id], source: 'Kalendarz', status: LEAD_NEW(), statusAt: today, icp: '', disqReason: '', dealId: '', value: 0, owner: me(), nextStep: '', nextDate: '', created: today }; db.lead.push(r); }
+  if (!r) { r = { id: uid('l'), name: comp ? comp.name : person.name, company: comp ? comp.id : '', contacts: [person.id], source, status: LEAD_NEW(), statusAt: today, icp: '', disqReason: '', dealId: '', value: 0, owner: me(), nextStep: '', nextDate: '', created: today }; db.lead.push(r); }
   else if (!(r.contacts || []).includes(person.id)) r.contacts = [...(r.contacts || []), person.id];
+  return { obj, r };
+}
+function bookLocal(o) {
+  const s = (o.type && bkType(o.type)) || bk(), { obj, r, person } = bkPerson(o);
   const a = addAppt(obj, r.id, { title: s.title, topic: (o.topic || '').trim(), at: o.at, duration: s.duration, who: person.id, location: s.location, via: 'booking' });
   logAct(obj, r.id, 'system', `Spotkanie z linku do umawiania: ${person.name}, ${apptWhen(a)}`);
   return { obj, r, a };
@@ -6610,11 +6622,12 @@ let schCtx = null;
 function openSchedule(obj, id, at, move) {
   const s = bk(), live = s.types.filter(t => t.active), t0 = live[0] || null, mv = move ? db.activity.find(a => a.id === move) : null;
   const dur = mv ? Math.max(5, Math.round((+atDate(apptEnd(mv)) - +atDate(mv.at)) / 6e4)) : t0 ? t0.duration : s.duration;
-  schCtx = { obj: mv ? mv.obj : obj || '', id: mv ? mv.rid : id || '', at: at || '', dur, type: mv ? '' : t0 ? t0.slug : '', move: mv ? mv.id : '' };
+  const none = !db.deal.some(isOpen) && !db.lead.some(isOpenLead) && !db.contact.length;
+  schCtx = { obj: mv ? mv.obj : obj || (none ? 'new' : ''), id: mv ? mv.rid : id || '', at: at || '', dur, type: mv ? '' : t0 ? t0.slug : '', move: mv ? mv.id : '' };
   drawSchedule(mv ? { loc: mv.location || '' } : t0 ? { title: t0.title, loc: t0.location } : {});
 }
 function drawSchedule(vals = {}) {
-  const s = bk(), C = schCtx, r = C.obj ? find(C.obj, C.id) : null, mv = C.move ? db.activity.find(a => a.id === C.move) : null;
+  const s = bk(), C = schCtx, r = C.obj && C.obj !== 'new' && C.id ? find(C.obj, C.id) : null, mv = C.move ? db.activity.find(a => a.id === C.move) : null;
   const slots = bkSlots({ ...s, duration: C.dur, notice: 0 }, bkBusy(C.move));
   if (!C.at) { const pref = mv && slots.find(d => d.day === mv.at.slice(0, 10)); C.at = (pref || slots[0] || { times: [''] }).times[0]; }
   const dsel = C.at ? C.at.slice(0, 10) : (slots[0] ? slots[0].day : today);
@@ -6626,7 +6639,14 @@ function drawSchedule(vals = {}) {
   modal(`<form id="schForm" novalidate>${mhead(r ? esc(recLabel(C.obj, r)) : 'Kalendarz', mv ? 'Przełóż spotkanie' : 'Umów spotkanie')}
     <div class="mbody">
       ${mv ? `<div class="appt-card sch-was"><span class="t-ic">${ic('meet', 18)}</span><div><b>${esc(mv.text)}</b><span>Teraz: ${esc(apptWhen(mv))}</span></div></div>` : ''}
-      ${r || mv ? '' : `<div class="f"><label for="sch-rec">Z kim</label><select id="sch-rec" class="fin" name="rec" data-role="sch-rec"><option value="">Wybierz szansę albo leada…</option>${recs.map(([o, x]) => `<option value="${o}:${x.id}">${esc(recLabel(o, x))} · ${o === 'deal' ? 'szansa' : 'lead'}</option>`).join('')}</select></div>`}
+      ${r || mv ? '' : `<div class="f"><label for="sch-rec">Z kim</label><select id="sch-rec" class="fin" name="rec" data-role="sch-rec">${C.obj === 'new' ? '' : '<option value="">Wybierz klienta…</option>'}
+        ${recs.filter(([o]) => o === 'deal').length ? `<optgroup label="Szanse">${recs.filter(([o]) => o === 'deal').map(([o, x]) => `<option value="${o}:${x.id}">${esc(recLabel(o, x))}</option>`).join('')}</optgroup>` : ''}
+        ${recs.filter(([o]) => o === 'lead').length ? `<optgroup label="Leady">${recs.filter(([o]) => o === 'lead').map(([o, x]) => `<option value="${o}:${x.id}">${esc(recLabel(o, x))}</option>`).join('')}</optgroup>` : ''}
+        ${db.contact.length ? `<optgroup label="Kontakty">${[...db.contact].sort((a, b) => a.name.localeCompare(b.name, 'pl')).map(c => `<option value="contact:${c.id}">${esc(c.name)}${c.company && find('company', c.company) ? ' · ' + esc(find('company', c.company).name) : ''}</option>`).join('')}</optgroup>` : ''}
+        <option value="new"${C.obj === 'new' ? ' selected' : ''}>+ Nowa osoba</option></select></div>
+      ${C.obj === 'new' ? `<div class="sch-new"><div class="sch-row"><div class="f"><label for="sch-nn">Imię i nazwisko</label><input id="sch-nn" class="fin" name="nname" value="${esc(vals.nname || '')}" maxlength="120" autocomplete="off"></div><div class="f"><label for="sch-nc">Firma <em class="opt">(opcjonalnie)</em></label><input id="sch-nc" class="fin" name="nco" value="${esc(vals.nco || '')}" maxlength="160" autocomplete="off"></div></div>
+        <div class="sch-row"><div class="f"><label for="sch-ne">Email <em class="opt">(do zaproszenia)</em></label><input id="sch-ne" class="fin" name="nemail" type="email" value="${esc(vals.nemail || '')}" maxlength="160" autocomplete="off"></div><div class="f"><label for="sch-np">Telefon <em class="opt">(opcjonalnie)</em></label><input id="sch-np" class="fin" name="nphone" type="tel" value="${esc(vals.nphone || '')}" maxlength="40" autocomplete="off"></div></div>
+        <p class="hint">Hermes doda kontakt i nowego leada ze źródłem „Kalendarz”. Jeśli osoba z tym emailem już jest, spotkanie trafi do niej.</p></div>` : ''}`}
       ${people.length ? `<div class="f"><label for="sch-who">Osoba</label><select id="sch-who" class="fin" name="who">${people.map(c => `<option value="${c.id}"${vals.who === c.id ? ' selected' : ''}>${esc(c.name)}${c.email ? ' · ' + esc(c.email) : ''}</option>`).join('')}</select></div>` : ''}
       ${mv ? '' : `${live.length ? `<div class="f"><span class="flabel">Rodzaj spotkania</span><div class="seg sch-types" role="group" aria-label="Rodzaj spotkania">${live.map(t => `<button type="button" data-act="sch-type" data-v="${esc(t.slug)}" aria-pressed="${C.type === t.slug}">${ic(BK_LOC[t.loc][1], 14)}${esc(t.title)}<em>${t.duration} min</em></button>`).join('')}<button type="button" data-act="sch-type" data-v="" aria-pressed="${!C.type}">Inne</button></div></div>` : ''}
       <div class="sch-row"><div class="f"><label for="sch-title">Nazwa</label><input id="sch-title" class="fin" name="title" value="${esc(vals.title ?? s.title)}" maxlength="80"></div>
@@ -6640,11 +6660,11 @@ function drawSchedule(vals = {}) {
       <div class="sch-row"><div class="f"><label for="sch-d">Albo inny dzień</label><input id="sch-d" type="date" class="fin" name="d" min="${today}" value="${esc(C.at ? C.at.slice(0, 10) : dsel)}" data-role="sch-when"></div><div class="f"><label for="sch-t">Godzina</label><input id="sch-t" type="time" class="fin" name="t" step="300" value="${esc(C.at ? C.at.slice(11, 16) : s.from)}" data-role="sch-when"></div></div>
       <p class="sch-warn${warn ? ' on' : ''}" id="sch-warn" role="status">${ic('alert', 15)}<span>${esc(warn)}</span></p>
       <div class="f"><label for="sch-loc">Miejsce lub link</label><input id="sch-loc" class="fin" name="loc" value="${esc(vals.loc ?? s.location)}" maxlength="200"></div>
-      ${!mv && (!r || C.obj === 'deal' || C.obj === 'lead') ? '<label class="close-step"><input type="checkbox" name="step" checked><span>Ustaw jako następny krok w dniu spotkania</span></label>' : ''}
+      ${!mv && (!r || C.obj === 'deal' || C.obj === 'lead' || C.obj === 'new') ? '<label class="close-step"><input type="checkbox" name="step" checked><span>Ustaw jako następny krok w dniu spotkania</span></label>' : ''}
     </div>
     <div class="mfoot">${mv ? `<button type="button" class="ghost-button" data-act="close-modal">Anuluj</button><button type="submit" class="primary-button">${ic('clock', 16)}Przełóż spotkanie</button>` : `<button type="button" class="ghost-button" data-act="msg-pick-cal"${r ? ` data-obj="${C.obj}" data-id="${C.id}"` : ''}>${ic('mail', 16)}Niech klient wybierze sam</button><button type="submit" class="primary-button">${ic('meet', 16)}Zapisz spotkanie</button>`}</div></form>`, 'wide');
 }
-function schVals() { const f = $('#schForm'); if (!f) return {}; const g = n => { const e = f.elements.namedItem(n); return e ? e.value : undefined; }; return { who: g('who'), title: g('title'), topic: g('topic'), loc: g('loc') }; }
+function schVals() { const f = $('#schForm'); if (!f) return {}; const g = n => { const e = f.elements.namedItem(n); return e ? e.value : undefined; }; return { who: g('who'), title: g('title'), topic: g('topic'), loc: g('loc'), nname: g('nname'), nemail: g('nemail'), nphone: g('nphone'), nco: g('nco') }; }
 function schWarnUpdate() {
   const f = $('#schForm'), w = $('#sch-warn'); if (!f || !w || !schCtx) return;
   const msg = schWarn(`${f.elements.namedItem('d').value}T${f.elements.namedItem('t').value}`, schCtx.dur, schCtx.move);
@@ -6808,14 +6828,21 @@ document.addEventListener('change', e => {
   const r = e.target.dataset && e.target.dataset.role;
   if (r === 'sch-dur' && schCtx) { const f = $('#schForm'), keep = f ? `${f.elements.namedItem('d').value}T${f.elements.namedItem('t').value}` : ''; schCtx.dur = +e.target.value; schCtx.at = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(keep) ? keep : ''; drawSchedule(schVals()); }
   if (r === 'sch-when' && schCtx) schWarnUpdate();
-  if (r === 'sch-rec' && schCtx) { const [o, id] = e.target.value.split(':'); schCtx.obj = o || ''; schCtx.id = id || ''; drawSchedule(schVals()); }
+  if (r === 'sch-rec' && schCtx) {
+    const [o, id] = e.target.value.split(':'), v = schVals();
+    schCtx.obj = o || ''; schCtx.id = id || '';
+    if (o === 'contact') { const c = find('contact', id), d = c && db.deal.find(x => isOpen(x) && (x.contacts || []).includes(c.id)), l = c && !d && db.lead.find(x => isOpenLead(x) && (x.contacts || []).includes(c.id)); if (d || l) { schCtx.obj = d ? 'deal' : 'lead'; schCtx.id = (d || l).id; } v.who = id; }
+    drawSchedule(v); if (o === 'new') setTimeout(() => { const i = $('#sch-nn'); if (i) i.focus(); }, 0);
+  }
 });
 document.addEventListener('submit', e => {
   const f = e.target;
   if (f.id === 'schForm' && schCtx) {
     e.preventDefault();
     const g = n => { const x = f.elements.namedItem(n); return x ? x.value : ''; };
-    if (!schCtx.obj || !find(schCtx.obj, schCtx.id)) { toast('Wybierz szansę albo leada'); return; }
+    if (schCtx.obj === 'new' && g('nname').trim().length < 2) { toast('Podaj imię i nazwisko'); const i = $('#sch-nn'); if (i) i.focus(); return; }
+    if (schCtx.obj === 'new' && g('nemail').trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g('nemail').trim())) { toast('Sprawdź adres email'); const i = $('#sch-ne'); if (i) i.focus(); return; }
+    if (schCtx.obj !== 'new' && (!schCtx.obj || !find(schCtx.obj, schCtx.id))) { toast('Wybierz, z kim się umawiasz'); const i = $('#sch-rec'); if (i) i.focus(); return; }
     const d = g('d'), tm = g('t');
     if (!/^\d{4}-\d\d-\d\d$/.test(d) || !/^\d\d:\d\d$/.test(tm)) { toast('Podaj dzień i godzinę'); return; }
     if (`${d}T${tm}` < nowISO()) { toast('Ten termin już minął. Wybierz późniejszy'); schWarnUpdate(); return; }
@@ -6836,7 +6863,9 @@ document.addEventListener('submit', e => {
       return;
     }
     const stepEl = f.elements.namedItem('step');
-    const x = addAppt(schCtx.obj, schCtx.id, { title: g('title').trim() || bk().title, topic: g('topic').trim(), at: `${d}T${tm}`, duration: schCtx.dur, who: g('who'), location: g('loc').trim(), step: stepEl ? stepEl.checked : false });
+    let who = g('who');
+    if (schCtx.obj === 'new') { const n = bkPerson({ name: g('nname'), email: g('nemail'), phone: g('nphone').trim(), company: g('nco').trim() }); schCtx.obj = n.obj; schCtx.id = n.r.id; who = n.person.id; }
+    const x = addAppt(schCtx.obj, schCtx.id, { title: g('title').trim() || bk().title, topic: g('topic').trim(), at: `${d}T${tm}`, duration: schCtx.dur, who, location: g('loc').trim(), step: stepEl ? stepEl.checked : false });
     logAct(schCtx.obj, schCtx.id, 'system', `Umówiono spotkanie: ${apptWhen(x)}`);
     save(); render(); refreshDrawer(); apptSaved(x);
     return;

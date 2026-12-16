@@ -15,6 +15,13 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
 - Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.
 
+## [0.29.1] · 16 grudnia 2026
+
+### Poprawione
+- „Umów spotkanie” w Kalendarzu nie wymaga już istniejącej szansy ani leada. W pustym CRM okno od razu proponuje nową osobę: imię, firma, email, telefon. Hermes zakłada kontakt, firmę i leada ze źródłem „Kalendarz”, a ten sam email nie tworzy duplikatu.
+- Na liście „Z kim” są teraz szanse, leady i wszystkie kontakty. Kontakt z otwartą szansą albo leadem dostaje spotkanie przy tym rekordzie, kontakt bez nich przy sobie.
+- Komunikat przy braku wyboru mówi wprost, czego brakuje, i ustawia kursor w polu.
+
 ## [0.29.0] · 16 grudnia 2026
 
 Kalendarz jak w prawdziwym kalendarzu: tydzień na siatce godzin, przekładanie spotkań i dopracowany proces umawiania po testach z perspektywy handlowca i klienta. Spotkania zapisują się w Kalendarzu Hermesa; synchronizacja z Kalendarzem Google to kolejny etap.

@@ -244,7 +244,7 @@ Strona **Kalendarz** ma trzy zakładki. **Spotkania** pokazuje tydzień na siatc
 
 Link ogólny pokazuje wszystkie włączone typy, a link typu prowadzi od razu do kalendarza. Klient może odwołać spotkanie z emaila. Wtedy następnym krokiem staje się „Ustalić nowy termin spotkania”. Link wyślesz szablonem „Wybór terminu” albo przyciskiem „Wyślij klientowi”. Bez serwera link nie działa, ale „Strona dla klienta” otwiera podgląd, w którym możesz przetestować rezerwację.
 
-**Umów spotkanie sam.** Przycisk „Umów” na karcie szansy, leada, firmy lub kontaktu albo kliknięcie w tydzień otwiera okno z wolnymi terminami. Zacznij od rodzaju spotkania: typ wypełni nazwę, czas i miejsce („Inne” zostawia je wolne). Wybierz osobę, dzień i godzinę albo wpisz dowolną. Hermes ostrzeże, gdy termin koliduje z innym spotkaniem, wypada w święto albo poza Twoimi godzinami pracy; terminu z przeszłości nie zapisze. Na koniec wyślesz zaproszenie mailem z plikiem `.ics`.
+**Umów spotkanie sam.** Przycisk „Umów” na karcie szansy, leada, firmy lub kontaktu albo kliknięcie w tydzień otwiera okno z wolnymi terminami. Zacznij od rodzaju spotkania: typ wypełni nazwę, czas i miejsce („Inne” zostawia je wolne). Wybierz osobę: szansę, leada albo kontakt. Nowej osoby nie musisz najpierw dodawać: wybierz „Nowa osoba”, a Hermes założy kontakt i leada. Potem dzień i godzinę albo wpisz dowolną. Hermes ostrzeże, gdy termin koliduje z innym spotkaniem, wypada w święto albo poza Twoimi godzinami pracy; terminu z przeszłości nie zapisze. Na koniec wyślesz zaproszenie mailem z plikiem `.ics`.
 
 Spotkania zapisują się w Kalendarzu Hermesa i blokują te godziny na stronie klienta. Synchronizacja z Kalendarzem Google (zajętość i wpisy w obie strony) to kolejny etap.
 
