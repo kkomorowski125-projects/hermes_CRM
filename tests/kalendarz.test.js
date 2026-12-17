@@ -8,7 +8,7 @@ click('[data-act="demo-quick"]');
 ok(!!d.querySelector('[data-page="calendar"]'), 'Kalendarz w menu');
 click('[data-page="calendar"]');
 ok(E('state.page') === 'calendar' && /Kalendarz/.test(txt('main h1')), 'strona Kalendarz');
-ok(/Link działa, gdy Hermes jest uruchomiony na serwerze/.test(txt('main')), 'bez serwera: wyjaśnienie i podgląd');
+ok(/Link zadziała z serwerem/.test(txt('main')) && !!d.querySelector('[data-act="cal-preview"]'), 'bez serwera: wyjaśnienie i podgląd');
 
 /* wolne terminy: dni robocze, godziny, wyprzedzenie, bufor */
 const slots = E(`bkSlots({ ...BK_DEF, from: '09:00', to: '11:00', duration: 30, buffer: 15, notice: 0, horizon: 14 }, [], new Date(2026, 10, 2, 8, 0).getTime())`);
@@ -19,16 +19,16 @@ const tue = E(`bkSlots({ ...BK_DEF, from: '09:00', to: '11:00', duration: 30, bu
 ok(tue.times.join(',') === '2026-11-03T09:00', 'bufor 15 minut wokół zajętego spotkania');
 ok(E(`daysLabel([1,2,3,4,5])`) === 'pon. do pt.' && E(`daysLabel([1,3])`) === 'pon., śr.', 'opis dni bez myślników');
 
-/* ustawienia dostępności */
-click('[data-act="cal-settings"]');
-ok(!!d.querySelector('#bkSetForm'), 'okno dostępności');
-d.querySelector('#bk-title').value = 'Rozmowa wstępna';
-d.querySelector('#bk-from').value = '08:00'; d.querySelector('#bk-to').value = '18:00';
-d.querySelector('#bk-not').value = '0';
-d.querySelectorAll('#bkSetForm input[name="days"]').forEach(x => { x.checked = true; });
-submit('#bkSetForm');
-ok(E('settings.booking.title') === 'Rozmowa wstępna' && E('settings.booking.days.length') === 7 && E('settings.booking.from') === '08:00', 'dostępność zapisana');
-ok(/Rozmowa wstępna/.test(txt('.cal-side')) && /pon\. do niedz\./.test(txt('.cal-side')), 'podsumowanie w panelu linku');
+/* dostępność: godziny na każdy dzień i zasady zapisują się od razu */
+click('[data-act="cal-tab"][data-v="avail"]');
+ok(E('state.calTab') === 'avail' && d.querySelectorAll('.av-day [data-act="bk-day"]').length === 7, 'zakładka Dostępność z siedmioma dniami');
+click('[data-act="bk-day"][data-i="5"]'); click('[data-act="bk-day"][data-i="6"]');
+chg('[data-bk-week="0"][data-k="from"]', '08:00'); chg('[data-bk-week="0"][data-k="to"]', '18:00');
+click('[data-act="bk-copyday"][data-i="0"]');
+chg('#av-not', '0');
+ok(E('bk().week.every(w => w.on && w.from === "08:00" && w.to === "18:00")') && E('settings.booking.notice') === 0, 'dostępność zapisana');
+ok(E('bk().days.length') === 7 && E('bk().from') === '08:00', 'skrót dni i godzin dla starszego kodu');
+E(`(() => { const s = bk(); s.types[0].title = 'Rozmowa wstępna'; bkSave(s, true); })()`);
 
 /* umów spotkanie z karty szansy */
 const id = E(`db.deal.find(x => isOpen(x) && contactsOf(x).some(c => c.email)).id`);
@@ -57,6 +57,8 @@ ok(E(`lastTouch('deal', find('deal', '${id}'))`) !== appt.at, 'zaplanowane spotk
 
 /* kalendarz pokazuje spotkanie */
 click('[data-page="calendar"]');
+click('[data-act="cal-tab"][data-v="meet"]');
+click('[data-act="cal-view"][data-v="list"]');
 ok(/Demo produktu/.test(txt('.agenda')), 'spotkanie w agendzie');
 
 /* odbyło się: zamienia się w spotkanie w historii i pyta o kolejny krok */
@@ -65,19 +67,29 @@ ok(E(`db.activity.find(a => a.id === '${appt.id}').cancelled`) === true, 'odwoł
 ok(E(`find('deal', '${id}').nextStep`) === 'Ustalić nowy termin spotkania', 'po odwołaniu krok: nowy termin');
 ok(E(`bkSlots().some(x => x.times.includes('${at1}'))`), 'termin znowu wolny');
 
+(async () => {
+const tick = () => new Promise(r => setTimeout(r, 30));
 /* podgląd strony klienta: nowa osoba zakłada leada */
 click('[data-act="cal-preview"]');
-const pt = d.querySelector('#bkPrevForm .sch-times .chip-btn');
-const at2 = pt.dataset.t;
-click(pt);
-d.querySelector('#bkp-name').value = 'Ola Testowa';
-d.querySelector('#bkp-email').value = 'ola@nowafirma.pl';
-d.querySelector('#bkp-co').value = 'Nowa Firma';
-d.querySelector('#bkp-topic').value = 'Cennik';
-submit('#bkPrevForm');
+ok(!!d.querySelector('#bkPrev .bkp-type'), 'podgląd zaczyna od wyboru rodzaju spotkania');
+click('#bkPrev .bkp-type');
+await tick();
+const at2 = d.querySelector('#bkPrev [data-bk="time"]').dataset.v;
+click('#bkPrev [data-bk="time"]');
+click('#bkPrev [data-bk="next"]');
+d.querySelector('#bkPrev [name="name"]').value = 'Ola Testowa';
+d.querySelector('#bkPrev [name="email"]').value = 'ola@nowafirma.pl';
+ok(!d.querySelector('#bkPrev [name="company"]') && d.querySelector('#bkPrev [name="phone"]').required, 'formularz: imię, email, telefon i opis');
+ok(!d.querySelector('#bkPrev .bkp-card').classList.contains('in'), 'karta bez klas CRM (.in zwijało ją do 36 px)');
+d.querySelector('#bkPrev [name="topic"]').value = 'Cennik';
+d.querySelector('#bkPrev [name="phone"]').value = '+48 600 100 200';
+submit('#bkPrev form');
+await tick();
+ok(/Spotkanie umówione/.test(txt('#bkPrev')), 'potwierdzenie dla klienta');
+click('[data-act="bk-prev-x"]');
 const lead = E(`db.lead.find(l => l.source === 'Kalendarz')`);
-ok(lead && lead.name === 'Nowa Firma' && lead.nextDate === at2.slice(0, 10), 'nowy lead ze źródłem Kalendarz i krokiem na spotkanie');
-ok(E(`db.contact.some(c => c.email === 'ola@nowafirma.pl')`) && E(`db.company.some(c => c.name === 'Nowa Firma')`), 'nowy kontakt i firma');
+ok(lead && lead.name === 'Ola Testowa' && lead.nextDate === at2.slice(0, 10), 'nowy lead ze źródłem Kalendarz i krokiem na spotkanie');
+ok(E(`db.contact.some(c => c.email === 'ola@nowafirma.pl')`), 'nowy kontakt');
 const a2 = E(`db.activity.find(a => a.type === 'appt' && a.rid === '${lead.id}')`);
 ok(a2 && a2.via === 'booking' && a2.at === at2 && a2.text === 'Rozmowa wstępna: Cennik', 'spotkanie z podglądu oznaczone jako umówione przez link');
 ok(/Przez link/.test(txt('.agenda')), 'agenda oznacza spotkania z linku');
@@ -101,3 +113,4 @@ click('[data-page="calendar"]');
 ok(!/ [-–—] /.test(txt('main')), 'bez myślników jako interpunkcji');
 ok(!errs.length, 'bez błędów w konsoli: ' + errs.join(' | '));
 done();
+})();

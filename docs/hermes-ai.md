@@ -5,7 +5,7 @@ Hermes AI to asystent wbudowany w CRM: odpowiada na pytania o dane, planuje dzie
 | Tryb | Kiedy działa | Co potrafi |
 | --- | --- | --- |
 | Lokalny | Zawsze, bez klucza | Najczęstsze pytania, liczone z danych w przeglądarce |
-| Claude API | Po wpisaniu klucza w Ustawieniach (bez serwera) | Dowolne pytania o dane w CRM |
+| Claude API | Po wpisaniu klucza w Profilu i ustawieniach (bez serwera) | Dowolne pytania o dane w CRM |
 | Claude przez serwer | Gdy serwer ma `ANTHROPIC_API_KEY` | Jak wyżej, klucz tylko na serwerze, limit dzienny na firmę |
 | Claude w artefakcie | Gdy aplikacja jest otwarta jako artefakt na claude.ai | Dopracowanie pól w Hermes Voice, po zgodzie użytkownika |
 
@@ -45,7 +45,7 @@ Gdy połączenie się nie uda, Hermes odpowiada w trybie lokalnym i pokazuje kom
 
 - Klucz jest zapisany tylko w tej przeglądarce (`hermes-ai-config`) i nie trafia do kopii zapasowej.
 - Zapytania idą z przeglądarki prosto do API Anthropic z nagłówkiem `anthropic-dangerous-direct-browser-access`. To rozwiązanie tylko na prototyp.
-- W trybie z kluczem dane CRM są wysyłane do API Anthropic. Użytkownik jest o tym informowany w Ustawieniach.
+- W trybie z kluczem dane CRM są wysyłane do API Anthropic. Użytkownik jest o tym informowany w Profilu i ustawieniach.
 - W trybie serwera przeglądarka wysyła pytanie do `POST /api/ai/messages`, a serwer dodaje klucz, wybiera model i liczy zużycie (`AI_DAILY_LIMIT`, domyślnie 200 zapytań dziennie na firmę). Pole klucza znika z Ustawień, a zamiast niego widać stan i dzisiejsze zużycie. Pierwsze zapytanie dnia trafia do dziennika zmian ([serwer](serwer.md)).
 
 ## Zasady odpowiedzi

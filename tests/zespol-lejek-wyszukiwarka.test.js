@@ -23,7 +23,7 @@ click('[data-act="stage-del"][data-i="0"]');click('[data-act="stage-del"][data-i
 click('[data-act="toast-act"]');ok(E("openStages()[0]")==='Nowe','undo delete stage');
 click('[data-act="go"][data-page="pipeline"]');ok(d.querySelectorAll('.kcol').length===E('openStages().length')+1,'kanban uses custom stages');
 // lead pipeline
-click('[data-act="pview"][data-v="lead"]');ok(txt('h1').startsWith('Lejek leadów')&&d.querySelectorAll('.lead-card').length>0,'lead pipeline: '+d.querySelectorAll('.kcol').length+' cols');
+click('[data-act="pview"][data-v="lead"]');ok(txt('h1').startsWith('Leady')&&d.querySelectorAll('.lead-card').length>0,'lead pipeline: '+d.querySelectorAll('.kcol').length+' cols');
 const ev=(type,el,id)=>{const e=new w.Event(type,{bubbles:true,cancelable:true});e.dataTransfer={data:{},setData(k,v){this.data[k]=v},getData(k){return this.data[k]||id},files:[]};e.clientX=0;e.clientY=0;el.dispatchEvent(e);return e;};
 ev('drop',d.querySelector('.kcol[data-status="Kwalifikacja"]'),'lead:l2');ok(E("find('lead','l2').status")==='Kwalifikacja'&&E('modalLock'),'drag lead → status + step modal');click('[data-act="step-skip"]');
 ev('drop',d.querySelector('.kcol[data-status="Skonwertowany"]'),'lead:l2');ok(!!d.querySelector('#convForm'),'drop on Szansa opens convert');E('closeModal()');

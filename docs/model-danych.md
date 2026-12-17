@@ -102,11 +102,11 @@ Otwarte leady to te ze statusem Nowy, W kontakcie albo Kwalifikacja.
 | `owner` | lista | Opiekun |
 | `dealId`, `closedAt` | tekst, data | Szansa źródłowa i data zamknięcia |
 | `kind` | lista | Wdrożenie albo Abonament |
-| `mrr` | kwota | Abonament miesięczny (przy wdrożeniu: planowany po go-live) |
+| `mrr` | kwota | Abonament miesięczny (przy wdrożeniu: planowany po uruchomieniu) |
 | `hoursBudget` | liczba | Budżet godzin wdrożenia |
 | `plan`, `term`, `renewal` | tekst, liczba, data | Pakiet, okres umowy w miesiącach i data odnowienia abonamentu |
 | `hoursMonth` | liczba | Godziny w pakiecie miesięcznym abonamentu |
-| `mrrLog` | lista | Historia MRR: `{ d, mrr }`, z niej liczą się nowy MRR, ekspansja, kontrakcja i churn |
+| `mrrLog` | lista | Historia MRR: `{ d, mrr }`, z niej liczą się nowy MRR, ekspansja, kontrakcja i utracony MRR (churn) |
 | `churnReason`, `renewSnooze` | lista, data | Powód rezygnacji i przełożone przypomnienie o odnowieniu |
 | `parentId`, `childId` | tekst | Wdrożenie i abonament, który po nim powstał |
 | `created` | data | Data dodania |
@@ -168,7 +168,7 @@ W Ustawieniach możesz dodać do każdego obiektu pola typu tekst, liczba, kwota
 | `phoneCC` | Domyślny numer kierunkowy dla numerów bez plusa, np. `48` |
 | `taskGoal` | Dzienny cel zamkniętych zadań (domyślnie 5) |
 | `aLayout` | Układ modułów analityki: `{ id, w }`, szerokość 4, 6, 8 lub 12 kolumn |
-| `onboardingHidden` | Czy ukryto listę „Zacznij tutaj” |
+| `onboardingHidden` | Czy ukryto listę startową w Profilu i ustawieniach |
 
 ## Zapis na serwerze
 

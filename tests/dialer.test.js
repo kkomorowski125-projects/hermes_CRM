@@ -72,7 +72,7 @@ look(); ok(/Umówione spotkanie/.test(txt('#dl-log')), 'wynik na liście sesji')
 /* kolejna runda: nieodebrane i poczta głosowa trafiają do historii */
 const ids = E('DIAL.s.lines.map(L => L.it.lid)');
 w.__T = T + 20000; E('dialTick()'); w.__T = T + 30000; E('dialTick()');
-ok(E(`db.activity.some(a => a.rid === '${ids[0]}' && a.outcome === 'Nie odebrał(a)')`), 'nieodebrane w historii');
+ok(E(`db.activity.some(a => a.rid === '${ids[0]}' && a.outcome === 'Nie odebrano')`), 'nieodebrane w historii');
 ok(E(`db.activity.some(a => a.rid === '${ids[1]}' && a.outcome === 'Wiadomość głosowa' && /nagraną/.test(a.text))`), 'poczta głosowa z nagraną wiadomością');
 ok(E(`find('contact', find('lead', '${ids[2]}').contacts[0]).phoneBad`) === true, 'zły numer oznaczony na kontakcie');
 ok(E(`DIAL.s.queue.some(it => it.lid === '${ids[0]}')`) && !E(`DIAL.s.queue.some(it => it.lid === '${ids[1]}')`), 'nieodebrane wraca na koniec listy, poczta głosowa nie');

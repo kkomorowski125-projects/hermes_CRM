@@ -13,7 +13,7 @@ export const OWNED = ['lead', 'deal', 'project', 'task'];
 const PARENTS = ['lead', 'deal', 'project'];
 const ownerOf = (type: string, data: any) => OWNED.includes(type) ? (data.owner || null) : null;
 /** Ustawienia całej firmy, które zmienia administrator; reszta to preferencje osoby */
-const ORG_KEYS = ['target', 'targetSet', 'company', 'stages', 'phases', 'currency', 'rates', 'phoneCC', 'labels', 'custom', 'meTargets', 'rules', 'products', 'offer', 'templates', 'activityTarget'];
+const ORG_KEYS = ['target', 'targetSet', 'company', 'stages', 'leadStages', 'phases', 'currency', 'rates', 'phoneCC', 'labels', 'custom', 'meTargets', 'rules', 'products', 'offer', 'templates', 'activityTarget'];
 const PREF_KEYS = ['aLayout', 'onboardingHidden', 'onboardingCollapsed', 'taskGoal', 'celebrate', 'digest', 'views', 'lastReview', 'booking'];
 
 type Rec = { type: RType; id: string; data: Record<string, any>; deleted: boolean; updated_at: string };
@@ -154,7 +154,7 @@ export default async function dataRoutes(app: FastifyInstance) {
         else await tx.run('INSERT INTO records (org_id, type, id, data, owner, updated_at, updated_by, deleted) VALUES (?, ?, ?, ?, ?, ?, ?, 0)', [c.org.id, type, String(data.id), JSON.stringify(data), owner, t, c.user.id]);
         n++;
       }
-      const keep = ['target', 'targetSet', 'stages', 'phases', 'currency', 'rates', 'phoneCC'];
+      const keep = ['target', 'targetSet', 'stages', 'leadStages', 'phases', 'currency', 'rates', 'phoneCC'];
       const next = { ...c.org.settings, ...Object.fromEntries(keep.filter(k => s.settings && k in s.settings).map(k => [k, s.settings[k]])), labels: s.labels || {}, custom: s.custom || {} };
       await tx.run('UPDATE orgs SET settings = ? WHERE id = ?', [JSON.stringify(next), c.org.id]);
       await audit(tx, { orgId: c.org.id, userId: c.user.id }, 'import', null, null, { records: n });

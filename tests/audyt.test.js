@@ -6,7 +6,7 @@ click('[data-act="demo-quick"]');
 
 /* etap 1: Na dziś na górze, szybkie akcje */
 const html = d.querySelector('main').innerHTML;
-ok(html.indexOf('<h2>Na dziś</h2>') < html.indexOf('Kluczowe wskaźniki') && html.indexOf('<h2>Na dziś</h2>') < html.indexOf('Zacznij tutaj'), 'Na dziś przed wskaźnikami i listą Zacznij tutaj');
+ok(html.indexOf('<h2>Na dziś</h2>') < html.indexOf('Kluczowe wskaźniki') && !html.includes('Zacznij tutaj'), 'Na dziś przed wskaźnikami, bez listy Zacznij tutaj');
 ok(!!d.querySelector('.metrics.compact'), 'kompaktowe wskaźniki');
 ok(d.querySelectorAll('.qa [data-qa="call"]').length > 0 && d.querySelectorAll('.qa [data-act="msg-open"]').length > 0, 'w Na dziś są przyciski Zadzwoń i Napisz');
 ok(!d.querySelector('#topbar [data-act="import"]'), 'import poza górnym paskiem');

@@ -7,9 +7,187 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 ### Dodane
 - Licencja MIT (`LICENSE`).
 - `docs/przewodnik-techniczny.md`: wprowadzenie dla programisty (architektura, uruchomienie, dług techniczny, pierwsze zadania).
+- `tools/screenshots.js`: odtwarza wszystkie 33 zrzuty z `docs/img` w headless Chrome, bez dodatkowych zależności. Zastępuje `tools/screenshots.py` (Playwright).
+- Dependabot: cotygodniowe aktualizacje zależności aplikacji i serwera, comiesięczne GitHub Actions i obrazu Docker.
 
 ### Zmienione
-- Metadane pakietów (licencja, repozytorium, Node.js 22), aktualny stan projektu i roadmapy po scaleniu 0.21 do `main`.
+- Metadane pakietów (licencja, repozytorium, Node.js 22), aktualny stan projektu i roadmapy.
+- Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
+- Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.
+
+## [0.29.3] · 16 grudnia 2026
+
+Test QA umawiania spotkań: raport w `docs/raporty/testy-qa-umawianie-0.29.md`.
+
+### Poprawione
+- Strona dla klienta na telefonie przewija do listy godzin po wyborze dnia i do początku karty po „Dalej” oraz po potwierdzeniu. Wcześniej godziny pojawiały się pod krawędzią ekranu.
+- Podgląd strony dla klienta nie wychodzi już 30 px poza ekran.
+- Błąd w formularzu klienta pokazuje się przy polu (czerwona ramka, komunikat pod spodem), kursor trafia do błędnego pola, a poprawianie od razu zdejmuje błąd.
+- Miesiąc bez wolnych terminów pokazuje komunikat zamiast godzin z innego miesiąca.
+- Link telefonu w karcie spotkania ma numer kierunkowy.
+
+### Dodane
+- Podpowiedź literówki w popularnej domenie emaila („Czy chodziło o jan@gmail.com?”), poprawka jednym kliknięciem.
+- „Cofnij” po odwołaniu spotkania i po oznaczeniu „Nie odbyło się”. Odwołanie rezerwacji z linku (z serwerem) wymaga drugiego kliknięcia, bo wysyła email do klienta.
+- Fokus na nagłówku „Spotkanie umówione” dla czytników ekranu.
+
+## [0.29.2] · 16 grudnia 2026
+
+### Poprawione
+- Podgląd strony dla klienta: po wyborze terminu karta z formularzem zwijała się do paska wysokiego na 36 px. Przyczyną była klasa `in` karty, którą CRM stylował jak pole tekstowe. Klasy stanu strony klienta mają teraz prefiks `bkp-`. Strona na serwerze nie miała tego błędu.
+- Formularz klienta jest krótszy: imię i nazwisko, email, telefon i krótki opis (opcjonalnie). Telefon jest wymagany przy każdym typie spotkania, w aplikacji i na serwerze. Pole Firma zniknęło z formularza (API dalej je przyjmuje).
+
+### Dodane
+- `tools/podglad.py`: lokalny podgląd z nagłówkiem `Cache-Control: no-store`. Przeglądarka nie trzyma już starej wersji `index.html` po zmianach.
+
+## [0.29.1] · 16 grudnia 2026
+
+### Poprawione
+- „Umów spotkanie” w Kalendarzu nie wymaga już istniejącej szansy ani leada. W pustym CRM okno od razu proponuje nową osobę: imię, firma, email, telefon. Hermes zakłada kontakt, firmę i leada ze źródłem „Kalendarz”, a ten sam email nie tworzy duplikatu.
+- Na liście „Z kim” są teraz szanse, leady i wszystkie kontakty. Kontakt z otwartą szansą albo leadem dostaje spotkanie przy tym rekordzie, kontakt bez nich przy sobie.
+- Komunikat przy braku wyboru mówi wprost, czego brakuje, i ustawia kursor w polu.
+
+## [0.29.0] · 16 grudnia 2026
+
+Kalendarz jak w prawdziwym kalendarzu: tydzień na siatce godzin, przekładanie spotkań i dopracowany proces umawiania po testach z perspektywy handlowca i klienta. Spotkania zapisują się w Kalendarzu Hermesa; synchronizacja z Kalendarzem Google to kolejny etap.
+
+### Dodane
+- **Widok tygodnia** w zakładce Spotkania: siatka godzin z Twoimi godzinami pracy w tle, spotkania jako bloki (umówione przez link na zielono, odbyte wyszarzone), linia „teraz”, święta w nagłówku dnia. Kliknięcie wolnego miejsca otwiera „Umów spotkanie” na tę godzinę, a podgląd pod kursorem pokazuje, jaka to godzina. Przełącznik Tydzień / Lista; na telefonie domyślnie lista.
+- **Karta spotkania**: kliknięcie spotkania pokazuje termin, miejsce, osobę z emailem i telefonem oraz działania: Przełóż, Zaproszenie, Odwołaj, Otwórz kartę, a po terminie Odbyło się / Nie odbyło się.
+- **Przełóż spotkanie**: nowy termin z Twojej dostępności albo dowolny. Następny krok przesuwa się razem ze spotkaniem, w historii zostaje wpis, a zaproszenie `.ics` ma ten sam identyfikator i wyższy numer wersji, więc kalendarz klienta przesuwa wpis zamiast dodać nowy. Na serwerze klient spotkania z linku dostaje mailem nowe zaproszenie (`POST /api/bookings/:id/move`, webhook `meeting.moved`).
+- **Święta**: dni wolne od pracy w Polsce (z Wielkanocą, Bożym Ciałem i Wigilią od 2025) są zamknięte na stronie klienta i w podpowiedziach. Przełącznik „Bez świąt” w zasadach rezerwacji.
+- Test `tests/kalendarz-0.29.test.js` i test serwera dla świąt, telefonu i przełożenia. Zrzuty `kalendarz-tydzien`, `kalendarz-spotkanie`, `kalendarz-przeloz`.
+
+### Zmienione
+- „Umów spotkanie” zaczyna od rodzaju spotkania: typ wypełnia nazwę, czas i miejsce, „Inne” zostawia pola wolne. Doszło pole Temat. Zmiana czasu nie gubi wybranej godziny.
+- Ostrzeżenia przy wyborze terminu: kolizja z innym spotkaniem, dzień wolny, poza godzinami pracy. Termin z przeszłości nie zapisuje się.
+- Strona klienta: przy rozmowie telefonicznej numer jest wymagany i stoi na pierwszym miejscu; serwer też go sprawdza. Niepełny numer jest odrzucany.
+- Lista spotkań ma przycisk Przełóż i nie powtarza nazwy, gdy lead nazywa się tak samo jak osoba.
+- Teksty potwierdzeń nie odmieniają imion (zamiast „do kalendarza Marta”: „Marta Lis dostanie plik .ics”).
+
+## [0.28.0] · 16 grudnia 2026
+
+Meeting scheduler w Kalendarzu, jak w Cal.com: kilka rodzajów spotkań, godziny na każdy dzień i nowa strona dla klienta.
+
+### Dodane
+- **Typy spotkań**: każdy ma nazwę, czas (15 do 90 min), miejsce (wideo, telefon, na miejscu), opis i własny adres `/umow/<id>/<typ>`. Typ można ukryć, skopiować jego link albo obejrzeć jak klient. Na start są dwa: „Rozmowa wstępna” i „Spotkanie online”.
+- **Dostępność**: godziny pracy osobno na każdy dzień tygodnia, z kopiowaniem godzin na pozostałe dni. Zasady rezerwacji (przerwa, wyprzedzenie, ile dni naprzód, włączenie umawiania) wspólne dla wszystkich typów. Zmiany zapisują się od razu.
+- **Strona dla klienta**: wybór rodzaju spotkania, kalendarz miesiąca z dniami, w których są wolne terminy, lista godzin z przyciskiem „Dalej” przy wybranej, krótki formularz i potwierdzenie z dodaniem do kalendarza. Działa na telefonie, w czasie polskim, z obsługą klawiatury i ograniczonym ruchem.
+- Ten sam kod strony klienta działa w podglądzie w CRM i na serwerze: serwer wycina blok `<booking-view>` z `index.html`.
+- Testy `tests/scheduler-0.28.test.js` i dwa nowe testy serwera. Zrzuty `kalendarz-typy`, `kalendarz-dostepnosc`, `strona-klienta`, `strona-klienta-termin`, `strona-klienta-telefon`.
+
+### Zmienione
+- Kalendarz ma trzy zakładki: Spotkania, Typy spotkań i Dostępność. Okno „Dostępność” zastąpiła zakładka.
+- Spotkanie z linku dostaje nazwę, długość i miejsce wybranego typu. Zaproszenie `.ics` i odwołanie biorą je z wpisu w CRM.
+- Stare ustawienia (jeden rodzaj spotkania, wspólne godziny) przechodzą na nowy układ automatycznie, w aplikacji i na serwerze.
+
+## [0.27.0] · 16 grudnia 2026
+
+Nawigacja wstecz i czytelniejszy pipeline.
+
+### Dodane
+- Przycisk **‹ Wstecz** w górnym pasku: wraca do poprzedniej karty albo widoku, razem z miejscem przewinięcia. Podpowiedź mówi, dokąd prowadzi. Skróty `⌘[`, `Alt+←` i boczny przycisk myszy. Usunięte rekordy są w historii pomijane. Na telefonie strzałka na karcie wraca do poprzedniej karty, jeśli z niej przyszedłeś.
+- Test `tests/nawigacja-0.27.test.js`.
+
+### Zmienione
+- Pipeline: kolumna jest przyciemnioną tacką, a karta leży na niej jasna, z cienką ramką i delikatnym cieniem. W trybie ciemnym karty są jaśniejsze od kolumn.
+
+### Naprawione
+- Strefy „Wygrana” i „Przegrana” zostawały na ekranie po upuszczeniu karty na kolumnę i zasłaniały powiadomienie. Teraz znikają przy każdym upuszczeniu, a w razie czego przy pierwszym ruchu myszy lub kliknięciu.
+
+## [0.26.0] · 16 grudnia 2026
+
+Ruch w codziennej pracy: dyskretne, krótkie animacje, które pokazują, co się właśnie stało. Audyt i zasady są w `docs/raporty/animacje-0.26.md`.
+
+### Dodane
+- Zmiana ekranu na komputerze: treść lekko się podnosi i pojawia (180 ms), a paski celu i postępu rosną od zera.
+- Zamykane okno, panel boczny i arkusz na telefonie gasną płynnie, a nie w jednej klatce. Logika nie czeka na animację.
+- Menu „⋯” i rozwijane sekcje wysuwają się, przyciski lekko reagują na wciśnięcie.
+- Zapisana komórka tabeli błyska kolorem akcentu.
+- Jedna skala czasu ruchu (120, 180 i 240 ms) i test `tests/ruch-0.26.test.js`. Przy systemowym „ogranicz ruch” wszystko jest natychmiastowe.
+
+## [0.25.0] · 16 grudnia 2026
+
+Audyt językowy: prosty, spójny język i teksty, które mieszczą się w układzie. Zasady pisania są w `docs/jezyk-interfejsu.md`.
+
+### Zmienione
+- Bez form zależnych od płci: „Nie odebrano” zamiast „Nie odebrał(a)”, „Wygrane w tym miesiącu” zamiast „wygrałeś”. Zapisane wcześniej wyniki rozmów zmieniają nazwę przy wczytaniu danych.
+- Komunikaty systemu są bezosobowe („Przywrócono wersję z serwera”), a pierwszej osoby używa tylko Hermes AI w rozmowie.
+- Żargon po polsku: uruchomienie zamiast go-live, faza „Start” zamiast „Kick-off”, utracony MRR zamiast churn, „do poprzedniego miesiąca” zamiast „vs”.
+- Jedna nazwa dla jednej rzeczy: następny krok, zaległe, email, przykładowe dane, „Bez kontaktu 30+ dni”, „Profil i ustawienia”.
+- Kafelek „Na dziś” i podsumowanie Hermes AI liczą zaległe tak samo jak podtytuł Home.
+- Bez wykrzykników w komunikatach; „follow-up” zawsze z łącznikiem.
+
+### Naprawione
+- „Zmiana netto w grudzień” → „Zmiana netto w tym miesiącu”.
+- Pipeline: nazwy w kolumnie „Wygrana” nie są już ucinane do trzech liter, „9 dni w etapie” i opiekun mieszczą się w jednej linii, ostrzeżenie o braku kroku nie jest ucinane.
+- Home na telefonie: stopki kafelków nie rozpadają się na kolumny, a „Cel dnia: 0/5” nie dzieli się między linie.
+
+### Dodane
+- Test `tests/jezyk-0.25.test.js` pilnuje zasad języka.
+
+## [0.24.0] · 16 grudnia 2026
+
+Sekcja „Teraz” z audytu `docs/raporty/audyt-crm-0.23.md`: bezpieczniejszy zapis, szybsze listy i mniej szumu na ekranie.
+
+### Naprawione
+- Nieudany zapis w przeglądarce nie jest już cichy: Hermes pokazuje alarm z przyciskiem „Pobierz kopię”, a od 80% zajętego miejsca ostrzega wcześniej. W Profilu widać zajęte miejsce.
+- Okruszki na rekordzie nie powtarzają już „Szanse / Szanse”.
+
+### Zmienione
+- Listy rysują wiersze po 100 („Pokaż jeszcze”), a historia i powiązania są liczone z indeksu. Przy 3 000 szans lista otwiera się w 0,2 s zamiast 6 s.
+- Rekord szansy: Wygrana i Przegrana na końcu paska etapów (zamiast „Zamknięcie”), usuwanie w menu „⋯”.
+- Pipeline: opis tylko przy pustym lejku, opiekun w jednym polu, „Edytuj etapy” i przegrane w menu „⋯”, alert w jednej linii.
+- Home: zaległe zebrane w grupie na górze, na czerwono tylko termin.
+- Słownik pojęć: `docs/slownik.md`.
+
+### Poprawki z testów użytkownika (`docs/raporty/testy-uzytkownika-0.24.md`)
+- Zmiana etapu na taki, który wymaga danych, od razu pyta o brakującą datę zamknięcia lub wartość.
+- Konwersja leada przenosi jego następny krok i termin do szansy; brak zaznaczeń podświetla warunki.
+- Po pierwszej rozmowie podpowiedź nie powtarza właśnie zrobionego kroku.
+- „Planowane zamknięcie” na karcie szansy jest klikalne („Ustaw datę”); zamknięta szansa pokazuje datę wygranej lub przegranej.
+- Lead: Konwertuj i Odrzuć na końcu paska statusów, tak jak Wygrana i Przegrana w szansie.
+- Po wygranej jeden przycisk „Rozpocznij projekt” zamiast trzech.
+- Kontakty na karcie leada i szansy pokazują email i telefon jako klikalne linki z kopiowaniem; brakujące dane mają skrót „Dodaj email” lub „Dodaj telefon”.
+- Podtytuł Home liczy zaległe, dzisiejsze i bez planu tak samo jak lista.
+- Komunikat „Czysta lista” bez „Seria: 0 dni”.
+- Kanban mieści pięć kolumn na ekranie 1280 px; alert lejka zawija się na telefonie.
+- `npm run check` sprawdza wszystkie bloki skryptu; wcześniej sprawdzał tylko pierwszy, jednolinijkowy skrypt motywu, a główny kod aplikacji pomijał.
+
+## [0.23.0] · 16 grudnia 2026
+
+Lżej i szybciej: wdrożone punkty audytu (`docs/raporty/audyt-crm-0.22.md`), które upraszczają codzienną pracę, bez rozbudowanych funkcji.
+
+### Zmienione
+- Panel boczny bez bloku „Moja firma”. Imię i firma są w Profilu i ustawieniach; status synchronizacji (tryb serwera) jest nad profilem.
+- Leady mają własną ikonę (tarcza); iskra jest zarezerwowana dla Hermes AI. Automatyzacje mają ikonę błyskawicy.
+- Ostrzejsze pismo: Inter z osią optyczną i pełnym zakresem grubości, bez sztucznych pogrubień, rozmiary w całych pikselach (zamiast 12,5 i 13,5 px), `text-rendering: optimizeLegibility`.
+- Home: kafel „Cel miesiąca” z brakującą kwotą i pokryciem (prognoza ważona do brakującej kwoty) zamiast samej wartości lejka.
+- Nowa szansa nie dostaje już sztucznej daty zamknięcia za 30 dni.
+- Notatka nie liczy się jako kontakt z klientem (ostatni kontakt, czas oczekiwania leada).
+
+### Dodane
+- Pipeline: wskaźnik aktywności na karcie (po terminie, na dziś, zaplanowany, brak), karty kompaktowe, „Pokaż jeszcze” w kolumnach powyżej 25 kart.
+- Edytor etapów: alarm „za długo w etapie” per etap, wymagane dane (wartość i data zamknięcia) z flagą na karcie i w przeglądzie lejka, podpowiedź prawdopodobieństwa z historii zamkniętych szans.
+- Listy: edycja w komórce (ołówek po najechaniu, Enter zapisuje, Esc anuluje, Cofnij w komunikacie) i szybkie filtry „Wymaga uwagi”.
+- Czas reakcji na nowego leada w minutach i godzinach.
+- Kontakt z adresem w domenie firmy sam przypina się do tej firmy (bez skrzynek publicznych).
+- Przypomnienia o zadaniach z godziną i 10 minut przed spotkaniem, opcjonalnie jako powiadomienie systemowe.
+- Lista „Pierwsze kroki” w Profilu oraz „Wczytaj dane demo” w pustym Home.
+- Test `tests/lekkosc-0.23.test.js`.
+
+## [0.22.0] · 16 grudnia 2026
+
+### Zmienione
+- **Home zamiast Pulpitu.** Ekran startowy to powitanie po imieniu, lista „Na dziś” i podstawowe wskaźniki sprzedaży. Usunięta lista „Zacznij tutaj”; dane demo wczytasz w Profilu i ustawieniach.
+- **Nowy panel boczny.** Home na górze, oddzielony mocniejszą linią, potem sekcje: CRM (Kontakty, Firmy, Leady, Szanse), Sales Activities (Zadania, Kalendarz, Dzwonienie) i Projects (Projekty, Abonamenty). Pozycje „Tablice” i „Ustawienia” zniknęły z menu.
+- **Ustawienia w profilu.** Kliknięcie swojego imienia na dole panelu otwiera ekran profilu (karta z wynikami) z ustawieniami pod spodem.
+- **Leady, Szanse i Projekty: Lista albo Pipeline.** Każdy obiekt ma przełącznik widoku, a wybór jest zapamiętany. Domyślnie otwiera się pipeline (kanban).
+
+### Dodane
+- **Edycja etapów prosto z pipeline** (wzorem HubSpot): zmiana nazwy, kolejność, prawdopodobieństwo, podpowiedź kroku, dodawanie i usuwanie etapów. Rekordy idą razem z etapem; z usuniętego etapu trafiają do etapu powyżej. Zmianę można cofnąć.
+- Etapy leadów są edytowalne (`settings.leadStages`, synchronizowane z serwerem). „Skonwertowany” i „Odrzucony” zostają systemowe. Logika pierwszego kontaktu działa na pierwszym i drugim etapie, niezależnie od nazw.
+- Test `tests/etapy-pipeline.test.js`.
 
 ## [0.21.0] · 3 grudnia 2026
 
@@ -210,7 +388,7 @@ Wdrożenie audytu użyteczności dla foundera, handlowca i managera sprzedaży.
 - **Świętowanie sukcesów:** krótka animacja przy wygranej szansie (wzorem Pipedrive), zakończonym projekcie, konwersji leada, osiągniętym celu dnia, czystej liście i końcu kolejki. Powiadomienie o wygranej jest zielone.
 - Przełącznik **„Świętowanie sukcesów”** w Ustawieniach → Ogólne (preferencja użytkownika, synchronizowana z serwerem).
 - Okna dialogowe: fokus przechodzi do pierwszego pola, Tab nie wychodzi poza okno, po zamknięciu fokus wraca do przycisku, który je otworzył; okno ma nazwę z nagłówka (`aria-labelledby`).
-- Raport: `docs/animacje.md`. Testy: `tests/animacje.test.js`.
+- Raport: `docs/raporty/animacje-0.16.md`. Testy: `tests/animacje.test.js`.
 
 ### Zmienione
 - Menu: „Lejek” → **„Tablice”** (sekcja obejmuje lejek leadów, lejek szans i tablicę projektów). Nazwy samych widoków („Lejek szans”, „Lejek leadów”) bez zmian.
@@ -223,7 +401,7 @@ Wdrożenie audytu użyteczności dla foundera, handlowca i managera sprzedaży.
 - **Design system:** tokeny kolorów (powierzchnie, obramowania, tekst, akcent, semantyka), typografii, odstępów, promieni, cieni i wysokości kontrolek w jednej warstwie; stare zmienne wskazują na tokeny.
 - **Panel skrótów klawiszowych** pod klawiszem `?` (wszystkie skróty w jednym miejscu), podpowiedź w wyszukiwarce.
 - „Zwiń” dla listy „Zacznij tutaj” w każdym momencie.
-- Raport audytu UX/UI: `docs/audyt-ux-ui.md`.
+- Raport audytu UX/UI: `docs/raporty/audyt-ux-ui-0.14.md`.
 - Testy: `tests/design-system.test.js`.
 
 ### Zmienione

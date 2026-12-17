@@ -9,7 +9,7 @@ const mm = reduce => w => { w.matchMedia = q => ({ matches: reduce && /reduce/.t
   let w = boot(mm(false));
   let { d, errs, click, key, txt, E } = kit(w);
   click('[data-act="demo-quick"]');
-  ok(/Tablice/.test(txt('.sidebar')) && !/\bLejek\b/.test(txt('.sidebar')), 'menu: „Tablice” zamiast „Lejek”');
+  ok(/Szanse/.test(txt('.sidebar')) && /Leady/.test(txt('.sidebar')) && !/Tablice|\bLejek\b/.test(txt('.sidebar')), 'menu 0.22: Leady i Szanse w sekcji CRM, bez „Tablic”');
 
   click('[data-act="go"][data-page="tasks"]');
   click('[data-act="tview"][data-v="open"]');

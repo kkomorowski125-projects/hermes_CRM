@@ -66,6 +66,14 @@ Przegrana szansa, anulowany projekt i odrzucony lead nie mają świętowania, ty
 - Zrzuty klatek w headless Chrome (animacja zatrzymana w trakcie): wygrana na tablicy, odhaczone zadanie, koniec kolejki.
 - Nie sprawdzono: płynności na słabszych komputerach i telefonach, Safari i Firefoksa, odbioru przez użytkowników (H: świętowanie wzmacnia nawyk zamykania zadań; do sprawdzenia w teście z użytkownikami i po danych z użycia, np. odsetek dni z osiągniętym celem).
 
+### Klatki z weryfikacji
+
+| | |
+| --- | --- |
+| ![Wygrana na karcie](../img/animacje-0.16/wygrana-na-karcie.png) Wygrana na karcie | ![Wygrana ze strefy](../img/animacje-0.16/wygrana-ze-strefy.png) Wygrana ze strefy przeciągania |
+| ![Strefy przeciągania](../img/animacje-0.16/strefy-przeciagania.png) Strefy przeciągania | ![Cel dnia](../img/animacje-0.16/cel-dnia.png) Cel dnia |
+| ![Plus jeden](../img/animacje-0.16/plus-jeden.png) „+1” przy odhaczeniu | |
+
 ## 7. Do rozważenia później
 
 - Wybór stylu świętowania (konfetti, subtelny błysk, bez animacji) zamiast jednego przełącznika.

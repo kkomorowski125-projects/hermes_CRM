@@ -4,7 +4,7 @@ Wprowadzenie dla programisty, który pierwszy raz otwiera repozytorium Hermesa. 
 
 ## Hermes w trzech zdaniach
 
-Hermes to CRM dla małych firm, w których sprzedaje founder albo mały zespół. Prowadzi klienta przez trzy procesy: pozyskanie (leady), sprzedaż (szanse) i delivery (projekty i abonamenty), a każdy otwarty rekord musi mieć następny krok z terminem. Produkt jest na etapie zaawansowanego prototypu (0.21): funkcje fazy 1 i dużej części fazy 2 [roadmapy](roadmapa.md) są w kodzie, ale nie ma jeszcze wdrożenia produkcyjnego ani płacących użytkowników.
+Hermes to CRM dla małych firm, w których sprzedaje founder albo mały zespół. Prowadzi klienta przez trzy procesy: pozyskanie (leady), sprzedaż (szanse) i realizację (projekty i abonamenty), a każdy otwarty rekord musi mieć następny krok z terminem. Produkt jest na etapie zaawansowanego prototypu (0.26): funkcje fazy 1 i dużej części fazy 2 [roadmapy](roadmapa.md) są w kodzie, ale nie ma jeszcze wdrożenia produkcyjnego ani płacących użytkowników.
 
 ## Architektura w jednym obrazku
 
@@ -44,7 +44,7 @@ npm test && npm run typecheck           # testy API na SQLite w pamięci
 cp .env.example .env && docker compose up -d --build
 ```
 
-Na Pulpicie przycisk **„Wczytaj dane demo”** wypełnia aplikację przykładowym lejkiem. Pierwsze konto założone na serwerze tworzy firmę i zostaje administratorem.
+Na ekranie Home przycisk **„Wczytaj przykładowe dane”** wypełnia aplikację przykładowym lejkiem. Pierwsze konto założone na serwerze tworzy firmę i zostaje administratorem.
 
 ## Mapa repozytorium
 
@@ -81,7 +81,7 @@ Na Pulpicie przycisk **„Wczytaj dane demo”** wypełnia aplikację przykłado
 
 ## Gałęzie i praca w repozytorium
 
-- `main` to aktualna wersja (0.21.0). CI uruchamia się przy każdym pushu i pull requeście.
+- `main` to wydana wersja; zmiany powstają na gałęziach i wchodzą przez pull request. CI uruchamia się przy każdym pushu do `main` i przy pull requeście.
 - `google-integracja` to szkic synchronizacji z Kalendarzem Google i Gmailem (WIP, nie do scalenia przed weryfikacją aplikacji u Google).
 - Konwencje: gałęzie `funkcja/…` i `poprawka/…`, commity i interfejs po polsku, każda zmiana z testem i wpisem w [CHANGELOG.md](../CHANGELOG.md). Pełne zasady: [CONTRIBUTING.md](../CONTRIBUTING.md).
 - Wersje są oznaczone tagami `v0.x.y` (od `v0.14.0`), lista w zakładce Tags na GitHubie.

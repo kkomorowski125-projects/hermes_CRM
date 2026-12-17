@@ -12,9 +12,25 @@
 | [Import i eksport](import-eksport.md) | CSV, kolumny, aliasy, duplikaty, kopia zapasowa |
 | [Hermes AI](hermes-ai.md) | Tryby działania, pytania lokalne, bezpieczeństwo |
 | [Hermes Voice](hermes-voice.md) | Wprowadzanie głosem i reguły parsera |
-| [Design system](design-system.md) | Kolory, typografia, komponenty, zasady pisania |
+| [Design system](design-system.md) | Kolory, typografia, komponenty |
+| [Język interfejsu](jezyk-interfejsu.md) | Zasady pisania tekstów i dopasowania do układu |
+| [Słownik pojęć](slownik.md) | Lead, szansa, następny krok i inne pojęcia, jednoznacznie |
 | [Testy](testy.md) | Uruchamianie i pisanie testów, zrzuty ekranu |
-| [Projekty i Zadania](projekty-i-zadania.md) | Delivery po wygranej, zadania, kolejka i szybkie dodawanie |
+| [Instalacja na Macu](instalacja-mac.md) | Instalator macOS, usługa w tle, aktualizacja |
+| [Projekty i Zadania](projekty-i-zadania.md) | Realizacja po wygranej, zadania, kolejka i szybkie dodawanie |
 | [Roadmapa](roadmapa.md) | Fazy, priorytety, metryki i ryzyka |
+
+## Raporty (`raporty/`)
+
+Zapis decyzji projektowych. Nie są instrukcją, pokazują, dlaczego Hermes wygląda tak, a nie inaczej.
+
+| Raport | Wersja | Zawartość |
+| --- | --- | --- |
+| [Audyt UX/UI](raporty/audyt-ux-ui-0.14.md) | 0.14 | Heurystyki, dług design systemu, priorytety |
+| [Animacje ukończenia i sukcesu](raporty/animacje-0.16.md) | 0.16 | Wzorce z Pipedrive i HubSpota, świętowanie |
+| [Audyt CRM](raporty/audyt-crm-0.22.md) | 0.22 | 22 usprawnienia dla sprzedającego foundera |
+| [Audyt z trzech perspektyw](raporty/audyt-crm-0.23.md) | 0.23 | Architekt CRM, handlowiec, projektant UX; plan Teraz, Następnie, Później |
+| [Testy z perspektywy handlowca](raporty/testy-uzytkownika-0.24.md) | 0.24 | 7 scenariuszy, 13 znalezionych problemów |
+| [Ruch w codziennej pracy](raporty/animacje-0.26.md) | 0.26 | Audyt animacji, skala czasu, zasady |
 
 Poza tym folderem: [README](../README.md), [historia zmian](../CHANGELOG.md), [jak współtworzyć](../CONTRIBUTING.md), [bezpieczeństwo](../SECURITY.md).

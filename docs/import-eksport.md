@@ -71,7 +71,7 @@ Plik ma separator średnik i BOM, więc Excel otwiera go z poprawnymi polskimi z
 
 ## Kopia zapasowa JSON
 
-Ustawienia → Ogólne → „Pobierz kopię” zapisuje wszystkie dane, ustawienia, nazwy pól i pola własne w jednym pliku. „Wczytaj kopię” przywraca je w całości, także w innej przeglądarce. Kopia ze starszej wersji Hermesa jest automatycznie przenoszona do bieżącego modelu. Klucz Claude API nie trafia do kopii. Format pliku jest opisany w [model-danych.md](model-danych.md#zapis-w-przeglądarce).
+Profil i ustawienia → Ogólne → „Pobierz kopię” zapisuje wszystkie dane, ustawienia, nazwy pól i pola własne w jednym pliku. „Wczytaj kopię” przywraca je w całości, także w innej przeglądarce. Kopia ze starszej wersji Hermesa jest automatycznie przenoszona do bieżącego modelu. Klucz Claude API nie trafia do kopii. Format pliku jest opisany w [model-danych.md](model-danych.md#zapis-w-przeglądarce).
 
 ## Waluta i telefon
 

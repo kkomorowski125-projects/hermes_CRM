@@ -14,7 +14,8 @@ export const EVENTS: Record<string, string> = {
   'deal.lost': 'Szansa przegrana',
   'offer.accepted': 'Oferta zaakceptowana',
   'meeting.booked': 'Umówione spotkanie',
-  'meeting.cancelled': 'Odwołane spotkanie'
+  'meeting.cancelled': 'Odwołane spotkanie',
+  'meeting.moved': 'Przełożone spotkanie'
 };
 export type HookEvent = { event: string; data: Record<string, unknown>; previous?: Record<string, unknown> };
 
