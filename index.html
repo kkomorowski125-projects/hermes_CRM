@@ -1772,7 +1772,6 @@ body{background:radial-gradient(560px 380px at 0 0,rgba(91,97,184,.24),transpare
 .tq-prev:empty{display:none}
 .tq-hit{background:var(--accent-soft,var(--surface-3));color:var(--accent-ink,var(--accent-ink))}
 .tq-hit.prio{background:var(--danger-bg);color:var(--late)}.tq-hit.miss{background:var(--surface-3);color:var(--mute)}
-.tq-help{margin:8px 22px 0;color:var(--faint);font-size:12px}
 .tbar{border-top:1px solid var(--line2);margin-top:16px}
 .tbar .owner-sel{margin-left:0}
 .sr-m{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -4588,7 +4587,6 @@ function renderTasks() {
     ${habitPanel()}
     <section class="panel tpanel">
       <form id="taskQuick" class="task-quick big" novalidate><span class="tq-ic">${ic('plus', 18)}</span><label class="sr" for="tq-main">Szybkie dodawanie zadania</label><input id="tq-main" data-role="tquick" placeholder="Dodaj zadanie, np. Zadzwonić do Jana jutro 10:00 p1 #Meble" autocomplete="off"><button type="submit" class="primary-button sm">Dodaj</button><div class="tq-prev" aria-live="polite"></div></form>
-      <p class="tq-help">Hermes rozpozna termin (<i>dziś, jutro, w piątek, w przyszłym tygodniu, za 3 dni, 12.12, bez terminu</i>), godzinę (<i>10:00, rano, za 2 h</i>), priorytet (<i>p1 do p4</i>), powtarzanie (<i>co poniedziałek, w dni robocze, co 2 tygodnie</i>) i rekord (<i>#nazwa</i>). Klawisz <kbd>Q</kbd> otwiera dodawanie z każdego miejsca.</p>
       <div class="toolbar tbar">
         <div class="seg" role="group" aria-label="Widok">${T_VIEWS.map(([k, l]) => `<button data-act="tview" data-v="${k}" aria-pressed="${state.tView === k}">${l}<em>${taskList(k).length}</em></button>`).join('')}</div>
         <div class="seg sm" role="group" aria-label="Typ zadania"><button data-act="ttype" data-v="" aria-pressed="${!state.tType}">Wszystkie</button>${Object.entries(TASK_TYPES).map(([k, [l, i]]) => `<button data-act="ttype" data-v="${k}" aria-pressed="${state.tType === k}" title="${l}">${ic(i, 14)}<span class="sr-m">${l}</span></button>`).join('')}</div>

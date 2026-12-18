@@ -29,6 +29,7 @@ Przegląd CTO i UX/UI zadań: `docs/raporty/przeglad-cto-ux-zadania-0.30.md`.
 - Termin zadania jest w linii pod tytułem, a nie w prawej kolumnie.
 - Przyciski przełożenia po najechaniu leżą nad wierszem i nie przestawiają tekstu.
 - Na telefonie nagłówek „Po terminie” pokazuje same przyciski.
+- Bez tekstu pomocy pod polem szybkiego dodawania na stronie Zadania (podpowiedź jest w samym polu i w pigułkach).
 
 ### Poprawione
 - Pierścień „Cel dnia” znów pokazuje postęp (brakowało koloru linii).
