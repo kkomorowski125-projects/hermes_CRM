@@ -15,6 +15,23 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
 - Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.
 
+## [0.30.0] · 18 grudnia 2026
+
+Zadania wzorem Todoist. Analiza i decyzje: `docs/raporty/zadania-wzorem-todoist-0.30.md`.
+
+### Dodane
+- Kolory terminów jak w Todoist: po terminie czerwony, dziś zielony, jutro bursztynowy, do tygodnia fioletowy z nazwą dnia.
+- „Przełóż wszystkie: Na dziś / Na jutro” w sekcji Po terminie, z Cofnij.
+- Klawisz Q: szybkie dodawanie zadania z każdego ekranu (na karcie rekordu zadanie trafia do niego).
+- Klik w rozpoznany element szybkiego dodawania zostawia go w treści jako zwykły tekst.
+- Nowe wyrażenia: rano, w południe, po południu, wieczorem, za 2 h, w przyszłym tygodniu, przyszły piątek, w weekend, koniec miesiąca, bez terminu.
+- Powtarzanie: w dni robocze, co 2 tygodnie, co poniedziałek / w każdy piątek.
+- Przeciąganie zadania na dzień w pasku tygodnia.
+
+### Zmienione
+- Zaległe zadanie ma w wierszu przycisk „Dziś” zamiast „+3 dni”.
+- Rozpoznane elementy szybkiego dodawania mają wygląd pigułek (wcześniej bez tła i odstępów).
+
 ## [0.29.3] · 16 grudnia 2026
 
 Test QA umawiania spotkań: raport w `docs/raporty/testy-qa-umawianie-0.29.md`.

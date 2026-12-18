@@ -110,7 +110,7 @@ ok(q.hits.some(h => h[0] === 'miss') && !q.obj, 'parser: nieznany rekord');
 click('[data-act="go"][data-page="tasks"]');
 ok(txt('h1').startsWith('Zadania') && d.querySelectorAll('.trow').length === E("taskList('today').length"), 'strona Zadania: widok Na dziś');
 inp('#tq-main', 'Sprawdzić umowę jutro p2 #Lingua');
-ok(/jutro/.test(txt('#taskQuick .tq-prev')) && /Lead: Szkoła Językowa Lingua/.test(txt('#taskQuick .tq-prev')), 'podgląd rozpoznanych pól');
+ok(/jutro/i.test(txt('#taskQuick .tq-prev')) && /Lead: Szkoła Językowa Lingua/.test(txt('#taskQuick .tq-prev')), 'podgląd rozpoznanych pól');
 submit('#taskQuick');
 const nt = E('db.task[db.task.length-1]');
 ok(nt.title === 'Sprawdzić umowę' && nt.priority === 2 && nt.obj === 'lead' && nt.rid === 'l6' && nt.due === E('addDays(1)'), 'szybkie dodanie zapisuje zadanie');

@@ -170,3 +170,17 @@ Typowy klient: szansa sprzedaży z opłatą wdrożeniową i abonamentem → wdro
 ### Moduł Analityki
 
 „MRR i abonamenty” (do dodania w trybie edycji układu): MRR, zmiana netto i wykres 6 miesięcy.
+
+---
+
+# Wersja 0.30: zadania wzorem Todoist
+
+Szczegóły i uzasadnienie: [raport](raporty/zadania-wzorem-todoist-0.30.md).
+
+- **Kolory terminów:** po terminie czerwony, dziś zielony, jutro bursztynowy, 2 do 6 dni fioletowy z nazwą dnia, dalej szary (`dueTone`, `dueText`).
+- **Przełóż wszystkie** w nagłówku „Po terminie” (`moveTasks`, akcja `task-move-late`), z Cofnij. Zaległe zadanie ma w wierszu przycisk „Dziś”.
+- **Klawisz Q** otwiera okno szybkiego dodawania (`openQuickAdd`). Na karcie rekordu i w panelu zadanie trafia do otwartego rekordu.
+- **Klikalne rozpoznanie:** klik w element podglądu dopisuje go do `form.dataset.ignore`, a `parseQuick(raw, { ignore })` zostawia go w treści.
+- **Parser:** rano, w południe, po południu, wieczorem, za N h, w przyszłym tygodniu, przyszły {dzień}, w weekend, koniec miesiąca, bez terminu.
+- **Powtarzanie:** nowe wartości `recur`: `workdays` i `biweekly`; „co poniedziałek” daje `weekly` z terminem w najbliższy poniedziałek.
+- **Przeciąganie** wiersza zadania na dzień w pasku tygodnia zmienia termin.
