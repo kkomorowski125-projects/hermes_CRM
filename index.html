@@ -2709,6 +2709,53 @@ body.tdrag .week::after{content:attr(data-hint);position:absolute;left:50%;top:-
   .tgroups .trow[data-sw="l"].m-sw-go>*{transform:translateX(-110%)}
   .tgroups .trow.m-sw-go::before{opacity:1}
 }
+
+/* ===== 0.31: kolejka na karcie rekordu (HubSpot) ===== */
+.qbar{position:sticky;top:56px;z-index:12;margin:-4px 0 18px;padding:12px 16px 10px;border:1px solid var(--accent-line);border-radius:var(--r-lg,14px);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:var(--shadow-pop)}
+.qb-top{display:flex;align-items:center;gap:12px}
+.qb-ic{display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink)}
+.qb-ttl{display:flex;flex-direction:column;gap:1px;white-space:nowrap}
+.qb-ttl .eyebrow{margin:0}
+.qb-ttl b{font:600 14px var(--display);letter-spacing:-.01em}
+.qbar .q-prog{height:6px;min-width:60px}
+.qbar .q-prog i{background:var(--accent)}
+.qbar .mini[data-act="q-prev"] svg{transform:rotate(180deg)}
+.qbar .mini[disabled]{opacity:.35;pointer-events:none}
+.qb-task{display:flex;align-items:center;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line2)}
+.qb-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.qb-main h2{margin:0;font:600 18px/1.25 var(--display);letter-spacing:-.02em}
+.qb-main small{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--faint);font-size:12px}
+.qb-main small [class^="due-"]{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.qb-notes{margin:2px 0 0;color:var(--mute);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qb-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;flex-shrink:0;max-width:56%}
+.qb-acts kbd{margin-left:6px;opacity:.75}
+.qbar .primary-button kbd{background:rgba(255,255,255,.2);border-color:transparent;color:inherit;box-shadow:none}
+.qbar.stuck{padding-top:8px;padding-bottom:8px;border-top-left-radius:0;border-top-right-radius:0}
+.qbar.stuck .qb-notes,.qbar.stuck .qb-next,.qbar.stuck .qb-ttl .eyebrow{display:none}
+.qbar.stuck .qb-task{margin-top:6px;padding-top:6px}
+.qbar.stuck .qb-main h2{font-size:15px}
+.rec-next.q-cur{box-shadow:0 0 0 2px var(--accent);border-color:var(--accent)}
+.qb-move{display:inline-flex;gap:4px}
+.qb-next{display:flex;align-items:center;gap:6px;margin:8px 0 0;color:var(--faint);font-size:12px;white-space:nowrap;overflow:hidden}
+.qb-next b{font-weight:500;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.qb-next em{font-style:normal;color:var(--faint)}
+.qb-away{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line2);font-size:13px;color:var(--mute)}
+.qb-away span{display:inline-flex;align-items:center;gap:6px}
+.qbar.away{border-color:var(--line)}
+.trow.q-cur{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.rec-grid.q-enter,.rec-head.q-enter{animation:q-enter .24s var(--ease-out)}
+@media (max-width:1100px){ .qb-task{flex-direction:column;align-items:stretch} .qb-acts{max-width:none;justify-content:flex-start} }
+@media (max-width:820px){
+  .qbar{top:calc(var(--m-top,56px) + 6px);margin:0 -4px 14px;padding:10px 12px}
+  .qb-ttl .eyebrow,.qb-acts kbd,.qb-next{display:none}
+  .qb-top{flex-wrap:wrap;gap:8px 10px}
+  .qb-ttl{flex:1}
+  .qbar .q-prog{order:5;flex-basis:100%;height:4px}
+  .qbar [data-act="q-exit"]{font-size:0;gap:0;padding:0 8px}
+  .qbar [data-act="q-exit"] svg{width:16px;height:16px}
+  .qb-main h2{font-size:16px}
+  .qb-acts .primary-button{flex:1}
+}
 </style>
 </head>
 <body>
@@ -4199,11 +4246,12 @@ function dueLabel(t) {
 }
 const recOfTask = t => t.obj && db[t.obj] ? find(t.obj, t.rid) : null;
 function taskRow(t, o = {}) {
+  const qcur = state.queue && state.page === 'record' && !t.done && state.queue.showId === t.id;
   const r = recOfTask(t), late = !t.done && t.due && t.due < today, p = PRIO[t.priority] || PRIO[4];
   const recChip = r && !o.noRec ? `<button class="tchip" data-act="open" data-obj="${t.obj}" data-id="${r.id}" title="${esc(SCHEMA[t.obj].one)}">${ic(SCHEMA[t.obj].icon, 13)}${esc(recLabel(t.obj, r))}</button>` : '';
   const owners = ownerList().length > 1 && t.owner && !o.noOwner ? `<span class="towner" title="${esc(t.owner)}">${avatar(t.owner, 'contact', 22)}</span>` : '';
   const snz = late ? [['0', 'Dziś'], ['1', 'Jutro'], ['mon', 'Pon.']] : [['1', 'Jutro'], ['3', '+3 dni'], ['mon', 'Pon.']];
-  return `<div class="trow${t.done ? ' done' : ''}${late ? ' late' : ''}" data-act="task-open" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}"${t.done ? '' : ' draggable="true" data-drag="task"'}>
+  return `<div class="trow${t.done ? ' done' : ''}${late ? ' late' : ''}${qcur ? ' q-cur' : ''}" data-act="task-open" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}"${t.done ? '' : ' draggable="true" data-drag="task"'}>
     <button class="tcheck${t.step ? ' step' : ''}" style="--pc:${p[1]}" data-act="task-done" data-id="${esc(t.id)}" aria-label="${t.done ? 'Przywróć zadanie' : 'Oznacz jako zrobione'}" title="${t.done ? 'Przywróć' : t.step ? 'Zrobione, zaplanuj kolejny krok' : 'Zrobione'}">${ic('tick', 12)}</button>
     <div class="tmain"><b>${esc(t.title)}</b><small><span class="tdue-m">${dueLabel(t)}</span><span class="ttype">${ic(TASK_TYPES[t.type][1], 13)}${TASK_TYPES[t.type][0]}</span>${t.priority < 4 ? `<span class="tprio" style="color:${p[1]}">${ic('flag', 12)}${p[0]}</span>` : ''}${t.recur ? `<span class="ttype" title="${esc(RECUR[t.recur])}">${ic('repeat', 12)}${esc(RECUR[t.recur])}</span>` : ''}${t.renewal ? '<span class="kind-pill renew">Odnowienie</span>' : t.step ? '<span class="kind-pill">Następny krok</span>' : ''}${recChip}</small>${t.notes && !o.compact ? `<p>${esc(t.notes)}</p>` : ''}</div>
     ${t.done || o.noSnooze ? '' : `<span class="tsnooze" role="group" aria-label="Przełóż">${snz.map(([d, l]) => `<button class="chip-btn sm" data-act="task-snooze" data-id="${esc(t.id)}" data-d="${d}" title="Przełóż: ${l}">${l}</button>`).join('')}</span>`}
@@ -4605,7 +4653,64 @@ function startQueue() {
   if (!ids.length) { toast('W tym widoku nie ma otwartych zadań'); return; }
   state.queue = { ids, i: 0, done: 0, moved: 0, skipped: 0, waitStep: false, finished: false, view: (T_VIEWS.find(x => x[0] === state.tView) || T_VIEWS[0])[1] };
   state.qatype = 'call';
-  state.page = 'tasks'; state.rec = null; openRec = null; renderDrawer(); render(); window.scrollTo(0, 0);
+  queueShow(); render(); window.scrollTo(0, 0);
+}
+/* 0.31: kolejka jak w HubSpocie prowadzi przez karty rekordów. Zadanie leada, szansy albo projektu otwiera jego kartę
+   z paskiem kolejki u góry; zadania bez takiego rekordu zostają na ekranie kolejki w Zadaniach */
+const qRecOf = t => t && REC_OBJS.includes(t.obj) && recOfTask(t) ? { obj: t.obj, id: t.rid } : null;
+function queueShow() {
+  const q = state.queue; if (!q) return;
+  const t = queueCur(), rr = qRecOf(t);
+  q.showId = t ? t.id : '';
+  if (rr) {
+    if (state.page !== 'record') state.back = { page: 'tasks', obj: state.obj, pView: state.pView };
+    state.page = 'record'; state.rec = rr; state.picker = null; state.tl = 'all'; state.outcome = '';
+    pushRecent(rr.obj, rr.id);
+  } else { state.page = 'tasks'; state.rec = null; }
+  openRec = null; renderDrawer();
+}
+function queueExit() { state.queue = null; state.page = 'tasks'; state.rec = null; openRec = null; renderDrawer(); render(); window.scrollTo(0, 0); }
+function queuePrev() {
+  const q = state.queue; if (!q) return;
+  let j = q.i - 1; while (j >= 0 && (!taskById(q.ids[j]) || taskById(q.ids[j]).done)) j--;
+  if (j < 0) return;
+  const was = (q.res || {})[q.ids[j]]; if (was && q[was] > 0) q[was]--; if (q.res) delete q.res[q.ids[j]];
+  q.i = j; q.finished = false; queueShow(); render(); window.scrollTo(0, 0);
+}
+function queueBack() {
+  const q = state.queue; if (!q) return;
+  const sh = q.showId && taskById(q.showId);
+  if (q.showId && (!sh || sh.done) && !(q.res || {})[q.showId]) { q.done++; (q.res = q.res || {})[q.showId] = 'done'; }
+  queueShow(); render(); window.scrollTo(0, 0);
+}
+function queueBar() {
+  const q = state.queue, t = queueCur(); if (!q) return '';
+  if (!t) return `<section class="qbar away" aria-label="Kolejka zadań"><div class="qb-away"><span>${ic('tick', 15)}<b>Kolejka zakończona.</b> Wszystkie zadania z tej listy są za Tobą.</span><button class="primary-button sm" data-act="q-back">Podsumowanie${ic('arrow', 14)}</button></div></section>`;
+  const total = q.ids.length, pos = Math.min(q.i + 1, total), p = PRIO[t.priority] || PRIO[4];
+  const here = !!state.rec && t.obj === state.rec.obj && t.rid === state.rec.id;
+  const sh = q.showId && q.showId !== t.id ? taskById(q.showId) : null;
+  const justDone = q.showId && q.showId !== t.id && (!sh || sh.done);
+  const nx = q.ids.slice(q.i + 1).map(id => taskById(id)).find(x => x && !x.done), nr = nx && recOfTask(nx);
+  const head = `<div class="qb-top"><span class="qb-ic">${ic('play', 13)}</span><span class="qb-ttl"><span class="eyebrow">Kolejka · ${esc(q.view)}</span><b>Zadanie ${pos} z ${total}</b></span>
+    <div class="q-prog" role="progressbar" aria-label="Postęp kolejki" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${q.i}"><i style="width:${q.i / total * 100}%"></i></div>
+    <button class="mini" data-act="q-prev" title="Poprzednie zadanie (←)" aria-label="Poprzednie zadanie"${q.i ? '' : ' disabled'}>${ic('chevron', 15)}</button>
+    <button class="ghost-button sm" data-act="q-exit" title="Zakończ kolejkę (Esc)" aria-label="Zakończ kolejkę">${ic('close', 14)}Zakończ</button></div>`;
+  if (!here) return `<section class="qbar away" aria-label="Kolejka zadań">${head}
+    <div class="qb-away"><span>${justDone ? `${ic('tick', 15)}<b>Zrobione.</b> Następne zadanie: ${esc(t.title)}` : `Oglądasz rekord spoza kolejki. Bieżące zadanie: <b>${esc(t.title)}</b>`}</span><button class="primary-button sm" data-act="q-back">${justDone ? 'Dalej' : 'Wróć do zadania'}${ic('arrow', 14)}</button></div></section>`;
+  return `<section class="qbar" aria-label="Kolejka zadań">${head}
+    <div class="qb-task">
+      <div class="qb-main"><h2>${esc(t.title)}</h2>
+        <small><span class="ttype">${ic(TASK_TYPES[t.type][1], 13)}${TASK_TYPES[t.type][0]}</span>${t.priority < 4 ? `<span class="tprio" style="color:${p[1]}">${ic('flag', 12)}${p[0]}</span>` : ''}${t.due ? dueLabel(t) : ''}${t.renewal ? '<span class="kind-pill renew">Odnowienie</span>' : t.step ? '<span class="kind-pill">Następny krok</span>' : ''}${t.recur ? `<span class="ttype">${ic('repeat', 12)}${esc(RECUR[t.recur])}</span>` : ''}</small>
+        ${t.notes ? `<p class="qb-notes">${esc(t.notes)}</p>` : ''}</div>
+      <div class="qb-acts">
+        <button class="primary-button" data-act="q-done">${ic('tick', 16)}Zrobione i dalej<kbd>D</kbd></button>
+        <button class="ghost-button" data-act="q-skip">Pomiń<kbd>S</kbd></button>
+        <span class="qb-move" role="group" aria-label="Przełóż">${[['Jutro', 1], ['Za 3 dni', 3], ['Za tydzień', 7]].map(([l, d]) => `<button class="chip-btn sm" data-act="q-move" data-d="${d}" title="Przełóż: ${l} (${d})">${l}</button>`).join('')}</span>
+        ${t.step || t.renewal ? '' : `<button class="mini" data-act="task-open" data-id="${esc(t.id)}" title="Edytuj zadanie" aria-label="Edytuj zadanie">${ic('edit', 14)}</button>`}
+      </div>
+    </div>
+    <p class="qb-next">${nx ? `<span>Następne:</span>${ic(TASK_TYPES[nx.type][1], 13)}<b>${esc(nx.title)}</b>${nr ? `<em>${esc(recLabel(nx.obj, nr))}</em>` : ''}` : '<span>To ostatnie zadanie w kolejce</span>'}</p>
+  </section>`;
 }
 function queueCur() {
   const q = state.queue; if (!q) return null;
@@ -4614,12 +4719,12 @@ function queueCur() {
 }
 function queueAdvance(kind) {
   const q = state.queue; if (!q) return;
-  if (kind) q[kind]++;
+  if (kind) { q[kind]++; const cid = q.ids[q.i]; if (cid) (q.res = q.res || {})[cid] = kind; }
   q.i++; if (q.i >= q.ids.length) q.finished = true;
   const bar = $('.q-prog i'), was = bar ? bar.style.width : '';
-  render(); window.scrollTo(0, 0);
+  queueShow(); render(); window.scrollTo(0, 0);
   if (!canAnimate()) return;
-  const g = $('.q-grid'); if (g) g.classList.add('q-enter');
+  const g = $('.q-grid') || $('.rec-grid'); if (g) g.classList.add('q-enter');
   const nb = $('.q-prog i');
   if (nb && was) { const to = nb.style.width; nb.style.width = was; raf(() => raf(() => { nb.style.width = to; })); }
   if (!queueCur() && q.done > 0) { const ic = $('.q-end-ic'); burst(20, .9, ic ? centerOf(ic) : undefined); }
@@ -7177,7 +7282,8 @@ document.addEventListener('click', e => {
 function recNextBox(obj, r) {
   if (!isLive(obj, r)) return '';
   const late = r.nextDate && r.nextDate < today;
-  return `<section class="nextbox rec-next${late ? ' late' : ''}${r.nextStep ? '' : ' empty-step'}"><div><span class="eyebrow">Następny krok</span><b>${r.nextStep ? esc(r.nextStep) : 'Brak następnego kroku'}</b>${r.nextDate ? `<small>${late ? 'Po terminie · ' : ''}${esc(rel(r.nextDate))}${dayDiff(r.nextDate) > 1 || dayDiff(r.nextDate) < -1 ? '' : ' · ' + esc(fdate(r.nextDate))}</small>` : ''}</div>
+  const qc = state.queue && state.queue.showId === `s:${obj}:${r.id}` && queueCur() && queueCur().id === state.queue.showId;
+  return `<section class="nextbox rec-next${late ? ' late' : ''}${qc ? ' q-cur' : ''}${r.nextStep ? '' : ' empty-step'}"><div><span class="eyebrow">Następny krok</span><b>${r.nextStep ? esc(r.nextStep) : 'Brak następnego kroku'}</b>${r.nextDate ? `<small>${late ? 'Po terminie · ' : ''}${esc(rel(r.nextDate))}${dayDiff(r.nextDate) > 1 || dayDiff(r.nextDate) < -1 ? '' : ' · ' + esc(fdate(r.nextDate))}</small>` : ''}</div>
     <div class="nb-acts">${r.nextStep ? `<button class="primary-button sm" data-act="done" data-kind="step" data-obj="${obj}" data-id="${r.id}">${ic('tick', 15)}Zrobione</button>` : ''}<button class="ghost-button sm" data-act="nextstep" data-obj="${obj}" data-id="${r.id}">${r.nextStep ? 'Zmień' : 'Ustal krok'}</button></div></section>`;
 }
 function pickRes(kind) {
@@ -7279,7 +7385,7 @@ function renderRecord() {
   const b = state.back;
   const sameObj = b && b.page === 'pipeline' && b.pView === obj;
   const backBtn = b && b.page !== 'list' && b.page !== 'record' && !sameObj ? `<button class="crumb" data-act="rec-back">${ic('chevron', 14)}${b.page === 'pipeline' && SCHEMA[b.pView] ? SCHEMA[b.pView].many : BACK_LABEL[b.page] || 'Wróć'}</button><span class="crumb-sep">/</span>` : '';
-  main.innerHTML = `<nav class="crumbs" aria-label="Okruszki">${backBtn}<button class="crumb" data-act="go-obj" data-obj="${obj}">${backBtn ? '' : ic('chevron', 14)}${S.many}</button><span class="crumb-sep">/</span><span class="crumb-cur">${esc(r.name)}</span></nav>
+  main.innerHTML = `${state.queue ? queueBar() : ''}<nav class="crumbs" aria-label="Okruszki">${backBtn}<button class="crumb" data-act="go-obj" data-obj="${obj}">${backBtn ? '' : ic('chevron', 14)}${S.many}</button><span class="crumb-sep">/</span><span class="crumb-cur">${esc(r.name)}</span></nav>
     <section class="panel rec-head" id="rec-head">${recHead(obj, r)}</section>
     <div class="rec-grid">
       <aside class="rec-side">${recNextBox(obj, r)}${obj === 'project' ? '' : recTasks(obj, r)}${assocContacts(obj, r)}${assocCompany(obj, r)}${recDetails(obj, r)}${recRelated(obj, r)}</aside>
@@ -7399,7 +7505,7 @@ function openAddRec(obj, preset) {
 
 const KEYS = [
   ['Wszędzie', [[['⌘', 'K'], 'Wyszukiwarka'], [['/'], 'Wyszukiwarka'], [['⌘', 'J'], 'Ask Hermes AI'], [['N'], 'Nowy rekord w bieżącym widoku'], [['Q'], 'Szybko dodaj zadanie'], [['V'], 'Dodaj głosem'], [['?'], 'Pomoc i skróty'], [['⌘', '['], 'Wstecz: poprzednia karta lub widok'], [['['], 'Zwiń albo rozwiń panel boczny'], [['Esc'], 'Zamknij okno lub panel, wróć z karty']]],
-  ['Kolejka zadań', [[['D'], 'Zrobione i dalej'], [['↵'], 'Zrobione i dalej'], [['S'], 'Pomiń'], [['1'], 'Przełóż na jutro'], [['3'], 'Przełóż o 3 dni'], [['7'], 'Przełóż o tydzień'], [['Esc'], 'Zakończ kolejkę']]],
+  ['Kolejka zadań', [[['D'], 'Zrobione i dalej'], [['↵'], 'Zrobione i dalej'], [['S'], 'Pomiń'], [['←'], 'Poprzednie zadanie'], [['1'], 'Przełóż na jutro'], [['3'], 'Przełóż o 3 dni'], [['7'], 'Przełóż o tydzień'], [['Esc'], 'Zakończ kolejkę']]],
   ['Wyszukiwarka', [[['↑', '↓'], 'Wybór wyniku'], [['↵'], 'Otwórz'], [['Tab'], 'Następny zakres']]],
   ['Karta rekordu', [[['⌘', '↵'], 'Zapisz wpis w historii'], [['↵'], 'Otwórz kartę w lejku (z klawiatury)']]]
 ];
@@ -8632,7 +8738,9 @@ document.addEventListener('click', e => {
     }
     case 'ttype': state.tType = t.dataset.v; renderTasks(); break;
     case 'q-start': startQueue(); break;
-    case 'q-exit': state.queue = null; render(); window.scrollTo(0, 0); break;
+    case 'q-exit': queueExit(); break;
+    case 'q-prev': queuePrev(); break;
+    case 'q-back': queueBack(); break;
     case 'q-skip': qLeave(() => queueAdvance('skipped')); break;
     case 'q-move': queueMove(+t.dataset.d); break;
     case 'q-done': qLeave(() => queueDone()); break;
@@ -9187,13 +9295,17 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey && e.target.id === 'ai-input') { e.preventDefault(); const f = $('#aiForm'); if (f) f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); return; }
   if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && (e.target.id === 'act-text' || e.target.id === 'ract-text')) { e.preventDefault(); logEntry(e.target.id === 'ract-text' ? 'rec' : 'drawer'); return; }
   if (e.key === 'Enter' && e.target.dataset && e.target.dataset.role === 'pick') { e.preventDefault(); const b = $('#pick-res .pick-row'); if (b) b.click(); return; }
-  if (state.queue && state.page === 'tasks' && !isModal() && !vc.open && !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) && !e.metaKey && !e.ctrlKey) {
+  if (state.queue && (state.page === 'tasks' || state.page === 'record') && !isModal() && !vc.open && !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) && !e.metaKey && !e.ctrlKey) {
     const k = e.key.toLowerCase();
-    if (state.queue.finished || !queueCur()) { if (e.key === 'Escape' || k === 'enter') { e.preventDefault(); state.queue = null; render(); } return; }
-    if (k === 'd' || k === 'enter') { e.preventDefault(); qLeave(() => queueDone()); return; }
+    if (state.queue.finished || !queueCur()) { if (e.key === 'Escape') { e.preventDefault(); queueExit(); } else if (k === 'enter') { e.preventDefault(); if (state.page === 'record') queueBack(); else queueExit(); } return; }
+    const onRec = state.page === 'record', here = !onRec || (state.rec && queueCur().obj === state.rec.obj && queueCur().rid === state.rec.id);
+    const enterOk = k === 'enter' && !(e.target.closest && e.target.closest('button, a, [role="button"]'));
+    if (e.key === 'Escape') { e.preventDefault(); queueExit(); return; }
+    if (e.key === 'ArrowLeft' && !e.altKey) { e.preventDefault(); queuePrev(); return; }
+    if (!here) { if (enterOk) { e.preventDefault(); queueBack(); } return; }
+    if (k === 'd' || enterOk) { e.preventDefault(); qLeave(() => queueDone()); return; }
     if (k === 's') { e.preventDefault(); qLeave(() => queueAdvance('skipped')); return; }
     if (['1', '3', '7'].includes(k)) { e.preventDefault(); queueMove(+k); return; }
-    if (e.key === 'Escape') { e.preventDefault(); state.queue = null; render(); return; }
   }
   if (e.key === 'Escape') {
     if (vc.open) closeVoice();
@@ -10319,7 +10431,7 @@ function navBack() {
   window.scrollTo(0, v.y || 0);
   return true;
 }
-window.addEventListener('scroll', () => { if (nav.cur) nav.cur.y = window.scrollY; }, { passive: true });
+window.addEventListener('scroll', () => { if (nav.cur) nav.cur.y = window.scrollY; const qb = document.querySelector('.qbar'); if (qb) qb.classList.toggle('stuck', window.scrollY > 140); }, { passive: true });
 document.addEventListener('mouseup', e => { if (e.button === 3 && nav.stack.length) { e.preventDefault(); navBack(); } });
 
 /* 0.26: wejście na nowy ekran na komputerze (telefon ma własne przejścia niżej) */

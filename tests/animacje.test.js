@@ -94,12 +94,15 @@ const mm = reduce => w => { w.matchMedia = q => ({ matches: reduce && /reduce/.t
 
   /* kolejka */
   E("state.page='tasks'; render()");
-  click('[data-act="tview"][data-v="open"]'); click('[data-act="q-start"]');
+  E("db.task.push({ id: 'qa1', title: 'Bez rekordu A', type: 'todo', priority: 4, due: today, time: '', obj: '', rid: '', owner: me(), notes: '', recur: '', done: false, doneAt: '', created: today }, { id: 'qa2', title: 'Bez rekordu B', type: 'todo', priority: 4, due: today, time: '', obj: '', rid: '', owner: me(), notes: '', recur: '', done: false, doneAt: '', created: today })");
+  E("state.queue = { ids: ['qa1', 'qa2', db.task.find(t => !t.done && t.obj === 'deal').id], i: 0, done: 0, moved: 0, skipped: 0, waitStep: false, finished: false, view: 'Test' }; queueShow(); render()");
   const first = E('queueCur().id');
   click('[data-act="q-skip"]');
   ok(d.querySelector('.q-grid').classList.contains('q-leave') && E('queueCur().id') === first, 'kolejka: zadanie wyjeżdża, zanim przejdzie dalej');
   await wait(220);
   ok(E('queueCur().id') !== first && d.querySelector('.q-grid').classList.contains('q-enter'), 'kolejka: następne zadanie wjeżdża');
+  click('[data-act="q-skip"]'); await wait(220);
+  ok(E('state.page') === 'record' && d.querySelector('.rec-grid').classList.contains('q-enter'), 'kolejka: karta rekordu wjeżdża');
   key(d.body, 'Escape');
 
   /* fokus w oknach dialogowych */

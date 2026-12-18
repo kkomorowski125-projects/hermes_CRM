@@ -191,3 +191,16 @@ Szczegóły i uzasadnienie: [raport](raporty/zadania-wzorem-todoist-0.30.md).
 - Termin w linii pod tytułem (`.tdue-m`); przyciski przełożenia leżą nad wierszem.
 - Gesty na telefonie na liście Zadań: w prawo zrobione, w lewo pierwszy przycisk przełożenia (Dziś dla zaległych, Jutro dla pozostałych).
 - Home: „Wszystkie na dziś” w sekcji Zaległe (akcja `home-move-late`).
+
+---
+
+# Wersja 0.31: kolejka na kartach rekordów (HubSpot)
+
+„Rozpocznij kolejkę” działa jak „Start tasks” w HubSpocie: Hermes przechodzi ekran po ekranie przez karty rekordów, których dotyczą zadania.
+
+- **Gdzie pokazuje zadanie:** `queueShow()` ustawia ekran według bieżącego zadania. Lead, szansa i projekt (`REC_OBJS`) otwierają kartę (`state.page = 'record'`); pozostałe zadania zostają na ekranie kolejki w Zadaniach (`renderQueue`).
+- **Pasek kolejki** (`queueBar()`, klasa `.qbar`) jest pierwszym elementem karty i przykleja się pod górnym paskiem; po przewinięciu dostaje klasę `.stuck` i chowa notatkę oraz podgląd następnego zadania.
+- **Akcje i skróty:** `D` lub Enter zrobione i dalej, `S` pomiń, `1` / `3` / `7` przełóż, `←` poprzednie (`queuePrev`), `Esc` zakończ (`queueExit`). Skróty działają tylko na karcie bieżącego zadania; na innej karcie Enter wraca do zadania (`queueBack`).
+- **Liczniki:** `q.res` pamięta wynik każdego zadania (done, moved, skipped), więc „Poprzednie” cofa licznik, a zadanie zamknięte poza paskiem dolicza się przy „Dalej”.
+- **Wyróżnienie:** bieżące zadanie na karcie ma klasę `.q-cur` (wiersz zadania albo blok „Następny krok”).
+- Testy: `tests/kolejka-hubspot-0.31.test.js`.

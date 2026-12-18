@@ -15,6 +15,22 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
 - Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.
 
+## [0.31.0] · 18 grudnia 2026
+
+Kolejka zadań jak w HubSpocie: prowadzi ekran po ekranie przez karty rekordów.
+
+### Dodane
+- Zadanie leada, szansy albo projektu otwiera w kolejce pełną kartę tego rekordu (historia, kontakty, pole wpisu), a kolejne zadanie przełącza ekran automatycznie.
+- Pasek kolejki nad kartą: pozycja „Zadanie 3 z 7”, postęp, treść zadania z typem, priorytetem, terminem i notatką, Zrobione i dalej, Pomiń, Przełóż (jutro, 3 dni, tydzień), Edytuj, Poprzednie, Zakończ oraz podgląd następnego zadania. Po przewinięciu pasek robi się zwarty i zostaje u góry.
+- Bieżące zadanie jest wyróżnione na karcie (lista zadań albo blok „Następny krok”).
+- Klawisz ← wraca do poprzedniego zadania i cofa jego licznik w podsumowaniu.
+- Otwarcie innego rekordu w trakcie kolejki: pasek proponuje „Wróć do zadania”. Zadanie zamknięte kółkiem na karcie: pasek proponuje „Dalej”, a podsumowanie je liczy.
+
+### Zmienione
+- Zadania bez leada, szansy ani projektu (bez rekordu, przy firmie albo kontakcie) zostają na dotychczasowym ekranie kolejki z kontekstem.
+- Esc i „Zakończ” wracają do Zadań, a nie do ostatniej karty.
+- Enter na przycisku nie zamyka już zadania w kolejce.
+
 ## [0.30.1] · 18 grudnia 2026
 
 Przegląd CTO i UX/UI zadań: `docs/raporty/przeglad-cto-ux-zadania-0.30.md`.
