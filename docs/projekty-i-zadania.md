@@ -184,3 +184,10 @@ Szczegóły i uzasadnienie: [raport](raporty/zadania-wzorem-todoist-0.30.md).
 - **Parser:** rano, w południe, po południu, wieczorem, za N h, w przyszłym tygodniu, przyszły {dzień}, w weekend, koniec miesiąca, bez terminu.
 - **Powtarzanie:** nowe wartości `recur`: `workdays` i `biweekly`; „co poniedziałek” daje `weekly` z terminem w najbliższy poniedziałek.
 - **Przeciąganie** wiersza zadania na dzień w pasku tygodnia zmienia termin.
+
+## 0.30.1: po przeglądzie CTO i UX
+
+- Wyróżnienie w polu: `quickMarks(input, hits)` rysuje warstwę `.tq-hl` pod przezroczystym polem (`.tq-in`); każde trafienie parsera ma trzeci element `raw` z dosłownym fragmentem.
+- Termin w linii pod tytułem (`.tdue-m`); przyciski przełożenia leżą nad wierszem.
+- Gesty na telefonie na liście Zadań: w prawo zrobione, w lewo pierwszy przycisk przełożenia (Dziś dla zaległych, Jutro dla pozostałych).
+- Home: „Wszystkie na dziś” w sekcji Zaległe (akcja `home-move-late`).

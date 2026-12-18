@@ -24,6 +24,9 @@ q = P('Wysłać raport jutro', "{ defaultToday: true, ignore: ['jutro'] }");
 ok(q.title === 'Wysłać raport jutro' && q.due === E('today'), 'zignorowany fragment zostaje w treści');
 ok(E("nextDue('2026-12-18', 'workdays')") > E('today') && ![0, 6].includes(new Date(E("nextDue(today, 'workdays')") + 'T12:00:00').getDay()), 'nextDue dla dni roboczych pomija weekend');
 
+const wdName = E("['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'][new Date(today + 'T12:00:00').getDay()]");
+q = P('Telefon w ' + wdName);
+ok(q.due === E('addDays(7)'), 'nazwa dzisiejszego dnia oznacza ten dzień za tydzień');
 /* klik w rozpoznany element zamienia go w tekst */
 click('[data-act="go"][data-page="tasks"]');
 inp('#tq-main', 'Wysłać ofertę jutro p1');
@@ -69,4 +72,26 @@ E(`openRecord('deal', '${deal}')`);
 key(d.body, 'q');
 ok(d.querySelector('#qaForm').dataset.id === deal, 'Q na karcie szansy dodaje zadanie do niej');
 E('closeModal()');
+
+/* 0.30.1: przegląd CTO i UX */
+// wyróżnienie rozpoznanych fragmentów w samym polu
+click('[data-act="go"][data-page="tasks"]');
+inp('#tq-main', 'Oferta jutro p1');
+const marks = [...d.querySelectorAll('#taskQuick .tq-hl mark')].map(m => m.className + ':' + m.textContent);
+ok(marks.includes('due:jutro') && marks.includes('prio:p1'), 'pole wyróżnia rozpoznane fragmenty');
+ok(d.querySelector('#taskQuick .tq-hl').textContent.trim() === 'Oferta jutro p1', 'warstwa wyróżnień ma ten sam tekst co pole');
+inp('#tq-main', '');
+ok(!d.querySelector('#taskQuick .tq-hl mark'), 'puste pole czyści wyróżnienia');
+// termin w linii pod tytułem
+ok(!!d.querySelector('.trow .tdue-m [class^="due-"]'), 'termin w linii pod tytułem');
+// Home: wszystkie zaległe na dziś
+E(`db.task.push({ id: 'th1', title: 'Zaległe na Home', type: 'todo', priority: 4, due: addDays(-2), time: '', obj: '', rid: '', owner: me(), notes: '', recur: '', done: false, doneAt: '', created: today })`);
+click('[data-act="go"][data-page="overview"]');
+ok(!!d.querySelector('[data-act="home-move-late"]'), 'Home: przycisk przy zaległych');
+click('[data-act="home-move-late"]');
+ok(E("taskById('th1').due") === E('today') && !E("todayItems().some(i => i.late && i.kind !== 'nostep')"), 'Home: wszystkie zaległe przełożone na dziś');
+// Q nie przejmuje klawisza w trakcie sesji dzwonienia
+E("state.page = 'dialer'; DIAL.s = DIAL.s || {}");
+key(d.body, 'q');
+ok(!d.querySelector('#qaForm'), 'Q nie otwiera okna w trakcie dzwonienia');
 done(errs);

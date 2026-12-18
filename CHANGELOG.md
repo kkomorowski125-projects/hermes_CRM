@@ -15,6 +15,26 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
 - Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.
 
+## [0.30.1] · 18 grudnia 2026
+
+Przegląd CTO i UX/UI zadań: `docs/raporty/przeglad-cto-ux-zadania-0.30.md`.
+
+### Dodane
+- Rozpoznane fragmenty szybkiego dodawania są wyróżnione kolorem w samym polu, w tych samych kolorach co pigułki pod nim.
+- Gesty na liście Zadań na telefonie: w prawo zrobione, w lewo przełóż (zaległe na dziś, pozostałe na jutro).
+- „Wszystkie na dziś” w sekcji Zaległe na ekranie Home.
+- Podpowiedź „Upuść na dzień, aby przełożyć” przy przeciąganiu zadania.
+
+### Zmienione
+- Termin zadania jest w linii pod tytułem, a nie w prawej kolumnie.
+- Przyciski przełożenia po najechaniu leżą nad wierszem i nie przestawiają tekstu.
+- Na telefonie nagłówek „Po terminie” pokazuje same przyciski.
+
+### Poprawione
+- Pierścień „Cel dnia” znów pokazuje postęp (brakowało koloru linii).
+- Klawisz Q nie przejmuje skrótów w trakcie sesji dzwonienia.
+- „w piątek” wpisane w piątek oznacza przyszły piątek, a nie dziś.
+
 ## [0.30.0] · 18 grudnia 2026
 
 Zadania wzorem Todoist. Analiza i decyzje: `docs/raporty/zadania-wzorem-todoist-0.30.md`.

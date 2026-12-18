@@ -2049,6 +2049,7 @@ strong .amt small,strong small.cur{font-size:.62em}
   --accent-soft:#F2F0FE;--accent-soft-2:#E7E3FD;--accent-line:#D4CEFB;--accent-ink:#4434C8;--on-accent:#FFFFFF;--accent-solid:#6757F5;--accent-solid-hover:#5847EC;--success-solid:#1E7A4C;--prio-high:#A35A00;
   /* semantyka: zawsze z etykietą albo ikoną */
   --success:#1E7A4C;--success-bg:#E8F2EC;--success-line:#C7E0D1;
+  --violet:#6A4BBF;
   --warning:#8A5A00;--warning-bg:#FBF3E0;--warning-line:#F0DDB0;
   --danger:#C0392B;--danger-bg:#FCEDEA;--danger-line:#F4CBC4;
   --info:#2F62C8;--info-bg:#EBF1FC;--info-line:#C9D8F5;
@@ -2089,6 +2090,7 @@ html[data-theme=dark]{
   --danger:#F08772;--danger-bg:rgba(240,135,114,.12);--danger-line:rgba(240,135,114,.34);
   --info:#7FA8F4;--info-bg:rgba(127,168,244,.12);--info-line:rgba(127,168,244,.32);
   --lateDot:#F08772;--amber:#E2B259;
+  --violet:#B49BF0;
   --sh-pop:0 0 0 1px rgba(255,255,255,.06),0 16px 40px rgba(0,0,0,.5);
   --sh-modal:0 0 0 1px rgba(255,255,255,.07),0 28px 72px rgba(0,0,0,.6);
   --ring:0 0 0 3px color-mix(in srgb,var(--accent) 38%,transparent);
@@ -2655,9 +2657,8 @@ button.cline.add:hover{color:var(--accent-ink)}
 .tdue [class^="due-"] svg{opacity:.85}
 .due-late{color:var(--late)}
 .due-today{color:var(--success)}
-.due-tom{color:var(--amber,#C48A1D)}
-.due-week{color:#7A5AC8}
-[data-theme="dark"] .due-week{color:#B49BF0}
+.due-tom{color:var(--amber)}
+.due-week{color:var(--violet)}
 .due-far{color:var(--mute);font-weight:500!important}
 .tgroup .tg-move{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--mute);text-transform:none;letter-spacing:0}
 .tgroup .tg-move .chip-btn.sm{height:24px;padding:0 9px;font-size:11px}
@@ -2672,6 +2673,43 @@ button.cline.add:hover{color:var(--accent-ink)}
 .trow.dragging{opacity:.45}
 body.tdrag .wday{outline:1px dashed var(--border-strong);outline-offset:-2px}
 body.tdrag .wday.over{outline:2px solid var(--accent);background:var(--accent-soft,var(--surface-3))}
+
+/* 0.30.1: przegląd CTO i UX */
+.ring-fg{stroke:var(--accent)}.ring-fg.full{stroke:var(--success)}
+.task-quick{position:relative}
+.tq-hl{position:absolute;z-index:0;display:flex;align-items:center;white-space:pre;overflow:hidden;color:transparent;pointer-events:none;box-sizing:border-box}
+.tq-hl mark{--mk:var(--accent);color:transparent;background:color-mix(in srgb,var(--mk) 15%,transparent);border-radius:3px;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--mk) 55%,transparent)}
+.tq-hl mark.rec{--mk:var(--success)}
+.tq-hit.rec{background:var(--success-bg);color:var(--success)}
+.tq-hit.recur{background:color-mix(in srgb,var(--violet) 12%,var(--surface));color:var(--violet)}
+
+.tq-hl mark.prio{--mk:var(--danger)}
+.tq-hl mark.recur{--mk:var(--violet)}
+.tq-hl mark.miss{--mk:var(--faint);text-decoration:underline wavy var(--faint)}
+.task-quick input.tq-in{position:relative;z-index:1;background:transparent}
+.task-group .tg-today{margin-left:auto;height:24px;padding:0 9px;font-size:11px;text-transform:none;letter-spacing:0;font-weight:500}
+.tdue-m{display:inline-flex}
+.trow .tdue{display:none}
+.trow{position:relative}
+.trow .tsnooze{position:absolute;right:8px;top:6px;padding:2px 0 2px 16px;background:linear-gradient(90deg,transparent,var(--surface-2) 14px)}
+.week{position:relative}
+body.tdrag .week::after{content:attr(data-hint);position:absolute;left:50%;top:-12px;transform:translate(-50%,-100%);padding:5px 10px;border-radius:var(--r-full,999px);background:var(--text-1);color:var(--surface);font-size:12px;font-weight:500;white-space:nowrap;box-shadow:var(--shadow-pop);pointer-events:none;animation:tq-hint .14s ease-out}
+@keyframes tq-hint{from{opacity:0;transform:translate(-50%,-80%)}}
+@media (max-width:820px){
+  .tgroups .trow{flex-wrap:nowrap}
+}
+@media (max-width:600px){ .tgroup .tg-l{display:none} }
+@media (max-width:820px) and (hover:none), (max-width:600px){
+  .tgroups .trow{position:relative;overflow:hidden}
+  .tgroups .trow.m-sw>*{transform:translateX(var(--sx,0));transition:none}
+  .tgroups .trow.m-sw-back>*{transition:transform .3s var(--m-spring,cubic-bezier(.2,.9,.25,1))}
+  .tgroups .trow::before{content:'Zrobione';position:absolute;inset:0;display:flex;align-items:center;padding:0 20px;background:linear-gradient(90deg,var(--success-bg),var(--surface-3));color:var(--success);font-size:13px;font-weight:600;opacity:0;transition:opacity .15s;pointer-events:none}
+  .tgroups .trow[data-sw="l"]::before{content:'Przełóż';justify-content:flex-end;background:linear-gradient(270deg,color-mix(in srgb,var(--amber) 16%,var(--surface)),var(--surface-3));color:var(--amber)}
+  .tgroups .trow.m-sw::before{opacity:var(--so,0)}
+  .tgroups .trow.m-sw-go>*{transform:translateX(110%);transition:transform .26s ease-in}
+  .tgroups .trow[data-sw="l"].m-sw-go>*{transform:translateX(-110%)}
+  .tgroups .trow.m-sw-go::before{opacity:1}
+}
 </style>
 </head>
 <body>
@@ -3757,7 +3795,7 @@ function todayGroup(items, i) {
   const g = it => it.kind === 'nostep' ? 'Bez planu' : it.late ? 'Zaległe' : 'Na dziś';
   const k = g(items[i]); if (i && g(items[i - 1]) === k) return '';
   const n = items.filter(x => g(x) === k).length;
-  return `<div class="task-group${k === 'Zaległe' ? ' late' : ''}"><span>${k}</span><em>${n}</em></div>`;
+  return `<div class="task-group${k === 'Zaległe' ? ' late' : ''}"><span>${k}</span><em>${n}</em>${k === 'Zaległe' ? '<button class="chip-btn sm tg-today" data-act="home-move-late" title="Przełóż wszystkie zaległe na dziś">Wszystkie na dziś</button>' : ''}</div>`;
 }
 /* ================= pipeline ================= */
 function renderPipeline() {
@@ -4168,7 +4206,7 @@ function taskRow(t, o = {}) {
   const snz = late ? [['0', 'Dziś'], ['1', 'Jutro'], ['mon', 'Pon.']] : [['1', 'Jutro'], ['3', '+3 dni'], ['mon', 'Pon.']];
   return `<div class="trow${t.done ? ' done' : ''}${late ? ' late' : ''}" data-act="task-open" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}"${t.done ? '' : ' draggable="true" data-drag="task"'}>
     <button class="tcheck${t.step ? ' step' : ''}" style="--pc:${p[1]}" data-act="task-done" data-id="${esc(t.id)}" aria-label="${t.done ? 'Przywróć zadanie' : 'Oznacz jako zrobione'}" title="${t.done ? 'Przywróć' : t.step ? 'Zrobione, zaplanuj kolejny krok' : 'Zrobione'}">${ic('tick', 12)}</button>
-    <div class="tmain"><b>${esc(t.title)}</b><small><span class="ttype">${ic(TASK_TYPES[t.type][1], 13)}${TASK_TYPES[t.type][0]}</span>${t.priority < 4 ? `<span class="tprio" style="color:${p[1]}">${ic('flag', 12)}${p[0]}</span>` : ''}${t.recur ? `<span class="ttype" title="${esc(RECUR[t.recur])}">${ic('repeat', 12)}${esc(RECUR[t.recur])}</span>` : ''}${t.renewal ? '<span class="kind-pill renew">Odnowienie</span>' : t.step ? '<span class="kind-pill">Następny krok</span>' : ''}${recChip}</small>${t.notes && !o.compact ? `<p>${esc(t.notes)}</p>` : ''}</div>
+    <div class="tmain"><b>${esc(t.title)}</b><small><span class="tdue-m">${dueLabel(t)}</span><span class="ttype">${ic(TASK_TYPES[t.type][1], 13)}${TASK_TYPES[t.type][0]}</span>${t.priority < 4 ? `<span class="tprio" style="color:${p[1]}">${ic('flag', 12)}${p[0]}</span>` : ''}${t.recur ? `<span class="ttype" title="${esc(RECUR[t.recur])}">${ic('repeat', 12)}${esc(RECUR[t.recur])}</span>` : ''}${t.renewal ? '<span class="kind-pill renew">Odnowienie</span>' : t.step ? '<span class="kind-pill">Następny krok</span>' : ''}${recChip}</small>${t.notes && !o.compact ? `<p>${esc(t.notes)}</p>` : ''}</div>
     ${t.done || o.noSnooze ? '' : `<span class="tsnooze" role="group" aria-label="Przełóż">${snz.map(([d, l]) => `<button class="chip-btn sm" data-act="task-snooze" data-id="${esc(t.id)}" data-d="${d}" title="Przełóż: ${l}">${l}</button>`).join('')}</span>`}
     <span class="tdue">${dueLabel(t)}</span>${owners}
   </div>`;
@@ -4242,7 +4280,7 @@ function habitPanel() {
   return `<section class="panel habit" aria-label="Cel dnia i tydzień">
     <div class="habit-goal">${ring(done, goal)}<div><span class="eyebrow">Cel dnia</span><strong>${done} z ${goal}</strong><p>${msg}</p></div>
       <div class="streak${st ? ' on' : ''}" title="Kolejne dni robocze z osiągniętym celem">${ic('flame', 18)}<b>${st}</b><small>${plural(st, 'dzień', 'dni', 'dni')} z rzędu</small></div></div>
-    <div class="week" role="group" aria-label="Najbliższe 7 dni">${days.map((d, i) => { const n = all.filter(t => i ? t.due === d : t.due <= d).length, lateN = i ? 0 : all.filter(t => t.due < today).length, dt = new Date(d + 'T12:00:00');
+    <div class="week" role="group" aria-label="Najbliższe 7 dni" data-hint="Upuść na dzień, aby przełożyć">${days.map((d, i) => { const n = all.filter(t => i ? t.due === d : t.due <= d).length, lateN = i ? 0 : all.filter(t => t.due < today).length, dt = new Date(d + 'T12:00:00');
       return `<button class="wday${state.tDay === d ? ' on' : ''}${i ? '' : ' today'}${[0, 6].includes(dt.getDay()) ? ' we' : ''}" data-act="tday" data-d="${d}" aria-pressed="${state.tDay === d}"><span>${i ? esc(dt.toLocaleDateString('pl-PL', { weekday: 'short' })) : 'Dziś'}</span><b>${dt.getDate()}</b><em class="${lateN ? 'late' : n ? '' : 'zero'}">${n || '·'}</em></button>`; }).join('')}</div>
   </section>`;
 }
@@ -4337,7 +4375,7 @@ function parseQuick(raw, opt = {}) {
     [/\sza\s+(\d+)\s+(dni|dzie[nń]|tydzie[nń]|tygodnie|tygodni)(?=\s)/i, m => dAdd(+m[1] * (/tyd|tyg/i.test(m[2]) ? 7 : 1))],
     [/\sza\s+(tydzie[nń])(?=\s)/i, () => dAdd(7)],
     [/\s(\d{1,2})[.\/](\d{1,2})(?:[.\/](\d{4}))?(?=\s)/, m => { let y = m[3] ? +m[3] : d0.getFullYear(); let v = `${y}-${pad(+m[2])}-${pad(+m[1])}`; if (!m[3] && v < today) v = `${y + 1}-${pad(+m[2])}-${pad(+m[1])}`; return +m[2] >= 1 && +m[2] <= 12 && +m[1] >= 1 && +m[1] <= 31 ? v : ''; }],
-    [/\s(?:w\s+|we\s+)?(poniedzia[lł]ek|wtorek|[sś]rod[aęe]|czwartek|pi[aą]tek|sobot[aęe]|niedziel[aęe])(?=\s)/i, m => { const n = norm(m[1]); const wd = (WEEKDAYS.find(([k]) => n.startsWith(k)) || [])[1]; if (wd === undefined) return ''; return dAdd((wd - d0.getDay() + 7) % 7); }]
+    [/\s(?:w\s+|we\s+)?(poniedzia[lł]ek|wtorek|[sś]rod[aęe]|czwartek|pi[aą]tek|sobot[aęe]|niedziel[aęe])(?=\s)/i, m => { const wd = wdOf(m[1]); return wd === undefined ? '' : nextWd(wd, true); }] /* „w piątek” powiedziane w piątek to za tydzień; dzisiaj to „dziś” */
   ];
   let dueRaw = '';
   if (!out.noDate) for (const [re, fn] of dateRules) { let v = ''; if (take(re, m => { v = fn(m); })) { if (v) { out.due = v; dueRaw = raw0; break; } } }
@@ -4378,10 +4416,32 @@ function findRecordByName(q) {
 const HIT_IC = { due: 'meet', time: 'clock', prio: 'flag', recur: 'repeat', rec: 'project', type: 'tick', miss: 'close' };
 function quickPreview(form) {
   const box = form.querySelector('.tq-prev'), i = form.querySelector('[data-role="tquick"]'); if (!box || !i) return;
-  if (!i.value.trim()) { box.innerHTML = ''; delete form.dataset.ignore; return; }
+  if (!i.value.trim()) { box.innerHTML = ''; delete form.dataset.ignore; quickMarks(i, []); return; }
   const q = parseQuick(i.value, quickOpt(form));
+  quickMarks(i, q.hits);
   box.innerHTML = q.hits.map(([k, v, raw]) => raw ? `<button type="button" class="tq-hit ${k}" data-act="tq-ignore" data-raw="${esc(raw)}" title="Kliknij, aby „${esc(raw)}” zostało zwykłym tekstem">${ic(HIT_IC[k] || 'tick', 12)}${esc(v)}${ic('close', 10)}</button>` : `<span class="tq-hit ${k}">${ic(HIT_IC[k] || 'tick', 12)}${esc(v)}</span>`).join('');
 }
+/* wyróżnienie rozpoznanych fragmentów w samym polu (jak w Todoist): warstwa pod przezroczystym tłem pola */
+function quickMarks(i, hits) {
+  let hl = i.previousElementSibling && i.previousElementSibling.classList.contains('tq-hl') ? i.previousElementSibling : null;
+  if (!hl) { hl = document.createElement('span'); hl.className = 'tq-hl'; hl.setAttribute('aria-hidden', 'true'); i.before(hl); i.classList.add('tq-in'); }
+  const v = i.value, low = v.toLowerCase(), spans = [];
+  for (const [k, , raw] of hits) {
+    if (!raw) continue;
+    let from = 0, at;
+    while ((at = low.indexOf(raw.toLowerCase(), from)) > -1 && spans.some(([a, b]) => at < b && at + raw.length > a)) from = at + 1;
+    if (at > -1) spans.push([at, at + raw.length, k]);
+  }
+  spans.sort((a, b) => a[0] - b[0]);
+  let out = '', pos = 0;
+  for (const [a, b, k] of spans) { out += esc(v.slice(pos, a)) + `<mark class="${k}">${esc(v.slice(a, b))}</mark>`; pos = b; }
+  hl.innerHTML = out + esc(v.slice(pos)) + ' ';
+  const cs = getComputedStyle(i);
+  Object.assign(hl.style, { left: i.offsetLeft + 'px', top: i.offsetTop + 'px', width: i.offsetWidth + 'px', height: i.offsetHeight + 'px', fontFamily: cs.fontFamily, fontSize: cs.fontSize, fontWeight: cs.fontWeight, fontStyle: cs.fontStyle, fontStretch: cs.fontStretch, fontFeatureSettings: cs.fontFeatureSettings, fontVariationSettings: cs.fontVariationSettings, letterSpacing: cs.letterSpacing, wordSpacing: cs.wordSpacing, paddingLeft: cs.paddingLeft, paddingRight: cs.paddingRight });
+  hl.scrollLeft = i.scrollLeft;
+}
+document.addEventListener('scroll', e => { const i = e.target; if (i && i.classList && i.classList.contains('tq-in') && i.previousElementSibling) i.previousElementSibling.scrollLeft = i.scrollLeft; }, true);
+document.addEventListener('keyup', e => { const i = e.target; if (i && i.classList && i.classList.contains('tq-in') && i.previousElementSibling) i.previousElementSibling.scrollLeft = i.scrollLeft; });
 const quickOpt = form => ({ defaultToday: !form.dataset.obj, ignore: form.dataset.ignore ? JSON.parse(form.dataset.ignore) : [] });
 function addQuickTask(form) {
   const i = form.querySelector('[data-role="tquick"]'); if (!i) return;
@@ -4536,7 +4596,7 @@ function renderTasks() {
         ${owners.length > 1 ? `<label class="owner-sel"><span class="sr">Odpowiedzialny</span><select class="in sm" data-role="towner"><option value="">Wszyscy</option>${owners.map(n => `<option${n === state.tOwner ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>` : ''}
       </div>
       ${state.tDay ? `<div class="tday-chip"><span>${ic('meet', 14)}${state.tDay === today ? 'Dziś i zaległe' : esc(new Date(state.tDay + 'T12:00:00').toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' }))}</span><button class="mini" data-act="tday" data-d="${state.tDay}" aria-label="Pokaż wszystkie dni">${ic('close', 13)}</button></div>` : ''}
-      <div class="tgroups">${L.length ? taskGroups(L).map(([label, list]) => `<h4 class="tgroup${label === 'Po terminie' ? ' late' : ''}">${label}<em>${list.length}</em>${label === 'Po terminie' && list.length > 1 ? `<span class="tg-move">Przełóż wszystkie:<button class="chip-btn sm" data-act="task-move-late" data-d="0">Na dziś</button><button class="chip-btn sm" data-act="task-move-late" data-d="1">Na jutro</button></span>` : ''}</h4><div class="tlist">${list.map(t => taskRow(t)).join('')}</div>`).join('')
+      <div class="tgroups">${L.length ? taskGroups(L).map(([label, list]) => `<h4 class="tgroup${label === 'Po terminie' ? ' late' : ''}">${label}<em>${list.length}</em>${label === 'Po terminie' && list.length > 1 ? `<span class="tg-move"><span class="tg-l">Przełóż wszystkie:</span><button class="chip-btn sm" data-act="task-move-late" data-d="0">Na dziś</button><button class="chip-btn sm" data-act="task-move-late" data-d="1">Na jutro</button></span>` : ''}</h4><div class="tlist">${list.map(t => taskRow(t)).join('')}</div>`).join('')
         : `<div class="empty${state.tView === 'today' && !state.tDay ? ' cleared' : ''}">${state.tView === 'today' && !state.tDay ? `<span class="q-end-ic">${ic('tick', 26)}</span>` : ''}<h3>${state.tView === 'done' ? 'Brak zakończonych zadań' : 'Czysta lista'}</h3><p>${state.tView === 'today' && !state.tDay ? `Wszystko na dziś zrobione. Seria: ${streakDays()} ${plural(streakDays(), 'dzień', 'dni', 'dni')}. Dobry moment, żeby zaplanować jutro albo dodać nowe leady.` : 'W tym widoku nie ma zadań.'}</p></div>`}</div>
     </section>`;
 }
@@ -8550,6 +8610,7 @@ document.addEventListener('click', e => {
     }
     case 'tview': state.tView = t.dataset.v; state.tDay = ''; renderTasks(); break;
     case 'tday': state.tDay = state.tDay === t.dataset.d ? '' : t.dataset.d; renderTasks(); break;
+    case 'home-move-late': { const L = todayItems().filter(i => i.late && i.kind !== 'nostep').map(i => taskById(i.kind === 'task' ? i.tid : `s:${i.obj}:${i.id}`)).filter(Boolean); if (L.length) moveTasks(L, today); break; }
     case 'task-move-late': { const L = taskList().filter(x => !x.done && x.due && x.due < today); if (L.length) moveTasks(L, addDays(+t.dataset.d)); break; }
     case 'tq-ignore': {
       const f = t.closest('form'), i = f && f.querySelector('[data-role="tquick"]'); if (!f) break;
@@ -9159,7 +9220,7 @@ document.addEventListener('keydown', e => {
   if (((e.metaKey || e.ctrlKey) && e.key === '[') || (e.altKey && e.key === 'ArrowLeft')) { if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) && !e.target.isContentEditable && !isModal()) { e.preventDefault(); navBack(); } return; }
   if (e.key === '[' && !e.metaKey && !e.ctrlKey && !isModal() && window.innerWidth > 820) { e.preventDefault(); toggleSide(); return; }
   if (e.key === 'n' && !e.metaKey && !e.ctrlKey && !isModal()) { e.preventDefault(); openAdd(addTarget()[0]); return; }
-  if ((e.key === 'q' || e.key === 'Q') && !e.metaKey && !e.ctrlKey && !e.altKey && !isModal() && !state.queue) { e.preventDefault(); openQuickAdd(); }
+  if ((e.key === 'q' || e.key === 'Q') && !e.metaKey && !e.ctrlKey && !e.altKey && !isModal() && !state.queue && !(state.page === 'dialer' && DIAL.s)) { e.preventDefault(); openQuickAdd(); }
 });
 
 
@@ -10366,8 +10427,8 @@ document.addEventListener('focusout', () => setTimeout(() => { const a = documen
       else g = null;
       return;
     }
-    const task = t.closest('.tasks .task');
-    if (task && task.querySelector('.task-check[data-act="done"], .task-check[data-act="task-done"]') && !t.closest('a, .qa')) { g = { k: 'task', el: task, x: p.clientX, y: p.clientY, dx: 0, on: false }; return; }
+    const task = t.closest('.tasks .task, .tgroups .trow:not(.done)');
+    if (task && task.querySelector('.task-check[data-act="done"], .task-check[data-act="task-done"], .tcheck[data-act="task-done"]') && !t.closest('a, .qa, .tchip')) { g = { k: 'task', el: task, two: task.classList.contains('trow'), x: p.clientX, y: p.clientY, dx: 0, on: false }; return; }
     const card = t.closest('.kanban .deal-card');
     if (card) {
       g = { k: 'card', el: card, x: p.clientX, y: p.clientY };
@@ -10388,11 +10449,12 @@ document.addEventListener('focusout', () => setTimeout(() => { const a = documen
       return;
     }
     if (g.k === 'task') {
-      if (!g.on) { if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return; if (dx <= 0 || Math.abs(dy) > Math.abs(dx)) { g = null; return; } g.on = true; g.el.classList.add('m-sw'); }
-      g.dx = Math.max(0, dx);
-      const v = g.dx < 110 ? g.dx : 110 + (g.dx - 110) * .35;
-      g.el.style.setProperty('--sx', v + 'px'); g.el.style.setProperty('--so', Math.min(1, g.dx / 90).toFixed(2));
-      if (!g.armed && g.dx > 96) { g.armed = true; haptic(10); } else if (g.armed && g.dx < 96) g.armed = false;
+      if (!g.on) { if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return; if ((dx <= 0 && !g.two) || Math.abs(dy) > Math.abs(dx)) { g = null; return; } g.on = true; g.el.classList.add('m-sw'); }
+      g.dx = g.two ? dx : Math.max(0, dx);
+      const a = Math.abs(g.dx), v = (a < 110 ? a : 110 + (a - 110) * .35) * Math.sign(g.dx);
+      g.el.dataset.sw = g.dx < 0 ? 'l' : 'r';
+      g.el.style.setProperty('--sx', v + 'px'); g.el.style.setProperty('--so', Math.min(1, a / 90).toFixed(2));
+      if (!g.armed && a > 96) { g.armed = true; haptic(10); } else if (g.armed && a < 96) g.armed = false;
       if (e.cancelable) e.preventDefault();
     }
   }, { passive: false });
@@ -10408,8 +10470,9 @@ document.addEventListener('focusout', () => setTimeout(() => { const a = documen
       return;
     }
     if (s.k === 'task' && s.on) {
-      const btn = s.el.querySelector('.task-check[data-act="done"], .task-check[data-act="task-done"]');
-      if (s.dx > 96 && btn) { s.el.classList.add('m-sw-go'); haptic(14); setTimeout(() => btn.click(), 230); }
+      const btn = s.el.querySelector('.task-check[data-act="done"], .task-check[data-act="task-done"], .tcheck[data-act="task-done"]'), snz = s.two && s.el.querySelector('.tsnooze .chip-btn');
+      if (s.dx > 96 && btn) { s.el.classList.add('m-sw-go'); haptic(14); setTimeout(() => (s.two ? taskDone(btn.dataset.id) : btn.click()), 230); }
+      else if (s.dx < -96 && snz) { s.el.classList.add('m-sw-go'); haptic(14); setTimeout(() => snz.click(), 230); }
       else { s.el.classList.add('m-sw-back'); s.el.style.setProperty('--sx', '0px'); s.el.style.setProperty('--so', '0'); setTimeout(() => s.el.classList.remove('m-sw', 'm-sw-back'), 320); }
     }
   };
