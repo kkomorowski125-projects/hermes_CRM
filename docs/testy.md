@@ -39,6 +39,7 @@ Wynik pokazuje każdy przypadek (✓ albo ✗) i podsumowanie pliku. Polecenie k
 | `server/test/booking.test.ts` | Strefa czasowa i zmiana czasu, wolne terminy z buforem, plik .ics, strona umawiania, rezerwacja przy szansie i nowym leadzie, brak duplikatu kontaktu, maile, odwołanie przez klienta i handlowca, blokada terminu przez spotkanie z CRM |
 | `server/test/phase3.test.ts` | Webhooki z podpisem HMAC, automatyzacje dla leadów z formularza, oferty z akceptacją i powiadomieniem, raport tygodniowy |
 | `server/test/frontend.test.ts` | `index.html` w jsdom połączony z prawdziwym API: ekran logowania, wczytanie i zapis danych, zmiany innych osób, zaproszenie z Ustawień, baner podglądu, kolejka niewysłanych zmian po wygaśnięciu sesji, bez sieci i po przeładowaniu, ponowne wysłanie, konflikt dwóch urządzeń |
+| `server/test/kolejka.test.ts` | Kolejka dwóch kart, edycja po konflikcie, awaria magazynu, błędy 400, 403 i 413, `srvPoll` przy lokalnej zmianie, wylogowanie z niewysłaną zmianą |
 | `tests/zadania.test.js` | Zadania na karcie szansy, lista „Na dziś”, cofanie, zapis, pole NIP w formularzu firmy, pomoc w aplikacji |
 | `tests/importy.test.js` | Eksporty Pipedrive i HubSpot: rozpoznanie, kolumny, mapowanie etapów, statusy, daty, imię i nazwisko z dwóch kolumn, duplikaty |
 | `tests/faza3.test.js` | Automatyzacje (szablony, etap, wygrana, przydział leadów), masowe akcje z cofaniem, zapisane widoki, scalanie duplikatów, katalog produktów, pozycje i wartość szansy, podgląd oferty, raport zespołu |

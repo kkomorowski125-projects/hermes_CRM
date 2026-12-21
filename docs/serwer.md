@@ -84,12 +84,12 @@ Widoczność „Tylko swoje” ukrywa leady, szanse i projekty innych opiekunów
 Rekordy są w jednej tabeli `records` (firma, typ, identyfikator, dane JSON, opiekun, czas zmiany, autor, znacznik usunięcia). Interfejs dalej pracuje na obiekcie `db` w pamięci, a moduł serwera w `index.html` porównuje go z ostatnią wersją z serwera:
 
 1. **Start:** `GET /api/state` zwraca wszystkie widoczne rekordy, ustawienia firmy i kursor czasu.
-2. **Zapis:** każde `save()` od razu dopisuje różnicę do kolejki `hermes-outbox` w IndexedDB i planuje synchronizację po 450 ms. Klucz wpisu to firma, osoba, typ i identyfikator. Przy wpisie jest wersja bazowa z serwera. Wysyłane są paczki do 1000 zmian (`POST /api/sync`). Ustawienia firmy wysyła tylko administrator, preferencje osoby każdy.
-3. **Zmiany innych:** co 20 sekund i po powrocie do karty `GET /api/changes?since=kursor` zwraca rekordy zmienione od ostatniego razu. Jeśli serwer ma nowszą wersję niż baza lokalnej zmiany, zostaje wersja z serwera, a lokalna zmiana zostaje w kolejce do pobrania.
-4. **Po zalogowaniu:** aplikacja pobiera stan, ustawia punkt odniesienia z serwera i nakłada kolejkę tej osoby. Gdy serwer ma to samo co baza, zmiana idzie na serwer. Gdy serwer ma już tę zmianę, wpis znika. Gdy serwer ma coś innego, zmiana nie nadpisuje serwera.
-5. **Błędy:** 400, 403 i nierozdzielne 413 odkładają paczkę i pokazują „Nie udało się zapisać” z pobraniem do pliku. 413 dzieli paczkę na pół. 429, 5xx i brak sieci są ponawiane.
+2. **Zapis:** każde `save()` od razu dopisuje różnicę do kolejki `hermes-outbox` w IndexedDB i planuje synchronizację po 450 ms. Klucz wpisu to firma, osoba, karta, typ i identyfikator. Karta wysyła i kasuje tylko wpisy, które sama zapisała albo przejęła przy wczytaniu. Przy wpisie jest wersja bazowa z serwera. Wysyłane są paczki do 1000 zmian (`POST /api/sync`). Ustawienia firmy wysyła tylko administrator, preferencje osoby każdy.
+3. **Zmiany innych:** co 20 sekund i po powrocie do karty `GET /api/changes?since=kursor` zwraca rekordy zmienione od ostatniego razu. Jeśli serwer ma nowszą wersję niż baza lokalnej zmiany, lokalna wersja trafia do odłożonych, a na ekranie zostaje wersja z serwera. Rekord można dalej edytować.
+4. **Po zalogowaniu:** aplikacja pobiera stan, ustawia punkt odniesienia z serwera i nakłada kolejkę tej osoby. Wpisy z zamkniętych kart są przejmowane. Starszy wpis idzie pierwszy. Gdy serwer ma to samo co baza, zmiana idzie na serwer. Gdy serwer ma już tę zmianę, wpis znika. Gdy serwer ma coś innego, zmiana nie nadpisuje serwera i trafia do odłożonych.
+5. **Błędy:** 400 i 413 dzielą paczkę na pół, aż zostanie wadliwy rekord. 403 i nierozdzielny błąd odkładają zmianę. Odłożone nie są ponawiane. Można je pobrać albo odrzucić po potwierdzeniu. 429, 5xx i brak sieci są ponawiane. Gdy zapis do magazynu się nie uda, kolejka przechodzi do pamięci karty, zmiany są wysyłane, a zamknięcie karty ostrzega, jeśli coś zostało niewysłane.
 
-Stan synchronizacji widać pod nazwą firmy w menu: „Zsynchronizowano”, „Niewysłane zmiany: 3”, „Brak połączenia, ponawianie…” albo „Tylko podgląd”. Gdy IndexedDB jest niedostępne, przeglądarka ostrzega przed zamknięciem karty.
+Stan synchronizacji widać pod nazwą firmy w menu: „Zsynchronizowano”, „Niewysłane zmiany: 3”, „Brak połączenia, ponawianie…” albo „Tylko podgląd”. Licznik nie obejmuje zmian odłożonych.
 
 ## API
 
