@@ -150,8 +150,9 @@ ok(d.querySelector('#tk-rec').value === 'deal:d4' && d.querySelector('#tk-title'
 d.querySelector('[name="type"][value="meeting"]').checked = true; chg('[name="type"][value="meeting"]', 'meeting');
 ok(d.querySelector('#tk-title').value === 'Spotkanie: Marta Lis' && !d.querySelector('.tk-dur').hidden, 'zmiana typu zmienia tytuł i pokazuje czas trwania');
 d.querySelector('#tk-title').value = 'Przygotować prezentację'; inp('#tk-title', 'Przygotować prezentację');
-d.querySelector('[name="priority"][value="1"]').checked = true;
-click('[data-act="tk-time"][data-v="14:00"]'); ok(d.querySelector('#tk-time').value === '14:00', 'slot godziny');
+click('[data-act="tk-prio"]'); click('[data-act="tk-prio"]'); click('[data-act="tk-prio"]');
+ok(d.querySelector('[name="priority"]').value === '1' && d.querySelector('.tkx-prio').textContent.includes('Pilny'), 'priorytet zmieniany kliknięciem');
+d.querySelector('#tk-time').value = '14:00'; ok(d.querySelector('#tk-time').value === '14:00', 'godzina');
 submit('#taskForm');
 const ft = E("db.task.find(t=>t.title==='Przygotować prezentację')");
 ok(ft && ft.obj === 'deal' && ft.rid === 'd4' && ft.priority === 1 && ft.type === 'meeting' && ft.time === '14:00', 'zapis nowego zadania z formularza');
@@ -162,6 +163,12 @@ click(`.trow[data-id="${ft.id}"]`); click('[data-act="task-del"]');
 ok(!E(`db.task.some(t=>t.id==='${ft.id}')`), 'usunięcie zadania'); click('[data-act="toast-act"]'); ok(E(`db.task.some(t=>t.id==='${ft.id}')`), 'cofnięcie usunięcia zadania');
 d.querySelector('[data-act="add"][data-obj="task"]').click && click('[data-act="add"][data-obj="task"]'); d.querySelector('#tk-title').value = ''; submit('#taskForm');
 ok(/kilku słowach/.test(txt('#tkErr')), 'walidacja pustego zadania'); E('closeModal()');
+click('[data-act="add"][data-obj="task"]');
+click('.tkx-chip[data-d="' + E('addDays(1)') + '"]');
+ok(d.querySelector('#tk-due').value === E('addDays(1)') && d.querySelector('.tkx-chip.on').textContent === 'Jutro', 'szybki termin podświetla wybrany dzień');
+d.querySelector('#tk-title').value = 'Pierwsze z serii'; d.querySelector('[name="more"]').checked = true; submit('#taskForm');
+ok(!!d.querySelector('#taskForm') && d.querySelector('#tk-title').value !== 'Pierwsze z serii' && d.querySelector('[name="more"]').checked, 'Dodaj kolejne otwiera puste okno');
+E('tkMore = false'); E('closeModal()');
 
 /* ---------- kolejka ---------- */
 click('[data-act="tview"][data-v="open"]');
