@@ -5,12 +5,14 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 ## [Nieopublikowane]
 
 ### Dodane
+- Kolejka niewysłanych zmian w przeglądarce. Notatka zostaje po wygaśnięciu sesji, braku sieci i przeładowaniu karty, a po zalogowaniu wraca na serwer.
 - Licencja MIT (`LICENSE`).
 - `docs/przewodnik-techniczny.md`: wprowadzenie dla programisty (architektura, uruchomienie, dług techniczny, pierwsze zadania).
 - `tools/screenshots.js`: odtwarza wszystkie 33 zrzuty z `docs/img` w headless Chrome, bez dodatkowych zależności. Zastępuje `tools/screenshots.py` (Playwright).
 - Dependabot: cotygodniowe aktualizacje zależności aplikacji i serwera, comiesięczne GitHub Actions i obrazu Docker.
 
 ### Zmienione
+- Wskaźnik synchronizacji pokazuje liczbę niewysłanych zmian. Przy konflikcie zostaje nowsza wersja z serwera, a lokalna zmiana jest do pobrania.
 - Przycisk zamknięcia w oknie zadania ma ten sam wygląd co w pozostałych oknach, z większym polem kliknięcia na telefonie.
 - Link w `CONTRIBUTING.md` prowadzi do aktualnej sekcji zasad w roadmapie.
 - Wersja serwera zrównana z aplikacją (0.31.0). `npm run check` porównuje obie wersje.
