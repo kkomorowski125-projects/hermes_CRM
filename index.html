@@ -2696,6 +2696,8 @@ button.cline.add:hover{color:var(--accent-ink)}
 .save-alert>span{flex:none;color:var(--warning)}.save-alert.err>span{color:var(--danger)}
 .save-alert p{flex:1;margin:0;font-size:13px;line-height:1.45}
 .save-alert button{flex:none}
+#outbox-alert{flex-wrap:wrap}
+#outbox-alert button{min-height:44px}
 
 /* ===== 0.30: zadania wzorem Todoist ===== */
 .tdue [class^="due-"]{display:inline-flex;align-items:center;gap:4px;font-weight:600}
@@ -9919,7 +9921,7 @@ if (!/jsdom/i.test(navigator.userAgent)) setTimeout(() => {
 /* ================= server mode: accounts, team and sync with the Hermes API ================= */
 /* Bez serwera (plik, GitHub Pages, artefakt) wszystko działa lokalnie jak dotąd. Gdy index.html serwuje
    serwer Hermesa, dane są w bazie firmy: logowanie, zespół z rolami, synchronizacja zmian i AI przez serwer. */
-const SRV = { on: false, s: null, shadow: new Map(), orgShadow: '', orgSeen: '', prefShadow: '', cursor: '', timer: 0, poll: 0, busy: false, again: false, status: 'ok', members: [], invites: [], link: null, totp: null, aiUse: null, outbox: null, outboxVolatile: false, captureDirty: false, captureRun: null, unsent: 0, hold: false, expiring: false };
+const SRV = { on: false, s: null, shadow: new Map(), orgShadow: '', orgSeen: '', prefShadow: '', cursor: '', timer: 0, poll: 0, busy: false, again: false, status: 'ok', members: [], invites: [], link: null, totp: null, aiUse: null, outbox: null, outboxVolatile: false, captureDirty: false, captureRun: null, unsent: 0, hold: false, expiring: false, logoutAsk: false };
 const isAdmin = () => !SRV.on || (SRV.s && SRV.s.role === 'admin');
 const readOnly = () => SRV.on && SRV.s && SRV.s.role === 'viewer';
 const aiLive = () => SRV.on ? !!(SRV.s && SRV.s.ai && SRV.s.ai.enabled) : !!aiCfg.key;
@@ -10015,55 +10017,111 @@ function idbOutbox() {
     };
   });
 }
+function tabId() {
+  if (SRV.tab) return SRV.tab;
+  try {
+    let id = sessionStorage.getItem('hermes-tab');
+    if (!id) { id = uid('t'); sessionStorage.setItem('hermes-tab', id); }
+    SRV.tab = id;
+  } catch (e) { SRV.tab = uid('t'); }
+  return SRV.tab;
+}
+async function failoverOutbox(old) {
+  if (SRV.outboxVolatile && SRV.outbox && SRV.outbox !== old) return SRV.outbox;
+  const mem = outboxMem();
+  try {
+    const all = old && old.list ? await old.list('') : [];
+    for (const e of all) if (e && e.key) await mem.put(e.key, e);
+  } catch (err) { /* stary magazyn może być nieczytelny */ }
+  SRV.outbox = mem;
+  SRV.outboxVolatile = true;
+  return mem;
+}
+function guardStore(store) {
+  const call = (fn) => async (...args) => {
+    try { return await fn(SRV.outboxVolatile && SRV.outbox ? SRV.outbox : store, ...args); }
+    catch (e) {
+      const mem = await failoverOutbox(store);
+      return fn(mem, ...args);
+    }
+  };
+  return { get: call((s, k) => s.get(k)), put: call((s, k, v) => s.put(k, v)), del: call((s, k) => s.del(k)), list: call((s, p) => s.list(p)) };
+}
 async function openOutbox() {
-  if (window.HermesOutbox) return window.HermesOutbox;
-  if (SRV.outbox) return SRV.outbox;
-  try { SRV.outbox = await idbOutbox(); SRV.outboxVolatile = false; }
-  catch (e) { SRV.outbox = outboxMem(); SRV.outboxVolatile = true; }
-  return SRV.outbox;
+  if (SRV.outbox) return SRV.outboxGuard || (SRV.outboxGuard = guardStore(SRV.outbox));
+  try {
+    SRV.outbox = window.HermesOutbox || await idbOutbox();
+    SRV.outboxVolatile = false;
+  } catch (e) {
+    SRV.outbox = outboxMem();
+    SRV.outboxVolatile = true;
+  }
+  SRV.outboxGuard = guardStore(SRV.outbox);
+  return SRV.outboxGuard;
 }
 const outboxPrefix = () => SRV.s ? SRV.s.org.id + '\t' + SRV.s.user.id + '\t' : '';
-const outboxKey = (type, id) => outboxPrefix() + type + '\t' + id;
+const outboxKey = (type, id, tab = tabId()) => outboxPrefix() + tab + '\t' + type + '\t' + id;
+const holdKey = (type, id, tab = tabId()) => outboxPrefix() + 'hold\t' + tab + '\t' + type + '\t' + id;
 const sameJson = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const heldStatus = e => e && (e.status === 'conflict' || e.status === 'deferred');
 function srvOutboxCount(entries) {
-  return entries.filter(e => e && e.type !== 'prefs' && (e.status === 'pending' || e.status === 'conflict' || e.status === 'deferred')).length;
+  return entries.filter(e => e && e.type !== 'prefs' && e.status === 'pending').length;
 }
 async function srvRefreshCount() {
   if (!SRV.s) return SRV.unsent;
   const store = await openOutbox();
   const entries = await store.list(outboxPrefix());
   SRV.unsent = srvOutboxCount(entries);
-  SRV.hold = entries.some(e => e && (e.status === 'conflict' || e.status === 'deferred'));
+  SRV.hold = entries.some(heldStatus);
   setSync(SRV.status);
   srvHoldAlert(entries);
   return SRV.unsent;
 }
 function srvHoldAlert(entries) {
   let el = document.getElementById('outbox-alert');
-  const held = (entries || []).filter(e => e && (e.status === 'conflict' || e.status === 'deferred'));
+  const held = (entries || []).filter(heldStatus);
   if (!held.length) { if (el) el.remove(); return; }
   if (!el) { el = document.createElement('div'); el.id = 'outbox-alert'; el.className = 'save-alert err'; el.setAttribute('role', 'alert'); document.body.appendChild(el); }
   const conflict = held.some(e => e.status === 'conflict');
-  el.innerHTML = `<span>${ic('download', 16)}</span><p><b>${conflict ? 'Na serwerze jest nowsza wersja.' : 'Nie udało się zapisać.'}</b> Twoja zmiana nie zginęła. Możesz ją pobrać do pliku.</p><button class="primary-button sm" data-act="srv-outbox-dl">Pobierz zmiany</button>`;
+  el.innerHTML = `<span>${ic('download', 16)}</span><p><b>${conflict ? 'Na serwerze jest nowsza wersja.' : 'Nie udało się zapisać.'}</b> Twoja zmiana nie zginęła. Możesz ją pobrać do pliku.</p><button class="primary-button sm" data-act="srv-outbox-dl">Pobierz zmiany</button><button class="ghost-button sm" data-act="srv-outbox-drop">Odrzuć</button>`;
 }
 async function srvDownloadHold() {
   if (!SRV.s) return;
   const store = await openOutbox();
-  const entries = (await store.list(outboxPrefix())).filter(e => e && (e.status === 'conflict' || e.status === 'deferred'));
+  const entries = (await store.list(outboxPrefix())).filter(heldStatus);
   download('hermes-niewyslane.json', JSON.stringify({ app: 'hermes-crm', savedAt: nowISO(), changes: entries }, null, 2), 'application/json');
+}
+async function srvDropHold() {
+  if (!SRV.s) return;
+  const store = await openOutbox();
+  const entries = (await store.list(outboxPrefix())).filter(heldStatus);
+  for (const e of entries) await store.del(e.key || holdKey(e.type, e.id, e.tab));
+  await srvRefreshCount();
+  toast('Odrzucono odłożone zmiany', { label: 'Cofnij', fn: async () => { const s = await openOutbox(); for (const e of entries) await s.put(e.key || holdKey(e.type, e.id, e.tab), e); await srvRefreshCount(); } });
+}
+async function srvPutHold(entry) {
+  const store = await openOutbox();
+  const tab = entry.tab || tabId();
+  const held = { ...entry, tab, status: entry.status === 'deferred' ? 'deferred' : 'conflict', key: holdKey(entry.type, entry.id, tab) };
+  await store.put(held.key, held);
+  if (entry.key && entry.key !== held.key) await store.del(entry.key);
+  else await store.del(outboxKey(entry.type, entry.id, tab));
+}
+function srvHasRecord(type, id) {
+  return !!(db[type] && db[type].some(x => x && x.id === id));
 }
 async function srvCapture() {
   if (!SRV.on || !SRV.s || readOnly()) return;
   const store = await openOutbox();
-  const prefix = outboxPrefix();
-  const prev = await store.list(prefix);
+  const tab = tabId();
+  const prev = (await store.list(outboxPrefix())).filter(e => e && e.tab === tab && e.status === 'pending');
   const prevMap = new Map(prev.map(e => [e.type + '\t' + e.id, e]));
   const cur = srvRecords();
   const seen = new Set();
   const write = async (type, id, entry) => {
-    const key = outboxKey(type, id), old = prevMap.get(type + '\t' + id);
+    const key = outboxKey(type, id, tab), old = prevMap.get(type + '\t' + id);
     seen.add(type + '\t' + id);
-    if (old && old.status !== 'pending') return;
+    entry.tab = tab; entry.key = key;
     if (old && old.op === entry.op && sameJson(old.data, entry.data) && sameJson(old.base, entry.base) && old.status === 'pending') return;
     await store.put(key, entry);
   };
@@ -10071,30 +10129,29 @@ async function srvCapture() {
     if (SRV.shadow.get(k) === j) continue;
     const i = k.indexOf('|'), type = k.slice(0, i), id = k.slice(i + 1);
     const old = prevMap.get(type + '\t' + id);
-    const base = old && old.status === 'pending' ? old.base : (SRV.shadow.has(k) ? JSON.parse(SRV.shadow.get(k)) : null);
-    await write(type, id, { orgId: SRV.s.org.id, userId: SRV.s.user.id, type, id, op: 'upsert', base, data: JSON.parse(j), status: 'pending', at: nowISO() });
+    const base = old ? old.base : (SRV.shadow.has(k) ? JSON.parse(SRV.shadow.get(k)) : null);
+    await write(type, id, { orgId: SRV.s.org.id, userId: SRV.s.user.id, type, id, op: 'upsert', base, data: JSON.parse(j), status: 'pending', at: old && old.at || nowISO() });
   }
   for (const k of SRV.shadow.keys()) {
     if (cur.has(k)) continue;
     const i = k.indexOf('|'), type = k.slice(0, i), id = k.slice(i + 1);
     const old = prevMap.get(type + '\t' + id);
-    const base = old && old.status === 'pending' ? old.base : JSON.parse(SRV.shadow.get(k));
-    await write(type, id, { orgId: SRV.s.org.id, userId: SRV.s.user.id, type, id, op: 'delete', base, data: null, status: 'pending', at: nowISO() });
+    const base = old ? old.base : JSON.parse(SRV.shadow.get(k));
+    await write(type, id, { orgId: SRV.s.org.id, userId: SRV.s.user.id, type, id, op: 'delete', base, data: null, status: 'pending', at: old && old.at || nowISO() });
   }
   const org = orgPart(), pref = prefPart();
   if (org !== SRV.orgShadow && isAdmin()) {
     const old = prevMap.get('settings\t_');
-    const base = old && old.status === 'pending' ? old.base : JSON.parse(SRV.orgShadow || '{}');
-    await write('settings', '_', { orgId: SRV.s.org.id, userId: SRV.s.user.id, type: 'settings', id: '_', op: 'settings', base, data: JSON.parse(org), status: 'pending', at: nowISO() });
+    const base = old ? old.base : JSON.parse(SRV.orgShadow || '{}');
+    await write('settings', '_', { orgId: SRV.s.org.id, userId: SRV.s.user.id, type: 'settings', id: '_', op: 'settings', base, data: JSON.parse(org), status: 'pending', at: old && old.at || nowISO() });
   }
   if (pref !== SRV.prefShadow) {
     const old = prevMap.get('prefs\t_');
-    const base = old && old.status === 'pending' ? old.base : JSON.parse(SRV.prefShadow || '{}');
-    await write('prefs', '_', { orgId: SRV.s.org.id, userId: SRV.s.user.id, type: 'prefs', id: '_', op: 'prefs', base, data: JSON.parse(pref), status: 'pending', at: nowISO() });
+    const base = old ? old.base : JSON.parse(SRV.prefShadow || '{}');
+    await write('prefs', '_', { orgId: SRV.s.org.id, userId: SRV.s.user.id, type: 'prefs', id: '_', op: 'prefs', base, data: JSON.parse(pref), status: 'pending', at: old && old.at || nowISO() });
   }
   for (const e of prev) {
-    if (!e || e.status !== 'pending') continue;
-    if (!seen.has(e.type + '\t' + e.id)) await store.del(outboxKey(e.type, e.id));
+    if (!seen.has(e.type + '\t' + e.id)) await store.del(e.key || outboxKey(e.type, e.id, tab));
   }
   await srvRefreshCount();
 }
@@ -10102,8 +10159,8 @@ function srvQueue() {
   if (!SRV.on || !SRV.s || readOnly()) return;
   SRV.pending = true;
   SRV.captureDirty = true;
-  srvOutboxFlush();
-  clearTimeout(SRV.timer); SRV.timer = setTimeout(srvSync, 450);
+  Promise.resolve(srvOutboxFlush()).catch(() => {});
+  clearTimeout(SRV.timer); SRV.timer = setTimeout(() => { Promise.resolve(srvSync()).catch(() => {}); }, 450);
 }
 function srvOutboxFlush() {
   if (SRV.captureRun) return SRV.captureRun;
@@ -10124,37 +10181,43 @@ function srvOutboxFlush() {
   SRV.captureRun = run;
   return run;
 }
+async function srvTake(store, e) {
+  const tab = tabId(), key = outboxKey(e.type, e.id, tab);
+  const next = { ...e, tab, key, status: 'pending' };
+  if (e.key && e.key !== key) await store.del(e.key);
+  await store.put(key, next);
+}
 async function srvOverlay() {
   if (!SRV.s) return;
   const store = await openOutbox();
-  const entries = await store.list(outboxPrefix());
+  const entries = (await store.list(outboxPrefix())).filter(e => e && e.status === 'pending').sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
   for (const e of entries) {
-    if (!e || e.status === 'deferred') continue;
+    const drop = async () => { if (e.key) await store.del(e.key); else await store.del(outboxKey(e.type, e.id, e.tab)); };
     if (e.op === 'upsert') {
       if (!db[e.type]) continue;
       const i = db[e.type].findIndex(x => x.id === e.id), server = i < 0 ? null : db[e.type][i];
-      if (sameJson(server, e.data)) { await store.del(outboxKey(e.type, e.id)); continue; }
+      if (sameJson(server, e.data)) { await drop(); continue; }
       if (sameJson(server, e.base)) {
         if (i < 0) db[e.type].push(e.data); else db[e.type][i] = e.data;
-        if (e.status !== 'pending') { e.status = 'pending'; await store.put(outboxKey(e.type, e.id), e); }
+        await srvTake(store, e);
         continue;
       }
-      e.status = 'conflict'; await store.put(outboxKey(e.type, e.id), e);
+      await srvPutHold({ ...e, status: 'conflict' });
     } else if (e.op === 'delete') {
       const i = db[e.type] ? db[e.type].findIndex(x => x.id === e.id) : -1, server = i < 0 ? null : db[e.type][i];
-      if (!server) { await store.del(outboxKey(e.type, e.id)); continue; }
-      if (sameJson(server, e.base)) { db[e.type].splice(i, 1); if (e.status !== 'pending') { e.status = 'pending'; await store.put(outboxKey(e.type, e.id), e); } continue; }
-      e.status = 'conflict'; await store.put(outboxKey(e.type, e.id), e);
+      if (!server) { await drop(); continue; }
+      if (sameJson(server, e.base)) { db[e.type].splice(i, 1); await srvTake(store, e); continue; }
+      await srvPutHold({ ...e, status: 'conflict' });
     } else if (e.op === 'settings' || e.op === 'prefs') {
       const server = e.op === 'settings' ? JSON.parse(orgPart()) : JSON.parse(prefPart());
-      if (sameJson(server, e.data)) { await store.del(outboxKey(e.type, e.id)); continue; }
+      if (sameJson(server, e.data)) { await drop(); continue; }
       if (sameJson(server, e.base)) {
         if (e.op === 'settings') applySettingsFrom(e.data);
         else Object.assign(settings, e.data);
-        if (e.status !== 'pending') { e.status = 'pending'; await store.put(outboxKey(e.type, e.id), e); }
+        await srvTake(store, e);
         continue;
       }
-      e.status = 'conflict'; await store.put(outboxKey(e.type, e.id), e);
+      await srvPutHold({ ...e, status: 'conflict' });
     }
   }
   if (db.activity) db.activity.sort((a, b) => String(b.at).localeCompare(String(a.at)));
@@ -10173,16 +10236,16 @@ function srvPendingBody(entries) {
   return { ups, dels, settings, prefs };
 }
 async function srvMarkHold(entries, status) {
-  const store = await openOutbox();
-  for (const e of entries) { e.status = status; await store.put(outboxKey(e.type, e.id), e); }
+  for (const e of entries) await srvPutHold({ ...e, status });
   await srvRefreshCount();
 }
 async function srvDropSent(sent) {
   const store = await openOutbox();
   for (const e of sent) {
-    const cur = await store.get(outboxKey(e.type, e.id));
-    if (cur && cur.status === 'pending' && cur.op === e.op && sameJson(cur.data, e.data)) await store.del(outboxKey(e.type, e.id));
-    else if (cur && cur.status === 'pending') { cur.base = e.op === 'delete' ? null : e.data; await store.put(outboxKey(e.type, e.id), cur); }
+    const key = e.key || outboxKey(e.type, e.id, e.tab);
+    const cur = await store.get(key);
+    if (cur && cur.status === 'pending' && cur.op === e.op && sameJson(cur.data, e.data)) await store.del(key);
+    else if (cur && cur.status === 'pending') { cur.base = e.op === 'delete' ? null : e.data; await store.put(key, cur); }
   }
 }
 async function srvSendBatch(entries) {
@@ -10199,8 +10262,8 @@ async function srvSendBatch(entries) {
       if (e.op === 'upsert' || e.op === 'delete') (rejected.has(e.type + '|' + e.id) ? bad : ok).push(e);
       else ok.push(e);
     }
-    for (const u of ups) if (!rejected.has(u.type + '|' + u.id)) SRV.shadow.set(rkey(u.type, u.id), JSON.stringify(u.data));
-    for (const d of dels) if (!rejected.has(d.type + '|' + d.id)) SRV.shadow.delete(rkey(d.type, d.id));
+    for (const u of ups) if (!rejected.has(u.type + '|' + u.id) && srvHasRecord(u.type, u.id)) SRV.shadow.set(rkey(u.type, u.id), JSON.stringify(u.data));
+    for (const d of dels) if (!rejected.has(d.type + '|' + d.id) && !srvHasRecord(d.type, d.id)) SRV.shadow.delete(rkey(d.type, d.id));
     if (settings) { SRV.orgShadow = JSON.stringify(settings); SRV.orgSeen = JSON.stringify(ORG_PICK(settings)); }
     if (prefs) SRV.prefShadow = JSON.stringify(prefs);
     await srvDropSent(ok);
@@ -10211,7 +10274,7 @@ async function srvSendBatch(entries) {
     }
   } catch (e) {
     if (e.status === 401) { await srvExpired(); throw e; }
-    if (e.status === 413 && ups.length + dels.length > 1) {
+    if ((e.status === 400 || e.status === 413) && ups.length + dels.length > 1) {
       const mid = Math.ceil(entries.length / 2);
       await srvSendBatch(entries.slice(0, mid));
       await srvSendBatch(entries.slice(mid));
@@ -10228,10 +10291,15 @@ async function srvSendBatch(entries) {
 async function srvSync() {
   if (!SRV.on || !SRV.s || readOnly()) return;
   if (SRV.busy) { SRV.again = true; return; }
-  await srvOutboxFlush();
+  try { await srvOutboxFlush(); }
+  catch (e) {
+    try { await failoverOutbox(SRV.outbox); await srvCapture(); }
+    catch (err) { setSync('error'); return; }
+  }
   const run = async () => {
     const store = await openOutbox();
-    const pending = (await store.list(outboxPrefix())).filter(e => e && e.status === 'pending');
+    const tab = tabId();
+    const pending = (await store.list(outboxPrefix())).filter(e => e && e.status === 'pending' && e.tab === tab);
     if (!pending.length) {
       SRV.pending = false; await srvRefreshCount();
       const cur = srvRecords();
@@ -10294,15 +10362,15 @@ async function srvPoll() {
     if (local !== base) {
       if (inc === local) {
         SRV.shadow.set(k, inc);
-        openOutbox().then(store => store.del(outboxKey(c.type, c.id))).then(() => srvRefreshCount());
+        const store = await openOutbox();
+        await store.del(outboxKey(c.type, c.id));
+        await srvRefreshCount();
       } else if (inc !== base) {
+        const localRec = i < 0 ? null : db[c.type][i];
+        await srvPutHold({ orgId: SRV.s.org.id, userId: SRV.s.user.id, type: c.type, id: c.id, op: localRec ? 'upsert' : 'delete', base: base ? JSON.parse(base) : null, data: localRec, status: 'conflict', at: nowISO(), tab: tabId(), key: outboxKey(c.type, c.id) });
         if (!c.data) { if (i >= 0) db[c.type].splice(i, 1); SRV.shadow.delete(k); }
         else { if (i < 0) db[c.type].push(c.data); else db[c.type][i] = c.data; SRV.shadow.set(k, inc); }
-        openOutbox().then(async store => {
-          const e = await store.get(outboxKey(c.type, c.id));
-          if (e && e.status === 'pending') { e.status = 'conflict'; await store.put(outboxKey(c.type, c.id), e); }
-          await srvRefreshCount();
-        });
+        await srvRefreshCount();
         changed = true;
       }
       continue;
@@ -10549,10 +10617,15 @@ async function srvAction(a, t) {
       case 'srv-logout': {
         await srvOutboxFlush();
         const n = await srvRefreshCount();
-        if (n && t.dataset.armed !== '1') { t.dataset.armed = '1'; toast('Masz niewysłane zmiany: ' + n + '. Kliknij Wyloguj jeszcze raz. Zmiany zostaną na tym urządzeniu.'); return; }
+        if (n && !SRV.logoutAsk) { SRV.logoutAsk = true; toast('Masz niewysłane zmiany: ' + n + '. Kliknij Wyloguj jeszcze raz. Zmiany zostaną na tym urządzeniu.'); return; }
+        SRV.logoutAsk = false;
         await api('/api/auth/logout', 'POST', {}); location.replace(location.pathname); return;
       }
       case 'srv-outbox-dl': await srvDownloadHold(); return;
+      case 'srv-outbox-drop': {
+        if (t.dataset.armed !== '1') { t.dataset.armed = '1'; t.textContent = 'Na pewno odrzucić?'; return; }
+        await srvDropHold(); return;
+      }
       case 'srv-copy': { const i = $(t.dataset.src); if (!i) return; i.select(); try { await navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand && document.execCommand('copy'); } toast('Skopiowano link'); return; }
       case 'srv-2fa-on': SRV.totp = await api('/api/auth/2fa/setup', 'POST', {}); renderSettings(); setTimeout(() => { const i = $('#srv-otp'); if (i) i.focus(); }, 0); return;
       case 'srv-2fa-cancel': SRV.totp = null; renderSettings(); return;
@@ -10668,7 +10741,7 @@ window.addEventListener('error', e => {
 });
 window.addEventListener('beforeunload', e => {
   if (!SRV.on || readOnly()) return;
-  if (SRV.outboxVolatile || SRV.captureRun || SRV.busy) { e.preventDefault(); e.returnValue = ''; }
+  if ((SRV.unsent || SRV.captureDirty || SRV.busy) && (SRV.outboxVolatile || SRV.captureRun || SRV.busy)) { e.preventDefault(); e.returnValue = ''; }
 });
 
 async function srvBoot() {
