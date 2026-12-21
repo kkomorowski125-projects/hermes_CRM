@@ -145,6 +145,10 @@ ok(E("find('deal','d3').nextStep") === 'Wysłać umowę', 'zamknięcie kroku z l
 /* ---------- formularz zadania ---------- */
 click('[data-act="add"][data-obj="task"]');
 ok(!!d.querySelector('#taskForm') && d.querySelectorAll('.ttile').length === 4 && d.querySelectorAll('#dl-recs option').length > 20, 'formularz: kafle typu i wyszukiwanie rekordu');
+ok(d.querySelector('#taskForm [data-act="close-modal"]') && d.querySelector('#taskForm [data-act="close-modal"]').getAttribute('aria-label') === 'Zamknij', 'okno zadania ma przycisk Zamknij');
+click('#taskForm [data-act="close-modal"]');
+ok(!d.querySelector('#taskForm'), 'Zamknij zamyka okno zadania');
+click('[data-act="add"][data-obj="task"]');
 inp('#tk-recq', E("recKey('deal', find('deal','d4'))"));
 ok(d.querySelector('#tk-rec').value === 'deal:d4' && d.querySelector('#tk-title').value === 'Telefon: Marta Lis', 'wybór rekordu ustawia powiązanie i tytuł z kontaktem');
 d.querySelector('[name="type"][value="meeting"]').checked = true; chg('[name="type"][value="meeting"]', 'meeting');

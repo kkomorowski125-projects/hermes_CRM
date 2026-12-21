@@ -33,4 +33,4 @@ Aplikację otwierasz bezpośrednio z pliku `index.html` albo przez lokalny serwe
 
 ## Zgłaszanie błędów i pomysłów
 
-Użyj szablonów w zakładce Issues. Przy pomyśle podaj problem, który rozwiązuje, i proponowany priorytet według [roadmapy](docs/roadmapa.md#jak-ustalamy-priorytety).
+Użyj szablonów w zakładce Issues. Przy pomyśle podaj problem, który rozwiązuje, i proponowany priorytet według [roadmapy](docs/roadmapa.md#zasady).
