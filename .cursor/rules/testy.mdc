@@ -1,0 +1,9 @@
+---
+description: Zasady testów
+globs: tests/**,server/test/**,web/**/*.test.ts,e2e/**
+alwaysApply: false
+---
+- Test opisuje zachowanie widoczne dla użytkownika albo regułę domeny, nie nazwy klas CSS.
+- Czas w testach jest stały. Bez `Math.random` i prawdziwego zegara.
+- Dane testowe są zmyślone, z domeną `example.com`.
+- Zmiana synchronizacji zawsze ma test: brak sieci, błąd 401, powtórzone wysłanie, dwa urządzenia.
