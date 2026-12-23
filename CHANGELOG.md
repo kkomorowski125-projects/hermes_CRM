@@ -4,6 +4,9 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 
 ## [Nieopublikowane]
 
+### Zmienione
+- README, stan projektu, roadmapa i raport audytu opisują wersję 0.33.1.
+
 ## [0.33.1] · 23 grudnia 2026
 
 ### Zmienione
