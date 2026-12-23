@@ -4,9 +4,50 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 
 ## [Nieopublikowane]
 
-## [0.30.0] · 23 grudnia 2026
+## [0.32.0] · 23 grudnia 2026
 
-„Zaufanie”: naprawione problemy P0 z audytu `docs/raporty/audyt-0.29.3.md`.
+Połączenie dwóch linii rozwoju: wersji z serwera (0.31.0 z późniejszymi poprawkami) i wersji „Zaufanie” z GitHuba.
+
+**Uwaga o numerach:** numer 0.30.0 nadano dwa razy. Na serwerze oznaczał zadania wzorem Todoist, na GitHubie wydanie „Zaufanie”. Oba wpisy są niżej, a od 0.32.0 jest jedna linia.
+
+### Łączenie zmian
+- Zmiany dwóch osób w różnych polach tego samego rekordu łączą się także wtedy, gdy jedna z nich czekała w kolejce niewysłanych zmian. Odłożona zostaje tylko zmiana tego samego pola.
+- Kolejka niewysłanych zmian w IndexedDB zastępuje kopię w `localStorage` z wydania „Zaufanie”.
+- Zmiana odrzucona, bo dane usunięto na podstawie RODO, znika z kolejki i nie zostaje na urządzeniu.
+
+### Bezpieczeństwo
+- Nazwa etapu nie może już uruchomić kodu na karcie leada i szansy. Nazwy etapów i faz z importu są skracane do 60 znaków, puste odpadają, a kolor pochodzi tylko z palety.
+- Limity prób działają na konto i na adres: logowanie, rejestracja, reset hasła, zaproszenia, zmiana hasła i 2FA. Serwer wierzy nagłówkowi `X-Forwarded-For` tylko od sieci z `TRUST_PROXY`.
+- Logowanie i prośba o reset hasła nie zdradzają, czy konto istnieje. Logowanie hasłem na konto założone przez Google lub Microsoft daje zwykłą odmowę zamiast błędu serwera.
+- Docker Compose wystawia port 3000 tylko lokalnie. Z internetu wchodzi się przez Caddy.
+- Aktualizacja `nodemailer` do 11.1 i `semver`.
+
+### Dodane
+- Kolejka niewysłanych zmian w przeglądarce. Notatka zostaje po wygaśnięciu sesji, braku sieci i przeładowaniu karty, a po zalogowaniu wraca na serwer. Każda karta pilnuje własnych wpisów. Odłożoną zmianę można pobrać albo odrzucić.
+- Licencja MIT (`LICENSE`).
+- `docs/przewodnik-techniczny.md`: wprowadzenie dla programisty (architektura, uruchomienie, dług techniczny, pierwsze zadania).
+- `tools/screenshots.js`: odtwarza wszystkie 33 zrzuty z `docs/img` w headless Chrome, bez dodatkowych zależności. Zastępuje `tools/screenshots.py` (Playwright).
+- Dependabot: cotygodniowe aktualizacje zależności aplikacji i serwera, comiesięczne GitHub Actions i obrazu Docker.
+
+### Naprawione
+- Ustawienia: opisy przy polach wyboru („Wysyłaj mi plan dnia”, zdarzenia webhooków) nie nachodzą na siebie. Panele wszystkich zakładek mają tę samą szerokość.
+- Wykres MRR ma widoczne słupki we właściwych proporcjach. W Analityce na telefonie miesiące stoją pod swoimi słupkami.
+- Tryb ciemny: przyciski z ikoną i wybór waluty nie mają szarego tła systemowego, a pasek o konflikcie zapisu zasłania treść pod spodem. Na telefonie pasek nie przykrywa menu.
+- Średnie szerokości okna: dostępność w kalendarzu, zakładki listy projektów, znaczniki na kartach, zmiany MRR, źródła leadów i pole wyszukiwania mieszczą się w swoich ramkach.
+
+### Zmienione
+- Wskaźnik synchronizacji pokazuje liczbę niewysłanych zmian. Przy konflikcie zostaje nowsza wersja z serwera, a lokalna zmiana jest do pobrania.
+- Przycisk zamknięcia w oknie zadania ma ten sam wygląd co w pozostałych oknach, z większym polem kliknięcia na telefonie.
+- Link w `CONTRIBUTING.md` prowadzi do aktualnej sekcji zasad w roadmapie.
+- Wersja serwera zrównana z aplikacją. `npm run check` porównuje obie wersje.
+- **Nowe okno zadania.** Tytuł duży i bez ramki, pod nim jedna linijka opisu. Typ na jednym pasku, termin z szybkich przycisków (Dziś, Jutro, Za 3 dni robocze, poniedziałek) albo z kalendarza, godzina wpisywana lub wybierana z listy (rozumie 9, 930, 14.30). Priorytet zmieniany kliknięciem, odpowiedzialny, powtarzanie i powiązanie jako pigułki bez etykiet. Przełączniki „Dodaj kolejne” (po zapisie otwiera puste okno dla tego samego klienta) i „Już zrobione”, zapis klawiszem ⌘ albo Ctrl z Enter.
+- Metadane pakietów (licencja, repozytorium, Node.js 22), aktualny stan projektu i roadmapy.
+- Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
+- Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.
+
+## [0.30.0 „Zaufanie”] · 23 grudnia 2026
+
+Wydanie tylko na GitHubie: naprawione problemy P0 z audytu `docs/raporty/audyt-0.29.3.md`.
 
 ### Poprawione
 - Zmiany dwóch osób w różnych polach tego samego rekordu łączą się. Wcześniej późniejszy zapis kasował wcześniejszy. Gdy obie osoby zmienią to samo pole, autor późniejszego zapisu widzi komunikat.
@@ -23,17 +64,61 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Serwer nie ufa już domyślnie nagłówkowi `X-Forwarded-For`, więc nie da się nim obejść limitu prób. **Za Caddy lub innym proxy ustaw `TRUST_PROXY`** (`docs/wdrozenie.md`).
 
 ### Dodane
-- Licencja MIT (`LICENSE`).
-- `docs/przewodnik-techniczny.md`: wprowadzenie dla programisty (architektura, uruchomienie, dług techniczny, pierwsze zadania).
-- `tools/screenshots.js`: odtwarza wszystkie 33 zrzuty z `docs/img` w headless Chrome, bez dodatkowych zależności. Zastępuje `tools/screenshots.py` (Playwright).
-- Dependabot: cotygodniowe aktualizacje zależności aplikacji i serwera, comiesięczne GitHub Actions i obrazu Docker.
 - Audyt wersji 0.29.3: `docs/raporty/audyt-0.29.3.md`.
 
+## [0.31.0] · 18 grudnia 2026
+
+Kolejka zadań jak w HubSpocie: prowadzi ekran po ekranie przez karty rekordów.
+
+### Dodane
+- Zadanie leada, szansy albo projektu otwiera w kolejce pełną kartę tego rekordu (historia, kontakty, pole wpisu), a kolejne zadanie przełącza ekran automatycznie.
+- Pasek kolejki nad kartą: pozycja „Zadanie 3 z 7”, postęp, treść zadania z typem, priorytetem, terminem i notatką, Zrobione i dalej, Pomiń, Przełóż (jutro, 3 dni, tydzień), Edytuj, Poprzednie, Zakończ oraz podgląd następnego zadania. Po przewinięciu pasek robi się zwarty i zostaje u góry.
+- Bieżące zadanie jest wyróżnione na karcie (lista zadań albo blok „Następny krok”).
+- Klawisz ← wraca do poprzedniego zadania i cofa jego licznik w podsumowaniu.
+- Otwarcie innego rekordu w trakcie kolejki: pasek proponuje „Wróć do zadania”. Zadanie zamknięte kółkiem na karcie: pasek proponuje „Dalej”, a podsumowanie je liczy.
+
 ### Zmienione
-- **Nowe okno zadania.** Tytuł duży i bez ramki, pod nim jedna linijka opisu. Typ na jednym pasku, termin z szybkich przycisków (Dziś, Jutro, Za 3 dni robocze, poniedziałek) albo z kalendarza, godzina wpisywana lub wybierana z listy (rozumie 9, 930, 14.30). Priorytet zmieniany kliknięciem, odpowiedzialny, powtarzanie i powiązanie jako pigułki bez etykiet. Przełączniki „Dodaj kolejne” (po zapisie otwiera puste okno dla tego samego klienta) i „Już zrobione”, zapis klawiszem ⌘ albo Ctrl z Enter.
-- Metadane pakietów (licencja, repozytorium, Node.js 22), aktualny stan projektu i roadmapy.
-- Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
-- Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.
+- Zadania bez leada, szansy ani projektu (bez rekordu, przy firmie albo kontakcie) zostają na dotychczasowym ekranie kolejki z kontekstem.
+- Esc i „Zakończ” wracają do Zadań, a nie do ostatniej karty.
+- Enter na przycisku nie zamyka już zadania w kolejce.
+
+## [0.30.1] · 18 grudnia 2026
+
+Przegląd CTO i UX/UI zadań: `docs/raporty/przeglad-cto-ux-zadania-0.30.md`.
+
+### Dodane
+- Rozpoznane fragmenty szybkiego dodawania są wyróżnione kolorem w samym polu, w tych samych kolorach co pigułki pod nim.
+- Gesty na liście Zadań na telefonie: w prawo zrobione, w lewo przełóż (zaległe na dziś, pozostałe na jutro).
+- „Wszystkie na dziś” w sekcji Zaległe na ekranie Home.
+- Podpowiedź „Upuść na dzień, aby przełożyć” przy przeciąganiu zadania.
+
+### Zmienione
+- Termin zadania jest w linii pod tytułem, a nie w prawej kolumnie.
+- Przyciski przełożenia po najechaniu leżą nad wierszem i nie przestawiają tekstu.
+- Na telefonie nagłówek „Po terminie” pokazuje same przyciski.
+- Bez tekstu pomocy pod polem szybkiego dodawania na stronie Zadania (podpowiedź jest w samym polu i w pigułkach).
+
+### Poprawione
+- Pierścień „Cel dnia” znów pokazuje postęp (brakowało koloru linii).
+- Klawisz Q nie przejmuje skrótów w trakcie sesji dzwonienia.
+- „w piątek” wpisane w piątek oznacza przyszły piątek, a nie dziś.
+
+## [0.30.0] · 18 grudnia 2026
+
+Zadania wzorem Todoist. Analiza i decyzje: `docs/raporty/zadania-wzorem-todoist-0.30.md`.
+
+### Dodane
+- Kolory terminów jak w Todoist: po terminie czerwony, dziś zielony, jutro bursztynowy, do tygodnia fioletowy z nazwą dnia.
+- „Przełóż wszystkie: Na dziś / Na jutro” w sekcji Po terminie, z Cofnij.
+- Klawisz Q: szybkie dodawanie zadania z każdego ekranu (na karcie rekordu zadanie trafia do niego).
+- Klik w rozpoznany element szybkiego dodawania zostawia go w treści jako zwykły tekst.
+- Nowe wyrażenia: rano, w południe, po południu, wieczorem, za 2 h, w przyszłym tygodniu, przyszły piątek, w weekend, koniec miesiąca, bez terminu.
+- Powtarzanie: w dni robocze, co 2 tygodnie, co poniedziałek / w każdy piątek.
+- Przeciąganie zadania na dzień w pasku tygodnia.
+
+### Zmienione
+- Zaległe zadanie ma w wierszu przycisk „Dziś” zamiast „+3 dni”.
+- Rozpoznane elementy szybkiego dodawania mają wygląd pigułek (wcześniej bez tła i odstępów).
 
 ## [0.29.3] · 16 grudnia 2026
 

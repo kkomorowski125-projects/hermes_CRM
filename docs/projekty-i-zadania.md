@@ -170,3 +170,37 @@ Typowy klient: szansa sprzedaży z opłatą wdrożeniową i abonamentem → wdro
 ### Moduł Analityki
 
 „MRR i abonamenty” (do dodania w trybie edycji układu): MRR, zmiana netto i wykres 6 miesięcy.
+
+---
+
+# Wersja 0.30: zadania wzorem Todoist
+
+Szczegóły i uzasadnienie: [raport](raporty/zadania-wzorem-todoist-0.30.md).
+
+- **Kolory terminów:** po terminie czerwony, dziś zielony, jutro bursztynowy, 2 do 6 dni fioletowy z nazwą dnia, dalej szary (`dueTone`, `dueText`).
+- **Przełóż wszystkie** w nagłówku „Po terminie” (`moveTasks`, akcja `task-move-late`), z Cofnij. Zaległe zadanie ma w wierszu przycisk „Dziś”.
+- **Klawisz Q** otwiera okno szybkiego dodawania (`openQuickAdd`). Na karcie rekordu i w panelu zadanie trafia do otwartego rekordu.
+- **Klikalne rozpoznanie:** klik w element podglądu dopisuje go do `form.dataset.ignore`, a `parseQuick(raw, { ignore })` zostawia go w treści.
+- **Parser:** rano, w południe, po południu, wieczorem, za N h, w przyszłym tygodniu, przyszły {dzień}, w weekend, koniec miesiąca, bez terminu.
+- **Powtarzanie:** nowe wartości `recur`: `workdays` i `biweekly`; „co poniedziałek” daje `weekly` z terminem w najbliższy poniedziałek.
+- **Przeciąganie** wiersza zadania na dzień w pasku tygodnia zmienia termin.
+
+## 0.30.1: po przeglądzie CTO i UX
+
+- Wyróżnienie w polu: `quickMarks(input, hits)` rysuje warstwę `.tq-hl` pod przezroczystym polem (`.tq-in`); każde trafienie parsera ma trzeci element `raw` z dosłownym fragmentem.
+- Termin w linii pod tytułem (`.tdue-m`); przyciski przełożenia leżą nad wierszem.
+- Gesty na telefonie na liście Zadań: w prawo zrobione, w lewo pierwszy przycisk przełożenia (Dziś dla zaległych, Jutro dla pozostałych).
+- Home: „Wszystkie na dziś” w sekcji Zaległe (akcja `home-move-late`).
+
+---
+
+# Wersja 0.31: kolejka na kartach rekordów (HubSpot)
+
+„Rozpocznij kolejkę” działa jak „Start tasks” w HubSpocie: Hermes przechodzi ekran po ekranie przez karty rekordów, których dotyczą zadania.
+
+- **Gdzie pokazuje zadanie:** `queueShow()` ustawia ekran według bieżącego zadania. Lead, szansa i projekt (`REC_OBJS`) otwierają kartę (`state.page = 'record'`); pozostałe zadania zostają na ekranie kolejki w Zadaniach (`renderQueue`).
+- **Pasek kolejki** (`queueBar()`, klasa `.qbar`) jest pierwszym elementem karty i przykleja się pod górnym paskiem; po przewinięciu dostaje klasę `.stuck` i chowa notatkę oraz podgląd następnego zadania.
+- **Akcje i skróty:** `D` lub Enter zrobione i dalej, `S` pomiń, `1` / `3` / `7` przełóż, `←` poprzednie (`queuePrev`), `Esc` zakończ (`queueExit`). Skróty działają tylko na karcie bieżącego zadania; na innej karcie Enter wraca do zadania (`queueBack`).
+- **Liczniki:** `q.res` pamięta wynik każdego zadania (done, moved, skipped), więc „Poprzednie” cofa licznik, a zadanie zamknięte poza paskiem dolicza się przy „Dalej”.
+- **Wyróżnienie:** bieżące zadanie na karcie ma klasę `.q-cur` (wiersz zadania albo blok „Następny krok”).
+- Testy: `tests/kolejka-hubspot-0.31.test.js`.

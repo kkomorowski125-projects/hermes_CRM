@@ -1,0 +1,12 @@
+---
+description: Zasady frontendu
+globs: index.html,web/**
+alwaysApply: false
+---
+- W starym kodzie każda wartość wstawiana do HTML przechodzi przez `esc()`, także w atrybutach.
+- W React nie używaj `dangerouslySetInnerHTML`.
+- Kolory, odstępy i promienie tylko z tokenów CSS. Bez nowych kolorów hex i bez `!important`.
+- Najmniejszy tekst 12 px. Najmniejsze pole kliknięcia 24 px, na telefonie 44 px.
+- Nie zagnieżdżaj elementów klikalnych. Każda kontrolka ma nazwę dostępną i widoczny fokus.
+- Zmiana jest widoczna od razu, wysyłka idzie w tle.
+- Szanuj `prefers-reduced-motion`.

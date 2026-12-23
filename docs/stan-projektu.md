@@ -1,19 +1,21 @@
 # Stan projektu i jak wrócić do pracy
 
-Ostatnia aktualizacja: 23 grudnia 2026, wersja **0.30.0**. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
+Ostatnia aktualizacja: 23 grudnia 2026, wersja **0.32.0**, która łączy wersję z serwera (0.31.0) z wydaniem „Zaufanie” z GitHuba. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
 
-## Jak wznowić pracę z Claude
+## Jak wznowić pracę
 
-Otwórz nową rozmowę i napisz na przykład: „Kontynuujemy Hermes CRM, repozytorium kkomorowski125-projects/hermes_CRM. Przeczytaj docs/stan-projektu.md i docs/roadmapa.md”. To wystarczy, żeby odtworzyć kontekst bez starego czatu.
+Otwórz nową rozmowę i napisz na przykład: „Kontynuujemy Hermes CRM, repozytorium kkomorowski125-projects/hermes_CRM. Przeczytaj AGENTS.md, docs/stan-projektu.md i docs/roadmapa.md”. To wystarczy, żeby odtworzyć kontekst bez starego czatu.
 
 ## Zasady projektu (stałe)
 
 - Interfejs i dokumentacja po polsku.
 - Bez myślników, półpauz i dywizów jako interpunkcji, także w odpowiedziach; bez wdów i sierot.
 - Lekki, precyzyjny design (Modern Precision od 0.21: tokeny kolorów, Inter, akcent `#6757F5`, tryb ciemny), opis w `docs/design-system.md`.
-- CRM ma być lekki: szybkość, przejrzystość i intuicyjność ważniejsze niż liczba funkcji.
+- Hermes jest CRM dla jednej osoby, która sama sprzedaje swój produkt lub usługę. Obietnica: mówi, do kogo się teraz odezwać, i pilnuje, żeby żaden klient nie zniknął.
+- Szybkość, przejrzystość i intuicyjność są ważniejsze niż liczba funkcji.
 - Język interfejsu według `docs/jezyk-interfejsu.md`, ruch według `docs/raporty/animacje-0.26.md`.
 - Większe zmiany powstają na gałęzi i trafiają do `main` przez pull request; każda wersja dostaje tag `vX.Y.Z` i wpis w `CHANGELOG.md`.
+- Zasady dla agentów są w `AGENTS.md` i `.cursor/rules/`.
 
 ## Co jest gotowe
 
@@ -40,9 +42,11 @@ Otwórz nową rozmowę i napisz na przykład: „Kontynuujemy Hermes CRM, repozy
 | Ruch | 0.26 | Dyskretne animacje wejścia ekranu, zamykania okien, menu i zapisu w tabeli |
 | Wstecz | 0.27 | Historia nawigacji z przyciskiem ‹ i ⌘[, czytelniejsze kolumny pipeline, naprawione strefy Wygrana / Przegrana |
 | Meeting scheduler | 0.28, 0.29 | Typy spotkań, dostępność na każdy dzień, strona dla klienta wspólna dla podglądu i serwera, tydzień na siatce godzin, karta spotkania, przekładanie, polskie święta |
-| Zaufanie | 0.30 | Łączenie zmian dwóch osób, kopia niewysłanych zmian, bezpieczne transakcje SQLite, rozpoznawanie uciętych odpowiedzi AI, waluta w ofercie, szczelny limit logowania |
+| Zadania | 0.30, 0.31 | Lista wzorem Todoist, kolory terminów, klawisz Q, gesty na telefonie. Kolejka otwiera kartę leada, szansy albo projektu i prowadzi przez zadania po kolei |
+| Zaufanie | 0.32 (na GitHubie wcześniej jako 0.30) | Łączenie zmian dwóch osób, bezpieczne transakcje SQLite, rozpoznawanie uciętych odpowiedzi AI, waluta w ofercie |
+| Połączenie linii | 0.32 | Kolejka niewysłanych zmian w IndexedDB, limity prób na konto i adres, nowe okno zadania, jedna wersja na serwerze i na GitHubie |
 
-Testy: 30 plików jsdom w `tests/` i 55 testów serwera w `server/test/`, zielone na SQLite. PostgreSQL sprawdza CI przy pull requeście.
+Testy: 34 pliki jsdom w `tests/` i 76 testów serwera w `server/test/`, zielone na SQLite i PostgreSQL. CI powtarza je przy pull requeście. `npm run check` porównuje wersję aplikacji i serwera.
 
 ## Gdzie co leży
 
@@ -54,29 +58,29 @@ Testy: 30 plików jsdom w `tests/` i 55 testów serwera w `server/test/`, zielon
 
 ## Otwarte sprawy
 
-Priorytety na kolejne wersje wyznacza [audyt 0.29.3](raporty/audyt-0.29.3.md): ryzyka P0 są zamknięte w 0.30, następne w kolejności są prostota i agent AI.
+Priorytety na kolejne wersje wyznacza [audyt 0.29.3](raporty/audyt-0.29.3.md): ryzyka P0 są zamknięte w 0.32, następne w kolejności są prostota i agent AI.
 
 1. **Pierwsza instalacja na prawdziwym Macu.** Instalator przeszedł symulację na Linuksie; trzeba potwierdzić start w tle, ikonę i pobranie Node.js. W razie błędu potrzebny jest plik `~/Library/Application Support/Hermes CRM/hermes.log`.
-2. **Sekcja „Następnie” z audytu 0.23** (`docs/raporty/audyt-crm-0.23.md`): „Jak poszła rozmowa?” po powrocie z połączenia, gotowe reguły follow-upu, wklejanie tekstu w oknie Dodaj, Zadania na dolnym pasku w telefonie, stałe identyfikatory etapów. Do decyzji po rozmowach z pilotami: język menu (całość po polsku albo po angielsku).
+2. **Codzienna sprzedaż jednej osoby.** Najbliższa praca to zaufanie do danych, kopia lokalna, wygodny follow-up i import bazy. Szczegóły są w `docs/roadmapa.md`.
 3. **Z audytu designu (kolejne iteracje):** przypięta kolumna nazwy w tabelach, fonty serwowane lokalnie (RODO).
 4. **Dialer na żywo** czeka na operatora telefonii (np. Twilio) i serwer; do tego czasu działa symulacja i tryb z własnego telefonu. Test `kalendarz.test.js` ustawia odbyte spotkanie na 0:00 dzisiaj, więc przechodzi o każdej porze (poza pierwszą minutą doby).
 5. **Umawianie spotkań** nie sprawdza jeszcze zajętości w Kalendarzu Google; czeka na synchronizację z Google (bloker poniżej). Na gałęzi `google-integracja` leży niedokończony szkic integracji (`server/src/google.ts`, `routes-google.ts`, migracja 6, test), oznaczony jako WIP i nie do scalenia przed weryfikacją aplikacji u Google.
 6. **Zgodność danych.** Dane zapisane przez 0.20 i nowsze nie otworzą się w starszej wersji (brak typu `project`), więc powrót do 0.19 wymaga kopii sprzed aktualizacji. Od 0.25 wyniki rozmów „Nie odebrał(a)” zmieniają nazwę na „Nie odebrano” przy wczytaniu.
-7. **Dane w przeglądarce** mieszczą ok. 5 MB (`localStorage`). Hermes ostrzega od 80%; następny krok to IndexedDB (audyt 0.23, punkt 15).
+7. **Dane w przeglądarce** mieszczą ok. 5 MB (`localStorage`). Hermes ostrzega od 80%; następny krok to trwalszy zapis lokalny.
 8. **Webhooki** obejmują tylko leady, szanse i oferty; projekty i zadania nie wysyłają zdarzeń.
 
 ## Blokery po stronie foundera
 
-Pełna tabela jest w `docs/roadmapa.md`. Najważniejsze: serwer w UE i domena, dostawca SMTP (bez niego nie wychodzą zaproszenia, potwierdzenia spotkań ani poranny plan), klucze Google i Microsoft, weryfikacja aplikacji u Google (Gmail i Kalendarz), operator płatności i faktury, umowa powierzenia i regulamin, klucz GUS.
+Pełna tabela jest w `docs/roadmapa.md`. Na start codziennej pracy wystarczy Mac. Telefon, kalendarz i praca poza domem wymagają serwera w UE i domeny. Nadal czekają: dostawca SMTP, klucze Google i Microsoft, weryfikacja aplikacji u Google, umowa powierzenia i regulamin.
 
 ## Proponowany następny krok
 
-Według audytu 0.29.3 następna jest wersja 0.31 „Prostota”. Równolegle potwierdzić instalację na Macu i zebrać uwagi z codziennego używania. Potem, w zależności od decyzji o blokerach: wdrożenie na serwer w UE z domeną i SMTP (otwiera pilotaż), albo dalsze funkcje z otwartych spraw (przypomnienia, integracja z Google).
+Używać Hermesa w codziennej sprzedaży i domykać Fazę 0 z `docs/roadmapa.md`. Priorytety porównać z audytem 0.29.3, bo część jego ustaleń zamknęła już wersja 0.31.
 
 ## Uruchomienie dla programisty
 
 ```bash
-npm run check && npm test                  # składnia i testy frontendu (jsdom)
+npm run check && npm test                  # składnia, zgodność wersji i testy frontendu (jsdom)
 node tools/screenshots.js                  # zrzuty ekranu do docs/img
 cd server && npm install && npm run dev    # serwer z SQLite na http://localhost:3000
 npm test && npm run typecheck              # testy i typy serwera

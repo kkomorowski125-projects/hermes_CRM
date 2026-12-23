@@ -270,7 +270,7 @@ tr.row:hover td:first-child{box-shadow:inset 3px 0 var(--lime)}
 .attain i{display:block;height:100%}
 .attain b{width:38px;font-size:13px;color:var(--text)}
 .src{display:flex;flex-direction:column;gap:14px;padding:18px 22px 22px}
-.src>div{display:grid;grid-template-columns:120px 40px minmax(0,1fr) 110px;align-items:center;gap:12px;font-size:13px}
+.src>div{display:grid;grid-template-columns:minmax(0,120px) 28px minmax(24px,1fr) 88px;align-items:center;gap:10px;font-size:13px}
 .src span{color:var(--ink2);font-weight:500}
 .src b{font-weight:600}
 .src small{color:var(--faint);font-size:12px;text-align:right}
@@ -292,7 +292,8 @@ tr.row:hover td:first-child{box-shadow:inset 3px 0 var(--lime)}
 @keyframes din{from{opacity:0;transform:translateX(18px)}}
 .drawer>header{min-height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 22px;border-bottom:1px solid var(--border);color:var(--faint);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .drawer>header div{display:flex;gap:6px}
-.sq-btn{width:34px;height:34px;display:grid;place-items:center;padding:0}
+.sq-btn{width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--text-3)}
+.sq-btn:hover:not(:disabled){background:var(--surface-3);color:var(--text-1)}
 
 .hero{display:flex;align-items:center;gap:14px;padding:22px 22px 16px}
 .hero-av{width:54px;height:54px;display:grid;place-items:center;flex-shrink:0;border-radius:10px;font:700 15px var(--display)}
@@ -818,7 +819,7 @@ button.sb.on:hover{background:var(--accent-hover);color:var(--on-strong)}
 .cols.dense{gap:6px}
 .colx.dense{gap:6px;font-size:11px}
 .colb.sel .v{color:var(--accent-ink)}
-.colb.sel .stack{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--accent-2)}
+.colb.sel .stack{box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--accent-2)}
 .colx span.sel{color:var(--accent-ink);font-weight:700}
 @media (max-width:1180px){.act-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:820px){.act-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.pnav span{min-width:110px}}
@@ -1009,7 +1010,7 @@ body.auth-on>*:not(#authLayer):not(.toast){display:none!important}
 .task-form{display:grid;gap:8px;padding-top:4px}.task-form .fin{height:38px}.task-form-row{display:flex;gap:8px;flex-wrap:wrap}.task-form-row .fin{flex:1;min-width:120px}
 .nip-row .fin{flex:1}.nip-row .ghost-button{white-space:nowrap}
 .srv-form{display:grid;gap:8px;width:min(460px,100%)}.srv-form textarea.fin{font-size:12px}.srv-form>div:last-child{display:flex;gap:8px;flex-wrap:wrap}
-.switch{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text);cursor:pointer}.switch input{width:18px;height:18px;accent-color:var(--accent)}
+.check-line{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text);cursor:pointer}.check-line input{flex-shrink:0;width:18px;height:18px;margin:0;accent-color:var(--accent)}
 .imp-src{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font-size:13px}
 .imp-stages{margin-top:16px}.imp-stages h3{margin:0 0 4px;font-size:14px}.imp-stages .hint{margin:0 0 8px}
 .side-help{display:flex;align-items:center;gap:9px;width:100%;margin:0 0 12px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--mute);font-size:13px;text-align:left}.side-help:hover{background:var(--surface);color:var(--ink)}.side-help span{flex:1}.side-help kbd{padding:1px 6px;border:1px solid var(--line);border-radius:4px;background:var(--surface);font:500 11px var(--ui)}
@@ -1034,7 +1035,7 @@ body.auth-on>*:not(#authLayer):not(.toast){display:none!important}
 @media print{body.print-offer>*:not(#modalLayer){display:none!important}body.print-offer .mhead,body.print-offer .mfoot,body.print-offer .mlayer::before{display:none!important}body.print-offer .modal{position:static;box-shadow:none;border:0;max-width:none;width:auto}body.print-offer .mlayer{position:static;background:none;padding:0}}
 @media (max-width:600px){.offer-set{grid-template-columns:1fr}.od-parties{grid-template-columns:1fr}}
 .hook{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)}.hook>div{display:grid;gap:2px;min-width:0}.hook b{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hook small{font-size:12px;color:var(--mute)}
-.hook-form{display:grid;gap:8px}.hook-form .fin{height:38px}.hook-ev{display:flex;flex-wrap:wrap;gap:6px 14px}.hook-ev .switch{font-size:13px}
+.hook-form{display:grid;gap:8px}.hook-form .fin{height:38px}.hook-ev{display:flex;flex-wrap:wrap;gap:6px 14px}.hook-ev .check-line{font-size:13px}
 .metrics.compact{gap:12px;margin-top:14px}.metrics.compact .metric{padding:16px 18px;min-height:0}.metrics.compact .metric strong{font-size:26px;margin:6px 0 4px}.metrics.compact .sparkline{display:none}.metrics.compact .metric p{font-size:12px}
 .qa{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex-shrink:0}.qa-b{display:inline-grid;place-items:center;height:32px;min-width:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none;cursor:pointer}.qa-b:hover{border-color:var(--accent-2);color:var(--accent-ink)}
 .qa-done{display:inline-flex;gap:6px;font-size:13px;font-weight:500}.task .qa{opacity:.9}
@@ -1772,7 +1773,6 @@ body{background:radial-gradient(560px 380px at 0 0,rgba(91,97,184,.24),transpare
 .tq-prev:empty{display:none}
 .tq-hit{background:var(--accent-soft,var(--surface-3));color:var(--accent-ink,var(--accent-ink))}
 .tq-hit.prio{background:var(--danger-bg);color:var(--late)}.tq-hit.miss{background:var(--surface-3);color:var(--mute)}
-.tq-help{margin:8px 22px 0;color:var(--faint);font-size:12px}
 .tbar{border-top:1px solid var(--line2);margin-top:16px}
 .tbar .owner-sel{margin-left:0}
 .sr-m{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -1890,6 +1890,9 @@ body{background:radial-gradient(560px 380px at 0 0,rgba(91,97,184,.24),transpare
 .modal.tkx-modal{width:min(600px,100%);padding:0;border-radius:20px}
 .tkx{display:flex;flex-direction:column}
 .tkx-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 0 24px}
+.tkx-top .sq-btn{width:var(--h-md);height:var(--h-md);border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--text-3)}
+.tkx-top .sq-btn:hover{background:var(--surface-3);border-color:var(--border-strong);color:var(--text-1)}
+.tkx-top .sq-btn:focus-visible{outline:0;box-shadow:var(--ring)}
 .tkx-ctx{display:inline-flex;align-items:center;gap:6px;max-width:80%;height:26px;padding:0 10px;border-radius:999px;background:var(--surface-3);color:var(--text-3);font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tkx-title,.tkx-desc{outline:none!important;box-shadow:none!important}
 .tkx-title{margin:12px 24px 0;padding:0;border:0;outline:0;background:transparent;color:var(--ink);font:600 24px/1.3 var(--ui);letter-spacing:-.02em}
@@ -1927,7 +1930,7 @@ body{background:radial-gradient(560px 380px at 0 0,rgba(91,97,184,.24),transpare
 .tkx-sw input:checked+span{background:var(--accent)}
 .tkx-sw input:checked+span::after{transform:translateX(12px)}
 .tkx-sw input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:820px){.modal.tkx-modal{width:100%;padding:6px 0 env(safe-area-inset-bottom);border-radius:20px 20px 0 0}.tkx-title{font-size:20px}.tkx .type-tiles.sm .ttile{font-size:12px}.tkx .type-tiles.sm .ttile svg{display:none}.tkx-foot{gap:12px;flex-wrap:wrap}.tkx-save kbd{display:none}}
+@media (max-width:820px){.modal.tkx-modal{width:100%;padding:6px 0 env(safe-area-inset-bottom);border-radius:20px 20px 0 0}.tkx-title{font-size:20px}.tkx .type-tiles.sm .ttile{font-size:12px}.tkx .type-tiles.sm .ttile svg{display:none}.tkx-foot{gap:12px;flex-wrap:wrap}.tkx-save kbd{display:none}.tkx-top .sq-btn{width:44px;height:44px;min-width:44px;min-height:44px}}
 @media (prefers-reduced-motion:reduce){.tkx-sw>span,.tkx-sw>span::after{transition:none}}
 .tk-done{margin-top:2px}
 .fu-next{margin-top:6px;padding:14px;border:1px solid var(--line2);border-radius:10px;background:var(--surface-2);display:flex;flex-direction:column;gap:10px}
@@ -1957,7 +1960,8 @@ body{background:radial-gradient(560px 380px at 0 0,rgba(91,97,184,.24),transpare
 .subs-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)!important;margin-bottom:14px}
 .mrr-bars{display:flex;align-items:flex-end;gap:10px;padding:8px 4px 0}
 .mrr-bars .mb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
-.mrr-bars .mb b{width:100%;max-width:44px;border-radius:6px 6px 2px 2px}
+.mrr-bars .mb b{width:100%;max-width:44px;border-radius:6px 6px 2px 2px;background:var(--accent-soft-2)}
+.mrr-bars .mb:last-child b{background:var(--accent)}
 
 .mrr-bars em{font-style:normal;font-size:11px;font-weight:700;color:var(--ink2)}
 .mrr-bars span{font-size:11px;color:var(--faint);text-transform:capitalize}
@@ -1979,7 +1983,7 @@ strong .amt small,strong small.cur{font-size:.62em}
 .fx{display:block;margin-top:2px;font-size:11px}
 .money-in{display:flex;align-items:stretch;gap:0}
 .money-in .fin{flex:1;min-width:0;border-top-right-radius:0;border-bottom-right-radius:0;text-align:right;font-variant-numeric:tabular-nums}
-.money-in .cur-sel,.money-in .cur-tag{flex-shrink:0;display:flex;align-items:center;min-width:76px;padding:0 10px;border:1px solid var(--line);border-left:0;border-radius:0 8px 8px 0;color:var(--ink2);font-size:13px;font-weight:600}
+.money-in .cur-sel,.money-in .cur-tag{flex-shrink:0;display:flex;align-items:center;min-width:76px;padding:0 10px;border:1px solid var(--line);border-left:0;border-radius:0 8px 8px 0;background:var(--surface-2);color:var(--ink2);font-size:13px;font-weight:600}
 .money-in .cur-tag{justify-content:center;min-width:46px}
 .cur-set{flex-wrap:wrap;justify-content:flex-end}
 .rate-in span{color:var(--mute);font-size:12px;font-weight:600;white-space:nowrap}
@@ -2092,6 +2096,7 @@ strong .amt small,strong small.cur{font-size:.62em}
   --accent-soft:#F2F0FE;--accent-soft-2:#E7E3FD;--accent-line:#D4CEFB;--accent-ink:#4434C8;--on-accent:#FFFFFF;--accent-solid:#6757F5;--accent-solid-hover:#5847EC;--success-solid:#1E7A4C;--prio-high:#A35A00;
   /* semantyka: zawsze z etykietą albo ikoną */
   --success:#1E7A4C;--success-bg:#E8F2EC;--success-line:#C7E0D1;
+  --violet:#6A4BBF;
   --warning:#8A5A00;--warning-bg:#FBF3E0;--warning-line:#F0DDB0;
   --danger:#C0392B;--danger-bg:#FCEDEA;--danger-line:#F4CBC4;
   --info:#2F62C8;--info-bg:#EBF1FC;--info-line:#C9D8F5;
@@ -2132,6 +2137,7 @@ html[data-theme=dark]{
   --danger:#F08772;--danger-bg:rgba(240,135,114,.12);--danger-line:rgba(240,135,114,.34);
   --info:#7FA8F4;--info-bg:rgba(127,168,244,.12);--info-line:rgba(127,168,244,.32);
   --lateDot:#F08772;--amber:#E2B259;
+  --violet:#B49BF0;
   --sh-pop:0 0 0 1px rgba(255,255,255,.06),0 16px 40px rgba(0,0,0,.5);
   --sh-modal:0 0 0 1px rgba(255,255,255,.07),0 28px 72px rgba(0,0,0,.6);
   --ring:0 0 0 3px color-mix(in srgb,var(--accent) 38%,transparent);
@@ -2692,6 +2698,135 @@ button.cline.add:hover{color:var(--accent-ink)}
 .save-alert>span{flex:none;color:var(--warning)}.save-alert.err>span{color:var(--danger)}
 .save-alert p{flex:1;margin:0;font-size:13px;line-height:1.45}
 .save-alert button{flex:none}
+#outbox-alert{flex-wrap:wrap}
+#outbox-alert button{min-height:44px}
+
+/* ===== 0.30: zadania wzorem Todoist ===== */
+.tdue [class^="due-"]{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.tdue [class^="due-"] svg{opacity:.85}
+.due-late{color:var(--late)}
+.due-today{color:var(--success)}
+.due-tom{color:var(--amber)}
+.due-week{color:var(--violet)}
+.due-far{color:var(--mute);font-weight:500!important}
+.tgroup .tg-move{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--mute);text-transform:none;letter-spacing:0}
+.tgroup .tg-move .chip-btn.sm{height:24px;padding:0 9px;font-size:11px}
+.tq-hit{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px;font-size:12px;font-weight:500;line-height:1}
+.tq-hit[data-act="tq-ignore"]{border:0;cursor:pointer;font-family:inherit}
+.tq-hit[data-act="tq-ignore"] svg:last-child{opacity:.45;margin-left:2px}
+.tq-hit[data-act="tq-ignore"]:hover svg:last-child{opacity:1}
+.modal.qa-modal{max-width:620px;align-self:flex-start;margin-top:12vh}
+.modal.qa-modal .task-quick.big{margin:0;border:0;padding:12px 12px 10px 16px}
+.qa-help{flex-basis:100%;margin:2px 0 0;color:var(--faint);font-size:12px;line-height:1.5}
+.trow[draggable="true"]{cursor:grab}
+.trow.dragging{opacity:.45}
+body.tdrag .wday{outline:1px dashed var(--border-strong);outline-offset:-2px}
+body.tdrag .wday.over{outline:2px solid var(--accent);background:var(--accent-soft,var(--surface-3))}
+
+/* 0.30.1: przegląd CTO i UX */
+.ring-fg{stroke:var(--accent)}.ring-fg.full{stroke:var(--success)}
+.task-quick{position:relative}
+.tq-hl{position:absolute;z-index:0;display:flex;align-items:center;white-space:pre;overflow:hidden;color:transparent;pointer-events:none;box-sizing:border-box}
+.tq-hl mark{--mk:var(--accent);color:transparent;background:color-mix(in srgb,var(--mk) 15%,transparent);border-radius:3px;box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--mk) 55%,transparent)}
+.tq-hl mark.rec{--mk:var(--success)}
+.tq-hit.rec{background:var(--success-bg);color:var(--success)}
+.tq-hit.recur{background:color-mix(in srgb,var(--violet) 12%,var(--surface));color:var(--violet)}
+
+.tq-hl mark.prio{--mk:var(--danger)}
+.tq-hl mark.recur{--mk:var(--violet)}
+.tq-hl mark.miss{--mk:var(--faint);text-decoration:underline wavy var(--faint)}
+.task-quick input.tq-in{position:relative;z-index:1;background:transparent}
+.task-group .tg-today{margin-left:auto;height:24px;padding:0 9px;font-size:11px;text-transform:none;letter-spacing:0;font-weight:500}
+.tdue-m{display:inline-flex}
+.trow .tdue{display:none}
+.trow{position:relative}
+.trow .tsnooze{position:absolute;right:8px;top:6px;padding:2px 0 2px 16px;background:linear-gradient(90deg,transparent,var(--surface-2) 14px)}
+.week{position:relative}
+body.tdrag .week::after{content:attr(data-hint);position:absolute;left:50%;top:-12px;transform:translate(-50%,-100%);padding:5px 10px;border-radius:var(--r-full,999px);background:var(--text-1);color:var(--surface);font-size:12px;font-weight:500;white-space:nowrap;box-shadow:var(--shadow-pop);pointer-events:none;animation:tq-hint .14s ease-out}
+@keyframes tq-hint{from{opacity:0;transform:translate(-50%,-80%)}}
+@media (max-width:820px){
+  .tgroups .trow{flex-wrap:nowrap}
+}
+@media (max-width:600px){ .tgroup .tg-l{display:none} }
+@media (max-width:820px) and (hover:none), (max-width:600px){
+  .tgroups .trow{position:relative;overflow:hidden}
+  .tgroups .trow.m-sw>*{transform:translateX(var(--sx,0));transition:none}
+  .tgroups .trow.m-sw-back>*{transition:transform .3s var(--m-spring,cubic-bezier(.2,.9,.25,1))}
+  .tgroups .trow::before{content:'Zrobione';position:absolute;inset:0;display:flex;align-items:center;padding:0 20px;background:linear-gradient(90deg,var(--success-bg),var(--surface-3));color:var(--success);font-size:13px;font-weight:600;opacity:0;transition:opacity .15s;pointer-events:none}
+  .tgroups .trow[data-sw="l"]::before{content:'Przełóż';justify-content:flex-end;background:linear-gradient(270deg,color-mix(in srgb,var(--amber) 16%,var(--surface)),var(--surface-3));color:var(--amber)}
+  .tgroups .trow.m-sw::before{opacity:var(--so,0)}
+  .tgroups .trow.m-sw-go>*{transform:translateX(110%);transition:transform .26s ease-in}
+  .tgroups .trow[data-sw="l"].m-sw-go>*{transform:translateX(-110%)}
+  .tgroups .trow.m-sw-go::before{opacity:1}
+}
+
+/* ===== 0.31: kolejka na karcie rekordu (HubSpot) ===== */
+.qbar{position:sticky;top:56px;z-index:12;margin:-4px 0 18px;padding:12px 16px 10px;border:1px solid var(--accent-line);border-radius:var(--r-lg,14px);background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:var(--shadow-pop)}
+.qb-top{display:flex;align-items:center;gap:12px}
+.qb-ic{display:grid;place-items:center;width:28px;height:28px;flex-shrink:0;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink)}
+.qb-ttl{display:flex;flex-direction:column;gap:1px;white-space:nowrap}
+.qb-ttl .eyebrow{margin:0}
+.qb-ttl b{font:600 14px var(--display);letter-spacing:-.01em}
+.qbar .q-prog{height:6px;min-width:60px}
+.qbar .q-prog i{background:var(--accent)}
+.qbar .mini[data-act="q-prev"] svg{transform:rotate(180deg)}
+.qbar .mini[disabled]{opacity:.35;pointer-events:none}
+.qb-task{display:flex;align-items:center;gap:16px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line2)}
+.qb-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.qb-main h2{margin:0;font:600 18px/1.25 var(--display);letter-spacing:-.02em}
+.qb-main small{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--faint);font-size:12px}
+.qb-main small [class^="due-"]{display:inline-flex;align-items:center;gap:4px;font-weight:600}
+.qb-notes{margin:2px 0 0;color:var(--mute);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qb-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;flex-shrink:0;max-width:56%}
+.qb-acts kbd{margin-left:6px;opacity:.75}
+.qbar .primary-button kbd{background:rgba(255,255,255,.2);border-color:transparent;color:inherit;box-shadow:none}
+.qbar.stuck{padding-top:8px;padding-bottom:8px;border-top-left-radius:0;border-top-right-radius:0}
+.qbar.stuck .qb-notes,.qbar.stuck .qb-next,.qbar.stuck .qb-ttl .eyebrow{display:none}
+.qbar.stuck .qb-task{margin-top:6px;padding-top:6px}
+.qbar.stuck .qb-main h2{font-size:15px}
+.rec-next.q-cur{box-shadow:0 0 0 2px var(--accent);border-color:var(--accent)}
+.qb-move{display:inline-flex;gap:4px}
+.qb-next{display:flex;align-items:center;gap:6px;margin:8px 0 0;color:var(--faint);font-size:12px;white-space:nowrap;overflow:hidden}
+.qb-next b{font-weight:500;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.qb-next em{font-style:normal;color:var(--faint)}
+.qb-away{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line2);font-size:13px;color:var(--mute)}
+.qb-away span{display:inline-flex;align-items:center;gap:6px}
+.qbar.away{border-color:var(--line)}
+.trow.q-cur{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.rec-grid.q-enter,.rec-head.q-enter{animation:q-enter .24s var(--ease-out)}
+@media (max-width:1100px){ .qb-task{flex-direction:column;align-items:stretch} .qb-acts{max-width:none;justify-content:flex-start} }
+@media (max-width:820px){
+  .qbar{top:calc(var(--m-top,56px) + 6px);margin:0 -4px 14px;padding:10px 12px}
+  .qb-ttl .eyebrow,.qb-acts kbd,.qb-next{display:none}
+  .qb-top{flex-wrap:wrap;gap:8px 10px}
+  .qb-ttl{flex:1}
+  .qbar .q-prog{order:5;flex-basis:100%;height:4px}
+  .qbar [data-act="q-exit"]{font-size:0;gap:0;padding:0 8px}
+  .qbar [data-act="q-exit"] svg{width:16px;height:16px}
+  .qb-main h2{font-size:16px}
+  .qb-acts .primary-button{flex:1}
+}
+/* Układ w pośrednich szerokościach okna i przy powiększeniu innym niż 100% */
+.search{min-width:0}.search span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdue-m [class^="due-"]{display:inline-flex;align-items:center;gap:4px}
+.toolbar>.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.toolbar>.seg::-webkit-scrollbar{display:none}.toolbar>.seg button{flex-shrink:0}
+.deal-card .lc-tags{min-width:0}.deal-card .top>.avatar,.deal-card .lc-tags>:last-child{flex-shrink:0}
+.deal-card .lc-tags>.stale{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proj-card footer{flex-wrap:wrap;gap:2px 8px}
+.av-rule{padding:8px 0}.av-rule select{flex-shrink:0}
+.colb .v{white-space:nowrap}
+.deal-card .lc-tags>.stale{display:block}
+.target{gap:8px}.target>span{min-width:0}.target small{overflow:hidden;text-overflow:ellipsis}
+.save-alert.err{background:linear-gradient(var(--danger-bg),var(--danger-bg)),var(--surface)}
+@media (max-width:600px){.save-alert{left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));width:auto;max-width:none;transform:none;flex-wrap:wrap}.save-alert p{flex:1 1 200px}.save-alert>button{flex:1 1 auto;justify-content:center}}
+.colx span{min-width:0}
+.mod .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1320px){.mod .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cols-chart{gap:8px;padding:18px 14px}.cols-y{width:32px}.cols,.colx{gap:4px;padding-left:0;padding-right:0}.colx{font-size:10px}.colb .v{font-size:11px}}
+@media (max-width:1400px){.mrr-moves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1320px){.av-grid{grid-template-columns:1fr}}
+@media (min-width:821px) and (max-width:1180px){.dir-stats article:nth-child(odd){border-left:0}.dir-stats article:nth-child(n+3){border-top:1px solid var(--border-2)}}
+@media (min-width:601px) and (max-width:820px){.dir-stats article{border-left:0}.dir-stats article+article{border-top:1px solid var(--border-2)}}
 </style>
 </head>
 <body>
@@ -2953,7 +3088,7 @@ const SCHEMA = {
 /* tasks (HubSpot / Todoist) */
 const TASK_TYPES = { todo: ['Do zrobienia', 'tick'], call: ['Telefon', 'phone'], email: ['Email', 'mail'], meeting: ['Spotkanie', 'meet'] };
 const PRIO = { 1: ['Pilny', 'var(--danger)'], 2: ['Wysoki', 'var(--prio-high)'], 3: ['Średni', 'var(--accent-ink)'], 4: ['Brak', 'var(--text-4)'] };
-const RECUR = { '': 'Nie powtarzaj', daily: 'Codziennie', weekly: 'Co tydzień', monthly: 'Co miesiąc' };
+const RECUR = { '': 'Nie powtarzaj', daily: 'Codziennie', workdays: 'W dni robocze', weekly: 'Co tydzień', biweekly: 'Co 2 tygodnie', monthly: 'Co miesiąc' };
 /* projects: delivery phases (editable board) */
 const DEFAULT_PHASES = [
   { name: 'Start', hint: 'Spotkanie startowe: zakres, harmonogram, osoby kontaktowe', color: 'gray' },
@@ -3336,6 +3471,26 @@ function migrateDb() {
     if (typeof t.done === 'string') { if (t.done && !t.doneAt) t.doneAt = t.done; t.done = !!t.done; } else t.done = !!t.done;
   }
 }
+/* Nazwy etapów przychodzą też z importu i z serwera: do 60 znaków, bez pustych, kolor tylko z palety.
+   Skrócona nazwa zmienia się razem z rekordami, żeby żaden nie wypadł z etapu. */
+function cleanStages(key, coll, prop) {
+  const out = [];
+  for (const x of settings[key]) {
+    if (!x || typeof x !== 'object') continue;
+    const old = x.name, name = String(old ?? '').trim().slice(0, 60).trim();
+    if (!name) continue;
+    if (name !== old) for (const r of db[coll] || []) if (r && r[prop] === old) r[prop] = name;
+    if (out.some(y => y.name === name)) continue;
+    out.push({ ...x, name, ...(x.color && !Object.hasOwn(TONE, x.color) ? { color: 'gray' } : {}) });
+  }
+  return out;
+}
+function cleanAllStages() {
+  const st = cleanStages('stages', 'deal', 'stage'), ls = cleanStages('leadStages', 'lead', 'status'), ph = cleanStages('phases', 'project', 'phase');
+  settings.stages = st.length ? st : DEFAULT_STAGES.map(x => ({ ...x }));
+  settings.leadStages = ls.length ? ls : DEFAULT_LEAD_STAGES.map(x => ({ ...x }));
+  settings.phases = ph.length ? ph : DEFAULT_PHASES.map(x => ({ ...x }));
+}
 function applyState(s) {
   if (!s || typeof s !== 'object' || !s.db) return false;
   for (const o of DATA_KEYS) db[o] = Array.isArray(s.db[o]) ? s.db[o] : [];
@@ -3347,6 +3502,7 @@ function applyState(s) {
   if (!Array.isArray(settings.leadStages) || !settings.leadStages.length) settings.leadStages = DEFAULT_LEAD_STAGES.map(x => ({ ...x }));
   if (!settings.objView || typeof settings.objView !== 'object') settings.objView = { lead: 'board', deal: 'board', project: 'board' };
   if (!Array.isArray(settings.phases) || !settings.phases.length) settings.phases = DEFAULT_PHASES.map(x => ({ ...x }));
+  cleanAllStages();
   syncStages(); syncPhases();
   migrateDb(); syncLeadStages();
   const old = !s.v || s.v < 3;
@@ -3777,7 +3933,7 @@ function todayGroup(items, i) {
   const g = it => it.kind === 'nostep' ? 'Bez planu' : it.late ? 'Zaległe' : 'Na dziś';
   const k = g(items[i]); if (i && g(items[i - 1]) === k) return '';
   const n = items.filter(x => g(x) === k).length;
-  return `<div class="task-group${k === 'Zaległe' ? ' late' : ''}"><span>${k}</span><em>${n}</em></div>`;
+  return `<div class="task-group${k === 'Zaległe' ? ' late' : ''}"><span>${k}</span><em>${n}</em>${k === 'Zaległe' ? '<button class="chip-btn sm tg-today" data-act="home-move-late" title="Przełóż wszystkie zaległe na dziś">Wszystkie na dziś</button>' : ''}</div>`;
 }
 /* ================= pipeline ================= */
 function renderPipeline() {
@@ -3953,7 +4109,7 @@ function startProject(dealId) {
 }
 function phaseSettingsHTML() {
   const ph = settings.phases;
-  return `<section class="panel" style="max-width:1120px">
+  return `<section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Fazy tablicy projektów</h2><p>Kolumny tablicy projektów. Zmień nazwę, kolor i podpowiedź kroku, kolejność ustawisz strzałkami.</p></div><button class="text-button" data-act="go" data-page="pipeline" data-view="project">Zobacz tablicę ${ic('arrow', 15)}</button></div>
       <div class="tablewrap settings"><table>
         <thead><tr><th scope="col" style="width:44px">#</th><th scope="col">Nazwa fazy</th><th scope="col">Kolor</th><th scope="col">Podpowiedź następnego kroku</th><th scope="col">Projekty</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead>
@@ -4089,7 +4245,7 @@ function renewalTasks() {
 function mrrSeries(n = 6) { const out = []; for (let i = n - 1; i >= 0; i--) { const k = prevMonth(thisMonth, i); out.push({ k, v: subs().reduce((a, p) => a + mrrAt(p, k === thisMonth ? today : monthEnd(k)), 0) }); } return out; }
 function mrrBars(series, h = 120) {
   const max = Math.max(1, ...series.map(x => x.v));
-  return `<div class="mrr-bars" style="height:${h}px">${series.map(x => `<div class="mb" data-tip="${esc(monthName(x.k))}: ${money(x.v)} MRR"><b style="height:${Math.max(2, Math.round(x.v / max * (h - 34)))}px"></b><em>${kzl(x.v)}</em><span>${esc(monthName(x.k).slice(0, 3))}</span></div>`).join('')}</div>`;
+  return `<div class="mrr-bars" style="height:${h}px">${series.map(x => `<div class="mb" data-tip="${esc(monthName(x.k))}: ${money(x.v)} MRR"><b style="height:${Math.max(2, Math.round(x.v / max * (h - 52)))}px"></b><em>${kzl(x.v)}</em><span>${esc(monthName(x.k).slice(0, 3))}</span></div>`).join('')}</div>`;
 }
 const atRisk = p => p.status === 'Aktywny' && ((p.health && p.health !== 'Na torze') || (() => { const t = lastTouch('project', p); return !t || dayDiff(t) < -45; })() || (hoursCap(p) && hoursUsed(p) > hoursCap(p)));
 function renderSubs() {
@@ -4158,28 +4314,39 @@ function nextDue(d, recur) {
   const x = new Date((d || today) + 'T12:00:00');
   do {
     if (recur === 'daily') x.setDate(x.getDate() + 1);
+    else if (recur === 'workdays') { do x.setDate(x.getDate() + 1); while ([0, 6].includes(x.getDay())); }
     else if (recur === 'weekly') x.setDate(x.getDate() + 7);
+    else if (recur === 'biweekly') x.setDate(x.getDate() + 14);
     else x.setMonth(x.getMonth() + 1);
   } while (isoD(x) <= today);
   return isoD(x);
 }
+/* kolor terminu jak w Todoist: po terminie czerwony, dziś zielony, jutro bursztynowy, do tygodnia fioletowy, dalej bez koloru */
+const dueTone = d => { const n = dayDiff(d); return n < 0 ? 'late' : n === 0 ? 'today' : n === 1 ? 'tom' : n < 7 ? 'week' : 'far'; };
+const cap1 = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+function dueText(d) {
+  const n = dayDiff(d);
+  if (n > 1 && n < 7) return cap1(new Date(d + 'T12:00:00').toLocaleDateString('pl-PL', { weekday: 'long' }));
+  return cap1(rel(d));
+}
 function dueLabel(t) {
   if (!t.due) return '<span class="mute">bez terminu</span>';
-  const n = dayDiff(t.due), tm = t.time ? ' · ' + esc(t.time) : '';
+  const tm = t.time ? ' · ' + esc(t.time) : '';
   if (t.done) return `<span class="mute">${esc(fdate(t.doneAt || t.due))}</span>`;
-  if (n < 0) return `<span class="late-date">${esc(rel(t.due))}${tm}</span>`;
-  if (n === 0) return `<span class="today-date">Dziś${tm}</span>`;
-  return `<span class="mute">${esc(rel(t.due))}${tm}</span>`;
+  const tone = dueTone(t.due);
+  return `<span class="due-${tone}${tone === 'late' ? ' late-date' : tone === 'today' ? ' today-date' : ''}" title="${esc(fdate(t.due))}">${ic('meet', 12)}${esc(dueText(t.due))}${tm}</span>`;
 }
 const recOfTask = t => t.obj && db[t.obj] ? find(t.obj, t.rid) : null;
 function taskRow(t, o = {}) {
+  const qcur = state.queue && state.page === 'record' && !t.done && state.queue.showId === t.id;
   const r = recOfTask(t), late = !t.done && t.due && t.due < today, p = PRIO[t.priority] || PRIO[4];
   const recChip = r && !o.noRec ? `<button class="tchip" data-act="open" data-obj="${t.obj}" data-id="${r.id}" title="${esc(SCHEMA[t.obj].one)}">${ic(SCHEMA[t.obj].icon, 13)}${esc(recLabel(t.obj, r))}</button>` : '';
   const owners = ownerList().length > 1 && t.owner && !o.noOwner ? `<span class="towner" title="${esc(t.owner)}">${avatar(t.owner, 'contact', 22)}</span>` : '';
-  return `<div class="trow${t.done ? ' done' : ''}${late ? ' late' : ''}" data-act="task-open" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}">
+  const snz = late ? [['0', 'Dziś'], ['1', 'Jutro'], ['mon', 'Pon.']] : [['1', 'Jutro'], ['3', '+3 dni'], ['mon', 'Pon.']];
+  return `<div class="trow${t.done ? ' done' : ''}${late ? ' late' : ''}${qcur ? ' q-cur' : ''}" data-act="task-open" data-id="${esc(t.id)}" tabindex="0" role="button" aria-label="${esc(t.title)}"${t.done ? '' : ' draggable="true" data-drag="task"'}>
     <button class="tcheck${t.step ? ' step' : ''}" style="--pc:${p[1]}" data-act="task-done" data-id="${esc(t.id)}" aria-label="${t.done ? 'Przywróć zadanie' : 'Oznacz jako zrobione'}" title="${t.done ? 'Przywróć' : t.step ? 'Zrobione, zaplanuj kolejny krok' : 'Zrobione'}">${ic('tick', 12)}</button>
-    <div class="tmain"><b>${esc(t.title)}</b><small><span class="ttype">${ic(TASK_TYPES[t.type][1], 13)}${TASK_TYPES[t.type][0]}</span>${t.priority < 4 ? `<span class="tprio" style="color:${p[1]}">${ic('flag', 12)}${p[0]}</span>` : ''}${t.recur ? `<span class="ttype" title="${esc(RECUR[t.recur])}">${ic('repeat', 12)}${esc(RECUR[t.recur])}</span>` : ''}${t.renewal ? '<span class="kind-pill renew">Odnowienie</span>' : t.step ? '<span class="kind-pill">Następny krok</span>' : ''}${recChip}</small>${t.notes && !o.compact ? `<p>${esc(t.notes)}</p>` : ''}</div>
-    ${t.done || o.noSnooze ? '' : `<span class="tsnooze" role="group" aria-label="Przełóż">${[['1', 'Jutro'], ['3', '+3 dni'], ['mon', 'Pon.']].map(([d, l]) => `<button class="chip-btn sm" data-act="task-snooze" data-id="${esc(t.id)}" data-d="${d}" title="Przełóż: ${l}">${l}</button>`).join('')}</span>`}
+    <div class="tmain"><b>${esc(t.title)}</b><small><span class="tdue-m">${dueLabel(t)}</span><span class="ttype">${ic(TASK_TYPES[t.type][1], 13)}${TASK_TYPES[t.type][0]}</span>${t.priority < 4 ? `<span class="tprio" style="color:${p[1]}">${ic('flag', 12)}${p[0]}</span>` : ''}${t.recur ? `<span class="ttype" title="${esc(RECUR[t.recur])}">${ic('repeat', 12)}${esc(RECUR[t.recur])}</span>` : ''}${t.renewal ? '<span class="kind-pill renew">Odnowienie</span>' : t.step ? '<span class="kind-pill">Następny krok</span>' : ''}${recChip}</small>${t.notes && !o.compact ? `<p>${esc(t.notes)}</p>` : ''}</div>
+    ${t.done || o.noSnooze ? '' : `<span class="tsnooze" role="group" aria-label="Przełóż">${snz.map(([d, l]) => `<button class="chip-btn sm" data-act="task-snooze" data-id="${esc(t.id)}" data-d="${d}" title="Przełóż: ${l}">${l}</button>`).join('')}</span>`}
     <span class="tdue">${dueLabel(t)}</span>${owners}
   </div>`;
 }
@@ -4252,7 +4419,7 @@ function habitPanel() {
   return `<section class="panel habit" aria-label="Cel dnia i tydzień">
     <div class="habit-goal">${ring(done, goal)}<div><span class="eyebrow">Cel dnia</span><strong>${done} z ${goal}</strong><p>${msg}</p></div>
       <div class="streak${st ? ' on' : ''}" title="Kolejne dni robocze z osiągniętym celem">${ic('flame', 18)}<b>${st}</b><small>${plural(st, 'dzień', 'dni', 'dni')} z rzędu</small></div></div>
-    <div class="week" role="group" aria-label="Najbliższe 7 dni">${days.map((d, i) => { const n = all.filter(t => i ? t.due === d : t.due <= d).length, lateN = i ? 0 : all.filter(t => t.due < today).length, dt = new Date(d + 'T12:00:00');
+    <div class="week" role="group" aria-label="Najbliższe 7 dni" data-hint="Upuść na dzień, aby przełożyć">${days.map((d, i) => { const n = all.filter(t => i ? t.due === d : t.due <= d).length, lateN = i ? 0 : all.filter(t => t.due < today).length, dt = new Date(d + 'T12:00:00');
       return `<button class="wday${state.tDay === d ? ' on' : ''}${i ? '' : ' today'}${[0, 6].includes(dt.getDay()) ? ' we' : ''}" data-act="tday" data-d="${d}" aria-pressed="${state.tDay === d}"><span>${i ? esc(dt.toLocaleDateString('pl-PL', { weekday: 'short' })) : 'Dziś'}</span><b>${dt.getDate()}</b><em class="${lateN ? 'late' : n ? '' : 'zero'}">${n || '·'}</em></button>`; }).join('')}</div>
   </section>`;
 }
@@ -4311,38 +4478,63 @@ function saveFollowUp(form, fd) {
 const WEEKDAYS = [['niedziel', 0], ['poniedzial', 1], ['wtor', 2], ['srod', 3], ['czwart', 4], ['piat', 5], ['sobot', 6]];
 function parseQuick(raw, opt = {}) {
   let s = ' ' + String(raw || '') + ' ';
-  const out = { title: '', due: '', time: '', priority: 4, type: '', recur: '', obj: '', rid: '', hits: [] };
-  const take = (re, fn) => { const m = s.match(re); if (!m) return false; fn(m); s = s.replace(m[0], ' '); return true; };
-  take(/\s[pP]([1-4])(?=\s)/, m => { out.priority = +m[1]; out.hits.push(['prio', PRIO[out.priority][0]]); });
-  take(/\s(codziennie|co\s+dzie[nń]|co\s+tydzie[nń]|co\s+tyg\.?|co\s+miesi[aą]c)(?=\s)/i, m => { const n = norm(m[1]); out.recur = n.includes('tyg') || n.includes('tydz') ? 'weekly' : n.includes('miesi') ? 'monthly' : 'daily'; out.hits.push(['recur', RECUR[out.recur]]); });
+  const out = { title: '', due: '', time: '', priority: 4, type: '', recur: '', obj: '', rid: '', hits: [], noDate: false };
+  /* opt.ignore: fragmenty, które użytkownik kliknięciem zamienił z powrotem w zwykły tekst (jak w Todoist) */
+  const ign = (opt.ignore || []).map(x => norm(x));
+  let raw0 = '';
+  const take = (re, fn) => { const m = s.match(re); if (!m || ign.includes(norm(m[0].trim()))) return false; raw0 = m[0].trim(); fn(m); s = s.replace(m[0], ' '); return true; };
+  const hit = (k, v) => out.hits.push([k, v, raw0]);
+  const d0 = new Date(today + 'T12:00:00'), dAdd = n => { const x = new Date(d0); x.setDate(x.getDate() + n); return isoD(x); };
+  const wdOf = w => { const n = norm(w); return (WEEKDAYS.find(([k]) => n.startsWith(k)) || [])[1]; };
+  const nextWd = (wd, skipToday) => { const k = (wd - d0.getDay() + 7) % 7; return dAdd(k || (skipToday ? 7 : 0)); };
+  take(/\s[pP]([1-4])(?=\s)/, m => { out.priority = +m[1]; hit('prio', PRIO[out.priority][0]); });
+  take(/\s(bez\s+terminu)(?=\s)/i, () => { out.noDate = true; hit('due', 'Bez terminu'); });
+  /* powtarzanie: dni robocze, co 2 tygodnie, co poniedziałek / w każdy piątek (ustawia też termin) */
+  take(/\s((?:w\s+)?dni\s+robocze|co\s+dzie[nń]\s+roboczy|ka[zż]dego\s+dnia\s+roboczego)(?=\s)/i, () => { out.recur = 'workdays'; hit('recur', RECUR.workdays); });
+  if (!out.recur) take(/\s(co\s+(?:2|dwa)\s+tygodnie)(?=\s)/i, () => { out.recur = 'biweekly'; hit('recur', RECUR.biweekly); });
+  let recurDue = '';
+  if (!out.recur) take(/\s(?:co|w\s+ka[zż]d[yąa]|ka[zż]d[yąa])\s+(poniedzia[lł]ek|wtorek|[sś]rod[aęe]|czwartek|pi[aą]tek|sobot[aęe]|niedziel[aęe])(?=\s)/i, m => { const wd = wdOf(m[1]); if (wd === undefined) return; out.recur = 'weekly'; recurDue = nextWd(wd); hit('recur', `Co tydzień · ${m[1].toLowerCase()}`); });
+  if (!out.recur) take(/\s(codziennie|co\s+dzie[nń]|co\s+tydzie[nń]|co\s+tyg\.?|co\s+miesi[aą]c)(?=\s)/i, m => { const n = norm(m[1]); out.recur = n.includes('tyg') || n.includes('tydz') ? 'weekly' : n.includes('miesi') ? 'monthly' : 'daily'; hit('recur', RECUR[out.recur]); });
   if (!take(/\s(?:o\s+|godz\.?\s*)?(\d{1,2}):(\d{2})(?=\s)/i, m => { if (+m[1] < 24 && +m[2] < 60) out.time = `${pad(+m[1])}:${m[2]}`; }))
     take(/\s(?:o|godz\.?)\s*(\d{1,2})\.(\d{2})(?=\s)/i, m => { if (+m[1] < 24 && +m[2] < 60) out.time = `${pad(+m[1])}:${m[2]}`; });
   if (!out.time) take(/\so\s+(\d{1,2})(?=\s)/i, m => { if (+m[1] < 24) out.time = `${pad(+m[1])}:00`; });
-  const d0 = new Date(today + 'T12:00:00'), dAdd = n => { const x = new Date(d0); x.setDate(x.getDate() + n); return isoD(x); };
+  /* pory dnia jak „in the morning” w Todoist */
+  if (!out.time) take(/\s(rano|w\s+po[lł]udnie|po\s+po[lł]udniu|wieczorem)(?=\s)/i, m => { const n = norm(m[1]); out.time = n === 'rano' ? '09:00' : n.startsWith('w') && n.includes('poludnie') ? '12:00' : n.startsWith('po') ? '15:00' : '19:00'; });
+  let relDue = '';
+  if (!out.time) take(/\sza\s+(\d{1,2})\s*(?:h|godz\.?|godzin[ay]?|godzin[eę])(?=\s)/i, m => { const x = new Date(); x.setMinutes(0, 0, 0); x.setHours(x.getHours() + +m[1] + 1); out.time = `${pad(x.getHours())}:00`; relDue = isoD(x); });
+  const timeRaw = out.time || relDue ? raw0 : '';
   const dateRules = [
+    [/\s(w\s+przysz[lł]ym\s+tygodniu|przysz[lł]y\s+tydzie[nń])(?=\s)/i, () => nextMonday()],
+    [/\s(w\s+weekend|na\s+weekend)(?=\s)/i, () => nextWd(6)],
+    [/\s((?:na\s+)?koniec\s+miesi[aą]ca)(?=\s)/i, () => { const x = new Date(d0.getFullYear(), d0.getMonth() + 1, 0, 12); return isoD(x); }],
+    [/\s(?:w\s+|we\s+)?przysz[lł](?:y|[aą]|e)\s+(poniedzia[lł]ek|wtorek|[sś]rod[aęe]|czwartek|pi[aą]tek|sobot[aęe]|niedziel[aęe])(?=\s)/i, m => { const wd = wdOf(m[1]); return wd === undefined ? '' : nextWd(wd, true); }],
     [/\s(dzi[sś](?:iaj)?)(?=\s)/i, () => today],
     [/\s(pojutrze)(?=\s)/i, () => dAdd(2)],
     [/\s(jutro)(?=\s)/i, () => dAdd(1)],
     [/\sza\s+(\d+)\s+(dni|dzie[nń]|tydzie[nń]|tygodnie|tygodni)(?=\s)/i, m => dAdd(+m[1] * (/tyd|tyg/i.test(m[2]) ? 7 : 1))],
     [/\sza\s+(tydzie[nń])(?=\s)/i, () => dAdd(7)],
     [/\s(\d{1,2})[.\/](\d{1,2})(?:[.\/](\d{4}))?(?=\s)/, m => { let y = m[3] ? +m[3] : d0.getFullYear(); let v = `${y}-${pad(+m[2])}-${pad(+m[1])}`; if (!m[3] && v < today) v = `${y + 1}-${pad(+m[2])}-${pad(+m[1])}`; return +m[2] >= 1 && +m[2] <= 12 && +m[1] >= 1 && +m[1] <= 31 ? v : ''; }],
-    [/\s(?:w\s+|we\s+)?(poniedzia[lł]ek|wtorek|[sś]rod[aęe]|czwartek|pi[aą]tek|sobot[aęe]|niedziel[aęe])(?=\s)/i, m => { const n = norm(m[1]); const wd = (WEEKDAYS.find(([k]) => n.startsWith(k)) || [])[1]; if (wd === undefined) return ''; return dAdd((wd - d0.getDay() + 7) % 7); }]
+    [/\s(?:w\s+|we\s+)?(poniedzia[lł]ek|wtorek|[sś]rod[aęe]|czwartek|pi[aą]tek|sobot[aęe]|niedziel[aęe])(?=\s)/i, m => { const wd = wdOf(m[1]); return wd === undefined ? '' : nextWd(wd, true); }] /* „w piątek” powiedziane w piątek to za tydzień; dzisiaj to „dziś” */
   ];
-  for (const [re, fn] of dateRules) { let v = ''; if (take(re, m => { v = fn(m); })) { if (v) { out.due = v; break; } } }
+  let dueRaw = '';
+  if (!out.noDate) for (const [re, fn] of dateRules) { let v = ''; if (take(re, m => { v = fn(m); })) { if (v) { out.due = v; dueRaw = raw0; break; } } }
+  if (!out.due && relDue) { out.due = relDue; dueRaw = timeRaw; }
+  if (!out.due && recurDue) out.due = recurDue;
+  if (!out.due && out.recur === 'workdays' && !out.noDate) { const x = new Date(d0); while ([0, 6].includes(x.getDay())) x.setDate(x.getDate() + 1); out.due = isoD(x); }
   take(/\s#([^\s#]+(?:\s+[^\s#]+)?)(?=\s)/, m => {
     const words = m[1].split(/\s+/);
     for (const q of [m[1], words[0]]) {
       const hit = findRecordByName(q.replace(/_/g, ' '));
-      if (hit) { out.obj = hit[0]; out.rid = hit[1].id; out.hits.push(['rec', `${SCHEMA[hit[0]].one}: ${recLabel(hit[0], hit[1])}`]); if (q !== m[1]) s = s.replace(m[0], ' ' + words.slice(1).join(' ') + ' '); return; }
+      if (hit) { out.obj = hit[0]; out.rid = hit[1].id; out.hits.push(['rec', `${SCHEMA[hit[0]].one}: ${recLabel(hit[0], hit[1])}`, q !== m[1] ? '#' + q : raw0]); if (q !== m[1]) s = s.replace(m[0], ' ' + words.slice(1).join(' ') + ' '); return; }
     }
-    out.hits.push(['miss', `Nie znam rekordu „${m[1]}”`]);
+    out.hits.push(['miss', `Nie znam rekordu „${m[1]}”`, raw0]);
   });
   out.title = s.replace(/\s+/g, ' ').trim();
   out.title = out.title.charAt(0).toUpperCase() + out.title.slice(1);
   out.type = guessType(out.title);
-  if (!out.due && opt.defaultToday) out.due = today;
-  if (out.due) out.hits.unshift(['due', out.due === today ? 'Dziś' : rel(out.due) + (Math.abs(dayDiff(out.due)) > 1 && Math.abs(dayDiff(out.due)) < 7 ? ' · ' + fdate(out.due) : '')]);
-  if (out.time) out.hits.splice(out.due ? 1 : 0, 0, ['time', out.time]);
+  if (!out.due && opt.defaultToday && !out.noDate) out.due = today;
+  if (out.due) out.hits.unshift(['due', out.due === today ? 'Dziś' : cap1(rel(out.due)) + (Math.abs(dayDiff(out.due)) > 1 && Math.abs(dayDiff(out.due)) < 7 ? ' · ' + fdate(out.due) : ''), dueRaw]);
+  if (out.time) out.hits.splice(out.due ? 1 : 0, 0, ['time', out.time, timeRaw]);
   if (out.type !== 'todo') out.hits.push(['type', TASK_TYPES[out.type][0]]);
   return out;
 }
@@ -4363,22 +4555,64 @@ function findRecordByName(q) {
 const HIT_IC = { due: 'meet', time: 'clock', prio: 'flag', recur: 'repeat', rec: 'project', type: 'tick', miss: 'close' };
 function quickPreview(form) {
   const box = form.querySelector('.tq-prev'), i = form.querySelector('[data-role="tquick"]'); if (!box || !i) return;
-  if (!i.value.trim()) { box.innerHTML = ''; return; }
-  const q = parseQuick(i.value, { defaultToday: !form.dataset.obj });
-  box.innerHTML = q.hits.map(([k, v]) => `<span class="tq-hit ${k}">${ic(HIT_IC[k] || 'tick', 12)}${esc(v)}</span>`).join('');
+  if (!i.value.trim()) { box.innerHTML = ''; delete form.dataset.ignore; quickMarks(i, []); return; }
+  const q = parseQuick(i.value, quickOpt(form));
+  quickMarks(i, q.hits);
+  box.innerHTML = q.hits.map(([k, v, raw]) => raw ? `<button type="button" class="tq-hit ${k}" data-act="tq-ignore" data-raw="${esc(raw)}" title="Kliknij, aby „${esc(raw)}” zostało zwykłym tekstem">${ic(HIT_IC[k] || 'tick', 12)}${esc(v)}${ic('close', 10)}</button>` : `<span class="tq-hit ${k}">${ic(HIT_IC[k] || 'tick', 12)}${esc(v)}</span>`).join('');
 }
+/* wyróżnienie rozpoznanych fragmentów w samym polu (jak w Todoist): warstwa pod przezroczystym tłem pola */
+function quickMarks(i, hits) {
+  let hl = i.previousElementSibling && i.previousElementSibling.classList.contains('tq-hl') ? i.previousElementSibling : null;
+  if (!hl) { hl = document.createElement('span'); hl.className = 'tq-hl'; hl.setAttribute('aria-hidden', 'true'); i.before(hl); i.classList.add('tq-in'); }
+  const v = i.value, low = v.toLowerCase(), spans = [];
+  for (const [k, , raw] of hits) {
+    if (!raw) continue;
+    let from = 0, at;
+    while ((at = low.indexOf(raw.toLowerCase(), from)) > -1 && spans.some(([a, b]) => at < b && at + raw.length > a)) from = at + 1;
+    if (at > -1) spans.push([at, at + raw.length, k]);
+  }
+  spans.sort((a, b) => a[0] - b[0]);
+  let out = '', pos = 0;
+  for (const [a, b, k] of spans) { out += esc(v.slice(pos, a)) + `<mark class="${k}">${esc(v.slice(a, b))}</mark>`; pos = b; }
+  hl.innerHTML = out + esc(v.slice(pos)) + ' ';
+  const cs = getComputedStyle(i);
+  Object.assign(hl.style, { left: i.offsetLeft + 'px', top: i.offsetTop + 'px', width: i.offsetWidth + 'px', height: i.offsetHeight + 'px', fontFamily: cs.fontFamily, fontSize: cs.fontSize, fontWeight: cs.fontWeight, fontStyle: cs.fontStyle, fontStretch: cs.fontStretch, fontFeatureSettings: cs.fontFeatureSettings, fontVariationSettings: cs.fontVariationSettings, letterSpacing: cs.letterSpacing, wordSpacing: cs.wordSpacing, paddingLeft: cs.paddingLeft, paddingRight: cs.paddingRight });
+  hl.scrollLeft = i.scrollLeft;
+}
+document.addEventListener('scroll', e => { const i = e.target; if (i && i.classList && i.classList.contains('tq-in') && i.previousElementSibling) i.previousElementSibling.scrollLeft = i.scrollLeft; }, true);
+document.addEventListener('keyup', e => { const i = e.target; if (i && i.classList && i.classList.contains('tq-in') && i.previousElementSibling) i.previousElementSibling.scrollLeft = i.scrollLeft; });
+const quickOpt = form => ({ defaultToday: !form.dataset.obj, ignore: form.dataset.ignore ? JSON.parse(form.dataset.ignore) : [] });
 function addQuickTask(form) {
   const i = form.querySelector('[data-role="tquick"]'); if (!i) return;
-  const q = parseQuick(i.value, { defaultToday: !form.dataset.obj });
+  const q = parseQuick(i.value, quickOpt(form));
   if (!q.title) { i.classList.add('err'); i.focus(); return; }
+  delete form.dataset.ignore;
   const obj = q.obj || form.dataset.obj || '', rid = q.rid || form.dataset.id || '';
   const r = obj ? find(obj, rid) : null;
   const t = { id: uid('t'), title: q.title, type: q.type, priority: q.priority, due: q.due, time: q.time, obj: r ? obj : '', rid: r ? rid : '', owner: (r && r.owner) || me(), notes: '', recur: q.recur, done: false, doneAt: '', created: today };
   db.task.push(t);
-  const keep = form.closest('#rec-tasks, .drawer') ? null : '#taskQuick [data-role="tquick"]';
+  const inModal = !!form.closest('#qaForm') || form.id === 'qaForm';
+  const keep = inModal || form.closest('#rec-tasks, .drawer') ? null : '#taskQuick [data-role="tquick"]';
+  if (inModal) closeModal();
   render(); refreshDrawer();
   const ni = keep ? $(keep) : null; if (ni) ni.focus();
   toast(`Dodano zadanie${t.due ? ': ' + (t.due === today ? 'dziś' : rel(t.due)) : ''}`, { label: 'Cofnij', fn: () => { db.task = db.task.filter(x => x.id !== t.id); render(); refreshDrawer(); } });
+}
+/* Q z dowolnego miejsca: szybkie dodawanie w oknie (Todoist Quick Add) */
+function openQuickAdd() {
+  const c = curRec(), cr = c && db[c.obj] ? find(c.obj, c.id) : null, [obj, rid] = cr ? [c.obj, c.id] : ['', ''];
+  modal(`<form id="qaForm" class="task-quick big qa"${obj ? ` data-obj="${obj}" data-id="${esc(rid)}"` : ''} novalidate><span class="tq-ic">${ic('plus', 18)}</span><label class="sr" for="qa-in">Szybkie dodawanie zadania</label><input id="qa-in" data-role="tquick" placeholder="np. Zadzwonić do Jana jutro rano p1 #Meble" autocomplete="off"><button type="submit" class="primary-button sm">Dodaj</button><div class="tq-prev" aria-live="polite"></div>
+    <p class="qa-help">${obj ? `Zadanie trafi do: <b>${esc(recLabel(obj, cr))}</b>. ` : ''}Termin: <i>jutro, w piątek, rano, za 2 h, w przyszłym tygodniu</i> · powtarzanie: <i>co poniedziałek, w dni robocze</i> · <i>p1</i> · <i>#rekord</i>. Kliknij rozpoznany element, aby został zwykłym tekstem.</p></form>`, 'qa-modal');
+  const m = $('#modalLayer .modal'); if (m) m.setAttribute('aria-label', 'Szybkie dodawanie zadania');
+  setTimeout(() => { const i = $('#qa-in'); if (i) i.focus(); }, 0);
+}
+/* przełożenie wielu zadań naraz, np. całej sekcji „Po terminie” (Todoist „Reschedule”) */
+function moveTasks(list, d) {
+  const prev = list.map(x => { const r = x.step || x.renewal ? find(x.obj, x.rid) : null; return [x, r, x.renewal ? r.renewSnooze : x.step ? r.nextDate : x.due]; });
+  const set = (x, r, v) => { if (x.renewal) r.renewSnooze = v; else if (x.step) r.nextDate = v; else x.due = v; };
+  prev.forEach(([x, r]) => set(x, r, d));
+  render(); refreshDrawer();
+  toast(`Przełożono ${list.length} ${plural(list.length, 'zadanie', 'zadania', 'zadań')} na ${rel(d)}`, { label: 'Cofnij', fn: () => { prev.forEach(([x, r, v]) => set(x, r, v)); render(); refreshDrawer(); } });
 }
 
 /* ---- task form ---- */
@@ -4526,7 +4760,6 @@ function renderTasks() {
     ${habitPanel()}
     <section class="panel tpanel">
       <form id="taskQuick" class="task-quick big" novalidate><span class="tq-ic">${ic('plus', 18)}</span><label class="sr" for="tq-main">Szybkie dodawanie zadania</label><input id="tq-main" data-role="tquick" placeholder="Dodaj zadanie, np. Zadzwonić do Jana jutro 10:00 p1 #Meble" autocomplete="off"><button type="submit" class="primary-button sm">Dodaj</button><div class="tq-prev" aria-live="polite"></div></form>
-      <p class="tq-help">Hermes rozpozna termin (<i>dziś, jutro, w piątek, za 3 dni, 12.12</i>), godzinę (<i>10:00</i>), priorytet (<i>p1 do p4</i>), powtarzanie (<i>co tydzień</i>) i rekord (<i>#nazwa</i>).</p>
       <div class="toolbar tbar">
         <div class="seg" role="group" aria-label="Widok">${T_VIEWS.map(([k, l]) => `<button data-act="tview" data-v="${k}" aria-pressed="${state.tView === k}">${l}<em>${taskList(k).length}</em></button>`).join('')}</div>
         <div class="seg sm" role="group" aria-label="Typ zadania"><button data-act="ttype" data-v="" aria-pressed="${!state.tType}">Wszystkie</button>${Object.entries(TASK_TYPES).map(([k, [l, i]]) => `<button data-act="ttype" data-v="${k}" aria-pressed="${state.tType === k}" title="${l}">${ic(i, 14)}<span class="sr-m">${l}</span></button>`).join('')}</div>
@@ -4534,7 +4767,7 @@ function renderTasks() {
         ${owners.length > 1 ? `<label class="owner-sel"><span class="sr">Odpowiedzialny</span><select class="in sm" data-role="towner"><option value="">Wszyscy</option>${owners.map(n => `<option${n === state.tOwner ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>` : ''}
       </div>
       ${state.tDay ? `<div class="tday-chip"><span>${ic('meet', 14)}${state.tDay === today ? 'Dziś i zaległe' : esc(new Date(state.tDay + 'T12:00:00').toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' }))}</span><button class="mini" data-act="tday" data-d="${state.tDay}" aria-label="Pokaż wszystkie dni">${ic('close', 13)}</button></div>` : ''}
-      <div class="tgroups">${L.length ? taskGroups(L).map(([label, list]) => `<h4 class="tgroup${label === 'Po terminie' ? ' late' : ''}">${label}<em>${list.length}</em></h4><div class="tlist">${list.map(t => taskRow(t)).join('')}</div>`).join('')
+      <div class="tgroups">${L.length ? taskGroups(L).map(([label, list]) => `<h4 class="tgroup${label === 'Po terminie' ? ' late' : ''}">${label}<em>${list.length}</em>${label === 'Po terminie' && list.length > 1 ? `<span class="tg-move"><span class="tg-l">Przełóż wszystkie:</span><button class="chip-btn sm" data-act="task-move-late" data-d="0">Na dziś</button><button class="chip-btn sm" data-act="task-move-late" data-d="1">Na jutro</button></span>` : ''}</h4><div class="tlist">${list.map(t => taskRow(t)).join('')}</div>`).join('')
         : `<div class="empty${state.tView === 'today' && !state.tDay ? ' cleared' : ''}">${state.tView === 'today' && !state.tDay ? `<span class="q-end-ic">${ic('tick', 26)}</span>` : ''}<h3>${state.tView === 'done' ? 'Brak zakończonych zadań' : 'Czysta lista'}</h3><p>${state.tView === 'today' && !state.tDay ? `Wszystko na dziś zrobione. Seria: ${streakDays()} ${plural(streakDays(), 'dzień', 'dni', 'dni')}. Dobry moment, żeby zaplanować jutro albo dodać nowe leady.` : 'W tym widoku nie ma zadań.'}</p></div>`}</div>
     </section>`;
 }
@@ -4545,7 +4778,64 @@ function startQueue() {
   if (!ids.length) { toast('W tym widoku nie ma otwartych zadań'); return; }
   state.queue = { ids, i: 0, done: 0, moved: 0, skipped: 0, waitStep: false, finished: false, view: (T_VIEWS.find(x => x[0] === state.tView) || T_VIEWS[0])[1] };
   state.qatype = 'call';
-  state.page = 'tasks'; state.rec = null; openRec = null; renderDrawer(); render(); window.scrollTo(0, 0);
+  queueShow(); render(); window.scrollTo(0, 0);
+}
+/* 0.31: kolejka jak w HubSpocie prowadzi przez karty rekordów. Zadanie leada, szansy albo projektu otwiera jego kartę
+   z paskiem kolejki u góry; zadania bez takiego rekordu zostają na ekranie kolejki w Zadaniach */
+const qRecOf = t => t && REC_OBJS.includes(t.obj) && recOfTask(t) ? { obj: t.obj, id: t.rid } : null;
+function queueShow() {
+  const q = state.queue; if (!q) return;
+  const t = queueCur(), rr = qRecOf(t);
+  q.showId = t ? t.id : '';
+  if (rr) {
+    if (state.page !== 'record') state.back = { page: 'tasks', obj: state.obj, pView: state.pView };
+    state.page = 'record'; state.rec = rr; state.picker = null; state.tl = 'all'; state.outcome = '';
+    pushRecent(rr.obj, rr.id);
+  } else { state.page = 'tasks'; state.rec = null; }
+  openRec = null; renderDrawer();
+}
+function queueExit() { state.queue = null; state.page = 'tasks'; state.rec = null; openRec = null; renderDrawer(); render(); window.scrollTo(0, 0); }
+function queuePrev() {
+  const q = state.queue; if (!q) return;
+  let j = q.i - 1; while (j >= 0 && (!taskById(q.ids[j]) || taskById(q.ids[j]).done)) j--;
+  if (j < 0) return;
+  const was = (q.res || {})[q.ids[j]]; if (was && q[was] > 0) q[was]--; if (q.res) delete q.res[q.ids[j]];
+  q.i = j; q.finished = false; queueShow(); render(); window.scrollTo(0, 0);
+}
+function queueBack() {
+  const q = state.queue; if (!q) return;
+  const sh = q.showId && taskById(q.showId);
+  if (q.showId && (!sh || sh.done) && !(q.res || {})[q.showId]) { q.done++; (q.res = q.res || {})[q.showId] = 'done'; }
+  queueShow(); render(); window.scrollTo(0, 0);
+}
+function queueBar() {
+  const q = state.queue, t = queueCur(); if (!q) return '';
+  if (!t) return `<section class="qbar away" aria-label="Kolejka zadań"><div class="qb-away"><span>${ic('tick', 15)}<b>Kolejka zakończona.</b> Wszystkie zadania z tej listy są za Tobą.</span><button class="primary-button sm" data-act="q-back">Podsumowanie${ic('arrow', 14)}</button></div></section>`;
+  const total = q.ids.length, pos = Math.min(q.i + 1, total), p = PRIO[t.priority] || PRIO[4];
+  const here = !!state.rec && t.obj === state.rec.obj && t.rid === state.rec.id;
+  const sh = q.showId && q.showId !== t.id ? taskById(q.showId) : null;
+  const justDone = q.showId && q.showId !== t.id && (!sh || sh.done);
+  const nx = q.ids.slice(q.i + 1).map(id => taskById(id)).find(x => x && !x.done), nr = nx && recOfTask(nx);
+  const head = `<div class="qb-top"><span class="qb-ic">${ic('play', 13)}</span><span class="qb-ttl"><span class="eyebrow">Kolejka · ${esc(q.view)}</span><b>Zadanie ${pos} z ${total}</b></span>
+    <div class="q-prog" role="progressbar" aria-label="Postęp kolejki" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${q.i}"><i style="width:${q.i / total * 100}%"></i></div>
+    <button class="mini" data-act="q-prev" title="Poprzednie zadanie (←)" aria-label="Poprzednie zadanie"${q.i ? '' : ' disabled'}>${ic('chevron', 15)}</button>
+    <button class="ghost-button sm" data-act="q-exit" title="Zakończ kolejkę (Esc)" aria-label="Zakończ kolejkę">${ic('close', 14)}Zakończ</button></div>`;
+  if (!here) return `<section class="qbar away" aria-label="Kolejka zadań">${head}
+    <div class="qb-away"><span>${justDone ? `${ic('tick', 15)}<b>Zrobione.</b> Następne zadanie: ${esc(t.title)}` : `Oglądasz rekord spoza kolejki. Bieżące zadanie: <b>${esc(t.title)}</b>`}</span><button class="primary-button sm" data-act="q-back">${justDone ? 'Dalej' : 'Wróć do zadania'}${ic('arrow', 14)}</button></div></section>`;
+  return `<section class="qbar" aria-label="Kolejka zadań">${head}
+    <div class="qb-task">
+      <div class="qb-main"><h2>${esc(t.title)}</h2>
+        <small><span class="ttype">${ic(TASK_TYPES[t.type][1], 13)}${TASK_TYPES[t.type][0]}</span>${t.priority < 4 ? `<span class="tprio" style="color:${p[1]}">${ic('flag', 12)}${p[0]}</span>` : ''}${t.due ? dueLabel(t) : ''}${t.renewal ? '<span class="kind-pill renew">Odnowienie</span>' : t.step ? '<span class="kind-pill">Następny krok</span>' : ''}${t.recur ? `<span class="ttype">${ic('repeat', 12)}${esc(RECUR[t.recur])}</span>` : ''}</small>
+        ${t.notes ? `<p class="qb-notes">${esc(t.notes)}</p>` : ''}</div>
+      <div class="qb-acts">
+        <button class="primary-button" data-act="q-done">${ic('tick', 16)}Zrobione i dalej<kbd>D</kbd></button>
+        <button class="ghost-button" data-act="q-skip">Pomiń<kbd>S</kbd></button>
+        <span class="qb-move" role="group" aria-label="Przełóż">${[['Jutro', 1], ['Za 3 dni', 3], ['Za tydzień', 7]].map(([l, d]) => `<button class="chip-btn sm" data-act="q-move" data-d="${d}" title="Przełóż: ${l} (${d})">${l}</button>`).join('')}</span>
+        ${t.step || t.renewal ? '' : `<button class="mini" data-act="task-open" data-id="${esc(t.id)}" title="Edytuj zadanie" aria-label="Edytuj zadanie">${ic('edit', 14)}</button>`}
+      </div>
+    </div>
+    <p class="qb-next">${nx ? `<span>Następne:</span>${ic(TASK_TYPES[nx.type][1], 13)}<b>${esc(nx.title)}</b>${nr ? `<em>${esc(recLabel(nx.obj, nr))}</em>` : ''}` : '<span>To ostatnie zadanie w kolejce</span>'}</p>
+  </section>`;
 }
 function queueCur() {
   const q = state.queue; if (!q) return null;
@@ -4554,12 +4844,12 @@ function queueCur() {
 }
 function queueAdvance(kind) {
   const q = state.queue; if (!q) return;
-  if (kind) q[kind]++;
+  if (kind) { q[kind]++; const cid = q.ids[q.i]; if (cid) (q.res = q.res || {})[cid] = kind; }
   q.i++; if (q.i >= q.ids.length) q.finished = true;
   const bar = $('.q-prog i'), was = bar ? bar.style.width : '';
-  render(); window.scrollTo(0, 0);
+  queueShow(); render(); window.scrollTo(0, 0);
   if (!canAnimate()) return;
-  const g = $('.q-grid'); if (g) g.classList.add('q-enter');
+  const g = $('.q-grid') || $('.rec-grid'); if (g) g.classList.add('q-enter');
   const nb = $('.q-prog i');
   if (nb && was) { const to = nb.style.width; nb.style.width = was; raf(() => raf(() => { nb.style.width = to; })); }
   if (!queueCur() && q.done > 0) { const ic = $('.q-end-ic'); burst(20, .9, ic ? centerOf(ic) : undefined); }
@@ -5300,7 +5590,7 @@ function teamRows() {
 function renderTeamSettings(head) {
   const rows = teamRows(), owners = ownerList();
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1120px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Profile handlowców</h2><p>Opiekunowie leadów i szans. Cel indywidualny jest opcjonalny, bez niego dzielimy cel firmy po równo.</p></div></div>
       <div class="tablewrap settings"><table>
         <thead><tr><th scope="col">Imię i nazwisko</th><th scope="col">Email</th><th scope="col">Rola</th><th scope="col">Cel miesięczny</th><th scope="col">Otwarty lejek</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead>
@@ -5332,7 +5622,7 @@ function renderTeamSettings(head) {
 function renderPipelineSettings(head) {
   const st = settings.stages;
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1120px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Etapy lejka sprzedaży</h2><p>Zmień nazwę, prawdopodobieństwo i podpowiedź kroku. Kolejność ustawisz strzałkami.</p></div><button class="text-button" data-act="go" data-page="pipeline">Zobacz lejek ${ic('arrow', 15)}</button></div>
       <div class="tablewrap settings"><table>
         <thead><tr><th scope="col" style="width:44px">#</th><th scope="col">Nazwa etapu</th><th scope="col">Prawdopodobieństwo</th><th scope="col">Podpowiedź następnego kroku</th><th scope="col">Szanse</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead>
@@ -5371,7 +5661,7 @@ function startList() {
     [db.lead.length > 0 || db.deal.length > 0, 'Dodaj pierwszego leada', 'Hermes od razu zaproponuje pierwszy krok.', `<button class="primary-button sm" data-act="add" data-obj="lead">${ic('plus', 15)}Dodaj leada</button>`]
   ], n = steps.filter(x => x[0]).length;
   if (n === steps.length) return '';
-  return `<section class="panel start-list" aria-label="Pierwsze kroki" style="max-width:1040px"><div class="panel-head"><div class="ttl"><h2>Pierwsze kroki · ${n} z ${steps.length}</h2><p>Kilka minut i Hermes jest gotowy do codziennej sprzedaży.</p></div><button class="text-button" data-act="onb-hide">Ukryj</button></div>
+  return `<section class="panel start-list" aria-label="Pierwsze kroki"><div class="panel-head"><div class="ttl"><h2>Pierwsze kroki · ${n} z ${steps.length}</h2><p>Kilka minut i Hermes jest gotowy do codziennej sprzedaży.</p></div><button class="text-button" data-act="onb-hide">Ukryj</button></div>
     ${steps.map(([ok, t, d, b], i) => `<div class="onb-row${ok ? ' done' : ''}"><span class="onb-num">${ok ? ic('tick', 15) : i + 1}</span><div><h4>${esc(t)}</h4><p>${esc(d)}</p></div><div class="onb-acts">${ok ? '<span class="onb-ok">Gotowe</span>' : b}</div></div>`).join('')}</section>`;
 }
 function renderSettings() {
@@ -5386,7 +5676,7 @@ function renderSettings() {
   if (o === 'general') {
     const total = OBJS.reduce((a, x) => a + db[x].length, 0);
     main.innerHTML = head + startList() + `
-    <section class="panel" style="max-width:1040px">
+    <section class="panel">
 ${SRV.on ? srvProfileRows() : `
       <div class="set-row"><div><h3>Profil i firma</h3><p>Twoje imię i nazwa firmy. Hermes wita Cię po imieniu, podpisuje nim szkice wiadomości i ustawia Cię jako opiekuna nowych szans.</p></div>
         <div class="acts"><label class="field-search" style="width:220px;background:var(--surface)"><span class="sr">Imię i nazwisko</span><input type="text" data-setting="userName" value="${esc(settings.userName)}" placeholder="Imię i nazwisko" autocomplete="name"></label><label class="field-search" style="width:220px;background:var(--surface)"><span class="sr">Nazwa firmy</span><input type="text" data-setting="company" value="${esc(settings.company)}" placeholder="Nazwa firmy" autocomplete="organization"></label></div></div>
@@ -5426,7 +5716,7 @@ ${isAdmin() ? `      <div class="set-row"><div><h3>Przykładowe dane</h3><p>Wczy
   if (o === 'phases') { main.innerHTML = head + phaseSettingsHTML(); return; }
   const S = SCHEMA[o];
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1040px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">${pad(OBJS.indexOf(o) + 1)}</span><h2>Pola obiektu: ${S.one.toLowerCase()}</h2><p>Kliknij nazwę, żeby ją zmienić</p></div></div>
       <div class="tablewrap settings"><table>
         <thead><tr><th scope="col">Nazwa pola</th><th scope="col">Typ</th><th scope="col">Opcje</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead>
@@ -5538,7 +5828,7 @@ function stageBar(obj, r) {
     const st = openStages(), cur = st.indexOf(r.stage), won = r.stage === 'Wygrana', lost = r.stage === 'Przegrana';
     return `<div class="stagebar" role="group" aria-label="Etap szansy">${st.map((s, i) => {
       const cls = (won || lost || i < cur) ? 'done' : i === cur ? 'on' : '';
-      return `<button class="sb ${cls}" data-act="rec-stage" data-v="${s}" title="${i === cur ? 'Obecny etap' : 'Przenieś do etapu ' + s}"${i === cur ? ' aria-current="step"' : ''}><span>${s}</span>${i === cur ? `<em>${daysIn(r)} ${plural(daysIn(r), 'dzień', 'dni', 'dni')} · ${Math.round(stageProb(s) * 100)}%</em>` : ''}</button>`;
+      return `<button class="sb ${cls}" data-act="rec-stage" data-v="${esc(s)}" title="${i === cur ? 'Obecny etap' : 'Przenieś do etapu ' + esc(s)}"${i === cur ? ' aria-current="step"' : ''}><span>${esc(s)}</span>${i === cur ? `<em>${daysIn(r)} ${plural(daysIn(r), 'dzień', 'dni', 'dni')} · ${Math.round(stageProb(s) * 100)}%</em>` : ''}</button>`;
     }).join('')}${won || lost ? `<span class="sb end ${won ? 'won' : 'lost'}"><span>${won ? 'Wygrana' : 'Przegrana'}</span></span>` : `<span class="sb-close"><button class="primary-button sm won-btn" data-act="rec-won">${ic('tick', 15)}Wygrana</button><button class="ghost-button sm" data-act="rec-lost">${ic('close', 15)}Przegrana</button></span>`}</div>`;
   }
   if (obj === 'project' && isSub(r)) {
@@ -5556,7 +5846,7 @@ function stageBar(obj, r) {
   const st = OPEN_LEAD, cur = st.indexOf(r.status), conv = r.status === 'Skonwertowany', disq = r.status === 'Odrzucony';
   return `<div class="stagebar" role="group" aria-label="Status leada">${st.map((s, i) => {
     const cls = (conv || disq || i < cur) ? 'done' : i === cur ? 'on' : '';
-    return `<button class="sb ${cls}" data-act="rec-stage" data-v="${s}" title="${i === cur ? 'Obecny status' : 'Zmień status na ' + s}"${i === cur ? ' aria-current="step"' : ''}><span>${s}</span>${i === cur ? `<em>od ${esc(rel(r.statusAt || r.created) || 'dziś')}</em>` : ''}</button>`;
+    return `<button class="sb ${cls}" data-act="rec-stage" data-v="${esc(s)}" title="${i === cur ? 'Obecny status' : 'Zmień status na ' + esc(s)}"${i === cur ? ' aria-current="step"' : ''}><span>${esc(s)}</span>${i === cur ? `<em>od ${esc(rel(r.statusAt || r.created) || 'dziś')}</em>` : ''}</button>`;
   }).join('')}${conv || disq ? `<span class="sb end ${conv ? 'won' : 'lost'}"><span>${conv ? 'Szansa sprzedaży' : 'Odrzucony'}</span></span>` : `<span class="sb-close"><button class="primary-button sm" data-act="rec-convert">${ic('arrow', 15)}Konwertuj</button><button class="ghost-button sm" data-act="rec-disq">${ic('close', 15)}Odrzuć</button></span>`}</div>`;
 }
 function recBanner(obj, r) {
@@ -5698,7 +5988,7 @@ function renderAutoSettings(head) {
   const rules = settings.rules || [], st = openStages(), owners = ownerList(), src = field('lead', 'source').options.map(o => o[0]);
   const f = state.ruleForm || { on: 'stage', do: 'task' };
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1040px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Automatyzacje</h2><p>Hermes sam dodaje zadania i przydziela leady, gdy coś się wydarzy. Reguły działają w aplikacji i dla leadów z formularza na stronie.</p></div></div>
       ${rules.length ? `<ul class="rules">${rules.map(r => `<li><span class="rule-ic">${ic('bolt', 15)}</span><span>${esc(ruleText(r))}</span><button class="text-button danger" data-act="rule-del" data-id="${esc(r.id)}">${ic('trash', 15)}Usuń</button></li>`).join('')}</ul>` : '<div class="rules-empty"><p>Nie masz jeszcze reguł. Zacznij od gotowej:</p></div>'}
       <div class="rule-tpls">${RULE_TEMPLATES.filter(tp => !rules.some(r => r.on === tp.on && r.do === tp.do && (r.title || '') === (tp.title || '') && (r.stage || '') === (tp.stage || ''))).filter(tp => tp.on !== 'stage' || st.includes(tp.stage)).map((tp, i) => `<button class="chip-btn" data-act="rule-tpl" data-i="${RULE_TEMPLATES.indexOf(tp)}">${ic('plus', 13)}${esc(tp.label)}</button>`).join('')}</div>
@@ -5720,7 +6010,7 @@ function renderProductSettings(head) {
   const P = settings.products || [], o = settings.offer || {};
   const vatSel = (v, attrs) => `<select class="in" ${attrs}>${[[23, '23%'], [8, '8%'], [5, '5%'], [0, '0%'], [-1, 'zw.']].map(([k, l]) => `<option value="${k}"${+v === k ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1120px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Katalog produktów i usług</h2><p>Pozycje, które dodasz do szansy jednym kliknięciem. Ceny netto.</p></div></div>
       ${P.length ? `<div class="tablewrap settings"><table><thead><tr><th scope="col">Nazwa</th><th scope="col">Jednostka</th><th scope="col">Cena netto</th><th scope="col">VAT</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead><tbody>${P.map(x => `<tr>
         <td style="width:40%"><label class="sr" for="pr-n-${x.id}">Nazwa</label><input class="in" id="pr-n-${x.id}" data-prod="name" data-id="${x.id}" value="${esc(x.name)}"></td>
@@ -5739,7 +6029,7 @@ function renderProductSettings(head) {
         <div><button class="primary-button" type="submit">${ic('plus', 16)}Dodaj do katalogu</button></div>
       </form>
     </section>
-    <section class="panel" style="max-width:1120px;margin-top:14px">
+    <section class="panel" style="margin-top:14px">
       <div class="panel-head"><div class="ttl"><span class="idx">02</span><h2>Oferta</h2><p>Dane sprzedawcy i stałe zapisy, które trafią na każdą ofertę.</p></div></div>
       <div class="offer-set">
         <div class="f"><label for="of-seller">Sprzedawca</label><input id="of-seller" class="fin" data-offer="seller" value="${esc(o.seller || settings.company || '')}" placeholder="Nazwa firmy"></div>
@@ -6997,7 +7287,7 @@ document.addEventListener('submit', e => {
 function renderTemplateSettings(head) {
   const T = templates();
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1040px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Szablony wiadomości</h2><p>Gotowe wiadomości do klientów. Pola w nawiasach Hermes uzupełni sam: {pan_pani}, {imie}, {osoba}, {firma}, {szansa}, {krok}, {podpis}.</p></div><button class="text-button" data-act="tpl-reset">Przywróć domyślne</button></div>
       <div class="tpls">${T.map(t => `<div class="tpl">
         <div class="tpl-row"><label class="sr" for="tp-n-${t.id}">Nazwa</label><input class="in tpl-name" id="tp-n-${t.id}" data-tpl="name" data-id="${esc(t.id)}" value="${esc(t.name)}"><button class="text-button danger" data-act="tpl-del" data-id="${esc(t.id)}">${ic('trash', 15)}Usuń</button></div>
@@ -7117,7 +7407,8 @@ document.addEventListener('click', e => {
 function recNextBox(obj, r) {
   if (!isLive(obj, r)) return '';
   const late = r.nextDate && r.nextDate < today;
-  return `<section class="nextbox rec-next${late ? ' late' : ''}${r.nextStep ? '' : ' empty-step'}"><div><span class="eyebrow">Następny krok</span><b>${r.nextStep ? esc(r.nextStep) : 'Brak następnego kroku'}</b>${r.nextDate ? `<small>${late ? 'Po terminie · ' : ''}${esc(rel(r.nextDate))}${dayDiff(r.nextDate) > 1 || dayDiff(r.nextDate) < -1 ? '' : ' · ' + esc(fdate(r.nextDate))}</small>` : ''}</div>
+  const qc = state.queue && state.queue.showId === `s:${obj}:${r.id}` && queueCur() && queueCur().id === state.queue.showId;
+  return `<section class="nextbox rec-next${late ? ' late' : ''}${qc ? ' q-cur' : ''}${r.nextStep ? '' : ' empty-step'}"><div><span class="eyebrow">Następny krok</span><b>${r.nextStep ? esc(r.nextStep) : 'Brak następnego kroku'}</b>${r.nextDate ? `<small>${late ? 'Po terminie · ' : ''}${esc(rel(r.nextDate))}${dayDiff(r.nextDate) > 1 || dayDiff(r.nextDate) < -1 ? '' : ' · ' + esc(fdate(r.nextDate))}</small>` : ''}</div>
     <div class="nb-acts">${r.nextStep ? `<button class="primary-button sm" data-act="done" data-kind="step" data-obj="${obj}" data-id="${r.id}">${ic('tick', 15)}Zrobione</button>` : ''}<button class="ghost-button sm" data-act="nextstep" data-obj="${obj}" data-id="${r.id}">${r.nextStep ? 'Zmień' : 'Ustal krok'}</button></div></section>`;
 }
 function pickRes(kind) {
@@ -7219,7 +7510,7 @@ function renderRecord() {
   const b = state.back;
   const sameObj = b && b.page === 'pipeline' && b.pView === obj;
   const backBtn = b && b.page !== 'list' && b.page !== 'record' && !sameObj ? `<button class="crumb" data-act="rec-back">${ic('chevron', 14)}${b.page === 'pipeline' && SCHEMA[b.pView] ? SCHEMA[b.pView].many : BACK_LABEL[b.page] || 'Wróć'}</button><span class="crumb-sep">/</span>` : '';
-  main.innerHTML = `<nav class="crumbs" aria-label="Okruszki">${backBtn}<button class="crumb" data-act="go-obj" data-obj="${obj}">${backBtn ? '' : ic('chevron', 14)}${S.many}</button><span class="crumb-sep">/</span><span class="crumb-cur">${esc(r.name)}</span></nav>
+  main.innerHTML = `${state.queue ? queueBar() : ''}<nav class="crumbs" aria-label="Okruszki">${backBtn}<button class="crumb" data-act="go-obj" data-obj="${obj}">${backBtn ? '' : ic('chevron', 14)}${S.many}</button><span class="crumb-sep">/</span><span class="crumb-cur">${esc(r.name)}</span></nav>
     <section class="panel rec-head" id="rec-head">${recHead(obj, r)}</section>
     <div class="rec-grid">
       <aside class="rec-side">${recNextBox(obj, r)}${obj === 'project' ? '' : recTasks(obj, r)}${assocContacts(obj, r)}${assocCompany(obj, r)}${recDetails(obj, r)}${recRelated(obj, r)}</aside>
@@ -7338,8 +7629,8 @@ function openAddRec(obj, preset) {
 }
 
 const KEYS = [
-  ['Wszędzie', [[['⌘', 'K'], 'Wyszukiwarka'], [['/'], 'Wyszukiwarka'], [['⌘', 'J'], 'Ask Hermes AI'], [['N'], 'Nowy rekord w bieżącym widoku'], [['V'], 'Dodaj głosem'], [['?'], 'Pomoc i skróty'], [['⌘', '['], 'Wstecz: poprzednia karta lub widok'], [['['], 'Zwiń albo rozwiń panel boczny'], [['Esc'], 'Zamknij okno lub panel, wróć z karty']]],
-  ['Kolejka zadań', [[['D'], 'Zrobione i dalej'], [['↵'], 'Zrobione i dalej'], [['S'], 'Pomiń'], [['1'], 'Przełóż na jutro'], [['3'], 'Przełóż o 3 dni'], [['7'], 'Przełóż o tydzień'], [['Esc'], 'Zakończ kolejkę']]],
+  ['Wszędzie', [[['⌘', 'K'], 'Wyszukiwarka'], [['/'], 'Wyszukiwarka'], [['⌘', 'J'], 'Ask Hermes AI'], [['N'], 'Nowy rekord w bieżącym widoku'], [['Q'], 'Szybko dodaj zadanie'], [['V'], 'Dodaj głosem'], [['?'], 'Pomoc i skróty'], [['⌘', '['], 'Wstecz: poprzednia karta lub widok'], [['['], 'Zwiń albo rozwiń panel boczny'], [['Esc'], 'Zamknij okno lub panel, wróć z karty']]],
+  ['Kolejka zadań', [[['D'], 'Zrobione i dalej'], [['↵'], 'Zrobione i dalej'], [['S'], 'Pomiń'], [['←'], 'Poprzednie zadanie'], [['1'], 'Przełóż na jutro'], [['3'], 'Przełóż o 3 dni'], [['7'], 'Przełóż o tydzień'], [['Esc'], 'Zakończ kolejkę']]],
   ['Wyszukiwarka', [[['↑', '↓'], 'Wybór wyniku'], [['↵'], 'Otwórz'], [['Tab'], 'Następny zakres']]],
   ['Karta rekordu', [[['⌘', '↵'], 'Zapisz wpis w historii'], [['↵'], 'Otwórz kartę w lejku (z klawiatury)']]]
 ];
@@ -8556,6 +8847,13 @@ document.addEventListener('click', e => {
     }
     case 'tview': state.tView = t.dataset.v; state.tDay = ''; renderTasks(); break;
     case 'tday': state.tDay = state.tDay === t.dataset.d ? '' : t.dataset.d; renderTasks(); break;
+    case 'home-move-late': { const L = todayItems().filter(i => i.late && i.kind !== 'nostep').map(i => taskById(i.kind === 'task' ? i.tid : `s:${i.obj}:${i.id}`)).filter(Boolean); if (L.length) moveTasks(L, today); break; }
+    case 'task-move-late': { const L = taskList().filter(x => !x.done && x.due && x.due < today); if (L.length) moveTasks(L, addDays(+t.dataset.d)); break; }
+    case 'tq-ignore': {
+      const f = t.closest('form'), i = f && f.querySelector('[data-role="tquick"]'); if (!f) break;
+      const L = f.dataset.ignore ? JSON.parse(f.dataset.ignore) : []; L.push(t.dataset.raw); f.dataset.ignore = JSON.stringify(L);
+      quickPreview(f); if (i) i.focus(); break;
+    }
     case 'tk-time': { const i = $('#tk-time'); if (i) i.value = t.dataset.v; break; }
     case 'tk-prio': cycleTaskPrio(); break;
     case 'task-snooze': {
@@ -8574,7 +8872,9 @@ document.addEventListener('click', e => {
     }
     case 'ttype': state.tType = t.dataset.v; renderTasks(); break;
     case 'q-start': startQueue(); break;
-    case 'q-exit': state.queue = null; render(); window.scrollTo(0, 0); break;
+    case 'q-exit': queueExit(); break;
+    case 'q-prev': queuePrev(); break;
+    case 'q-back': queueBack(); break;
     case 'q-skip': qLeave(() => queueAdvance('skipped')); break;
     case 'q-move': queueMove(+t.dataset.d); break;
     case 'q-done': qLeave(() => queueDone()); break;
@@ -9130,13 +9430,17 @@ document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && e.target.closest && e.target.closest('#taskForm')) { e.preventDefault(); $('#taskForm').requestSubmit(); return; }
   if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && (e.target.id === 'act-text' || e.target.id === 'ract-text')) { e.preventDefault(); logEntry(e.target.id === 'ract-text' ? 'rec' : 'drawer'); return; }
   if (e.key === 'Enter' && e.target.dataset && e.target.dataset.role === 'pick') { e.preventDefault(); const b = $('#pick-res .pick-row'); if (b) b.click(); return; }
-  if (state.queue && state.page === 'tasks' && !isModal() && !vc.open && !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) && !e.metaKey && !e.ctrlKey) {
+  if (state.queue && (state.page === 'tasks' || state.page === 'record') && !isModal() && !vc.open && !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) && !e.metaKey && !e.ctrlKey) {
     const k = e.key.toLowerCase();
-    if (state.queue.finished || !queueCur()) { if (e.key === 'Escape' || k === 'enter') { e.preventDefault(); state.queue = null; render(); } return; }
-    if (k === 'd' || k === 'enter') { e.preventDefault(); qLeave(() => queueDone()); return; }
+    if (state.queue.finished || !queueCur()) { if (e.key === 'Escape') { e.preventDefault(); queueExit(); } else if (k === 'enter') { e.preventDefault(); if (state.page === 'record') queueBack(); else queueExit(); } return; }
+    const onRec = state.page === 'record', here = !onRec || (state.rec && queueCur().obj === state.rec.obj && queueCur().rid === state.rec.id);
+    const enterOk = k === 'enter' && !(e.target.closest && e.target.closest('button, a, [role="button"]'));
+    if (e.key === 'Escape') { e.preventDefault(); queueExit(); return; }
+    if (e.key === 'ArrowLeft' && !e.altKey) { e.preventDefault(); queuePrev(); return; }
+    if (!here) { if (enterOk) { e.preventDefault(); queueBack(); } return; }
+    if (k === 'd' || enterOk) { e.preventDefault(); qLeave(() => queueDone()); return; }
     if (k === 's') { e.preventDefault(); qLeave(() => queueAdvance('skipped')); return; }
     if (['1', '3', '7'].includes(k)) { e.preventDefault(); queueMove(+k); return; }
-    if (e.key === 'Escape') { e.preventDefault(); state.queue = null; render(); return; }
   }
   if (e.key === 'Escape') {
     if (vc.open) closeVoice();
@@ -9160,7 +9464,8 @@ document.addEventListener('keydown', e => {
   if (e.key === '?' && !isModal()) { e.preventDefault(); openHelp(); return; }
   if (((e.metaKey || e.ctrlKey) && e.key === '[') || (e.altKey && e.key === 'ArrowLeft')) { if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) && !e.target.isContentEditable && !isModal()) { e.preventDefault(); navBack(); } return; }
   if (e.key === '[' && !e.metaKey && !e.ctrlKey && !isModal() && window.innerWidth > 820) { e.preventDefault(); toggleSide(); return; }
-  if (e.key === 'n' && !e.metaKey && !e.ctrlKey && !isModal()) { e.preventDefault(); openAdd(addTarget()[0]); }
+  if (e.key === 'n' && !e.metaKey && !e.ctrlKey && !isModal()) { e.preventDefault(); openAdd(addTarget()[0]); return; }
+  if ((e.key === 'q' || e.key === 'Q') && !e.metaKey && !e.ctrlKey && !e.altKey && !isModal() && !state.queue && !(state.page === 'dialer' && DIAL.s)) { e.preventDefault(); openQuickAdd(); }
 });
 
 
@@ -9186,11 +9491,13 @@ let dragMod = null;
 document.addEventListener('dragstart', e => {
   const m = e.target.closest && e.target.closest('.mgrid.editing .mod');
   if (m) { dragMod = m.dataset.mod; e.dataTransfer.setData('text/plain', 'mod:' + dragMod); e.dataTransfer.effectAllowed = 'move'; m.classList.add('dragging'); return; }
+  const tr = e.target.closest && e.target.closest('.trow[data-drag="task"]');
+  if (tr) { e.dataTransfer.setData('text/plain', 'task:' + tr.dataset.id); e.dataTransfer.effectAllowed = 'move'; tr.classList.add('dragging'); document.body.classList.add('tdrag'); return; }
   const c = e.target.closest && e.target.closest('.deal-card'); if (!c) return;
   e.dataTransfer.setData('text/plain', (c.dataset.obj || 'deal') + ':' + c.dataset.id); e.dataTransfer.effectAllowed = 'move'; c.classList.add('dragging');
   if ((c.dataset.obj || 'deal') === 'deal') dockShow(find('deal', c.dataset.id));
 });
-document.addEventListener('dragend', () => { dragMod = null; dockHide(); document.querySelectorAll('.dragging,.over,.drop-before,.drop-after').forEach(x => x.classList.remove('dragging', 'over', 'drop-before', 'drop-after')); });
+document.addEventListener('dragend', () => { dragMod = null; document.body.classList.remove('tdrag'); dockHide(); document.querySelectorAll('.dragging,.over,.drop-before,.drop-after').forEach(x => x.classList.remove('dragging', 'over', 'drop-before', 'drop-after')); });
 const modSide = (m, e) => { const r = m.getBoundingClientRect(); const wide = r.width > (m.parentNode.getBoundingClientRect().width * .9); return wide ? (e.clientY < r.top + r.height / 2 ? 'before' : 'after') : (e.clientX < r.left + r.width / 2 ? 'before' : 'after'); };
 document.addEventListener('dragover', e => {
   if (dragMod) {
@@ -9202,6 +9509,8 @@ document.addEventListener('dragover', e => {
   }
   const dz = e.target.closest && e.target.closest('#dock .dz');
   if (dz) { e.preventDefault(); document.querySelectorAll('.over').forEach(x => x !== dz && x.classList.remove('over')); dz.classList.add('over'); return; }
+  const wd = document.body.classList.contains('tdrag') && e.target.closest && e.target.closest('.wday');
+  if (wd) { e.preventDefault(); document.querySelectorAll('.over').forEach(x => x !== wd && x.classList.remove('over')); wd.classList.add('over'); return; }
   const col = e.target.closest && e.target.closest('.kcol'), drop = e.target.closest && e.target.closest('.drop');
   if (!col && !drop) return;
   e.preventDefault();
@@ -9221,6 +9530,13 @@ document.addEventListener('drop', e => {
       moveMod(dragMod, to); save();
     }
     dragMod = null; renderAnalytics(); return;
+  }
+  const wday = e.target.closest && e.target.closest('.wday');
+  if (wday && document.body.classList.contains('tdrag')) {
+    e.preventDefault(); document.body.classList.remove('tdrag'); wday.classList.remove('over');
+    const [o, id] = e.dataTransfer.getData('text/plain').split(/:(.+)/), x = o === 'task' && taskById(id);
+    if (x && !x.done && x.due !== wday.dataset.d) moveTasks([x], wday.dataset.d);
+    return;
   }
   const dz = e.target.closest && e.target.closest('#dock .dz');
   if (dz) { e.preventDefault(); lastPt = { x: e.clientX || centerOf(dz).x, y: e.clientY || centerOf(dz).y, at: Date.now() }; const [o, i] = e.dataTransfer.getData('text/plain').split(':'), d = o === 'deal' && find('deal', i); dockHide(); if (d) setStage(d, dz.dataset.close); return; }
@@ -9657,7 +9973,7 @@ if (!/jsdom/i.test(navigator.userAgent)) setTimeout(() => {
 /* ================= server mode: accounts, team and sync with the Hermes API ================= */
 /* Bez serwera (plik, GitHub Pages, artefakt) wszystko działa lokalnie jak dotąd. Gdy index.html serwuje
    serwer Hermesa, dane są w bazie firmy: logowanie, zespół z rolami, synchronizacja zmian i AI przez serwer. */
-const SRV = { on: false, s: null, shadow: new Map(), orgShadow: '', orgSeen: '', prefShadow: '', cursor: '', timer: 0, poll: 0, busy: false, again: false, status: 'ok', members: [], invites: [], link: null, totp: null, aiUse: null };
+const SRV = { on: false, s: null, shadow: new Map(), orgShadow: '', orgSeen: '', prefShadow: '', cursor: '', timer: 0, poll: 0, busy: false, again: false, status: 'ok', members: [], invites: [], link: null, totp: null, aiUse: null, outbox: null, outboxVolatile: false, captureDirty: false, captureRun: null, unsent: 0, hold: false, expiring: false, logoutAsk: false };
 const isAdmin = () => !SRV.on || (SRV.s && SRV.s.role === 'admin');
 const readOnly = () => SRV.on && SRV.s && SRV.s.role === 'viewer';
 const aiLive = () => SRV.on ? !!(SRV.s && SRV.s.ai && SRV.s.ai.enabled) : !!aiCfg.key;
@@ -9701,6 +10017,12 @@ async function srvLoad() {
   srvTeam();
   SRV.orgSeen = JSON.stringify(ORG_PICK(set));
   srvBaseline(st.cursor);
+  await srvOverlay();
+}
+function srvSyncLabel() {
+  if (readOnly()) return SYNC_LABEL.readonly;
+  if (SRV.unsent) return 'Niewysłane zmiany: ' + SRV.unsent;
+  return SYNC_LABEL[SRV.status] || SYNC_LABEL.ok;
 }
 /* Zmiany względem ostatniego stanu z serwera. „was” to poprzednie wartości zmienionych pól: dzięki nim serwer
    łączy zmiany dwóch osób w różnych polach i wykrywa, gdy obie zmieniły to samo pole. */
@@ -9709,111 +10031,384 @@ function fieldsBefore(base, data) {
   for (const k of new Set([...Object.keys(base), ...Object.keys(data)])) if (JSON.stringify(base[k]) !== JSON.stringify(data[k])) was[k] = base[k] === undefined ? null : base[k];
   return was;
 }
-const partDiff = (now, before) => { const b = before ? JSON.parse(before) : {}; return Object.fromEntries(Object.entries(JSON.parse(now)).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(b[k]))); };
-function srvDiff() {
-  const cur = srvRecords(), ups = [], dels = [];
-  for (const [k, j] of cur) {
-    const base = SRV.shadow.get(k); if (base === j) continue;
-    const i = k.indexOf('|'), data = JSON.parse(j), u = { type: k.slice(0, i), id: k.slice(i + 1), data };
-    u.was = base ? fieldsBefore(JSON.parse(base), data) : null; /* null: nowy rekord */
-    ups.push(u);
+const partDiff = (now, before) => Object.fromEntries(Object.entries(now).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify((before || {})[k])));
+/* Łączy zmianę z tego urządzenia z nowszą wersją z serwera. null: obie strony zmieniły to samo pole. */
+function srvMerge(base, local, remote) {
+  if (!base || !local || !remote) return null;
+  const out = { ...remote };
+  for (const [k, before] of Object.entries(fieldsBefore(base, local))) {
+    if (!sameJson(remote[k], before) && !sameJson(remote[k], local[k])) return null;
+    if (k in local) out[k] = local[k]; else delete out[k];
   }
-  for (const k of SRV.shadow.keys()) if (!cur.has(k)) { const i = k.indexOf('|'); dels.push({ type: k.slice(0, i), id: k.slice(i + 1) }); }
-  const org = orgPart(), pref = prefPart(), body = { upserts: ups, deletes: dels };
-  if (org !== SRV.orgShadow && isAdmin()) body.settings = partDiff(org, SRV.orgShadow);
-  if (pref !== SRV.prefShadow) body.prefs = partDiff(pref, SRV.prefShadow);
-  return { cur, org, pref, body, any: !!(ups.length || dels.length || body.settings || body.prefs) };
+  return out;
 }
-
-/* ---- niewysłane zmiany: kopia w przeglądarce, żeby przetrwały odświeżenie, zamknięcie karty i wygaśnięcie sesji ---- */
-/* Każda karta ma własny klucz, a zmiany wracają tylko do tej samej osoby w tej samej firmie. */
-const OUTBOX = 'hermes-outbox|', TAB_ID = Math.random().toString(36).slice(2, 10);
-const outboxPrefix = (s = SRV.s) => `${OUTBOX}${s.org.id}|${s.user.id}|`;
-const outboxKeys = prefix => { const out = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(prefix)) out.push(k); } return out; };
-let outboxWarned = false;
-function outboxWrite(body) {
-  try { localStorage.setItem(outboxPrefix() + TAB_ID, JSON.stringify(body)); return true; }
-  catch (e) { if (!outboxWarned) { outboxWarned = true; toast('Brak miejsca na kopię niewysłanych zmian. Nie zamykaj karty, dopóki nie wróci połączenie.'); } return false; }
-}
-function outboxClear() { try { localStorage.removeItem(outboxPrefix() + TAB_ID); } catch (e) {} }
-/* Zapisuje to, co jeszcze nie trafiło na serwer; false tylko wtedy, gdy są zmiany i nie ma ich gdzie zapisać */
-function outboxKeep() {
-  if (!SRV.on || !SRV.s || readOnly()) return true;
-  const d = srvDiff();
-  return !d.any || outboxWrite(d.body);
-}
-function outboxWaiting() { try { return outboxKeys(OUTBOX).length > 0; } catch (e) { return false; } }
-/* Zmiany z poprzedniego otwarcia: najpierw na serwer, dopiero potem pobieramy aktualny stan. */
-async function outboxFlush(session) {
-  const failed = [], notes = [];
-  let keys = []; try { keys = outboxKeys(outboxPrefix(session)); } catch (e) {}
-  for (const k of keys) {
-    const raw = localStorage.getItem(k);
-    let body = null; try { body = JSON.parse(raw); } catch (e) {}
-    if (body && session.role !== 'viewer') {
-      try { const r = await api('/api/sync', 'POST', body); notes.push(r); }
-      catch (e) { if (e.status === 401) throw e; failed.push({ k, raw, body }); continue; }
-    }
-    if (localStorage.getItem(k) === raw) localStorage.removeItem(k);
-  }
-  return { failed, notes };
-}
-/* Serwer nie przyjął zapisanych zmian: nakładamy je na świeży stan i ponawiamy zwykłą drogą. */
-function outboxReplay(body) {
-  for (const u of body.upserts || []) {
-    if (!db[u.type] || !u.data) continue;
-    const r = db[u.type].find(x => x.id === u.id);
-    if (!r) { db[u.type].push(u.data); continue; }
-    for (const f of Object.keys(u.was || u.data)) if (f in u.data) r[f] = u.data[f]; else delete r[f];
-  }
-  for (const d of body.deletes || []) if (db[d.type]) db[d.type] = db[d.type].filter(x => x.id !== d.id);
-  if (body.settings) applySettingsFrom({ ...JSON.parse(orgPart()), ...body.settings });
-  if (body.prefs) Object.assign(settings, body.prefs);
-}
-function syncNotes(list) {
-  const rejected = list.flatMap(r => r.rejected || []), conflicts = list.flatMap(r => r.conflicts || []);
-  if (rejected.length) toast(rejected.some(x => x.reason === 'not_owner') ? 'Część zmian dotyczy rekordów innego opiekuna. Przywrócono wersję z serwera.' : 'Serwer odrzucił część zmian. Przywrócono wersję z serwera.');
-  else if (conflicts.length) {
-    const c = conflicts[0], f = c.fields.map(k => field(c.type, k)).find(Boolean), r = find(c.type, c.id);
-    toast(`Ktoś zmienił w tym samym czasie to samo pole${f ? ` „${f.label}”` : ''}${r && r.name ? ` w „${r.name}”` : ''}. Została Twoja wersja, sprawdź ją.`);
-  }
+function srvConflictNote(conflicts) {
+  if (!conflicts || !conflicts.length) return;
+  const c = conflicts[0], f = c.fields.map(k => field(c.type, k)).find(Boolean), r = find(c.type, c.id);
+  toast(`Ktoś zmienił w tym samym czasie to samo pole${f ? ` „${f.label}”` : ''}${r && r.name ? ` w „${r.name}”` : ''}. Została Twoja wersja, sprawdź ją.`);
 }
 function setSync(st) {
-  if (SRV.status === st) return;
   SRV.status = st;
-  const el = $('#syncState'); if (el) { el.textContent = SYNC_LABEL[st]; el.dataset.st = st; }
+  const el = $('#syncState'); if (el) { el.textContent = srvSyncLabel(); el.dataset.st = SRV.unsent ? 'saving' : st; }
+}
+const outboxMem = () => {
+  const map = new Map();
+  return {
+    async get(k) { return map.has(k) ? JSON.parse(JSON.stringify(map.get(k))) : null; },
+    async put(k, v) { map.set(k, JSON.parse(JSON.stringify(v))); },
+    async del(k) { map.delete(k); },
+    async list(prefix = '') { return [...map.entries()].filter(([k]) => k.startsWith(prefix)).map(([, v]) => JSON.parse(JSON.stringify(v))); }
+  };
+};
+function idbOutbox() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('idb'));
+    const req = indexedDB.open('hermes-outbox', 1);
+    req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('q')) req.result.createObjectStore('q'); };
+    req.onerror = () => reject(req.error || new Error('idb'));
+    req.onsuccess = () => {
+      const dbh = req.result;
+      const run = (mode, fn) => new Promise((res, rej) => {
+        const tx = dbh.transaction('q', mode), st = tx.objectStore('q');
+        let out;
+        try { out = fn(st); } catch (e) { rej(e); return; }
+        tx.oncomplete = () => res(out && 'result' in out ? out.result : out);
+        tx.onerror = () => rej(tx.error);
+        tx.onabort = () => rej(tx.error || new Error('idb'));
+      });
+      resolve({
+        get: k => run('readonly', st => st.get(k)),
+        put: (k, v) => run('readwrite', st => st.put(v, k)),
+        del: k => run('readwrite', st => st.delete(k)),
+        list: (prefix = '') => new Promise((res, rej) => {
+          const tx = dbh.transaction('q', 'readonly'), st = tx.objectStore('q'), out = [];
+          const cur = prefix ? st.openCursor(IDBKeyRange.bound(prefix, prefix + '\uffff')) : st.openCursor();
+          cur.onsuccess = () => { const c = cur.result; if (!c) return; out.push(c.value); c.continue(); };
+          tx.oncomplete = () => res(out);
+          tx.onerror = () => rej(tx.error);
+          tx.onabort = () => rej(tx.error || new Error('idb'));
+        })
+      });
+    };
+  });
+}
+function tabId() {
+  if (SRV.tab) return SRV.tab;
+  try {
+    let id = sessionStorage.getItem('hermes-tab');
+    if (!id) { id = uid('t'); sessionStorage.setItem('hermes-tab', id); }
+    SRV.tab = id;
+  } catch (e) { SRV.tab = uid('t'); }
+  return SRV.tab;
+}
+async function failoverOutbox(old) {
+  if (SRV.outboxVolatile && SRV.outbox && SRV.outbox !== old) return SRV.outbox;
+  const mem = outboxMem();
+  try {
+    const all = old && old.list ? await old.list('') : [];
+    for (const e of all) if (e && e.key) await mem.put(e.key, e);
+  } catch (err) { /* stary magazyn może być nieczytelny */ }
+  SRV.outbox = mem;
+  SRV.outboxVolatile = true;
+  return mem;
+}
+function guardStore(store) {
+  const call = (fn) => async (...args) => {
+    try { return await fn(SRV.outboxVolatile && SRV.outbox ? SRV.outbox : store, ...args); }
+    catch (e) {
+      const mem = await failoverOutbox(store);
+      return fn(mem, ...args);
+    }
+  };
+  return { get: call((s, k) => s.get(k)), put: call((s, k, v) => s.put(k, v)), del: call((s, k) => s.del(k)), list: call((s, p) => s.list(p)) };
+}
+async function openOutbox() {
+  if (SRV.outbox) return SRV.outboxGuard || (SRV.outboxGuard = guardStore(SRV.outbox));
+  try {
+    SRV.outbox = window.HermesOutbox || await idbOutbox();
+    SRV.outboxVolatile = false;
+  } catch (e) {
+    SRV.outbox = outboxMem();
+    SRV.outboxVolatile = true;
+  }
+  SRV.outboxGuard = guardStore(SRV.outbox);
+  return SRV.outboxGuard;
+}
+const outboxPrefix = () => SRV.s ? SRV.s.org.id + '\t' + SRV.s.user.id + '\t' : '';
+const outboxKey = (type, id, tab = tabId()) => outboxPrefix() + tab + '\t' + type + '\t' + id;
+const holdKey = (type, id, tab = tabId()) => outboxPrefix() + 'hold\t' + tab + '\t' + type + '\t' + id;
+const sameJson = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+const heldStatus = e => e && (e.status === 'conflict' || e.status === 'deferred');
+function srvOutboxCount(entries) {
+  return entries.filter(e => e && e.type !== 'prefs' && e.status === 'pending').length;
+}
+async function srvRefreshCount() {
+  if (!SRV.s) return SRV.unsent;
+  const store = await openOutbox();
+  const entries = await store.list(outboxPrefix());
+  SRV.unsent = srvOutboxCount(entries);
+  SRV.hold = entries.some(heldStatus);
+  setSync(SRV.status);
+  srvHoldAlert(entries);
+  return SRV.unsent;
+}
+function srvHoldAlert(entries) {
+  let el = document.getElementById('outbox-alert');
+  const held = (entries || []).filter(heldStatus);
+  if (!held.length) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'outbox-alert'; el.className = 'save-alert err'; el.setAttribute('role', 'alert'); document.body.appendChild(el); }
+  const conflict = held.some(e => e.status === 'conflict');
+  el.innerHTML = `<span>${ic('download', 16)}</span><p><b>${conflict ? 'Na serwerze jest nowsza wersja.' : 'Nie udało się zapisać.'}</b> Twoja zmiana nie zginęła. Możesz ją pobrać do pliku.</p><button class="primary-button sm" data-act="srv-outbox-dl">Pobierz zmiany</button><button class="ghost-button sm" data-act="srv-outbox-drop">Odrzuć</button>`;
+}
+async function srvDownloadHold() {
+  if (!SRV.s) return;
+  const store = await openOutbox();
+  const entries = (await store.list(outboxPrefix())).filter(heldStatus);
+  download('hermes-niewyslane.json', JSON.stringify({ app: 'hermes-crm', savedAt: nowISO(), changes: entries }, null, 2), 'application/json');
+}
+async function srvDropHold() {
+  if (!SRV.s) return;
+  const store = await openOutbox();
+  const entries = (await store.list(outboxPrefix())).filter(heldStatus);
+  for (const e of entries) await store.del(e.key || holdKey(e.type, e.id, e.tab));
+  await srvRefreshCount();
+  toast('Odrzucono odłożone zmiany', { label: 'Cofnij', fn: async () => { const s = await openOutbox(); for (const e of entries) await s.put(e.key || holdKey(e.type, e.id, e.tab), e); await srvRefreshCount(); } });
+}
+async function srvPutHold(entry) {
+  const store = await openOutbox();
+  const tab = entry.tab || tabId();
+  const held = { ...entry, tab, status: entry.status === 'deferred' ? 'deferred' : 'conflict', key: holdKey(entry.type, entry.id, tab) };
+  await store.put(held.key, held);
+  if (entry.key && entry.key !== held.key) await store.del(entry.key);
+  else await store.del(outboxKey(entry.type, entry.id, tab));
+}
+function srvHasRecord(type, id) {
+  return !!(db[type] && db[type].some(x => x && x.id === id));
+}
+async function srvCapture() {
+  if (!SRV.on || !SRV.s || readOnly()) return;
+  const store = await openOutbox();
+  const tab = tabId();
+  const prev = (await store.list(outboxPrefix())).filter(e => e && e.tab === tab && e.status === 'pending');
+  const prevMap = new Map(prev.map(e => [e.type + '\t' + e.id, e]));
+  const cur = srvRecords();
+  const seen = new Set();
+  const write = async (type, id, entry) => {
+    const key = outboxKey(type, id, tab), old = prevMap.get(type + '\t' + id);
+    seen.add(type + '\t' + id);
+    entry.tab = tab; entry.key = key;
+    if (old && old.op === entry.op && sameJson(old.data, entry.data) && sameJson(old.base, entry.base) && old.status === 'pending') return;
+    await store.put(key, entry);
+  };
+  for (const [k, j] of cur) {
+    if (SRV.shadow.get(k) === j) continue;
+    const i = k.indexOf('|'), type = k.slice(0, i), id = k.slice(i + 1);
+    const old = prevMap.get(type + '\t' + id);
+    const base = old ? old.base : (SRV.shadow.has(k) ? JSON.parse(SRV.shadow.get(k)) : null);
+    await write(type, id, { orgId: SRV.s.org.id, userId: SRV.s.user.id, type, id, op: 'upsert', base, data: JSON.parse(j), status: 'pending', at: old && old.at || nowISO() });
+  }
+  for (const k of SRV.shadow.keys()) {
+    if (cur.has(k)) continue;
+    const i = k.indexOf('|'), type = k.slice(0, i), id = k.slice(i + 1);
+    const old = prevMap.get(type + '\t' + id);
+    const base = old ? old.base : JSON.parse(SRV.shadow.get(k));
+    await write(type, id, { orgId: SRV.s.org.id, userId: SRV.s.user.id, type, id, op: 'delete', base, data: null, status: 'pending', at: old && old.at || nowISO() });
+  }
+  const org = orgPart(), pref = prefPart();
+  if (org !== SRV.orgShadow && isAdmin()) {
+    const old = prevMap.get('settings\t_');
+    const base = old ? old.base : JSON.parse(SRV.orgShadow || '{}');
+    await write('settings', '_', { orgId: SRV.s.org.id, userId: SRV.s.user.id, type: 'settings', id: '_', op: 'settings', base, data: JSON.parse(org), status: 'pending', at: old && old.at || nowISO() });
+  }
+  if (pref !== SRV.prefShadow) {
+    const old = prevMap.get('prefs\t_');
+    const base = old ? old.base : JSON.parse(SRV.prefShadow || '{}');
+    await write('prefs', '_', { orgId: SRV.s.org.id, userId: SRV.s.user.id, type: 'prefs', id: '_', op: 'prefs', base, data: JSON.parse(pref), status: 'pending', at: old && old.at || nowISO() });
+  }
+  for (const e of prev) {
+    if (!seen.has(e.type + '\t' + e.id)) await store.del(e.key || outboxKey(e.type, e.id, tab));
+  }
+  await srvRefreshCount();
 }
 function srvQueue() {
   if (!SRV.on || !SRV.s || readOnly()) return;
   SRV.pending = true;
-  clearTimeout(SRV.timer); SRV.timer = setTimeout(srvSync, 450);
+  SRV.captureDirty = true;
+  Promise.resolve(srvOutboxFlush()).catch(() => {});
+  clearTimeout(SRV.timer); SRV.timer = setTimeout(() => { Promise.resolve(srvSync()).catch(() => {}); }, 450);
+}
+function srvOutboxFlush() {
+  if (SRV.captureRun) return SRV.captureRun;
+  /* Ciało startuje po przypisaniu, żeby pusty przebieg nie zostawił zakończonej obietnicy w SRV.captureRun. */
+  const run = Promise.resolve().then(async () => {
+    try {
+      while (SRV.captureDirty) {
+        SRV.captureDirty = false;
+        await srvCapture();
+      }
+    } catch (e) {
+      SRV.captureDirty = true;
+      throw e;
+    } finally {
+      if (SRV.captureRun === run) SRV.captureRun = null;
+    }
+  });
+  SRV.captureRun = run;
+  return run;
+}
+async function srvTake(store, e) {
+  const tab = tabId(), key = outboxKey(e.type, e.id, tab);
+  const next = { ...e, tab, key, status: 'pending' };
+  if (e.key && e.key !== key) await store.del(e.key);
+  await store.put(key, next);
+}
+async function srvOverlay() {
+  if (!SRV.s) return;
+  const store = await openOutbox();
+  const entries = (await store.list(outboxPrefix())).filter(e => e && e.status === 'pending').sort((a, b) => String(a.at || '').localeCompare(String(b.at || '')));
+  for (const e of entries) {
+    const drop = async () => { if (e.key) await store.del(e.key); else await store.del(outboxKey(e.type, e.id, e.tab)); };
+    if (e.op === 'upsert') {
+      if (!db[e.type]) continue;
+      const i = db[e.type].findIndex(x => x.id === e.id), server = i < 0 ? null : db[e.type][i];
+      if (sameJson(server, e.data)) { await drop(); continue; }
+      if (sameJson(server, e.base)) {
+        if (i < 0) db[e.type].push(e.data); else db[e.type][i] = e.data;
+        await srvTake(store, e);
+        continue;
+      }
+      const merged = srvMerge(e.base, e.data, server);
+      if (merged) { db[e.type][i] = merged; await srvTake(store, { ...e, base: server, data: merged }); continue; }
+      await srvPutHold({ ...e, status: 'conflict' });
+    } else if (e.op === 'delete') {
+      const i = db[e.type] ? db[e.type].findIndex(x => x.id === e.id) : -1, server = i < 0 ? null : db[e.type][i];
+      if (!server) { await drop(); continue; }
+      if (sameJson(server, e.base)) { db[e.type].splice(i, 1); await srvTake(store, e); continue; }
+      await srvPutHold({ ...e, status: 'conflict' });
+    } else if (e.op === 'settings' || e.op === 'prefs') {
+      const server = e.op === 'settings' ? JSON.parse(orgPart()) : JSON.parse(prefPart());
+      if (sameJson(server, e.data)) { await drop(); continue; }
+      const merged = srvMerge(e.base, e.data, server);
+      if (merged) {
+        if (e.op === 'settings') applySettingsFrom(merged);
+        else Object.assign(settings, merged);
+        await srvTake(store, { ...e, base: server, data: merged });
+        continue;
+      }
+      await srvPutHold({ ...e, status: 'conflict' });
+    }
+  }
+  if (db.activity) db.activity.sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  await srvRefreshCount();
+}
+function srvPendingBody(entries) {
+  const ups = [], dels = [];
+  let settings = null, prefs = null;
+  for (const e of entries) {
+    if (!e || e.status !== 'pending') continue;
+    if (e.op === 'upsert') ups.push({ type: e.type, id: e.id, data: e.data, was: e.base ? fieldsBefore(e.base, e.data) : null }); /* null: nowy rekord */
+    else if (e.op === 'delete') dels.push({ type: e.type, id: e.id });
+    else if (e.op === 'settings') settings = e;
+    else if (e.op === 'prefs') prefs = e;
+  }
+  return { ups, dels, settings, prefs };
+}
+async function srvMarkHold(entries, status) {
+  for (const e of entries) await srvPutHold({ ...e, status });
+  await srvRefreshCount();
+}
+async function srvDropSent(sent) {
+  const store = await openOutbox();
+  for (const e of sent) {
+    const key = e.key || outboxKey(e.type, e.id, e.tab);
+    const cur = await store.get(key);
+    if (cur && cur.status === 'pending' && cur.op === e.op && sameJson(cur.data, e.data)) await store.del(key);
+    else if (cur && cur.status === 'pending') { cur.base = e.op === 'delete' ? null : e.data; await store.put(key, cur); }
+  }
+}
+async function srvSendBatch(entries) {
+  const { ups, dels, settings, prefs } = srvPendingBody(entries);
+  if (!ups.length && !dels.length && !settings && !prefs) return;
+  const body = { upserts: ups, deletes: dels };
+  if (settings) body.settings = partDiff(settings.data, settings.base);
+  if (prefs) body.prefs = partDiff(prefs.data, prefs.base);
+  try {
+    const r = await api('/api/sync', 'POST', body);
+    const rejected = new Set((r.rejected || []).map(x => x.type + '|' + x.id));
+    const ok = [], bad = [];
+    for (const e of entries) {
+      if (e.op === 'upsert' || e.op === 'delete') (rejected.has(e.type + '|' + e.id) ? bad : ok).push(e);
+      else ok.push(e);
+    }
+    for (const u of ups) if (!rejected.has(u.type + '|' + u.id) && srvHasRecord(u.type, u.id)) SRV.shadow.set(rkey(u.type, u.id), JSON.stringify(u.data));
+    for (const d of dels) if (!rejected.has(d.type + '|' + d.id) && !srvHasRecord(d.type, d.id)) SRV.shadow.delete(rkey(d.type, d.id));
+    if (settings) { SRV.orgShadow = JSON.stringify(settings.data); SRV.orgSeen = JSON.stringify(ORG_PICK(settings.data)); }
+    if (prefs) SRV.prefShadow = JSON.stringify(prefs.data);
+    await srvDropSent(ok);
+    srvConflictNote(r.conflicts);
+    if (bad.length) {
+      /* danych usuniętych na prośbę osoby (RODO) nie zachowujemy także na tym urządzeniu */
+      const erased = new Set(r.rejected.filter(x => x.reason === 'erased').map(x => x.type + '|' + x.id)), gone = e => erased.has(e.type + '|' + e.id);
+      await srvDropSent(bad.filter(gone));
+      const kept = bad.filter(e => !gone(e));
+      await srvMarkHold(kept, 'deferred');
+      if (kept.length) toast(r.rejected.some(x => x.reason === 'not_owner') ? 'Część zmian dotyczy rekordów innego opiekuna. Możesz je pobrać do pliku.' : 'Serwer odrzucił część zmian. Możesz je pobrać do pliku.');
+      await srvLoad(); srvRender(true);
+    }
+  } catch (e) {
+    if (e.status === 401) { await srvExpired(); throw e; }
+    if ((e.status === 400 || e.status === 413) && ups.length + dels.length > 1) {
+      const mid = Math.ceil(entries.length / 2);
+      await srvSendBatch(entries.slice(0, mid));
+      await srvSendBatch(entries.slice(mid));
+      return;
+    }
+    if (e.status === 400 || e.status === 403 || e.status === 413) {
+      await srvMarkHold(entries, 'deferred');
+      toast('Nie udało się zapisać');
+      return;
+    }
+    throw e;
+  }
 }
 async function srvSync() {
   if (!SRV.on || !SRV.s || readOnly()) return;
   if (SRV.busy) { SRV.again = true; return; }
-  const { cur, org, pref, body, any } = srvDiff(), ups = body.upserts, dels = body.deletes;
-  if (!any) { SRV.pending = false; outboxClear(); return; }
-  outboxWrite(body);
-  SRV.busy = true; setSync('saving');
-  try {
-    const r = await api('/api/sync', 'POST', body);
-    for (const u of ups) SRV.shadow.set(rkey(u.type, u.id), cur.get(rkey(u.type, u.id)));
-    for (const d of dels) SRV.shadow.delete(rkey(d.type, d.id));
-    if (body.settings) SRV.orgShadow = org;
-    if (body.prefs) SRV.prefShadow = pref;
-    SRV.pending = false; setSync('ok');
-    const rest = srvDiff();
-    if (rest.any) { SRV.pending = true; SRV.again = true; outboxWrite(rest.body); } else outboxClear();
-    syncNotes([r]);
-    if (r.rejected && r.rejected.length) { await srvLoad(); outboxClear(); srvRender(true); }
-  } catch (e) {
-    if (e.status === 401) return srvExpired();
-    if (e.status === 403) { toast(e.message); await srvLoad().then(outboxClear).catch(() => {}); srvRender(true); setSync('ok'); }
-    else { setSync('error'); setTimeout(srvQueue, 5000); }
-  } finally {
-    SRV.busy = false;
-    if (SRV.again) { SRV.again = false; srvQueue(); }
+  try { await srvOutboxFlush(); }
+  catch (e) {
+    try { await failoverOutbox(SRV.outbox); await srvCapture(); }
+    catch (err) { setSync('error'); return; }
   }
+  const run = async () => {
+    const store = await openOutbox();
+    const tab = tabId();
+    const pending = (await store.list(outboxPrefix())).filter(e => e && e.status === 'pending' && e.tab === tab);
+    if (!pending.length) {
+      SRV.pending = false; await srvRefreshCount();
+      const cur = srvRecords();
+      const dirty = [...cur].some(([k, j]) => SRV.shadow.get(k) !== j) || [...SRV.shadow.keys()].some(k => !cur.has(k)) || (orgPart() !== SRV.orgShadow && isAdmin()) || prefPart() !== SRV.prefShadow;
+      if (dirty) { SRV.captureDirty = true; setSync('error'); setTimeout(srvQueue, 5000); return; }
+      if (!SRV.unsent) setSync('ok');
+      return;
+    }
+    SRV.busy = true; setSync('saving');
+    try {
+      const recs = pending.filter(e => e.op === 'upsert' || e.op === 'delete');
+      const extra = pending.filter(e => e.op === 'settings' || e.op === 'prefs');
+      for (let i = 0; i < recs.length; i += 1000) await srvSendBatch(recs.slice(i, i + 1000).concat(i === 0 ? extra : []));
+      if (!recs.length && extra.length) await srvSendBatch(extra);
+      await srvRefreshCount();
+      if (!SRV.hold && !SRV.unsent) { SRV.pending = false; setSync('ok'); }
+      else if (SRV.unsent) setSync(SRV.status === 'error' ? 'error' : 'saving');
+    } catch (e) {
+      if (e.status !== 401) { setSync('error'); setTimeout(srvQueue, 5000); }
+    } finally {
+      SRV.busy = false;
+      if (SRV.again) { SRV.again = false; srvQueue(); }
+    }
+  };
+  if (navigator.locks && navigator.locks.request) await navigator.locks.request('hermes-outbox', run);
+  else await run();
 }
 function srvRender(force) {
   const f = document.activeElement;
@@ -9826,6 +10421,7 @@ function applySettingsFrom(set) {
   if (Array.isArray(set.stages) && set.stages.length) settings.stages = set.stages;
   if (Array.isArray(set.leadStages) && set.leadStages.length) settings.leadStages = set.leadStages;
   if (Array.isArray(set.phases) && set.phases.length) settings.phases = set.phases;
+  cleanAllStages();
   for (const o of OBJS) {
     const custom = ((set.custom && set.custom[o]) || []).filter(f => f && f.key && f.label && TYPES[f.type]);
     SCHEMA[o].fields = SCHEMA[o].fields.filter(f => f.core).concat(custom);
@@ -9842,13 +10438,36 @@ async function srvPoll() {
   catch (e) { if (e.status === 401) srvExpired(); else setSync('error'); return; }
   if (SRV.busy || isModal()) return;
   if (SRV.status === 'error') setSync('ok');
-  let changed = false, skipped = false;
+  let changed = false;
   for (const c of r.changes || []) {
     if (!db[c.type]) continue;
     const k = rkey(c.type, c.id), base = SRV.shadow.get(k) ?? null;
     const i = db[c.type].findIndex(x => x.id === c.id), local = i < 0 ? null : JSON.stringify(db[c.type][i]);
-    if (local !== base) { skipped = true; continue; } /* najpierw wyślemy zmianę z tego urządzenia, serwer połączy obie wersje */
     const inc = c.data ? JSON.stringify(c.data) : null;
+    if (local !== base) {
+      if (inc === local) {
+        SRV.shadow.set(k, inc);
+        const store = await openOutbox();
+        await store.del(outboxKey(c.type, c.id));
+        await srvRefreshCount();
+      } else if (inc !== base) {
+        const localRec = i < 0 ? null : db[c.type][i];
+        const merged = srvMerge(base ? JSON.parse(base) : null, localRec, c.data);
+        if (merged) {
+          db[c.type][i] = merged; SRV.shadow.set(k, inc);
+          const store = await openOutbox(), key = outboxKey(c.type, c.id), old = await store.get(key);
+          if (old) await store.put(key, { ...old, base: c.data, data: merged });
+          srvQueue(); changed = true;
+          continue;
+        }
+        await srvPutHold({ orgId: SRV.s.org.id, userId: SRV.s.user.id, type: c.type, id: c.id, op: localRec ? 'upsert' : 'delete', base: base ? JSON.parse(base) : null, data: localRec, status: 'conflict', at: nowISO(), tab: tabId(), key: outboxKey(c.type, c.id) });
+        if (!c.data) { if (i >= 0) db[c.type].splice(i, 1); SRV.shadow.delete(k); }
+        else { if (i < 0) db[c.type].push(c.data); else db[c.type][i] = c.data; SRV.shadow.set(k, inc); }
+        await srvRefreshCount();
+        changed = true;
+      }
+      continue;
+    }
     if (inc === base) continue;
     if (!c.data) { db[c.type].splice(i, 1); SRV.shadow.delete(k); }
     else {
@@ -9860,14 +10479,17 @@ async function srvPoll() {
   if (changed) db.activity.sort((a, b) => String(b.at).localeCompare(String(a.at)));
   const seen = JSON.stringify(ORG_PICK(r.settings || {}));
   if (seen !== SRV.orgSeen && orgPart() === SRV.orgShadow) { applySettingsFrom(r.settings); SRV.orgSeen = seen; SRV.orgShadow = orgPart(); changed = true; }
-  if (r.cursor && !skipped) SRV.cursor = r.cursor;
+  if (r.cursor) SRV.cursor = r.cursor;
   if (changed || SRV.stale) srvRender(false);
 }
-function srvExpired() {
-  if (!SRV.on) return;
-  outboxKeep();
+async function srvExpired() {
+  if (!SRV.on || SRV.expiring) return;
+  SRV.expiring = true;
+  try { if (SRV.s) await srvCapture(); } catch (e) { /* kolejka zostaje w pamięci karty, ostrzeżenie przy zamknięciu */ }
+  const n = SRV.unsent || 0;
   clearInterval(SRV.poll); SRV.s = null;
-  showAuth('login', outboxWaiting() ? 'Sesja wygasła. Zaloguj się ponownie, a niewysłane zmiany z tego urządzenia trafią na serwer.' : 'Sesja wygasła. Zaloguj się ponownie. Zmiany zapisane do tej chwili są na serwerze.');
+  showAuth('login', 'Sesja wygasła. Niewysłane zmiany: ' + n + '. Zaloguj się, a wyślemy je automatycznie.');
+  SRV.expiring = false;
 }
 
 /* ---- logowanie, rejestracja, zaproszenie, reset hasła ---- */
@@ -9982,7 +10604,7 @@ function srvProfileRows() {
         <form id="srvPass" class="srv-inline acts" novalidate>${SRV.ids && !SRV.ids.hasPassword ? '' : `<label class="sr" for="srv-p1">Obecne hasło</label><input class="fin" id="srv-p1" name="current" type="password" placeholder="Obecne hasło" autocomplete="current-password">`}<label class="sr" for="srv-p2">Nowe hasło</label><input class="fin" id="srv-p2" name="next" type="password" placeholder="Nowe hasło" title="Co najmniej 10 znaków" autocomplete="new-password"><button class="ghost-button sm" type="submit">Zmień hasło</button></form></div>
       ${srvIdentityRow()}
       <div class="set-row"><div><h3>Poranny plan dnia</h3><p>Codziennie rano email z zadaniami i krokami na dziś, także tymi po terminie. Wysyłamy go tylko, gdy coś czeka.</p></div>
-        <div class="acts"><label class="switch"><input type="checkbox" data-srv="digest"${settings.digest === false ? '' : ' checked'}><span>Wysyłaj mi plan dnia</span></label></div></div>
+        <div class="acts"><label class="check-line"><input type="checkbox" data-srv="digest"${settings.digest === false ? '' : ' checked'}><span>Wysyłaj mi plan dnia</span></label></div></div>
       ${srvMailboxRow()}
       ${isAdmin() ? srvFormRow() : ''}
       ${isAdmin() ? srvHookRow() : ''}
@@ -9998,7 +10620,7 @@ function srvHookRow() {
       ${H.webhooks.map(w => `<div class="hook"><div><b>${esc(w.url)}</b><small>${w.events.map(e => esc(H.events[e] || e)).join(', ')}${w.last_at ? ` · ostatnio: ${ok(w.last_status) ? 'przyjęte' : 'błąd ' + (w.last_status || 'połączenia')}` : ''}</small></div><span class="row-acts"><button class="text-button" data-act="hook-test" data-id="${esc(w.id)}">Test</button><button class="text-button danger" data-act="hook-del" data-id="${esc(w.id)}">Usuń</button></span></div>`).join('')}
       ${SRV.hookSecret ? `<div class="srv-linkbox"><p><b>Sekret do weryfikacji podpisu.</b> Pokazujemy go tylko teraz.</p><div class="auth-link"><label class="sr" for="srv-hook-secret">Sekret</label><input class="fin" id="srv-hook-secret" readonly value="${esc(SRV.hookSecret)}"><button class="ghost-button sm" data-act="srv-copy" data-src="#srv-hook-secret">Kopiuj</button></div></div>` : ''}
       <form id="hookForm" class="hook-form" novalidate><label class="sr" for="hk-url">Adres webhooka</label><input class="fin" id="hk-url" name="url" placeholder="https://hooks.zapier.com/…" autocomplete="off">
-        <div class="hook-ev">${Object.entries(H.events).map(([k, l]) => `<label class="switch"><input type="checkbox" name="ev" value="${k}"${['lead.created', 'deal.won'].includes(k) ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>
+        <div class="hook-ev">${Object.entries(H.events).map(([k, l]) => `<label class="check-line"><input type="checkbox" name="ev" value="${k}"${['lead.created', 'deal.won'].includes(k) ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>
         <div><button class="ghost-button sm" type="submit">${ic('plus', 15)}Dodaj webhook</button></div></form>
     </div></div>`;
 }
@@ -10041,7 +10663,7 @@ function renderSrvTeam(head) {
   const s = SRV.s, adm = isAdmin(), owners = ownerList();
   const sel = (id, k, opts, v) => `<select class="in" id="mm-${k}-${id}" data-mm="${k}" data-id="${id}"${adm ? '' : ' disabled'}>${opts.map(([a, b]) => `<option value="${a}"${a === v ? ' selected' : ''}>${b}</option>`).join('')}</select>`;
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1180px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Zespół</h2><p>${adm ? 'Rola decyduje, co ktoś może zmieniać. Widoczność „tylko swoje” ukrywa leady i szanse innych opiekunów.' : 'Osoby z dostępem do danych firmy. Role i zaproszenia zmienia administrator.'}</p></div></div>
       <div class="tablewrap settings"><table>
         <thead><tr><th scope="col">Osoba</th><th scope="col">Stanowisko</th><th scope="col">Rola</th><th scope="col">Widoczność</th><th scope="col">Cel miesięczny</th><th scope="col">Otwarty lejek</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead>
@@ -10067,7 +10689,7 @@ function renderSrvTeam(head) {
       </form>
       ${SRV.invites.length ? `<div class="srv-invites"><h3>Oczekujące zaproszenia</h3><ul>${SRV.invites.map(i => `<li><span><b>${esc(i.email)}</b> · ${esc((ROLE_OPTS.find(r => r[0] === i.role) || ['', i.role])[1])} · ważne do ${esc(fdate(String(i.expires_at).slice(0, 10)))}</span><button class="text-button danger" data-act="srv-inv-del" data-id="${esc(i.id)}">Anuluj</button></li>`).join('')}</ul></div>` : ''}` : ''}
     </section>
-    ${adm ? `<section class="panel" style="max-width:1180px;margin-top:14px">
+    ${adm ? `<section class="panel" style="margin-top:14px">
       <div class="panel-head"><div class="ttl"><span class="idx">02</span><h2>Dziennik zmian</h2><p>Kto i kiedy zmienił dane firmy. Pokazujemy 50 ostatnich wpisów.</p></div><button class="text-button" data-act="srv-audit">${SRV.audit ? 'Odśwież' : 'Pokaż dziennik'}</button></div>
       ${SRV.audit ? `<div class="tablewrap settings"><table><thead><tr><th scope="col">Kiedy</th><th scope="col">Kto</th><th scope="col">Co</th></tr></thead><tbody>${SRV.audit.map(a => `<tr><td class="mute" style="white-space:nowrap">${esc((d => fdate(isoD(d)) + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()))(new Date(a.at)))}</td><td>${esc(a.user_name || 'System')}</td><td>${esc(auditText(a))}</td></tr>`).join('') || '<tr><td colspan="3" class="mute">Brak wpisów</td></tr>'}</tbody></table></div>` : ''}
     </section>` : ''}`;
@@ -10085,7 +10707,18 @@ async function srvAction(a, t) {
   try {
     switch (a) {
       case 'auth-mode': AUTH.mode = t.dataset.m; AUTH.err = ''; AUTH.msg = ''; AUTH.link = ''; AUTH.code = false; renderAuth(); return;
-      case 'srv-logout': await srvSync(); await api('/api/auth/logout', 'POST', {}); location.replace(location.pathname); return;
+      case 'srv-logout': {
+        await srvOutboxFlush();
+        const n = await srvRefreshCount();
+        if (n && !SRV.logoutAsk) { SRV.logoutAsk = true; toast('Masz niewysłane zmiany: ' + n + '. Kliknij Wyloguj jeszcze raz. Zmiany zostaną na tym urządzeniu.'); return; }
+        SRV.logoutAsk = false;
+        await api('/api/auth/logout', 'POST', {}); location.replace(location.pathname); return;
+      }
+      case 'srv-outbox-dl': await srvDownloadHold(); return;
+      case 'srv-outbox-drop': {
+        if (t.dataset.armed !== '1') { t.dataset.armed = '1'; t.textContent = 'Na pewno odrzucić?'; return; }
+        await srvDropHold(); return;
+      }
       case 'srv-copy': { const i = $(t.dataset.src); if (!i) return; i.select(); try { await navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand && document.execCommand('copy'); } toast('Skopiowano link'); return; }
       case 'srv-2fa-on': SRV.totp = await api('/api/auth/2fa/setup', 'POST', {}); renderSettings(); setTimeout(() => { const i = $('#srv-otp'); if (i) i.focus(); }, 0); return;
       case 'srv-2fa-cancel': SRV.totp = null; renderSettings(); return;
@@ -10200,13 +10833,9 @@ window.addEventListener('error', e => {
   api('/api/client-errors', 'POST', { message: e.message, source: e.filename, line: e.lineno, stack: e.error && e.error.stack }).catch(() => {});
 });
 window.addEventListener('beforeunload', e => {
-  if (!SRV.on || !SRV.s || readOnly()) return;
-  const kept = outboxKeep();
-  /* kopia zmian zostaje w przeglądarce i wróci po otwarciu; ostrzegamy tylko, gdy nie udało się jej zapisać */
-  if (!kept) { e.preventDefault(); e.returnValue = ''; }
+  if (!SRV.on || readOnly()) return;
+  if ((SRV.unsent || SRV.captureDirty || SRV.busy) && (SRV.outboxVolatile || SRV.captureRun || SRV.busy)) { e.preventDefault(); e.returnValue = ''; }
 });
-window.addEventListener('pagehide', outboxKeep);
-document.addEventListener('visibilitychange', () => { if (document.hidden) outboxKeep(); });
 
 async function srvBoot() {
   const P = new URLSearchParams(location.search);
@@ -10228,17 +10857,11 @@ async function srvBoot() {
   if (oerr || oinfo) history.replaceState(null, '', location.pathname);
   if (oerr && r.status === 401) { await showAuth('login', '', OAUTH_ERR[oerr] || 'Logowanie nie powiodło się.'); return true; }
   if (r.status === 401) { await showAuth('login'); return true; }
-  let left = { failed: [], notes: [] };
-  /* SRV.s ustawia dopiero srvLoad razem z danymi: wcześniej nie ma z czym porównać zmian */
-  try { left = await outboxFlush(await r.json()); await srvLoad(); } catch (e) { await showAuth('login', e.message); return true; }
+  try { await srvLoad(); } catch (e) { await showAuth('login', e.message); return true; }
   document.body.classList.remove('auth-on');
   state.recent = []; openRec = null;
-  if (left.failed.length) {
-    left.failed.forEach(f => outboxReplay(f.body));
-    if (outboxKeep()) left.failed.forEach(f => { if (localStorage.getItem(f.k) === f.raw) localStorage.removeItem(f.k); });
-    srvQueue();
-  }
-  srvRender(true); syncNotes(left.notes);
+  srvRender(true);
+  srvQueue();
   api('/api/ai/status').then(u => { SRV.aiUse = u; }).catch(() => {});
   api('/api/me/identities').then(x => { SRV.ids = x; if (state.page === 'settings') renderSettings(); }).catch(() => {});
   if (oinfo === 'linked') { state.page = 'settings'; state.settingsObj = 'general'; render(); toast('Połączono konto logowania'); }
@@ -10251,7 +10874,7 @@ function showOffline() {
   let L = $('#authLayer');
   if (!L) { L = document.createElement('div'); L.id = 'authLayer'; document.body.appendChild(L); }
   document.body.classList.add('auth-on');
-  L.innerHTML = `<div class="auth" role="main"><div class="auth-card"><div class="auth-brand">${LOGO}<span>Hermes</span></div><h1>Brak połączenia</h1><p class="auth-sub">Hermes potrzebuje internetu, żeby pokazać aktualne dane firmy. Sprawdź połączenie i spróbuj ponownie.${outboxWaiting() ? ' Niewysłane zmiany są zapisane na tym urządzeniu i trafią na serwer po połączeniu.' : ''}</p><button class="primary-button" style="width:100%;justify-content:center;height:46px" data-act="srv-retry">Spróbuj ponownie</button></div></div>`;
+  L.innerHTML = `<div class="auth" role="main"><div class="auth-card"><div class="auth-brand">${LOGO}<span>Hermes</span></div><h1>Brak połączenia</h1><p class="auth-sub">Hermes potrzebuje internetu, żeby pokazać aktualne dane firmy. Sprawdź połączenie i spróbuj ponownie. Niewysłane zmiany są zapisane na tym urządzeniu i trafią na serwer po połączeniu.</p><button class="primary-button" style="width:100%;justify-content:center;height:46px" data-act="srv-retry">Spróbuj ponownie</button></div></div>`;
   window.addEventListener('online', () => location.reload(), { once: true });
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-act="srv-retry"]')) location.reload(); });
@@ -10335,7 +10958,7 @@ function navBack() {
   window.scrollTo(0, v.y || 0);
   return true;
 }
-window.addEventListener('scroll', () => { if (nav.cur) nav.cur.y = window.scrollY; }, { passive: true });
+window.addEventListener('scroll', () => { if (nav.cur) nav.cur.y = window.scrollY; const qb = document.querySelector('.qbar'); if (qb) qb.classList.toggle('stuck', window.scrollY > 140); }, { passive: true });
 document.addEventListener('mouseup', e => { if (e.button === 3 && nav.stack.length) { e.preventDefault(); navBack(); } });
 
 /* 0.26: wejście na nowy ekran na komputerze (telefon ma własne przejścia niżej) */
@@ -10441,8 +11064,8 @@ document.addEventListener('focusout', () => setTimeout(() => { const a = documen
       else g = null;
       return;
     }
-    const task = t.closest('.tasks .task');
-    if (task && task.querySelector('.task-check[data-act="done"], .task-check[data-act="task-done"]') && !t.closest('a, .qa')) { g = { k: 'task', el: task, x: p.clientX, y: p.clientY, dx: 0, on: false }; return; }
+    const task = t.closest('.tasks .task, .tgroups .trow:not(.done)');
+    if (task && task.querySelector('.task-check[data-act="done"], .task-check[data-act="task-done"], .tcheck[data-act="task-done"]') && !t.closest('a, .qa, .tchip')) { g = { k: 'task', el: task, two: task.classList.contains('trow'), x: p.clientX, y: p.clientY, dx: 0, on: false }; return; }
     const card = t.closest('.kanban .deal-card');
     if (card) {
       g = { k: 'card', el: card, x: p.clientX, y: p.clientY };
@@ -10463,11 +11086,12 @@ document.addEventListener('focusout', () => setTimeout(() => { const a = documen
       return;
     }
     if (g.k === 'task') {
-      if (!g.on) { if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return; if (dx <= 0 || Math.abs(dy) > Math.abs(dx)) { g = null; return; } g.on = true; g.el.classList.add('m-sw'); }
-      g.dx = Math.max(0, dx);
-      const v = g.dx < 110 ? g.dx : 110 + (g.dx - 110) * .35;
-      g.el.style.setProperty('--sx', v + 'px'); g.el.style.setProperty('--so', Math.min(1, g.dx / 90).toFixed(2));
-      if (!g.armed && g.dx > 96) { g.armed = true; haptic(10); } else if (g.armed && g.dx < 96) g.armed = false;
+      if (!g.on) { if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return; if ((dx <= 0 && !g.two) || Math.abs(dy) > Math.abs(dx)) { g = null; return; } g.on = true; g.el.classList.add('m-sw'); }
+      g.dx = g.two ? dx : Math.max(0, dx);
+      const a = Math.abs(g.dx), v = (a < 110 ? a : 110 + (a - 110) * .35) * Math.sign(g.dx);
+      g.el.dataset.sw = g.dx < 0 ? 'l' : 'r';
+      g.el.style.setProperty('--sx', v + 'px'); g.el.style.setProperty('--so', Math.min(1, a / 90).toFixed(2));
+      if (!g.armed && a > 96) { g.armed = true; haptic(10); } else if (g.armed && a < 96) g.armed = false;
       if (e.cancelable) e.preventDefault();
     }
   }, { passive: false });
@@ -10483,8 +11107,9 @@ document.addEventListener('focusout', () => setTimeout(() => { const a = documen
       return;
     }
     if (s.k === 'task' && s.on) {
-      const btn = s.el.querySelector('.task-check[data-act="done"], .task-check[data-act="task-done"]');
-      if (s.dx > 96 && btn) { s.el.classList.add('m-sw-go'); haptic(14); setTimeout(() => btn.click(), 230); }
+      const btn = s.el.querySelector('.task-check[data-act="done"], .task-check[data-act="task-done"], .tcheck[data-act="task-done"]'), snz = s.two && s.el.querySelector('.tsnooze .chip-btn');
+      if (s.dx > 96 && btn) { s.el.classList.add('m-sw-go'); haptic(14); setTimeout(() => (s.two ? taskDone(btn.dataset.id) : btn.click()), 230); }
+      else if (s.dx < -96 && snz) { s.el.classList.add('m-sw-go'); haptic(14); setTimeout(() => snz.click(), 230); }
       else { s.el.classList.add('m-sw-back'); s.el.style.setProperty('--sx', '0px'); s.el.style.setProperty('--so', '0'); setTimeout(() => s.el.classList.remove('m-sw', 'm-sw-back'), 320); }
     }
   };
