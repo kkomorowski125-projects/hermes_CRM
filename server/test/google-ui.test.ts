@@ -85,6 +85,8 @@ await A.post('/api/sync', { upserts: [
 ] });
 const click = (b: ReturnType<typeof browser>, sel: string) => { const el = b.d.querySelector(sel); assert.ok(el, 'jest ' + sel); el!.dispatchEvent(new b.w.MouseEvent('click', { bubbles: true, cancelable: true })); };
 async function open(search = '') { const b = browser(A.cookie, search); await until(() => b.E('SRV.s && SRV.google'), 'sesja i stan Google'); return b; }
+/** Czeka na zapytania w tle, sprawdza błędy i zamyka kartę. */
+async function done(b: ReturnType<typeof browser>) { await until(() => !b.E('SRV.busy || SRV.unsent || SRV.captureDirty'), 'koniec zapisu'); await tick(250); assert.deepEqual(b.errs, []); b.close(); }
 async function connect() {
   const s = await env.app.inject({ method: 'GET', url: '/api/google/connect', headers: { cookie: A.cookie } });
   const cb = await env.app.inject({ method: 'GET', url: `/api/google/callback?code=x&state=${encodeURIComponent(new URL(String(s.headers.location)).searchParams.get('state')!)}`, headers: { cookie: A.cookie } });
@@ -99,7 +101,7 @@ test('Ustawienia: propozycja połączenia, a błąd z Google wyjaśniony po pols
   assert.match(b.d.querySelector('#googleRow')!.textContent!, /treść zobaczy cały zespół/);
   assert.match(b.d.body.textContent!, /zaznacz dostęp do Kalendarza lub Gmaila/);
   assert.equal(b.w.location.search, '');
-  assert.deepEqual(b.errs, []); b.close();
+  await done(b);
 });
 
 test('spotkanie z Hermesa: Meet, zaproszenie z Google i odwołanie po drugim kliknięciu', async () => {
@@ -123,7 +125,7 @@ test('spotkanie z Hermesa: Meet, zaproszenie z Google i odwołanie po drugim kli
   assert.ok(!b.E('db.activity.find(a => a.id === window.__a.id).cancelled'));
   click(b, '#apptCard [data-act="appt-cancel"]');
   assert.equal(b.E('db.activity.find(a => a.id === window.__a.id).cancelled'), true);
-  assert.deepEqual(b.errs, []); b.close();
+  await done(b);
 });
 
 test('wiadomość wychodzi z Gmaila i zostaje w historii', async () => {
@@ -136,5 +138,5 @@ test('wiadomość wychodzi z Gmaila i zostaje w historii', async () => {
   const raw = Buffer.from(calls.find(c => c.url.pathname.endsWith('/messages/send'))!.body.raw, 'base64url').toString();
   assert.match(raw, /To: anna@alfa\.pl/);
   assert.equal(b.E(`db.activity.filter(a => a.type === 'email' && a.text === 'Wysłano: Oferta\\n\\nDzień dobry').length`), 1);
-  assert.deepEqual(b.errs, []); b.close();
+  await done(b);
 });

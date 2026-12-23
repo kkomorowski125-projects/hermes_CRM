@@ -10670,8 +10670,13 @@ function srvFormRow() {
 }
 const GOOGLE_ERR = { session: 'Zaloguj się do Hermesa i połącz Google jeszcze raz.', state: 'Łączenie z Google wygasło albo zostało przerwane. Spróbuj jeszcze raz.', cancelled: 'Łączenie z Google zostało anulowane.', provider: 'Google nie potwierdził połączenia. Spróbuj jeszcze raz.', scope: 'Na ekranie zgody Google zaznacz dostęp do Kalendarza lub Gmaila i spróbuj jeszcze raz.', offline: 'Google nie dał stałego dostępu. Odłącz Hermesa na myaccount.google.com/permissions i połącz ponownie.', off: 'Integracja z Google nie jest włączona na serwerze.', role: 'Rola podglądu nie może łączyć konta Google.' };
 async function srvGoogleLoad() {
-  try { SRV.google = await api('/api/google'); } catch (e) { return; }
-  if (state.page === 'settings' && state.settingsObj === 'general' && !isModal()) renderSettings();
+  try {
+    const g = await api('/api/google'), same = JSON.stringify(g) === JSON.stringify(SRV.google);
+    SRV.google = g;
+    /* odświeżenie w tle nie może skasować tego, co ktoś właśnie wpisuje w Ustawieniach */
+    const el = document.activeElement, typing = el && el.closest && el.closest('#main input, #main textarea, #main select');
+    if (!same && !typing && !isModal() && state.page === 'settings' && state.settingsObj === 'general') renderSettings();
+  } catch (e) { /* stan Google wróci przy następnym odświeżeniu */ }
 }
 /** Czeka, aż ostatni zapis dotrze na serwer (np. spotkanie przed wysłaniem zaproszenia). */
 async function srvSettled(ms = 8000) {
