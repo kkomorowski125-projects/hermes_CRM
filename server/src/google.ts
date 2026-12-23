@@ -92,7 +92,7 @@ export async function gfetch(app: FastifyInstance, acc: Row, url: string, init: 
 /* ---- dane CRM ---- */
 type Rec = Record<string, any> & { _t: string };
 async function crm(db: Db, orgId: string): Promise<Rec[]> {
-  return (await db.all("SELECT type, data FROM records WHERE org_id = ? AND deleted = 0 AND type IN ('contact', 'company', 'deal', 'lead', 'activity')", [orgId]))
+  return (await db.all("SELECT type, data FROM records WHERE org_id = ? AND deleted = 0 AND type IN ('contact', 'company', 'deal', 'lead', 'project', 'activity')", [orgId]))
     .map(r => ({ ...parseJson<any>(r.data, {}), _t: r.type }));
 }
 /** Rekord, pod którym zapisać spotkanie lub mail z kontaktem: otwarta szansa, otwarty lead, a w ostatniej kolejności sam kontakt. */
@@ -105,13 +105,23 @@ function parentOf(recs: Rec[], contactId: string): { obj: string; id: string } {
   return { obj: 'contact', id: contactId };
 }
 const domainOf = (w: unknown) => String(w || '').toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
-/** Kontakt po adresie; nieznany adres z domeny firmy z CRM staje się nowym kontaktem tej firmy, reszta jest pomijana. */
+/** Klient: osoba albo jej firma ma otwartego leada, szansę inną niż przegrana albo projekt inny niż anulowany.
+ *  Sam wpis w Kontaktach nie wystarcza, bo może to być dostawca, księgowa albo znajomy. */
+function isClient(recs: Rec[], contactId: string | null, companyId: unknown): boolean {
+  return recs.some(r => {
+    const live = r._t === 'lead' ? !CLOSED_LEAD.includes(r.status) : r._t === 'deal' ? r.stage !== 'Przegrana' : r._t === 'project' && r.status !== 'Anulowany';
+    return live && ((!!companyId && r.company === companyId) || (!!contactId && (r.contact === contactId || (Array.isArray(r.contacts) && r.contacts.includes(contactId)))));
+  });
+}
+const ROBOT = /^(no|do-?not|nie)[-_.]?(reply|odpowiadaj)|^(newsletter|notifications?|powiadomienia|mailer-daemon|postmaster|bounces?)\b/;
+/** Kontakt klienta po adresie; nieznany adres z domeny firmy klienta staje się nowym kontaktem tej firmy, reszta jest pomijana. */
 function contactFor(recs: Rec[], email: string, name: string, day: string, put: Rec[]): Rec | null {
   const c = recs.find(r => r._t === 'contact' && String(r.email || '').toLowerCase() === email);
-  if (c) return c;
+  if (c) return isClient(recs, c.id, c.company) ? c : null;
+  if (ROBOT.test(email)) return null;
   const dom = email.split('@')[1] || '';
   const comp = FREE.has(dom) ? null : recs.find(r => r._t === 'company' && domainOf(r.domain || r.website) === dom);
-  if (!comp) return null;
+  if (!comp || !isClient(recs, null, comp.id)) return null;
   const n: Rec = { _t: 'contact', id: newId('p'), name: name || email, email, phone: '', company: comp.id, role: '', created: day };
   recs.push(n); put.push(n);
   return n;
@@ -221,6 +231,8 @@ async function applyChange(app: FastifyInstance, orgId: string, a: Rec, ch: { at
   return !!next;
 }
 
+/** Wydarzenie oznaczone w Google jako prywatne: jego nazwa nie trafia do CRM, zostaje sama zajęta godzina. */
+const hidden = (e: any) => e.visibility === 'private' || e.visibility === 'confidential';
 export async function syncCalendar(app: FastifyInstance, acc: Row, user: User) {
   const { db } = app, base = calUrl(app), org = acc.org_id as string;
   const from = new Date(Date.now() - 14 * 864e5).toISOString(), to = new Date(Date.now() + 90 * 864e5).toISOString();
@@ -261,17 +273,19 @@ export async function syncCalendar(app: FastifyInstance, acc: Row, user: User) {
       if (old.type !== 'appt' || old.by !== user.name || old.cancelled || old.gdel || (!old.gro && sigOf(old) !== old.gsig)) continue;
       if (e.status === 'cancelled') { if (await applyChange(app, org, old, null)) pulled++; continue; }
       if (!e.start?.dateTime || !e.end?.dateTime) continue;
-      const ch = { at: localAt(e.start.dateTime), end: localAt(e.end.dateTime), text: String(e.summary || 'Spotkanie').slice(0, 300) };
+      const ch = { at: localAt(e.start.dateTime), end: localAt(e.end.dateTime), text: hidden(e) ? old.text : String(e.summary || 'Spotkanie').slice(0, 300) };
       if ((old.at !== ch.at || endOf(old) !== ch.end || old.text !== ch.text) && await applyChange(app, org, old, ch)) pulled++;
       continue;
     }
-    if (e.status === 'cancelled' || e.extendedProperties?.private?.hermes || !e.start?.dateTime || !e.end?.dateTime) continue;
+    if (e.status === 'cancelled' || e.extendedProperties?.private?.hermes || !e.start?.dateTime || !e.end?.dateTime || hidden(e)) continue;
     if (e.recurringEventId && new Date(e.start.dateTime).toISOString() > soon) continue; /* spotkania cykliczne: tylko najbliższe dwa tygodnie */
-    const guest = (e.attendees || []).find((a: any) => !a.self && a.email && !a.resource && !team.has(String(a.email).toLowerCase()));
-    if (!guest) continue;
+    const guests = (e.attendees || []).filter((a: any) => !a.self && a.email && !a.resource && !team.has(String(a.email).toLowerCase()));
+    if (!guests.length) continue;
     const id = stableId('ag', gid);
     if (await exists(db, org, id)) continue; /* usunięte w CRM albo na podstawie RODO: nie wraca */
-    const put: Rec[] = [], person = contactFor(recs, String(guest.email).toLowerCase(), String(guest.displayName || ''), day, put);
+    const put: Rec[] = [];
+    let person: Rec | null = null;
+    for (const g of guests) if ((person = contactFor(recs, String(g.email).toLowerCase(), String(g.displayName || ''), day, put))) break;
     if (!person) continue;
     const p = parentOf(recs, person.id);
     const a: Rec = { _t: 'activity', id, obj: p.obj, rid: p.id, type: 'appt', who: person.id, text: String(e.summary || 'Spotkanie').slice(0, 300), at: localAt(e.start.dateTime), end: localAt(e.end.dateTime), by: user.name, location: String(meetLink(e) || e.location || '').slice(0, 300), via: 'google', gcal: gid, ...(e.organizer?.self === false ? { gro: true } : {}) };
@@ -344,7 +358,7 @@ export async function syncGmail(app: FastifyInstance, acc: Row, user: User) {
   const day = warsaw().day, url = (id: string) => `${E.gmail}/users/me/messages/${encodeURIComponent(id)}`;
   let logged = 0;
   for (const id of batch) {
-    /* najpierw same nagłówki: treść pobieramy tylko, gdy po drugiej stronie jest ktoś z CRM */
+    /* najpierw same nagłówki: treść pobieramy tylko, gdy po drugiej stronie jest klient */
     let m: any;
     try { m = await gfetch(app, acc, `${url(id)}?format=metadata&metadataHeaders=From&metadataHeaders=To&metadataHeaders=Cc&metadataHeaders=Subject&metadataHeaders=Message-ID`); }
     catch (e) { if (e instanceof GoogleError && e.status === 404) continue; throw e; }

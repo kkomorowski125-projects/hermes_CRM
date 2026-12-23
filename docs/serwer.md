@@ -157,14 +157,16 @@ Konto założone przez Google lub Microsoft nie ma hasła; można je ustawić w 
 
 Każda osoba łączy własne konto (`google.ts`, `routes-google.ts`). Token odświeżania jest w bazie zaszyfrowany AES-256-GCM kluczem `TOKEN_KEY`. Zgodę musi dokończyć ta sama sesja, która ją zaczęła.
 
+**Klient** to osoba, która sama albo przez firmę ma otwartego leada, szansę inną niż przegrana albo projekt inny niż anulowany. Nieznany adres z domeny takiej firmy tworzy nowy kontakt, chyba że to automat (np. `noreply@`). Sam wpis w Kontaktach nie wystarcza. Gdy ktoś zostaje klientem później, jego wcześniejsze, już sprawdzone maile się nie dopisują.
+
 | Co | Jak działa |
 | --- | --- |
-| Z Google do CRM | Spotkania z kontaktem z CRM albo z osobą z domeny firmy z CRM (14 dni wstecz, 90 naprzód; cykliczne 14 dni naprzód). Pozostałe wydarzenia to tylko zajęte godziny, bez nazw |
+| Z Google do CRM | Spotkania z klientami (14 dni wstecz, 90 naprzód; cykliczne 14 dni naprzód). Pozostałe wydarzenia i te oznaczone w Google jako prywatne to tylko zajęte godziny, bez nazw, widoczne w Hermesie dla właściciela kalendarza |
 | Z CRM do Google | Własne przyszłe spotkania, około 2 sekundy po zapisie. Miejsce „Google Meet” zamienia się w link do rozmowy |
 | Zmiana po obu stronach | Wygrywa Hermes. Zmiana tylko w Google przenosi też następny krok i rezerwację z linku |
 | Zaproszenia | Klient dostaje email od Google po kliknięciu „Wyślij zaproszenie” albo po rezerwacji z linku. Odwołanie takiego spotkania też wysyła email, dlatego Hermes prosi o drugie kliknięcie |
 | Usunięcie w CRM | Usuwa z Google wydarzenie utworzone przez Hermesa. Wydarzenie utworzone w Google zostaje i nie wraca do CRM |
-| Gmail | Treść pobierana jest tylko dla wiadomości z osobami z CRM (pierwszy raz 14 dni wstecz) i trafia do historii kontaktu, widocznej dla zespołu. Bez załączników |
+| Gmail | Treść pobierana jest tylko dla wiadomości z klientami (pierwszy raz 14 dni wstecz) i trafia do historii kontaktu, widocznej dla zespołu. Bez załączników |
 | Wysyłka | „Napisz wiadomość” wysyła z Gmaila zalogowanej osoby |
 | Odłączenie | Cofa dostęp w Google i usuwa tokeny. Wpisy w historii zostają |
 
