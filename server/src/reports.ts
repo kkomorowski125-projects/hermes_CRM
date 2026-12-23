@@ -33,7 +33,10 @@ export function weekStats(recs: any[], from: string, to: string, fx: Fx = fxOf({
   }).sort((a, b) => b.wonValue - a.wonValue);
   const sum = (k: keyof typeof per[number]) => per.reduce((a, p) => a + Number(p[k]), 0);
   const open = deals.filter(d => d.stage !== 'Wygrana' && d.stage !== 'Przegrana');
-  return { per, won: sum('won'), wonValue: sum('wonValue'), newLeads: sum('newLeads'), newDeals: sum('newDeals'), lost: sum('lost'), pipeline: open.reduce((a, d) => a + toBase(fx, d), 0), noStep: open.filter(d => !d.nextStep).length };
+  /* planem szansy jest otwarte zadanie albo umówione spotkanie; nextStep zostaje dla danych sprzed 0.34 */
+  const planned = new Set([...recs.filter(r => r._t === 'task' && !r.done), ...acts.filter(a => a.type === 'appt' && !a.cancelled)].map(r => `${r.obj}:${r.rid}`));
+  const hasPlan = (d: any) => !!d.nextStep || planned.has('deal:' + d.id) || (!!d.leadId && acts.some(a => a.type === 'appt' && !a.cancelled && a.obj === 'lead' && a.rid === d.leadId));
+  return { per, won: sum('won'), wonValue: sum('wonValue'), newLeads: sum('newLeads'), newDeals: sum('newDeals'), lost: sum('lost'), pipeline: open.reduce((a, d) => a + toBase(fx, d), 0), noStep: open.filter(d => !hasPlan(d)).length };
 }
 export async function runWeekly(app: FastifyInstance, at = new Date()) {
   const { db, cfg } = app;
@@ -43,12 +46,12 @@ export async function runWeekly(app: FastifyInstance, at = new Date()) {
     const fx = fxOf(parseJson<any>(org.settings, {})), money = moneyIn(fx);
     if (await db.one('SELECT 1 AS x FROM weekly_reports WHERE org_id = ? AND week = ?', [org.id, w.key])) continue;
     await db.run('INSERT INTO weekly_reports (org_id, week) VALUES (?, ?)', [org.id, w.key]);
-    const recs = (await db.all("SELECT type, data FROM records WHERE org_id = ? AND deleted = 0 AND type IN ('deal', 'lead', 'activity')", [org.id])).map(r => ({ ...parseJson<any>(r.data, {}), _t: r.type }));
+    const recs = (await db.all("SELECT type, data FROM records WHERE org_id = ? AND deleted = 0 AND type IN ('deal', 'lead', 'activity', 'task')", [org.id])).map(r => ({ ...parseJson<any>(r.data, {}), _t: r.type }));
     const s = weekStats(recs, w.from, w.to, fx);
     if (!s.per.length && !s.newLeads) continue;
     const lines = [`Podsumowanie tygodnia ${w.from.slice(8)}.${w.from.slice(5, 7)} do ${w.to.slice(8)}.${w.to.slice(5, 7)} w ${org.name}:`,
       `Wygrane: ${s.won} za ${money(s.wonValue)}. Nowe leady: ${s.newLeads}, nowe szanse: ${s.newDeals}, przegrane: ${s.lost}.`,
-      `Otwarty lejek: ${money(s.pipeline)}${s.noStep ? `, w tym ${s.noStep} ${s.noStep === 1 ? 'szansa' : 'szans'} bez następnego kroku` : ''}.`,
+      `Otwarty lejek: ${money(s.pipeline)}${s.noStep ? `, w tym ${s.noStep} ${s.noStep === 1 ? 'szansa' : 'szans'} bez zaplanowanego zadania` : ''}.`,
       ...s.per.map(p => `• ${p.owner}: wygrane ${p.won} (${money(p.wonValue)}), nowe leady ${p.newLeads}, nowe szanse ${p.newDeals}, aktywności ${p.activities}`)];
     for (const a of await db.all("SELECT u.email FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.org_id = ? AND m.role = 'admin'", [org.id]))
       if (await app.mail.send({ to: a.email, subject: `Tydzień w ${org.name}: ${s.won} ${s.won === 1 ? 'wygrana' : 'wygranych'}, ${money(s.wonValue)}`, ...layout(lines, { label: 'Otwórz Analitykę', url: cfg.publicUrl + '/' }, 'Raport tygodniowy wysyłamy administratorom w poniedziałek rano.') })) sent++;

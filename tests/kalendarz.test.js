@@ -32,7 +32,7 @@ E(`(() => { const s = bk(); s.types[0].title = 'Rozmowa wstępna'; bkSave(s, tru
 
 /* umów spotkanie z karty szansy */
 const id = E(`db.deal.find(x => isOpen(x) && contactsOf(x).some(c => c.email)).id`);
-E(`find('deal', '${id}').nextDate = addDays(30)`);
+E(`dropTasks('deal', '${id}')`);
 E(`openRecord('deal', '${id}')`);
 click(`[data-act="appt-new"][data-obj="deal"][data-id="${id}"]`);
 ok(!!d.querySelector('#schForm') && d.querySelectorAll('#schForm .day-chip').length > 0, 'okno z dniami z dostępności');
@@ -46,13 +46,13 @@ d.querySelector('#sch-title').value = 'Demo produktu';
 submit('#schForm');
 const appt = E(`db.activity.find(a => a.type === 'appt' && a.rid === '${id}')`);
 ok(appt && appt.at === at1 && appt.by === E('me()') && appt.end > appt.at, 'spotkanie zapisane w CRM z godziną końca');
-ok(E(`find('deal', '${id}').nextDate`) === at1.slice(0, 10) && /^Demo produktu/.test(E(`find('deal', '${id}').nextStep`)), 'następny krok w dniu spotkania');
+ok(E(`planOf('deal', find('deal', '${id}')).due`) === at1.slice(0, 10) && /^Demo produktu/.test(E(`planOf('deal', find('deal', '${id}')).title`)) && !E(`tasksOf('deal', '${id}').some(t => !t.done)`), 'spotkanie jest planem szansy, bez osobnego zadania');
 ok(/Spotkanie zapisane/.test(txt('.modal')) && !!d.querySelector('[data-act="appt-invite"]'), 'potwierdzenie z wysyłką zaproszenia');
 const icsText = E(`apptIcs(db.activity.find(a => a.id === '${appt.id}'), apptPerson(db.activity.find(a => a.id === '${appt.id}')))`);
 ok(/BEGIN:VEVENT/.test(icsText) && /DTSTART:\d{8}T\d{6}Z/.test(icsText) && /ATTENDEE/.test(icsText), 'zaproszenie .ics z uczestnikiem');
 click('[data-act="close-modal"]');
 ok(!E(`bkSlots().some(x => x.times.includes('${at1}'))`), 'zajęty termin znika z wolnych');
-ok(/Zaplanowane/.test(txt('#rec-tl')) && !!d.querySelector('#rec-tl [data-act="appt-done"]'), 'spotkanie na osi czasu z akcjami');
+ok(/Demo produktu/.test(txt('#rec-tasks')) && !!d.querySelector('#rec-tasks [data-act="appt-done"]') && !/Demo produktu/.test(txt('#rec-tl')), 'nadchodzące spotkanie w panelu Zadania z akcjami');
 ok(E(`lastTouch('deal', find('deal', '${id}'))`) !== appt.at, 'zaplanowane spotkanie nie liczy się jako ostatni kontakt');
 
 /* kalendarz pokazuje spotkanie */
@@ -61,10 +61,10 @@ click('[data-act="cal-tab"][data-v="meet"]');
 click('[data-act="cal-view"][data-v="list"]');
 ok(/Demo produktu/.test(txt('.agenda')), 'spotkanie w agendzie');
 
-/* odbyło się: zamienia się w spotkanie w historii i pyta o kolejny krok */
+/* odbyło się: zamienia się w spotkanie w historii i pyta o kolejne zadanie */
 click(`.agenda [data-act="appt-cancel"][data-id="${appt.id}"]`);
 ok(E(`db.activity.find(a => a.id === '${appt.id}').cancelled`) === true, 'odwołanie oznacza spotkanie');
-ok(E(`find('deal', '${id}').nextStep`) === 'Ustalić nowy termin spotkania', 'po odwołaniu krok: nowy termin');
+ok(E(`planOf('deal', find('deal', '${id}')).title`) === 'Ustalić nowy termin spotkania', 'po odwołaniu zadanie: nowy termin');
 ok(E(`bkSlots().some(x => x.times.includes('${at1}'))`), 'termin znowu wolny');
 
 (async () => {
@@ -88,7 +88,7 @@ await tick();
 ok(/Spotkanie umówione/.test(txt('#bkPrev')), 'potwierdzenie dla klienta');
 click('[data-act="bk-prev-x"]');
 const lead = E(`db.lead.find(l => l.source === 'Kalendarz')`);
-ok(lead && lead.name === 'Ola Testowa' && lead.nextDate === at2.slice(0, 10), 'nowy lead ze źródłem Kalendarz i krokiem na spotkanie');
+ok(lead && lead.name === 'Ola Testowa' && E(`planOf('lead', find('lead', '${lead.id}')).due`) === at2.slice(0, 10), 'nowy lead ze źródłem Kalendarz, spotkanie jest jego planem');
 ok(E(`db.contact.some(c => c.email === 'ola@nowafirma.pl')`), 'nowy kontakt');
 const a2 = E(`db.activity.find(a => a.type === 'appt' && a.rid === '${lead.id}')`);
 ok(a2 && a2.via === 'booking' && a2.at === at2 && a2.text === 'Rozmowa wstępna: Cennik', 'spotkanie z podglądu oznaczone jako umówione przez link');
@@ -101,8 +101,9 @@ ok(!!d.querySelector('.today-appts .ta') && /Rozmowa wstępna/.test(txt('.today-
 click('[data-page="calendar"]');
 click(`[data-act="appt-done"][data-id="${a2.id}"]`);
 ok(E(`db.activity.find(a => a.id === '${a2.id}').type`) === 'meeting', 'odbyte spotkanie trafia do historii jako spotkanie');
-ok(!!d.querySelector('#nextForm'), 'po spotkaniu pyta o kolejny krok');
-click('[data-act="step-skip"]');
+ok(!!d.querySelector('#fuForm'), 'po spotkaniu pyta o wynik i kolejne zadanie');
+d.querySelector('#fu-note').value = 'Chcą wycenę'; d.querySelector('#fu-title').value = 'Wysłać wycenę'; submit('#fuForm');
+ok(E(`db.activity.find(a => a.id === '${a2.id}').note`) === 'Chcą wycenę' && E(`planOf('lead', find('lead', '${lead.id}')).title`) === 'Wysłać wycenę', 'notatka trafia do wpisu spotkania, zadanie zaplanowane');
 
 /* szablon z linkiem */
 ok(E(`templates().some(t => /\\{link_kalendarza\\}/.test(t.body))`), 'szablon Wybór terminu');

@@ -127,7 +127,7 @@ Wszystkie kolory są zmiennymi CSS w `:root` (blok „design system 2.0” na ko
 | `--accent` | `#5B61B8` | Przyciski główne, aktywny etap, kropka w tytule strony |
 | `--accent-hover` | `#4E54AA` | Najechanie na przycisk główny |
 | `--accent-2` | `#8B90DA` | Obramowania przy najechaniu, drugi kolor wykresów |
-| `--accent-soft` | `#F3F3FC` | Tła wyróżnionych paneli (następny krok) |
+| `--accent-soft` | `#F3F3FC` | Tła wyróżnionych paneli i wybranych przycisków |
 | `--accent-soft-2` | `#E7E8F8` | Znaczniki, zaznaczenia, ukończone etapy |
 | `--accent-line` | `#DADCF3` | Obramowania elementów z akcentem |
 | `--accent-ink` | `#3D4290` | Tekst na tłach akcentu |
@@ -176,7 +176,7 @@ Długie teksty używają `text-wrap-style: pretty`, a nagłówki `balance`. Nie 
 | Chip | `.chip-btn` | Szybkie daty, filtry osi czasu, podpowiedzi |
 | Tag | `.tag` | Etap, status, źródło, z kolorową kropką |
 | Kafelek wskaźnika | `.metric`, `.kpi` | Wyróżniony ma tło z gradientem akcentu |
-| Karta kanbanu | `.deal-card` | Następny krok `.next` w kolorze pilności |
+| Karta kanbanu | `.deal-card` | Najbliższe zadanie `.next` w kolorze pilności |
 | Szybkie akcje | `.qa` + `.qa-b` | Bez ramki, ramka przy najechaniu na wiersz; ostatnia akcja wiersza zawsze w tym samym miejscu (`.qa-done`, `.qa-plan`) |
 | Okno | `.modal` + `.mhead` + `.mfoot` | Szerokie `.wide`, wyszukiwarka `.cmd`, głos `.voice` |
 | Powiadomienie | `.toast` | Opcjonalny przycisk akcji, np. „Cofnij” |

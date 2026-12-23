@@ -89,7 +89,7 @@ E(`db.task.push({ id: 'th1', title: 'Zaległe na Home', type: 'todo', priority: 
 click('[data-act="go"][data-page="overview"]');
 ok(!!d.querySelector('[data-act="home-move-late"]'), 'Home: przycisk przy zaległych');
 click('[data-act="home-move-late"]');
-ok(E("taskById('th1').due") === E('today') && !E("todayItems().some(i => i.late && i.kind !== 'nostep')"), 'Home: wszystkie zaległe przełożone na dziś');
+ok(E("taskById('th1').due") === E('today') && !E("todayItems().some(i => i.late && i.kind !== 'noplan')"), 'Home: wszystkie zaległe przełożone na dziś');
 // Q nie przejmuje klawisza w trakcie sesji dzwonienia
 E("state.page = 'dialer'; DIAL.s = DIAL.s || {}");
 key(d.body, 'q');

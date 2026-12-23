@@ -4,7 +4,7 @@ Wprowadzenie dla programisty, który pierwszy raz otwiera repozytorium Hermesa. 
 
 ## Hermes w trzech zdaniach
 
-Hermes to CRM dla małych firm, w których sprzedaje founder albo mały zespół. Prowadzi klienta przez trzy procesy: pozyskanie (leady), sprzedaż (szanse) i realizację (projekty i abonamenty), a każdy otwarty rekord musi mieć następny krok z terminem. Produkt jest na etapie zaawansowanego prototypu (0.26): funkcje fazy 1 i dużej części fazy 2 [roadmapy](roadmapa.md) są w kodzie, ale nie ma jeszcze wdrożenia produkcyjnego ani płacących użytkowników.
+Hermes to CRM dla małych firm, w których sprzedaje founder albo mały zespół. Prowadzi klienta przez trzy procesy: pozyskanie (leady), sprzedaż (szanse) i realizację (projekty i abonamenty), a każdy otwarty rekord powinien mieć zadanie z terminem albo umówione spotkanie. Produkt jest na etapie zaawansowanego prototypu (0.26): funkcje fazy 1 i dużej części fazy 2 [roadmapy](roadmapa.md) są w kodzie, ale nie ma jeszcze wdrożenia produkcyjnego ani płacących użytkowników.
 
 ## Architektura w jednym obrazku
 
@@ -61,7 +61,7 @@ Na ekranie Home przycisk **„Wczytaj przykładowe dane”** wypełnia aplikacj�
 
 ## Kluczowe mechanizmy
 
-- **Model danych.** Sześć typów rekordów: firma, kontakt, lead, szansa, projekt, zadanie, plus aktywności. Na serwerze wszystkie leżą w jednej tabeli `records` jako JSON z kolumnami do uprawnień (firma, opiekun, czas zmiany, znacznik usunięcia). Opis pól: [model-danych.md](model-danych.md).
+- **Model danych.** Sześć typów rekordów: firma, kontakt, lead, szansa, projekt, zadanie, plus aktywności. Na serwerze wszystkie leżą w jednej tabeli `records` jako JSON z kolumnami do uprawnień (firma, właściciel, czas zmiany, znacznik usunięcia). Opis pól: [model-danych.md](model-danych.md).
 - **Synchronizacja.** Klient wysyła tylko zmienione rekordy po 450 ms bezczynności i co 20 sekund pobiera zmiany innych. Zmiany w różnych polach rekordu łączą się, przy tym samym polu wygrywa późniejszy zapis z komunikatem. Niewysłane zmiany czekają w kolejce w IndexedDB (`hermes-outbox`).
 - **Uprawnienia** (administrator, handlowiec, podgląd, widoczność „tylko swoje”) są sprawdzane na serwerze, nie tylko w interfejsie.
 - **Bezpieczeństwo:** scrypt, sesje w ciasteczku httpOnly z hashem w bazie, TOTP, limity prób, nagłówek `x-hermes` przeciw CSRF, dziennik zmian, eksport i usunięcie danych osoby. Klucz Claude API tylko w zmiennych serwera, z dziennym limitem na firmę. Więcej: [SECURITY.md](../SECURITY.md).

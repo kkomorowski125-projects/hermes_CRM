@@ -119,8 +119,11 @@ test('podgląd: tylko odczyt', async () => {
 test('ostatni administrator i usunięcie członka z przekazaniem rekordów', async () => {
   const me = (await A.get('/api/session')).json.user.id;
   assert.equal((await A.patch('/api/org/members/' + me, { role: 'sales' })).status, 400);
+  const her = (await A.get('/api/state')).json.db.deal.find((d: any) => d.id === 'd2').owner;
+  await A.post('/api/sync', { upserts: [{ type: 'company', id: 'c-wl', data: { id: 'c-wl', name: 'Firma Moniki', owner: her } }, { type: 'company', id: 'c-in', data: { id: 'c-in', name: 'Firma bez zmian', owner: owner.name } }] });
   const r = await A.del('/api/org/members/' + monikaId);
-  assert.equal(r.status, 200); assert.equal(r.json.moved, 3, 'szansa, projekt i zadanie Moniki');
+  assert.equal(r.status, 200); assert.equal(r.json.moved, 4, 'szansa, projekt, zadanie i firma Moniki');
+  assert.equal((await A.get('/api/state')).json.db.company.find((x: any) => x.id === 'c-wl').owner, owner.name, 'firma też zmienia właściciela');
   const d2 = (await A.get('/api/state')).json.db.deal.find((d: any) => d.id === 'd2');
   assert.equal(d2.owner, owner.name);
   const st = (await A.get('/api/state')).json;

@@ -28,7 +28,7 @@ const p = E(`db.contact.find(c => c.email === 'anna@nowa.pl')`);
 const l = E(`db.lead.find(l => l.source === 'Kalendarz')`);
 ok(p && p.name === 'Anna Nowa' && l && a.rid === l.id && a.who === p.id, 'powstał kontakt i lead ze źródłem Kalendarz');
 ok(E(`!!db.company.find(c => c.name === 'Nowa sp. z o.o.')`), 'i firma');
-ok(l.nextDate === a.at.slice(0, 10), 'spotkanie jest następnym krokiem leada');
+ok(E(`planOf('lead', find('lead', '${l.id}')).due`) === a.at.slice(0, 10) && l.owner === E('me()') && p.owner === E('me()'), 'spotkanie jest planem leada, nowe rekordy mają właściciela');
 E('closeModal()');
 
 /* kontakty na liście „Z kim”, ten sam email nie dubluje osoby */

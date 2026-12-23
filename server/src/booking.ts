@@ -1,6 +1,9 @@
 // Umawianie spotkań: ustawienia dostępności, wolne terminy w czasie polskim i zaproszenia w formacie iCalendar.
 // Logika jest czysta (bez bazy), żeby testy mogły ją sprawdzać na stałych datach.
 import { warsaw } from './routes-growth.js';
+import { parseJson } from './context.js';
+import { newId, now } from './security.js';
+import type { Db } from './db.js';
 
 export type BookingType = { id: string; slug: string; title: string; duration: number; loc: 'video' | 'phone' | 'place'; location: string; intro: string; active: boolean };
 export type BookingDay = { on: boolean; from: string; to: string };
@@ -27,6 +30,26 @@ export const slugify = (t: unknown, taken: string[] = []) => {
   let x = b, i = 2; while (taken.includes(x)) x = `${b}-${i++}`; return x;
 };
 
+/** Zadanie po odwołanym spotkaniu. Od 0.34 rekord nie ma pola „następny krok”: planem są zadania i umówione spotkania. */
+const REBOOK = 'Ustalić nowy termin spotkania';
+const CLOSED = ['Wygrana', 'Przegrana', 'Skonwertowany', 'Odrzucony', 'Zakończony', 'Anulowany'];
+/** Po odwołaniu spotkania dopisuje jedno zadanie przy otwartym leadzie, szansie albo projekcie. Drugie odwołanie nie tworzy kopii. */
+export async function addRebookTask(tx: Db, orgId: string, obj: string, rid: string, owner: string) {
+  if (!['lead', 'deal', 'project'].includes(obj)) return;
+  const row = await tx.one('SELECT data FROM records WHERE org_id = ? AND type = ? AND id = ? AND deleted = 0', [orgId, obj, rid]);
+  const r = row && parseJson<any>(row.data, {});
+  if (!r || CLOSED.includes(obj === 'deal' ? r.stage : r.status) || (await openRebook(tx, orgId, obj, rid)).length) return;
+  const id = newId('t'), day = warsaw().day, who = String(r.owner || owner || '');
+  const data = { id, title: REBOOK, type: 'call', priority: 4, due: day, time: '', obj, rid, owner: who, notes: '', recur: '', done: false, doneAt: '', created: day };
+  await tx.run('INSERT INTO records (org_id, type, id, data, owner, updated_at, updated_by, deleted) VALUES (?, ?, ?, ?, ?, ?, ?, 0)', [orgId, 'task', id, JSON.stringify(data), who || null, now(), null]);
+}
+/** Nowy termin ustalony: zadanie po odwołanym spotkaniu jest zrobione. */
+export async function closeRebookTask(tx: Db, orgId: string, obj: string, rid: string) {
+  for (const d of await openRebook(tx, orgId, obj, rid)) await tx.run("UPDATE records SET data = ?, updated_at = ?, updated_by = NULL WHERE org_id = ? AND type = 'task' AND id = ?", [JSON.stringify({ ...d, done: true, doneAt: warsaw().day }), now(), orgId, d.id]);
+}
+async function openRebook(tx: Db, orgId: string, obj: string, rid: string) {
+  return (await tx.all("SELECT data FROM records WHERE org_id = ? AND type = 'task' AND deleted = 0", [orgId])).map(x => parseJson<any>(x.data, {})).filter(d => !d.done && d.title === REBOOK && d.obj === obj && d.rid === rid);
+}
 /** Ustawienia z zapytania przycięte do bezpiecznych wartości (ta sama zasada co bkNorm w aplikacji). */
 export function cleanBooking(raw: any): BookingSettings {
   const b = raw && typeof raw === 'object' ? raw : {};

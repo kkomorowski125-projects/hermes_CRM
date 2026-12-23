@@ -1,6 +1,6 @@
 // Umawianie spotkań przez link (jak Calendly): klient wybiera wolny termin, a Hermes sam zapisuje spotkanie w CRM.
 // Rezerwacja tworzy albo odnajduje kontakt, podpina spotkanie pod otwartą szansę lub leada (albo zakłada leada),
-// ustawia następny krok i wysyła obu stronom potwierdzenie z zaproszeniem .ics. Klient może odwołać spotkanie z maila.
+// zapisuje spotkanie w CRM i wysyła obu stronom potwierdzenie z zaproszeniem .ics. Klient może odwołać spotkanie z maila.
 import fs from 'node:fs';
 import type { FastifyInstance } from 'fastify';
 import { HttpError, bad, need, audit, parseJson } from './context.js';
@@ -8,7 +8,7 @@ import { newId, newToken, now, limiter } from './security.js';
 import { warsaw } from './routes-growth.js';
 import { dispatch } from './webhooks.js';
 import { layout } from './mail.js';
-import { cleanBooking, freeSlots, zoned, ics, whenLabel, typeOf, type Busy, type BookingSettings } from './booking.js';
+import { cleanBooking, freeSlots, zoned, ics, whenLabel, typeOf, addRebookTask, closeRebookTask, type Busy, type BookingSettings } from './booking.js';
 import { queueCalendar, googleInvites } from './google.js';
 import type { Db } from './db.js';
 
@@ -17,7 +17,7 @@ const CLOSED_DEAL = ['Wygrana', 'Przegrana'], CLOSED_LEAD = ['Skonwertowany', 'O
 const FREE_MAIL = new Set(['gmail.com', 'googlemail.com', 'wp.pl', 'o2.pl', 'onet.pl', 'op.pl', 'interia.pl', 'interia.eu', 'poczta.fm', 'gazeta.pl', 'tlen.pl', 'outlook.com', 'hotmail.com', 'live.com', 'yahoo.com', 'icloud.com', 'me.com', 'proton.me', 'protonmail.com', 'vp.pl', 'int.pl']);
 const localAt = (iso: string) => warsaw(new Date(iso)).at;
 
-/** Zajęte przedziały opiekuna: potwierdzone rezerwacje i spotkania zaplanowane w CRM. */
+/** Zajęte przedziały właściciela strony: potwierdzone rezerwacje i spotkania zaplanowane w CRM. */
 async function busyFor(db: Db, orgId: string, userId: string, userName: string): Promise<Busy[]> {
   const t = now();
   const rows = await db.all("SELECT start_at, end_at FROM bookings WHERE user_id = ? AND status = 'confirmed' AND end_at > ?", [userId, t]);
@@ -145,18 +145,13 @@ export default async function bookingRoutes(app: FastifyInstance) {
     if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(at)) throw bad('at', 'Podaj dzień i godzinę.');
     const startMs = zoned(at.slice(0, 10), at.slice(11, 16)), len = dur >= 5 && dur <= 480 ? dur * 60000 : Date.parse(b.end_at) - Date.parse(b.start_at);
     if (startMs < Date.now()) throw bad('at', 'Ten termin już minął.');
-    const start = new Date(startMs).toISOString(), end = new Date(startMs + len).toISOString(), t = now(), oldDay = localAt(b.start_at).slice(0, 10), oldWhen = whenLabel(b.start_at, b.end_at);
+    const start = new Date(startMs).toISOString(), end = new Date(startMs + len).toISOString(), t = now(), oldWhen = whenLabel(b.start_at, b.end_at);
     const m = await meetingOf(b), seq = (m.seq || 0) + 1;
     try {
       await db.tx(async tx => {
         await tx.run('UPDATE bookings SET start_at = ?, end_at = ? WHERE id = ?', [start, end, b.id]);
         const a = await tx.one("SELECT data FROM records WHERE org_id = ? AND type = 'activity' AND id = ?", [b.org_id, b.activity_id]);
         if (a) await tx.run("UPDATE records SET data = ?, updated_at = ? WHERE org_id = ? AND type = 'activity' AND id = ?", [JSON.stringify({ ...parseJson<any>(a.data, {}), at: localAt(start), end: localAt(end), seq, ...(typeof body.location === 'string' ? { location: body.location.slice(0, 200) } : {}) }), t, b.org_id, b.activity_id]);
-        const r = await tx.one('SELECT data FROM records WHERE org_id = ? AND type = ? AND id = ? AND deleted = 0', [b.org_id, b.record_obj, b.record_id]);
-        if (r) {
-          const d = parseJson<any>(r.data, {});
-          if (String(d.nextStep || '').startsWith(m.title + ':') && d.nextDate === oldDay) { d.nextDate = localAt(start).slice(0, 10); await tx.run('UPDATE records SET data = ?, updated_at = ? WHERE org_id = ? AND type = ? AND id = ?', [JSON.stringify(d), t, b.org_id, b.record_obj, b.record_id]); }
-        }
         const id = newId('a');
         await tx.run('INSERT INTO records (org_id, type, id, data, owner, updated_at, updated_by, deleted) VALUES (?, ?, ?, ?, ?, ?, ?, 0)', [b.org_id, 'activity', id, JSON.stringify({ id, obj: b.record_obj, rid: b.record_id, type: 'system', text: `Przełożono spotkanie: ${oldWhen} na ${whenLabel(start, end)}`, at: warsaw().at }), null, t, null]);
         await audit(tx, { orgId: b.org_id }, 'meeting_moved', b.record_obj, b.record_id, { from: b.start_at, start });
@@ -217,9 +212,9 @@ export default async function bookingRoutes(app: FastifyInstance) {
     const free = freeSlots(p.s, await busyFor(db, p.org_id, p.user_id, p.owner_name), Date.now(), T.duration);
     if (!free.some(d => d.times.includes(start))) throw new HttpError(409, 'slot_taken', 'Ten termin nie jest już dostępny.');
     const end = new Date(Date.parse(start) + T.duration * 60000).toISOString();
-    const id = newId('b_'), token = newToken().slice(0, 32), t = now(), w = warsaw(), at = localAt(start), day = at.slice(0, 10);
+    const id = newId('b_'), token = newToken().slice(0, 32), t = now(), w = warsaw(), at = localAt(start);
 
-    /* CRM: kontakt, firma, rekord nadrzędny, spotkanie i następny krok */
+    /* CRM: kontakt, firma, rekord nadrzędny i spotkanie, które jest planem tego rekordu */
     const recs = (await db.all("SELECT type, data, owner FROM records WHERE org_id = ? AND deleted = 0 AND type IN ('company', 'contact', 'lead', 'deal')", [p.org_id]))
       .map(r => ({ _t: r.type as string, _owner: r.owner as string | null, ...parseJson<any>(r.data, {}) }));
     const low = (s: unknown) => String(s || '').trim().toLowerCase();
@@ -229,9 +224,9 @@ export default async function bookingRoutes(app: FastifyInstance) {
     if (!comp && company) comp = recs.find(r => r._t === 'company' && low(r.name) === low(company));
     const domain = email.split('@')[1];
     if (!comp && !FREE_MAIL.has(domain)) comp = recs.find(r => r._t === 'company' && low(r.domain).replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '') === domain);
-    if (!comp && company) { comp = { _t: 'company', _owner: null, id: newId('c'), name: company, domain: FREE_MAIL.has(domain) ? '' : domain, created: w.day }; put.push({ type: 'company', data: strip(comp), owner: null, isNew: true }); }
+    if (!comp && company) { comp = { _t: 'company', _owner: null, id: newId('c'), name: company, domain: FREE_MAIL.has(domain) ? '' : domain, owner: p.owner_name, created: w.day }; put.push({ type: 'company', data: strip(comp), owner: null, isNew: true }); }
     if (!person) {
-      person = { _t: 'contact', _owner: null, id: newId('p'), name, email, phone, company: comp?.id || '', role: '', created: w.day };
+      person = { _t: 'contact', _owner: null, id: newId('p'), name, email, phone, company: comp?.id || '', role: '', owner: p.owner_name, created: w.day };
       put.push({ type: 'contact', data: strip(person), owner: null, isNew: true });
     } else if (phone && !person.phone) { person.phone = phone; put.push({ type: 'contact', data: strip(person), owner: person._owner, isNew: false }); }
     const linked = (r: any) => (Array.isArray(r.contacts) && r.contacts.includes(person!.id)) || (comp && r.company === comp.id);
@@ -239,13 +234,11 @@ export default async function bookingRoutes(app: FastifyInstance) {
     let parentType = 'deal';
     let parent = recs.filter(r => r._t === 'deal' && !CLOSED_DEAL.includes(r.stage) && linked(r)).sort((a, b) => mine(a) - mine(b))[0];
     if (!parent) { parentType = 'lead'; parent = recs.filter(r => r._t === 'lead' && !CLOSED_LEAD.includes(r.status) && linked(r)).sort((a, b) => mine(a) - mine(b))[0]; }
-    const step = `${T.title}: ${topic ? topic.split('\n')[0].slice(0, 80) : name}`;
     if (!parent) {
-      parent = { _t: 'lead', _owner: p.owner_name, id: newId('l'), name: comp?.name || name, company: comp?.id || '', contacts: [person.id], source: 'Kalendarz', status: 'Nowy', statusAt: w.day, icp: '', disqReason: '', dealId: '', value: 0, owner: p.owner_name, nextStep: step, nextDate: day, created: w.day };
+      parent = { _t: 'lead', _owner: p.owner_name, id: newId('l'), name: comp?.name || name, company: comp?.id || '', contacts: [person.id], source: 'Kalendarz', status: 'Nowy', statusAt: w.day, icp: '', disqReason: '', dealId: '', value: 0, owner: p.owner_name, created: w.day };
       put.push({ type: 'lead', data: strip(parent), owner: p.owner_name, isNew: true });
     } else {
       if (Array.isArray(parent.contacts) && !parent.contacts.includes(person.id)) parent.contacts = [...parent.contacts, person.id];
-      if (!parent.nextStep || !parent.nextDate || parent.nextDate > day) { parent.nextStep = step; parent.nextDate = day; }
       put.push({ type: parentType, data: strip(parent), owner: parent._owner, isNew: false });
     }
     const act = { id: newId('a'), obj: parentType, rid: parent.id, type: 'appt', who: person.id, text: `${T.title}${topic ? ': ' + topic : ''}`, at, end: localAt(end), by: p.owner_name, location: T.location, via: 'booking', bookingId: id };
@@ -260,6 +253,7 @@ export default async function bookingRoutes(app: FastifyInstance) {
           if (r.isNew) await tx.run('INSERT INTO records (org_id, type, id, data, owner, updated_at, updated_by, deleted) VALUES (?, ?, ?, ?, ?, ?, ?, 0)', [p.org_id, r.type, r.data.id, JSON.stringify(r.data), r.owner, t, null]);
           else await tx.run('UPDATE records SET data = ?, updated_at = ?, updated_by = NULL WHERE org_id = ? AND type = ? AND id = ?', [JSON.stringify(r.data), t, p.org_id, r.type, r.data.id]);
         }
+        await closeRebookTask(tx, p.org_id, parentType, parent!.id); /* klient sam wybrał nowy termin */
         await audit(tx, { orgId: p.org_id }, 'meeting_booked', parentType, parent!.id, { name: parent!.name, start });
       });
     } catch (e: any) {
@@ -286,7 +280,7 @@ export default async function bookingRoutes(app: FastifyInstance) {
       .send(ics({ uid: b.id, start: b.start_at, end: b.end_at, title: `${m.title}: ${b.name} i ${b.owner_name}`, description: b.topic || '', location: m.location, organizer: { name: b.owner_name, email: b.owner_email }, attendee: { name: b.name, email: b.email }, cancel: b.status === 'cancelled' }));
   });
 
-  /** Odwołanie przez klienta (link z maila) albo przez handlowca (z CRM): rezerwacja, spotkanie w CRM, następny krok, maile. */
+  /** Odwołanie przez klienta (link z maila) albo przez handlowca (z CRM): rezerwacja, spotkanie w CRM, zadanie „ustalić nowy termin”, maile. */
   async function cancelBooking(b: any, by: 'client' | 'owner') {
     if (b.status !== 'confirmed') return false;
     const t = now(), w = warsaw();
@@ -297,21 +291,14 @@ export default async function bookingRoutes(app: FastifyInstance) {
       await tx.run("UPDATE bookings SET status = 'cancelled' WHERE id = ? AND status = 'confirmed'", [b.id]);
       const a = await tx.one("SELECT data FROM records WHERE org_id = ? AND type = 'activity' AND id = ?", [b.org_id, b.activity_id]);
       if (a) await tx.run("UPDATE records SET data = ?, updated_at = ? WHERE org_id = ? AND type = 'activity' AND id = ?", [JSON.stringify({ ...parseJson<any>(a.data, {}), cancelled: true }), t, b.org_id, b.activity_id]);
-      const r = await tx.one('SELECT data FROM records WHERE org_id = ? AND type = ? AND id = ? AND deleted = 0', [b.org_id, b.record_obj, b.record_id]);
-      if (r) {
-        const d = parseJson<any>(r.data, {});
-        if (String(d.nextStep || '').startsWith(s.title + ':') && d.nextDate === localAt(b.start_at).slice(0, 10)) {
-          d.nextStep = 'Ustalić nowy termin spotkania'; d.nextDate = w.day;
-          await tx.run('UPDATE records SET data = ?, updated_at = ? WHERE org_id = ? AND type = ? AND id = ?', [JSON.stringify(d), t, b.org_id, b.record_obj, b.record_id]);
-        }
-      }
+      await addRebookTask(tx, b.org_id, b.record_obj, b.record_id, owner?.name || '');
       const id = newId('a');
       await tx.run('INSERT INTO records (org_id, type, id, data, owner, updated_at, updated_by, deleted) VALUES (?, ?, ?, ?, ?, ?, ?, 0)', [b.org_id, 'activity', id, JSON.stringify({ id, obj: b.record_obj, rid: b.record_id, type: 'system', text: `${by === 'client' ? b.name + ' odwołał(a)' : 'Odwołano'} spotkanie: ${when}`, at: w.at }), null, t, null]);
       await audit(tx, { orgId: b.org_id }, 'meeting_cancelled', b.record_obj, b.record_id, { start: b.start_at, by });
     });
     queueCalendar(app, b.user_id);
     const att = owner && !(await googleInvites(app, b.user_id)) ? [{ filename: 'odwolanie.ics', content: ics({ uid: b.id, start: b.start_at, end: b.end_at, title: `${s.title}: ${b.name} i ${owner.name}`, organizer: { name: owner.name, email: owner.email }, attendee: { name: b.name, email: b.email }, cancel: true, sequence: (s.seq || 0) + 1 }), contentType: 'text/calendar; charset=utf-8; method=CANCEL' }] : [];
-    if (by === 'client' && owner) void app.mail.send({ to: owner.email, subject: `Odwołane spotkanie: ${b.name}, ${when}`, attachments: att, ...layout([`${b.name} odwołał(a) spotkanie zaplanowane na ${when}.`, 'Hermes ustawił następny krok: ustalić nowy termin spotkania.'], { label: 'Otwórz Hermesa', url: cfg.publicUrl + '/' }) }).catch(() => {});
+    if (by === 'client' && owner) void app.mail.send({ to: owner.email, subject: `Odwołane spotkanie: ${b.name}, ${when}`, attachments: att, ...layout([`${b.name} odwołał(a) spotkanie zaplanowane na ${when}.`, 'W Hermesie czeka na Ciebie zadanie: ustalić nowy termin spotkania.'], { label: 'Otwórz Hermesa', url: cfg.publicUrl + '/' }) }).catch(() => {});
     if (by === 'owner' && owner) void app.mail.send({ to: b.email, subject: `Odwołane spotkanie: ${when}`, attachments: att, ...layout([`Dzień dobry ${String(b.name).split(' ')[0]},`, `${owner.name} odwołał(a) spotkanie zaplanowane na ${when}. Odezwiemy się, żeby ustalić nowy termin.`]) }).catch(() => {});
     void dispatch(app, b.org_id, [{ event: 'meeting.cancelled', data: { bookingId: b.id, start: b.start_at, end: b.end_at, by, contact: { name: b.name, email: b.email }, record: { type: b.record_obj, id: b.record_id } } }]).catch(() => {});
     return true;

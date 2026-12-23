@@ -63,7 +63,7 @@ d.querySelector('#dl-note').value = 'Chcą pokazu w przyszłym tygodniu, decyduj
 seq.push(0.55, 0.5, 0.3, 0.5, 0.97, 0.5);
 key(d.body, 'Enter');
 const L2 = E(`find('lead', '${l2}')`);
-ok(L2.status === 'W kontakcie' && L2.nextDate === when.slice(0, 10), 'lead w kontakcie, krok na dzień spotkania');
+ok(L2.status === 'W kontakcie' && E(`planOf('lead', find('lead', '${l2}')).kind`) === 'appt' && E(`planOf('lead', find('lead', '${l2}')).due`) === when.slice(0, 10), 'lead w kontakcie, spotkanie jest jego planem');
 ok(E(`db.activity.some(a => a.type === 'appt' && a.rid === '${l2}' && a.at === '${when}' && a.via === 'dialer')`), 'spotkanie w kalendarzu');
 ok(E(`db.activity.some(a => a.type === 'call' && a.rid === '${l2}' && /pokazu/.test(a.text) && a.outcome === 'Rozmowa odbyta')`), 'rozmowa z notatką w historii');
 ok(E('DIAL.s.st.meet') === 1 && E('DIAL.s.st.talk') === 1 && !E('DIAL.s.conn'), 'statystyki sesji');
@@ -76,7 +76,7 @@ ok(E(`db.activity.some(a => a.rid === '${ids[0]}' && a.outcome === 'Nie odebrano
 ok(E(`db.activity.some(a => a.rid === '${ids[1]}' && a.outcome === 'Wiadomość głosowa' && /nagraną/.test(a.text))`), 'poczta głosowa z nagraną wiadomością');
 ok(E(`find('contact', find('lead', '${ids[2]}').contacts[0]).phoneBad`) === true, 'zły numer oznaczony na kontakcie');
 ok(E(`DIAL.s.queue.some(it => it.lid === '${ids[0]}')`) && !E(`DIAL.s.queue.some(it => it.lid === '${ids[1]}')`), 'nieodebrane wraca na koniec listy, poczta głosowa nie');
-ok(E(`find('lead', '${ids[0]}').nextStep`) === 'Ponowić telefon', 'krok: ponowić telefon');
+ok(E(`planOf('lead', find('lead', '${ids[0]}')).type`) === 'call' && E(`planOf('lead', find('lead', '${ids[0]}')).due`) === E('addDays(1)'), 'zadanie: telefon przełożony na jutro');
 
 /* dwie osoby odbierają naraz: druga jest porzucona i dostaje oddzwonienie */
 seq.length = 0; seq.push(0.1, 0.1, 0.1, 0.1, 0.55, 0.9);
@@ -116,7 +116,7 @@ click('[data-act="dl-pick"][data-k="later"]');
 click('[data-act="dl-when"]:nth-of-type(2)');
 const m2 = E('DIAL.s.conn.it.lid'), w2 = E('DIAL.s.when');
 click('[data-act="dl-save"]');
-ok(E(`find('lead', '${m2}').nextStep`) === 'Oddzwonić' && E(`find('lead', '${m2}').nextDate`) === w2, 'oddzwonić w wybranym terminie');
+ok(E(`tasksOf('lead', '${m2}').some(t => !t.done && t.title === 'Oddzwonić' && t.due === '${w2}'.slice(0, 10) && t.time === '${w2}'.slice(11, 16))`), 'oddzwonić w wybranym terminie');
 click('[data-act="dl-stop"]');
 ok(!E('DIAL.s'), 'koniec sesji');
 

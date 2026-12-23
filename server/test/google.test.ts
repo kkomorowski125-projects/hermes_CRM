@@ -265,7 +265,7 @@ test('link Google Meet, zaproszenie po kliknięciu i zmiana terminu w Google', a
   const moved = await act('mt1');
   assert.equal(moved.at, warsaw(new Date(`${day(7)}T11:00:00Z`)).at);
   const deal = async () => (await state0()).deal.find((d: any) => d.id === 'd1');
-  assert.equal((await deal()).nextDate, day(7), 'następny krok idzie za spotkaniem');
+  assert.equal((await deal()).nextStep, 'Prezentacja: Anna', 'zmiana terminu nie rusza szansy');
   assert.ok((await acts()).some((x: any) => x.type === 'system' && /Przełożono spotkanie w Kalendarzu Google/.test(x.text)));
   /* zmiana po obu stronach naraz: wygrywa Hermes */
   ev.summary = 'Zmiana w Google';
@@ -276,6 +276,8 @@ test('link Google Meet, zaproszenie po kliknięciu i zmiana terminu w Google', a
   Object.assign(ev, { summary: 'Zmiana w Hermesie', status: 'cancelled' });
   await sync();
   assert.equal((await act('mt1')).cancelled, true, 'odwołane w Google = odwołane w CRM');
+  const tasks = (await state0()).task.filter((t: any) => t.rid === 'd1' && !t.done);
+  assert.deepEqual(tasks.map((t: any) => [t.title, t.obj, t.owner]), [['Ustalić nowy termin spotkania', 'deal', owner.name]], 'odwołanie w Google tworzy jedno zadanie');
   state.events = state.events.filter(e => e !== ev);
 });
 

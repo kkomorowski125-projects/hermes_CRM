@@ -79,11 +79,11 @@ Zmienne środowiskowe opisuje [`.env.example`](../.env.example), a wdrożenie [w
 
 Preferencje osoby (układ Analityki, ukrycie listy startowej, dzienny cel zadań) zapisują się w `users.prefs`.
 
-Widoczność „Tylko swoje” ukrywa leady, szanse i projekty innych opiekunów razem z ich historią. Zadanie jest widoczne, gdy jest przypisane do tej osoby albo dotyczy jej rekordu; cudze zadania można zmieniać tylko na własnych rekordach. Firmy i kontakty są wspólne. Próba zmiany cudzego rekordu kończy się odrzuceniem z powodem `not_owner`. Firma zawsze ma co najmniej jednego administratora. Usunięcie osoby z zespołu przekazuje jej leady, szanse, projekty i zadania administratorowi, który ją usuwa.
+Widoczność „Tylko swoje” ukrywa leady, szanse i projekty innych właścicieli razem z ich historią. Zadanie jest widoczne, gdy jest przypisane do tej osoby albo dotyczy jej rekordu; cudze zadania można zmieniać tylko na własnych rekordach. Firmy i kontakty są wspólne. Próba zmiany cudzego rekordu kończy się odrzuceniem z powodem `not_owner`. Firma zawsze ma co najmniej jednego administratora. Usunięcie osoby z zespołu przekazuje jej leady, szanse, projekty i zadania administratorowi, który ją usuwa.
 
 ## Synchronizacja
 
-Rekordy są w jednej tabeli `records` (firma, typ, identyfikator, dane JSON, opiekun, czas zmiany, autor, znacznik usunięcia). Interfejs dalej pracuje na obiekcie `db` w pamięci, a moduł serwera w `index.html` porównuje go z ostatnią wersją z serwera:
+Rekordy są w jednej tabeli `records` (firma, typ, identyfikator, dane JSON, właściciel, czas zmiany, autor, znacznik usunięcia). Interfejs dalej pracuje na obiekcie `db` w pamięci, a moduł serwera w `index.html` porównuje go z ostatnią wersją z serwera:
 
 1. **Start:** `GET /api/state` zwraca wszystkie widoczne rekordy, ustawienia firmy i kursor czasu.
 2. **Zapis:** każde `save()` od razu dopisuje różnicę do kolejki `hermes-outbox` w IndexedDB i planuje synchronizację po 450 ms. Klucz wpisu to firma, osoba, karta, typ i identyfikator. Karta wysyła i kasuje tylko wpisy, które sama zapisała albo przejęła przy wczytaniu. Przy wpisie jest wersja bazowa z serwera. Przy zmienionym rekordzie idą też poprzednie wartości zmienionych pól (`was`), dzięki czemu serwer zapisuje tylko te pola. Wysyłane są paczki do 1000 zmian (`POST /api/sync`). Ustawienia firmy (tylko zmienione) wysyła administrator, preferencje osoby każdy.
@@ -163,7 +163,7 @@ Każda osoba łączy własne konto (`google.ts`, `routes-google.ts`). Token odś
 | --- | --- |
 | Z Google do CRM | Spotkania z klientami (14 dni wstecz, 90 naprzód; cykliczne 14 dni naprzód). Pozostałe wydarzenia i te oznaczone w Google jako prywatne to tylko zajęte godziny, bez nazw, widoczne w Hermesie dla właściciela kalendarza |
 | Z CRM do Google | Własne przyszłe spotkania, około 2 sekundy po zapisie. Miejsce „Google Meet” zamienia się w link do rozmowy |
-| Zmiana po obu stronach | Wygrywa Hermes. Zmiana tylko w Google przenosi też następny krok i rezerwację z linku |
+| Zmiana po obu stronach | Wygrywa Hermes. Zmiana tylko w Google przenosi też rezerwację z linku |
 | Zaproszenia | Klient dostaje email od Google po kliknięciu „Wyślij zaproszenie” albo po rezerwacji z linku. Odwołanie takiego spotkania też wysyła email, dlatego Hermes prosi o drugie kliknięcie |
 | Usunięcie w CRM | Usuwa z Google wydarzenie utworzone przez Hermesa. Wydarzenie utworzone w Google zostaje i nie wraca do CRM |
 | Gmail | Treść pobierana jest tylko dla wiadomości z klientami (pierwszy raz 14 dni wstecz) i trafia do historii kontaktu, widocznej dla zespołu. Bez załączników |
@@ -184,7 +184,7 @@ Zadania (`task`) synchronizują się jak pozostałe rekordy i podlegają tym sam
 
 ## Formularz leada i webhook
 
-Administrator tworzy formularz w Profilu i ustawieniach (zakładka Ogólne) i dostaje adres oraz gotowy kod HTML. Adres przyjmuje zwykły formularz HTML (z polem `redirect` przekierowuje po wysłaniu na stronę podziękowania) i JSON z Zapiera, Make czy własnego skryptu. Pola: `name`, `email`, `phone`, `company`, `message`, opcjonalnie `value` i `source`. Ukryte pole `website` odsiewa boty, a limit to 20 zgłoszeń na godzinę z jednego adresu IP. Zgłoszenie tworzy albo odnajduje firmę i kontakt (po nazwie i adresie email), zakłada leada ze źródłem „Strona www”, krokiem na dziś i opiekunem administratorem oraz zapisuje wiadomość w historii.
+Administrator tworzy formularz w Profilu i ustawieniach (zakładka Ogólne) i dostaje adres oraz gotowy kod HTML. Adres przyjmuje zwykły formularz HTML (z polem `redirect` przekierowuje po wysłaniu na stronę podziękowania) i JSON z Zapiera, Make czy własnego skryptu. Pola: `name`, `email`, `phone`, `company`, `message`, opcjonalnie `value` i `source`. Ukryte pole `website` odsiewa boty, a limit to 20 zgłoszeń na godzinę z jednego adresu IP. Zgłoszenie tworzy albo odnajduje firmę i kontakt (po nazwie i adresie email), zakłada leada ze źródłem „Strona www”, zadaniem na dziś i administratorem jako właścicielem oraz zapisuje wiadomość w historii.
 
 ## Maile w historii przez BCC
 
@@ -213,15 +213,15 @@ Każda osoba z rolą administratora lub handlowca ma własną stronę `/umow/<id
 
 **Rezerwacja w CRM:**
 1. Kontakt po adresie email (bez względu na wielkość liter) albo nowy kontakt; firma po nazwie, po domenie adresu (z pominięciem darmowych skrzynek) albo nowa.
-2. Spotkanie trafia do otwartej szansy tej osoby lub jej firmy, a gdy jej nie ma, do otwartego leada. Bez obu Hermes zakłada leada ze źródłem „Kalendarz” i opiekunem właścicielem strony.
-3. W historii powstaje wpis `appt` (umówione spotkanie z godziną końca, miejscem i `bookingId`) oraz notatka systemowa, a następny krok zmienia się na spotkanie, jeśli był pusty albo późniejszy.
+2. Spotkanie trafia do otwartej szansy tej osoby lub jej firmy, a gdy jej nie ma, do otwartego leada. Bez obu Hermes zakłada leada ze źródłem „Kalendarz”. Nowy lead, firma i kontakt mają za właściciela osobę, do której należy strona.
+3. W historii powstaje wpis `appt` (umówione spotkanie z godziną końca, miejscem i `bookingId`) oraz notatka systemowa. Spotkanie jest planem rekordu, więc nie powstaje osobne zadanie.
 4. Klient i handlowiec dostają potwierdzenie z zaproszeniem `.ics` (METHOD:REQUEST), a webhooki zdarzenie `meeting.booked`. Przełożenie przez handlowca wysyła klientowi zaktualizowane zaproszenie (ten sam UID, wyższy SEQUENCE) i zdarzenie `meeting.moved`.
 
-**Odwołanie** z linku w mailu albo przez handlowca w Kalendarzu oznacza spotkanie jako odwołane, ustawia krok „Ustalić nowy termin spotkania”, wysyła drugiej stronie odwołanie `.ics` (METHOD:CANCEL) i zdarzenie `meeting.cancelled`. Limity: 10 rezerwacji na godzinę z jednego adresu IP na stronę, ukryte pole `website` przeciw botom. Usunięcie osoby na żądanie RODO czyści też jej dane w rezerwacjach.
+**Odwołanie** z linku w mailu albo przez handlowca w Kalendarzu oznacza spotkanie jako odwołane, dodaje zadanie „Ustalić nowy termin spotkania”, wysyła drugiej stronie odwołanie `.ics` (METHOD:CANCEL) i zdarzenie `meeting.cancelled`. Limity: 10 rezerwacji na godzinę z jednego adresu IP na stronę, ukryte pole `website` przeciw botom. Usunięcie osoby na żądanie RODO czyści też jej dane w rezerwacjach.
 
 ## Raport tygodniowy
 
-W poniedziałek około 8:00 administratorzy dostają podsumowanie poprzedniego tygodnia: wygrane i ich wartość, nowe leady i szanse, przegrane, otwarty lejek i szanse bez kroku, a do tego wiersz dla każdego opiekuna z liczbą aktywności. Ten sam zestaw liczb dla dowolnego okresu pobierzesz w Analityce przyciskiem „Raport CSV” w module Zespół.
+W poniedziałek około 8:00 administratorzy dostają podsumowanie poprzedniego tygodnia: wygrane i ich wartość, nowe leady i szanse, przegrane, otwarty lejek i szanse bez zadania, a do tego wiersz dla każdego właściciela z liczbą aktywności. Ten sam zestaw liczb dla dowolnego okresu pobierzesz w Analityce przyciskiem „Raport CSV” w module Zespół.
 
 ## Seria powitalna
 

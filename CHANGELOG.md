@@ -4,9 +4,28 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 
 ## [Nieopublikowane]
 
+### Dodane
+- Karta leada, szansy i projektu: panel **Zadania** na górze prawej kolumny, z odhaczaniem, szybkim dodawaniem (rodzaj i termin jednym kliknięciem) i umówionymi spotkaniami.
+- **Właściciel** także przy firmach i kontaktach. Każdą listę (firmy, kontakty, leady, szanse, projekty) można sortować i filtrować według właściciela, a zaznaczonym rekordom zmienić go naraz. Filtr „Bez właściciela” pokazuje resztę.
+- Sortowanie list na telefonie.
+
+### Usunięte
+- Osobne pole **„Następny krok”**. Plan klienta to jego otwarte zadania i spotkania. Dotychczasowe kroki otwartych rekordów zamieniają się w zadania z tą samą treścią i terminem przy pierwszym otwarciu aplikacji. Import nadal rozumie kolumnę „Następny krok”.
+
 ### Zmienione
+- „Opiekun” nazywa się teraz **„Właściciel”**.
+- Historia aktywności: co zrobiono, z jakim efektem, z kim i o której. Zadanie i jego wynik to jeden wpis, a zmiany etapu są mniej widoczne.
+- „Produkty i oferta” w lewej kolumnie, pod firmą.
+- Zmiana etapu pyta o zadanie tylko wtedy, gdy rekord żadnego nie ma albo brakuje wymaganych danych. W pozostałych przypadkach wystarczy „Cofnij”.
+- Przegrana szansa i odrzucony lead zamykają swoje otwarte zadania. Konwersja przenosi zadania leada na szansę.
+- Import nie tworzy już zadań na dziś dla każdego rekordu. Rekordy bez zadania w pliku czekają na Home.
+- Serwer: zgłoszenie z formularza i odwołane spotkanie tworzą zadanie, a raport tygodniowy liczy szanse bez zadania.
+- Usunięcie osoby z zespołu przekazuje administratorowi także jej firmy i kontakty.
 - README, stan projektu, roadmapa i raport audytu opisują wersję 0.33.1.
 - Nowsze biblioteki serwera (Fastify 5.12, TypeScript 7.1) i narzędzia testowe (jsdom 31). Znikają dwie zgłoszone luki w narzędziach testowych.
+
+### Naprawione
+- Kolejka zadań nie pomija już zadania po oknie „Co dalej?”.
 
 ## [0.33.1] · 23 grudnia 2026
 

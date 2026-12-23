@@ -5,16 +5,17 @@ const w = boot();
 const { d, errs, click, submit, txt, E, key } = kit(w);
 click('[data-act="demo-quick"]');
 
-/* przygotowanie: szansa z zadaniem i przyszłym krokiem (bez okna follow-up), zadanie bez rekordu,
-   zadanie przy kontakcie, następny krok leada, drugie zadanie tej samej szansy */
+/* przygotowanie: szansa z zadaniem i drugim zadaniem na później (bez okna follow-up), zadanie bez rekordu,
+   zadanie przy kontakcie, jedyne zadanie leada, drugie zadanie tej samej szansy */
 const deal = E("db.deal.find(isOpen).id"), lead = E("db.lead.find(isOpenLead).id"), contact = E("db.contact[0].id");
-E(`(() => { const d = find('deal', '${deal}'); d.nextStep = 'Spotkanie zamykające'; d.nextDate = addDays(5); const l = find('lead', '${lead}'); l.nextStep = 'Pierwszy telefon do leada'; l.nextDate = today; })()`);
+E(`(() => { const d = find('deal', '${deal}'); d.nextStep = 'Spotkanie zamykające'; d.nextDate = addDays(5); const l = find('lead', '${lead}'); l.nextStep = 'Pierwszy telefon do leada'; l.nextDate = today; dropTasks('deal', d.id); dropTasks('lead', l.id); stepsToTasks(); })()`);
+const lt = E(`tasksOf('lead', '${lead}').find(t => !t.done).id`);
 const T = (id, title, obj, rid, type = 'call') => E(`db.task.push({ id: '${id}', title: '${title}', type: '${type}', priority: 2, due: today, time: '', obj: '${obj}', rid: '${rid}', owner: me(), notes: 'Notatka ${id}', recur: '', done: false, doneAt: '', created: today })`);
 T('k1', 'Telefon w sprawie oferty', 'deal', deal);
 T('k2', 'Przygotować listę pytań', '', '', 'todo');
 T('k3', 'Mail do kontaktu', 'contact', contact, 'email');
 T('k5', 'Wysłać umowę', 'deal', deal, 'email');
-E(`state.page = 'tasks'; render(); state.queue = { ids: ['k1', 'k2', 's:lead:${lead}', 'k3', 'k5'], i: 0, done: 0, moved: 0, skipped: 0, waitStep: false, finished: false, view: 'Test' }; queueShow(); render()`);
+E(`state.page = 'tasks'; render(); state.queue = { ids: ['k1', 'k2', '${lt}', 'k3', 'k5'], i: 0, done: 0, moved: 0, skipped: 0, waitStep: false, finished: false, view: 'Test' }; queueShow(); render()`);
 
 /* 1. zadanie szansy otwiera kartę szansy z paskiem kolejki */
 ok(E('state.page') === 'record' && E('state.rec.obj') === 'deal' && E('state.rec.id') === deal, 'zadanie szansy otwiera kartę szansy');
@@ -30,10 +31,10 @@ ok(E("db.task.find(t => t.id === 'k1').done") && E('state.queue.done') === 1, 'D
 ok(E('state.page') === 'tasks' && !!d.querySelector('.q-grid') && /Przygotować listę pytań/.test(txt('.q-task')), 'zadanie bez rekordu: ekran kolejki');
 ok(E("db.activity.some(a => a.rid === '" + deal + "' && a.type === 'task' && /Telefon w sprawie oferty/.test(a.text))"), 'zrobione zadanie w historii szansy');
 
-/* 3. S: pomiń → następny krok leada otwiera kartę leada */
+/* 3. S: pomiń → zadanie leada otwiera kartę leada */
 key(d.body, 's');
 ok(E('state.page') === 'record' && E('state.rec.obj') === 'lead' && E('state.rec.id') === lead && E('state.queue.skipped') === 1, 'S: pominięcie, karta leada');
-ok(/Pierwszy telefon do leada/.test(txt('.qbar h2')) && /Następny krok/.test(txt('.qbar')), 'pasek: następny krok leada');
+ok(/Pierwszy telefon do leada/.test(txt('.qbar h2')), 'pasek: zadanie leada');
 
 /* 4. ← wraca do poprzedniego zadania i cofa licznik pominiętych */
 key(d.body, 'ArrowLeft');
@@ -45,14 +46,14 @@ ok(E('state.rec.obj') === 'lead', 'ponownie na karcie leada');
 E(`openRecord('deal', '${deal}')`);
 ok(!!d.querySelector('.qbar.away') && /Wróć do zadania/.test(txt('.qbar')), 'inny rekord: pasek z powrotem do zadania');
 key(d.body, 'd');
-ok(!E(`find('lead', '${lead}').nextStep === ''`) && E('queueCur().obj') === 'lead', 'D na obcym rekordzie nic nie zamyka');
+ok(!E(`taskById('${lt}').done`) && E('queueCur().obj') === 'lead', 'D na obcym rekordzie nic nie zamyka');
 key(d.body, 'Enter');
 ok(E('state.rec.obj') === 'lead' && !d.querySelector('.qbar.away'), 'Enter: powrót do rekordu zadania');
 
-/* 6. krok leada: okno „Co dalej?”, po zapisaniu kolejka przechodzi dalej (zadanie przy kontakcie → ekran kolejki) */
+/* 6. zadanie leada: okno „Co dalej?”, po zapisaniu kolejka przechodzi dalej (zadanie przy kontakcie → ekran kolejki) */
 click('.qbar [data-act="q-done"]');
-ok(!!d.querySelector('#nextForm') && E('state.queue.waitStep'), 'krok leada: okno „Co dalej?”');
-d.querySelector('#ns-text').value = 'Wysłać ofertę'; submit('#nextForm');
+ok(!!d.querySelector('#fuForm') && E('state.queue.waitStep'), 'zadanie leada: okno „Co dalej?”');
+d.querySelector('#fu-title').value = 'Wysłać ofertę'; submit('#fuForm');
 ok(E('queueCur().id') === 'k3' && E('state.page') === 'tasks' && !!d.querySelector('.q-ctx'), 'kontakt: ekran kolejki z kontekstem');
 
 /* 7. przełożenie klawiszem 1 → ostatnie zadanie wraca na kartę szansy */

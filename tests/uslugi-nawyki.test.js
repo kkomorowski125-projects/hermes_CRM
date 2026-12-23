@@ -31,11 +31,12 @@ click('[data-act="tview"][data-v="open"]');
 click('[data-act="task-snooze"][data-id="t7"][data-d="3"]');
 ok(E("db.task.find(t=>t.id==='t7').due") === E('addDays(3)'), 'przełożenie zadania o 3 dni z wiersza');
 click('[data-act="toast-act"]'); ok(E("db.task.find(t=>t.id==='t7').due") === E('addDays(1)'), 'cofnięcie przełożenia');
-click('[data-act="task-snooze"][data-id="s:deal:d2"][data-d="mon"]');
-ok(E("find('deal','d2').nextDate") === E('nextMonday()'), 'przełożenie następnego kroku na poniedziałek');
+const d2 = E("tasksOf('deal','d2').find(t => !t.done).id");
+click(`[data-act="task-snooze"][data-id="${d2}"][data-d="mon"]`);
+ok(E(`taskById('${d2}').due`) === E('nextMonday()'), 'przełożenie zadania szansy na poniedziałek');
 
 /* ---------- follow-up po zadaniu (Pipedrive) ---------- */
-E("db.task.push({ id: 'tc', title: 'Telefon: Ola Kępa', type: 'call', priority: 2, due: today, time: '', obj: 'deal', rid: 'd10', owner: me(), notes: '', recur: '', done: false })"); E('render()');
+E("['d10', 'd5'].forEach(x => dropTasks('deal', x)); db.task.push({ id: 'tc', title: 'Telefon: Ola Kępa', type: 'call', priority: 2, due: today, time: '', obj: 'deal', rid: 'd10', owner: me(), notes: '', recur: '', done: false })"); E('render()');
 ok(E("recordNeedsPlan('deal','d10')") === false, 'otwarte zadanie to plan dla rekordu');
 click('[data-act="task-done"][data-id="tc"]');
 ok(!!d.querySelector('#fuForm') && d.querySelectorAll('#fuForm [name="outcome"]').length === 4, 'rekord bez planu: okno „Zrobione. Co dalej?” z wynikiem rozmowy');
@@ -46,7 +47,7 @@ ok(E("db.activity.some(a=>a.obj==='deal'&&a.rid==='d10'&&a.type==='call'&&a.outc
 ok(E("db.task.some(t=>!t.done&&t.obj==='deal'&&t.rid==='d10'&&/^Ponowić telefon/.test(t.title)&&t.due===addDays(1)&&t.type==='call')"), 'kolejne zadanie zaplanowane');
 E("db.task.push({ id: 'td', title: 'Wysłać ofertę', type: 'email', priority: 4, due: today, time: '', obj: 'deal', rid: 'd5', owner: me(), notes: '', recur: '', done: false })"); E('render()');
 click('[data-act="task-done"][data-id="td"]'); click('[data-act="fu-skip"]');
-ok(!d.querySelector('#fuForm') && /nie ma następnego kroku/.test(txt('#toast')), 'świadome pominięcie follow-upu');
+ok(!d.querySelector('#fuForm') && /nie ma kolejnego zadania/.test(txt('#toast')), 'świadome pominięcie follow-upu');
 
 /* ---------- zadanie „już zrobione” ---------- */
 click('[data-act="add"][data-obj="task"]');
@@ -58,12 +59,12 @@ E('closeModal()');
 click('[data-act="add"][data-obj="task"]'); inp('#tk-recq', 'Coś bez sensu'); d.querySelector('#tk-title').value = 'X'; submit('#taskForm');
 ok(/Wybierz rekord z listy/.test(txt('#tkErr')), 'walidacja pola „Dotyczy”'); E('closeModal()');
 
-/* ---------- następny krok: wynik rozmowy ---------- */
-E("completeStep('lead','l2')");
-ok(d.querySelectorAll('#nextForm [data-act="ns-out"]').length === 4 && !d.querySelector('#nextForm .ns-out').hidden && !!d.querySelector('#ns-note'), 'krok „Oddzwonić” pyta o wynik rozmowy');
-click('#nextForm [data-act="ns-out"][data-v="Rozmowa odbyta"]');
-d.querySelector('#ns-note').value = 'Chce demo w przyszłym tygodniu.'; d.querySelector('#ns-text').value = 'Demo produktu'; submit('#nextForm');
-ok(E("db.activity.some(a=>a.obj==='lead'&&a.rid==='l2'&&a.type==='call'&&a.outcome==='Rozmowa odbyta'&&/demo/.test(a.text))") && E("find('lead','l2').nextStep") === 'Demo produktu', 'wynik i notatka z okna kroku');
+/* ---------- zadanie z terminem: wynik rozmowy ---------- */
+E("taskDone(tasksOf('lead','l2').find(t => !t.done).id)");
+ok(d.querySelectorAll('#fuForm [name="outcome"]').length === 4 && !!d.querySelector('#fu-note'), 'zadanie „Oddzwonić” pyta o wynik rozmowy');
+radio('#fuForm [name="outcome"][value="Rozmowa odbyta"]');
+d.querySelector('#fu-note').value = 'Chce demo w przyszłym tygodniu.'; d.querySelector('#fu-title').value = 'Demo produktu'; submit('#fuForm');
+ok(E("db.activity.some(a=>a.obj==='lead'&&a.rid==='l2'&&a.type==='call'&&a.outcome==='Rozmowa odbyta'&&/demo/.test(a.text))") && E("planOf('lead', find('lead','l2')).title") === 'Demo produktu', 'wynik i notatka z okna „Co dalej?”');
 
 /* ---------- kolejka: wynik, czas, skróty ---------- */
 E("state.queue = { ids: ['t1', 't6', 't5', 't9'], i: 0, done: 0, moved: 0, skipped: 0, waitStep: false, finished: false, view: 'Test' }; state.page = 'tasks'; render()");
@@ -108,7 +109,7 @@ ok(E("find('project','j8').status") === 'Zakończony' && E("find('project','j8')
 click('[data-act="toast-act"]'); ok(E('mrrNow()') === 6100, 'cofnięcie churnu');
 
 /* ---------- wdrożenie → abonament ---------- */
-E("openRecord('project','j1')");
+E("db.task.forEach(t => { if (t.obj === 'project' && t.rid === 'j1' && t.id.startsWith('s_')) t.done = true; }); openRecord('project','j1')");
 ok(/Godziny\s*\d+(,\d)? h z 80 h/.test(txt('.rh-kpis')) && E("progressOf(find('project','j1')).pct") === 100 && !E("burnWarn(find('project','j1'))"), 'wdrożenie: budżet godzin, bez ostrzeżenia przy 100% zadań');
 ok(E("burnWarn(find('project','j2'))") === true && E("(()=>{ db.task.find(t=>t.id==='t5').done = true; return burnWarn(find('project','j2')); })()") === false, 'ostrzeżenie, gdy godziny palą się szybciej niż postęp zadań');
 click('[data-act="log-time"]'); click('[data-act="tm-quick"][data-h="2"]'); d.querySelector('#tm-t').value = 'Szkolenie'; const hb = E("hoursOf(find('project','j1'))"); submit('#timeForm');
@@ -128,7 +129,7 @@ click('[data-act="toast-act"]');
 /* ---------- formularz: rodzaj projektu ---------- */
 E("openAdd('project')"); click('[data-act="proj-kind"][data-v="Abonament"]');
 ok(d.querySelector('#addForm [name="kind"]').value === 'Abonament' && !!d.querySelector('#n-mrr') && !d.querySelector('#n-phase'), 'przełącznik na abonament');
-d.querySelector('#n-name').value = 'Opieka'; d.querySelector('#n-_company').value = 'Nowy Klient'; d.querySelector('#n-nextStep').value = 'Onboarding'; submit('#addForm');
+d.querySelector('#n-name').value = 'Opieka'; d.querySelector('#n-_company').value = 'Nowy Klient'; d.querySelector('#n-task').value = 'Onboarding'; submit('#addForm');
 ok(/Podaj miesięczną kwotę/.test(txt('#addErr')), 'abonament wymaga MRR');
 d.querySelector('#n-mrr').value = '500'; d.querySelector('#n-term').value = '6'; submit('#addForm');
 ok(E("db.project.some(p=>p.name==='Opieka'&&p.kind==='Abonament'&&p.mrr===500&&p.term===6&&p.renewal===addMonths(today,6))"), 'nowy abonament z okresem umowy');

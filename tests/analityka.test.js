@@ -1,4 +1,4 @@
-// Analityka: okresy, nawigacja, filtr opiekuna, moduły
+// Analityka: okresy, nawigacja, filtr właściciela, moduły
 const { boot, kit, ok, done } = require('./helpers');
 const w = boot();
 const { d, errs, click, txt, E } = kit(w);
@@ -16,5 +16,5 @@ for (const [p, bars] of [['day', 20], ['week', 12], ['month', 9], ['quarter', 6]
 click('[data-act="aperiod"][data-v="quarter"]');
 ok(/300 000 zł/.test(txt('#mgrid')), 'cel kwartału = 3 × cel miesięczny');
 click('[data-act="aperiod"][data-v="month"]');
-ok(E('settings.team.length') >= 1 && !!d.querySelector('[data-act="aowner"]'), 'filtr opiekuna widoczny');
+ok(E('settings.team.length') >= 1 && !!d.querySelector('[data-act="aowner"]'), 'filtr właściciela widoczny');
 done(errs);

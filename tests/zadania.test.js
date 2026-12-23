@@ -17,7 +17,7 @@ submit('#taskForm');
 const tid = E("db.task.find(t => t.title === 'Przygotować umowę').id");
 ok(E('db.task.length') === n0 + 1 && E(`taskById('${tid}').rid`) === id && E(`taskById('${tid}').done`) === false, 'zadanie zapisane przy szansie');
 ok(/Przygotować umowę/.test(txt('#rec-tasks')), 'zadanie widać na karcie');
-ok(E(`db.activity.some(a => a.rid === '${id}' && /Dodano zadanie/.test(a.text))`), 'dodanie zadania w historii');
+ok(!E(`db.activity.some(a => a.rid === '${id}' && /Dodano zadanie/.test(a.text))`), 'dodanie zadania nie zaśmieca historii');
 click('#rec-tasks [data-act="task-new"]');
 d.querySelector('#tk-title').value = 'Zadanie na później';
 d.querySelector('#tk-due').value = E('addDays(5)');

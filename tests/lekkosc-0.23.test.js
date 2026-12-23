@@ -11,7 +11,7 @@ ok(/pokrycie|Cel osiągnięty/.test(d.querySelector('.metric.featured').textCont
 /* pipeline */
 click('[data-act="go-obj"][data-obj="deal"]');
 ok(d.querySelectorAll('.deal-card .act-ind').length === E("db.deal.filter(isOpen).length"), 'każda otwarta szansa ma wskaźnik aktywności');
-ok(!!d.querySelector('.act-ind.late') && !!d.querySelector('.act-ind.none'), 'wskaźnik rozróżnia po terminie i brak kroku');
+ok(!!d.querySelector('.act-ind.late') && !!d.querySelector('.act-ind.none'), 'wskaźnik rozróżnia po terminie i brak zadania');
 click('[data-act="dense"]');
 ok(E('settings.cardDense') === true && d.querySelectorAll('.deal-card.dense').length > 0 && !d.querySelector('.deal-card.dense p.next'), 'karty kompaktowe');
 click('[data-act="dense"]');
@@ -24,9 +24,9 @@ ok(d.querySelector('.kcol[data-stage="Nowe"] .stale') !== null, 'alarm etapu ust
 click('[data-act="oview"][data-obj="deal"][data-v="list"]');
 ok(!!d.querySelector('.quick-bar') && d.querySelectorAll('.qchip').length === 5, 'szybkie filtry nad listą szans');
 const all = d.querySelectorAll('#rows tbody tr').length;
-click('[data-act="qf"][data-v="nostep"]');
-ok(d.querySelectorAll('#rows tbody tr').length === E("db.deal.filter(r => isOpen(r) && !r.nextStep).length") && d.querySelectorAll('#rows tbody tr').length < all, 'filtr „Bez kroku” zawęża listę');
-click('[data-act="qf"][data-v="nostep"]');
+click('[data-act="qf"][data-v="noplan"]');
+ok(d.querySelectorAll('#rows tbody tr').length === E("db.deal.filter(r => isOpen(r) && noPlan('deal', r)).length") && d.querySelectorAll('#rows tbody tr').length < all, 'filtr „Bez zadania” zawęża listę');
+click('[data-act="qf"][data-v="noplan"]');
 ok(d.querySelectorAll('#rows tbody tr').length === all, 'ponowne kliknięcie zdejmuje filtr');
 const td = d.querySelector('#rows td[data-k="value"]'), id = td.dataset.id;
 click(td.querySelector('[data-act="ie"]'));

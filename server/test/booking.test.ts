@@ -77,8 +77,8 @@ test('link do umawiania: rezerwacja trafia do CRM jako spotkanie przy szansie', 
   assert.equal(appt.by, owner.name); assert.equal(appt.via, 'booking');
   assert.match(appt.at, /^\d{4}-\d\d-\d\dT\d\d:\d\d$/);
   const deal = recs('deal').find((d: any) => d.id === 'd1');
-  assert.equal(deal.nextStep, 'Rozmowa wstępna: Cennik dla 20 osób', 'następny krok ustawiony na spotkanie');
-  assert.equal(deal.nextDate, appt.at.slice(0, 10));
+  assert.equal(deal.nextStep, 'Follow up', 'rezerwacja nie zmienia szansy: planem jest samo spotkanie');
+  assert.equal(recs('task').length, 0, 'spotkanie nie tworzy osobnego zadania');
   assert.equal(recs('contact').length, 1, 'bez duplikatu kontaktu (email bez względu na wielkość liter)');
 
   await settle();
@@ -98,7 +98,8 @@ test('link do umawiania: rezerwacja trafia do CRM jako spotkanie przy szansie', 
   assert.match(cancel.body, /Spotkanie odwołane/);
   const ch2 = (await A.get('/api/changes?since=2000-01-01')).json.changes;
   assert.equal(ch2.find((r: any) => r.data.id === appt.id).data.cancelled, true);
-  assert.equal(ch2.find((r: any) => r.data.id === 'd1').data.nextStep, 'Ustalić nowy termin spotkania');
+  const rebook = ch2.filter((r: any) => r.type === 'task').map((r: any) => r.data);
+  assert.deepEqual(rebook.map((t: any) => [t.title, t.obj, t.rid, t.owner, t.done]), [['Ustalić nowy termin spotkania', 'deal', 'd1', owner.name, false]], 'odwołanie tworzy zadanie');
   assert.ok((await anon.get(`/api/public/booking/${id}/slots`)).json.days.some((d: any) => d.times.includes(start)), 'termin znowu wolny');
   await settle();
   assert.ok(mail.outbox.some(m => m.to === owner.email && /Odwołane/.test(m.subject)));

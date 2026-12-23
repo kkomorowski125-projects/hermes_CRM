@@ -29,7 +29,7 @@ export default async function orgRoutes(app: FastifyInstance) {
     return { members: await members(db, c.org.id) };
   });
 
-  /** Usunięcie z zespołu przekazuje leady, szanse, projekty i zadania tej osoby administratorowi, który ją usuwa. */
+  /** Usunięcie z zespołu przekazuje firmy, kontakty, leady, szanse, projekty i zadania tej osoby administratorowi, który ją usuwa. */
   app.delete('/api/org/members/:id', async req => {
     const c = need(req, 'admin');
     const id = (req.params as any).id as string;
@@ -38,10 +38,12 @@ export default async function orgRoutes(app: FastifyInstance) {
     if (!u) throw new HttpError(404, 'not_found', 'Nie ma takiej osoby w zespole.');
     let moved = 0;
     await db.tx(async tx => {
-      const recs = await tx.all("SELECT type, id, data FROM records WHERE org_id = ? AND owner = ? AND type IN ('lead', 'deal', 'project', 'task')", [c.org.id, u.name]);
+      const recs = await tx.all("SELECT type, id, data FROM records WHERE org_id = ? AND (owner = ? OR type IN ('company', 'contact')) AND type IN ('company', 'contact', 'lead', 'deal', 'project', 'task')", [c.org.id, u.name]);
       for (const r of recs) {
-        const d = parseJson<Record<string, unknown>>(r.data, {}); d.owner = c.user.name;
-        await tx.run('UPDATE records SET data = ?, owner = ?, updated_at = ?, updated_by = ? WHERE org_id = ? AND type = ? AND id = ?', [JSON.stringify(d), c.user.name, now(), c.user.id, c.org.id, r.type, r.id]);
+        const d = parseJson<Record<string, unknown>>(r.data, {}), book = r.type === 'company' || r.type === 'contact';
+        if (book && d.owner !== u.name) continue; // firmy i kontakty mają właściciela tylko w danych, kolumna owner służy uprawnieniom
+        d.owner = c.user.name;
+        await tx.run('UPDATE records SET data = ?, owner = ?, updated_at = ?, updated_by = ? WHERE org_id = ? AND type = ? AND id = ?', [JSON.stringify(d), book ? null : c.user.name, now(), c.user.id, c.org.id, r.type, r.id]);
         moved++;
       }
       await tx.run('DELETE FROM memberships WHERE org_id = ? AND user_id = ?', [c.org.id, id]);

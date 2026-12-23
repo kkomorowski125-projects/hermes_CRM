@@ -24,13 +24,13 @@ E("document.querySelector('#main').classList.remove('d-in'); render()");
 ok(!d.querySelector('#main').classList.contains('d-in'), 'ponowne rysowanie tego samego ekranu nie animuje go od nowa');
 
 /* zamknięcie okna: oryginał znika od razu, kopia nie ma identyfikatorów ani interakcji */
-E("openNextStep(db.deal[0] ? 'deal' : 'lead', (db.deal[0] || db.lead[0]).id, 'Następny krok', 'edit')");
+E("openPlan(db.deal[0] ? 'deal' : 'lead', (db.deal[0] || db.lead[0]).id)");
 ok(!!d.querySelector('#modalLayer .modal'), 'okno otwarte');
 E('closeModal()');
 const g = d.querySelector('body>.ghost');
 ok(!d.querySelector('#modalLayer .modal') && !!g, 'zamknięcie: okno znika od razu, zostaje gasnąca kopia');
 ok(g && !g.querySelector('[id]') && g.getAttribute('aria-hidden') === 'true', 'kopia nie ma identyfikatorów i jest ukryta dla czytników ekranu');
-E("openNextStep(db.deal[0] ? 'deal' : 'lead', (db.deal[0] || db.lead[0]).id, 'Następny krok', 'edit')");
+E("openPlan(db.deal[0] ? 'deal' : 'lead', (db.deal[0] || db.lead[0]).id)");
 ok(!d.querySelector('body>.ghost'), 'nowe okno usuwa kopię poprzedniego');
 E('closeModal()');
 
@@ -41,7 +41,7 @@ k2.click('[data-act="demo-quick"]');
 k2.E("state.page = 'overview'; render()");
 k2.click('[data-act="go-obj"][data-obj="deal"]');
 ok(!k2.d.querySelector('#main').classList.contains('d-in'), 'ograniczony ruch: ekran zmienia się bez animacji');
-k2.E("openNextStep(db.deal[0] ? 'deal' : 'lead', (db.deal[0] || db.lead[0]).id, 'Następny krok', 'edit'); closeModal()");
+k2.E("openPlan(db.deal[0] ? 'deal' : 'lead', (db.deal[0] || db.lead[0]).id); closeModal()");
 ok(!k2.d.querySelector('body>.ghost'), 'ograniczony ruch: okno znika bez kopii');
 
 done(errs.concat(k2.errs));

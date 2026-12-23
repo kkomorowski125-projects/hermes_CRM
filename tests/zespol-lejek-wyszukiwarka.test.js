@@ -25,7 +25,7 @@ click('[data-act="go"][data-page="pipeline"]');ok(d.querySelectorAll('.kcol').le
 // lead pipeline
 click('[data-act="pview"][data-v="lead"]');ok(txt('h1').startsWith('Leady')&&d.querySelectorAll('.lead-card').length>0,'lead pipeline: '+d.querySelectorAll('.kcol').length+' cols');
 const ev=(type,el,id)=>{const e=new w.Event(type,{bubbles:true,cancelable:true});e.dataTransfer={data:{},setData(k,v){this.data[k]=v},getData(k){return this.data[k]||id},files:[]};e.clientX=0;e.clientY=0;el.dispatchEvent(e);return e;};
-ev('drop',d.querySelector('.kcol[data-status="Kwalifikacja"]'),'lead:l2');ok(E("find('lead','l2').status")==='Kwalifikacja'&&E('modalLock'),'drag lead → status + step modal');click('[data-act="step-skip"]');
+ev('drop',d.querySelector('.kcol[data-status="Kwalifikacja"]'),'lead:l2');ok(E("find('lead','l2').status")==='Kwalifikacja'&&/Status: Kwalifikacja/.test(txt('#toast')),'drag lead → status, lead z zadaniem nie pyta o plan');
 ev('drop',d.querySelector('.kcol[data-status="Skonwertowany"]'),'lead:l2');ok(!!d.querySelector('#convForm'),'drop on Szansa opens convert');E('closeModal()');
 // analytics grid
 click('[data-act="go"][data-page="analytics"]');ok(d.querySelectorAll('.mod').length===8,'8 default modules');

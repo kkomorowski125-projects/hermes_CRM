@@ -28,6 +28,7 @@ Rekord 1 ── n Aktywność         aktywnosc.obj + aktywnosc.rid
 | `city` | tekst | Miasto |
 | `employees` | liczba | Liczba pracowników |
 | `nip` | tekst | NIP |
+| `owner` | lista | Właściciel; puste w danych sprzed 0.34 |
 | `created` | data | Data dodania |
 
 ## Kontakt (`contact`)
@@ -40,6 +41,7 @@ Rekord 1 ── n Aktywność         aktywnosc.obj + aktywnosc.rid
 | `phone` | telefon | Numer telefonu z numerem kierunkowym, np. `+48 531 349 225` |
 | `company` | powiązanie z firmą | Firma, w której pracuje |
 | `role` | tekst | Stanowisko |
+| `owner` | lista | Właściciel; puste w danych sprzed 0.34 |
 | `created` | data | Data dodania |
 
 ## Lead (`lead`)
@@ -56,8 +58,7 @@ Rekord 1 ── n Aktywność         aktywnosc.obj + aktywnosc.rid
 | `source` | lista | Strona www, Polecenie, Targi, Cold mailing, LinkedIn, Inne |
 | `value` | kwota | Szacowana wartość |
 | `cur` | lista | Waluta rekordu (PLN, EUR, GBP, USD); puste oznacza walutę podstawową. To samo pole mają szansa i projekt |
-| `nextStep`, `nextDate` | tekst, data | Następny krok i jego termin |
-| `owner` | lista | Opiekun (profil handlowca) |
+| `owner` | lista | Właściciel (profil handlowca) |
 | `disqReason` | lista | Powód odrzucenia, gdy status = Odrzucony |
 | `dealId`, `convertedAt` | tekst, data | Szansa utworzona z leada i data konwersji |
 | `created` | data | Data dodania |
@@ -76,10 +77,9 @@ Otwarte leady to te ze statusem Nowy, W kontakcie albo Kwalifikacja.
 | `stage` | lista | Etap z ustawień lejka albo Wygrana, Przegrana |
 | `stageAt` | data | Data wejścia do bieżącego etapu |
 | `prevStage` | tekst | Etap przed zamknięciem (do ponownego otwarcia) |
-| `nextStep`, `nextDate` | tekst, data | Następny krok i jego termin |
 | `close` | data | Planowane zamknięcie |
 | `closedAt` | data | Data wygranej lub przegranej |
-| `owner` | lista | Opiekun |
+| `owner` | lista | Właściciel |
 | `lostReason` | lista | Powód przegranej |
 | `leadId` | tekst | Lead, z którego powstała szansa |
 | `created` | data | Data dodania |
@@ -98,8 +98,7 @@ Otwarte leady to te ze statusem Nowy, W kontakcie albo Kwalifikacja.
 | `health` | lista | Na torze, Zagrożony, Opóźniony |
 | `value` | kwota | Budżet |
 | `start`, `end` | data | Start i planowany koniec |
-| `nextStep`, `nextDate` | tekst, data | Następny krok i jego termin |
-| `owner` | lista | Opiekun |
+| `owner` | lista | Właściciel |
 | `dealId`, `closedAt` | tekst, data | Szansa źródłowa i data zamknięcia |
 | `kind` | lista | Wdrożenie albo Abonament |
 | `mrr` | kwota | Abonament miesięczny (przy wdrożeniu: planowany po uruchomieniu) |
@@ -132,7 +131,13 @@ Aktywne projekty to te ze statusem Aktywny albo Wstrzymany. Postęp projektu to 
 
 Od wersji 0.20 to jedyny model zadań. Zadania zapisane wcześniej w linii GitHub (`done` jako data, bez typu i priorytetu) są przeliczane przy wczytaniu: `done` staje się tak/nie, data trafia do `doneAt`, brakujący typ to `todo`, brakujący priorytet to 4. Serwer czyta oba formaty.
 
-Następne kroki leadów, szans i projektów nie są zapisywane jako zadania. Moduł Zadania pokazuje je obok zadań z identyfikatorem `s:obiekt:id`.
+### Plan rekordu (od 0.34)
+
+Leady, szanse i projekty nie mają już pól `nextStep` i `nextDate`. Plan to najbliższe otwarte zadanie albo umówione spotkanie: liczy go `planOf(obj, r)`, a dla szansy uwzględnia też spotkania leada źródłowego.
+
+`stepsToTasks()` zamienia dawny krok otwartego rekordu na zadanie i czyści oba pola. Identyfikator zadania (`s_<rekord>_<skrót treści i terminu>`) jest zawsze taki sam, więc dwa urządzenia nie utworzą dwóch zadań, a ponowne uruchomienie niczego nie zmienia. Krok, który powtarzał umówione spotkanie, znika bez zadania. Rekordów zamkniętych migracja nie rusza.
+
+Zadania zamknięte razem z rekordem (przegrana, odrzucenie) mają `dropped: true`. Nie liczą się jako wykonane i wracają po cofnięciu.
 
 ## Aktywność (`activity`)
 
@@ -172,7 +177,7 @@ W Ustawieniach możesz dodać do każdego obiektu pola typu tekst, liczba, kwota
 
 ## Zapis na serwerze
 
-W trybie serwera każdy rekord jest wierszem tabeli `records`: identyfikator firmy, typ (`company`, `contact`, `lead`, `deal`, `activity`), identyfikator, dane w JSON w tym samym kształcie co w przeglądarce, opiekun (dla leadów i szans), czas i autor zmiany oraz znacznik usunięcia. Ustawienia firmy (cel, etapy, nazwy pól, pola własne) są w tabeli `orgs`, a preferencje osoby (układ Analityki) w `users.prefs`. Pozostałe tabele: `users`, `memberships`, `sessions`, `invites`, `password_resets`, `audit_log`, `ai_usage` ([serwer](serwer.md)).
+W trybie serwera każdy rekord jest wierszem tabeli `records`: identyfikator firmy, typ (`company`, `contact`, `lead`, `deal`, `activity`), identyfikator, dane w JSON w tym samym kształcie co w przeglądarce, właściciel, czas i autor zmiany oraz znacznik usunięcia. Ustawienia firmy (cel, etapy, nazwy pól, pola własne) są w tabeli `orgs`, a preferencje osoby (układ Analityki) w `users.prefs`. Pozostałe tabele: `users`, `memberships`, `sessions`, `invites`, `password_resets`, `audit_log`, `ai_usage` ([serwer](serwer.md)).
 
 ## Zapis w przeglądarce
 

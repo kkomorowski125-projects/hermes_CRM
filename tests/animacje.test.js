@@ -13,7 +13,7 @@ const mm = reduce => w => { w.matchMedia = q => ({ matches: reduce && /reduce/.t
 
   click('[data-act="go"][data-page="tasks"]');
   click('[data-act="tview"][data-v="open"]');
-  const btn = d.querySelector('.trow:not(.done) .tcheck:not(.step)'), id = btn.dataset.id;
+  const btn = d.querySelector('.trow:not(.done) .tcheck:not([data-id^="r:"])'), id = btn.dataset.id;
   click(btn);
   ok(!!d.querySelector('.trow.completing') && E(`taskById('${id}').done`) === false, 'odhaczenie: najpierw animacja, zadanie jeszcze otwarte');
   click(btn);
@@ -58,12 +58,13 @@ const mm = reduce => w => { w.matchMedia = q => ({ matches: reduce && /reduce/.t
   const wonCard = d.querySelector('.deal-card.won');
   if (wonCard) { fire(wonCard, 'dragstart', wonCard.dataset.id); ok(!d.querySelector('#dock.show'), 'zamknięta szansa: bez stref'); fire(d.body, 'dragend', ''); }
 
-  /* 0.16: zapisany następny krok jest potwierdzony na karcie */
+  /* 0.16: zapisane zadanie jest potwierdzone na karcie */
   const nsId = E("db.deal.find(x => isOpen(x)).id");
-  E(`openNextStep('deal','${nsId}','Co dalej?','edit')`);
-  d.querySelector('#ns-text').value = 'Zadzwonić po decyzję';
-  d.querySelector('#nextForm').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
-  ok(d.querySelector(`.deal-card[data-id="${nsId}"] .next.fresh`), 'nowy krok: karta potwierdza zaplanowanie');
+  E(`openPlan('deal','${nsId}','Co dalej?')`);
+  d.querySelector('#pl-text').value = 'Zadzwonić po decyzję';
+  E(`dropTasks('deal','${nsId}')`); /* wcześniejsze zadania nie zasłaniają nowego */
+  d.querySelector('#planForm').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
+  ok(d.querySelector(`.deal-card[data-id="${nsId}"] .next.fresh`), 'nowe zadanie: karta potwierdza zaplanowanie');
   await wait(2000); /* wygrana może też domknąć cel miesiąca: druga animacja startuje po 380 ms */
 
   /* przełącznik świętowania */
@@ -80,7 +81,7 @@ const mm = reduce => w => { w.matchMedia = q => ({ matches: reduce && /reduce/.t
 
   /* 0.16: „+1” przy odhaczeniu zadania */
   E("state.page='tasks'; state.tView='open'; render()");
-  const b3 = d.querySelector('.trow:not(.done) .tcheck:not(.step)');
+  const b3 = d.querySelector('.trow:not(.done) .tcheck:not([data-id^="r:"])');
   if (b3) { click(b3); ok(!!d.querySelector('#fx .fx-plus'), 'odhaczenie: „+1” unosi się nad zadaniem'); await wait(480); E('closeModal()'); }
 
   /* cel dnia */
@@ -123,7 +124,7 @@ const mm = reduce => w => { w.matchMedia = q => ({ matches: reduce && /reduce/.t
   click('[data-act="demo-quick"]');
   click('[data-act="go"][data-page="tasks"]');
   click('[data-act="tview"][data-v="open"]');
-  const b2 = d.querySelector('.trow:not(.done) .tcheck:not(.step)'), id2 = b2.dataset.id;
+  const b2 = d.querySelector('.trow:not(.done) .tcheck:not([data-id^="r:"])'), id2 = b2.dataset.id;
   click(b2);
   ok(E(`taskById('${id2}').done`) === true && !d.querySelector('.completing'), 'ograniczony ruch: zadanie zamyka się od razu');
   E("closeModal(); state.page='pipeline'; state.pView='deal'; render(); setStage(find('deal','d3'),'Wygrana')");

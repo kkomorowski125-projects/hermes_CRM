@@ -11,11 +11,11 @@ ok(!d.querySelector('.dash-grid small[style*="--late"]') && !!d.querySelector('.
 
 /* pipeline */
 click('[data-act="go-obj"][data-obj="deal"]');
-ok(!!d.querySelector('#pOwnerPick') && !d.querySelector('[data-act="powner"]'), 'pipeline: jedno pole opiekuna zamiast przycisków');
+ok(!!d.querySelector('#pOwnerPick') && !d.querySelector('[data-act="powner"]'), 'pipeline: jedno pole właściciela zamiast przycisków');
 ok(!!d.querySelector('.rec-more [data-act="stage-edit"]') && !!d.querySelector('.rec-more [data-act="lost"]'), 'Edytuj etapy i przegrane w menu „⋯”');
 ok(!!d.querySelector('.kanban-line') && !d.querySelector('.kanban-note'), 'alert lejka w jednej linii');
 const sel = d.querySelector('#pOwnerPick'); sel.value = sel.options[1].value; sel.dispatchEvent(new w.Event('change', { bubbles: true }));
-ok(E('state.pOwner') === sel.options[1].value && d.querySelectorAll('.kcol:not(.kclosed) .deal-card').length === E(`db.deal.filter(x => isOpen(x) && x.owner === state.pOwner).length`), 'filtr opiekuna działa');
+ok(E('state.pOwner') === sel.options[1].value && d.querySelectorAll('.kcol:not(.kclosed) .deal-card').length === E(`db.deal.filter(x => isOpen(x) && x.owner === state.pOwner).length`), 'filtr właściciela działa');
 E("state.pOwner = ''; render()");
 
 /* rekord */

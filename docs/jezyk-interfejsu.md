@@ -14,7 +14,7 @@ Ocena ogólna: język jest prosty i konkretny, a większość tekstów mówi, co
 | Hermes mówi w pierwszej osobie w komunikatach systemu | „Przywróciłem wersję z serwera”, „Nic nie usłyszałem”, „Brak połączenia, ponowię” | „Przywrócono wersję z serwera”, „Nie słychać głosu”, „Brak połączenia, ponawianie…” |
 | Żargon po angielsku | „go-live”, „Kick-off”, „tablica delivery”, „churn”, „vs poprzedni miesiąc” | „uruchomienie”, „Start”, „tablica projektów”, „utracony MRR”, „do poprzedniego miesiąca” |
 | Jedna rzecz, kilka nazw | „dane demo” i „dane przykładowe”; „Cisza 30+ dni”, „Cisza od 30+ dni” i „Bez kontaktu 14+ dni”; „mail”, „maila”, „email” | „przykładowe dane”; „Bez kontaktu 30+ dni”; „email” |
-| Następny krok nazwany na pięć sposobów | „Bez kolejnego działania”, „Zaplanuj kolejne działanie”, „Brak kroku, ustal co dalej”, „Rekord został bez zaplanowanego działania” | „Następny krok” wszędzie: „Zaplanuj następny krok”, „Brak następnego kroku”, „Rekord nie ma następnego kroku” |
+| Następny krok nazwany na pięć sposobów | „Bez kolejnego działania”, „Zaplanuj kolejne działanie”, „Brak kroku, ustal co dalej”, „Rekord został bez zaplanowanego działania” | „Następny krok” wszędzie: „Zaplanuj następny krok”, „Brak następnego kroku”, „Rekord nie ma następnego kroku”. Od wersji 0.34 „zadanie”: „Brak zaplanowanego zadania” |
 | Odesłania do nieistniejącego miejsca | „w Ustawieniach” (ustawienia są w profilu) | „w Profilu i ustawieniach, w zakładce …” |
 | Niespójne liczenie | kafelek „7 pilnych”, podtytuł „5 zaległych” | wszędzie „zaległe”, liczone tak samo |
 | Błąd odmiany | „Zmiana netto w grudzień” | „Zmiana netto w tym miesiącu” |
@@ -45,7 +45,8 @@ Elementy, które na telefonie wychodzą poza ekran celowo, takie jak przewijany 
 3. **Najpierw fakt, potem działanie.** „Brakuje daty zamknięcia. Ustaw ją przed przejściem do etapu Oferta.”
 4. **Jedna rzecz, jedna nazwa.** Słownik pojęć jest w [`slownik.md`](slownik.md). Najczęstsze pułapki:
    - lead, szansa, projekt (nie „okazja”, „deal”, „wdrożenie” jako nazwa obiektu);
-   - następny krok (nie „kolejne działanie”);
+   - zadanie (nie „następny krok”, „kolejne działanie”; pole „następny krok” zniknęło w 0.34);
+   - właściciel (nie „opiekun”);
    - zaległe (nie „pilne”, gdy chodzi o termin);
    - email (nie „mail”, „e-mail”);
    - przykładowe dane (nie „dane demo”);

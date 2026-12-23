@@ -52,6 +52,9 @@ test('formularz leada: firma, kontakt, lead i notatka bez logowania', async () =
   assert.equal(st.contact.length, 1, 'ten sam email nie dubluje kontaktu');
   assert.equal(st.lead[0].source, 'Strona www');
   assert.equal(st.lead[0].owner, owner.name);
+  assert.equal(st.lead[0].nextStep, undefined, 'lead nie ma pola następny krok');
+  assert.deepEqual([st.company[0].owner, st.contact[0].owner], [owner.name, owner.name], 'nowa firma i osoba mają właściciela leada');
+  assert.deepEqual(st.task.map((t: any) => [t.title, t.obj, t.due, t.owner, t.done]), st.lead.map(() => ['Odpowiedzieć na zapytanie ze strony', 'lead', warsaw().day, owner.name, false]), 'zgłoszenie tworzy zadanie na dziś');
   assert.ok(st.activity.some((a: any) => a.text.includes('Proszę o ofertę')));
   assert.equal((await env.app.inject({ method: 'POST', url: '/api/public/forms/nieznany', payload: { name: 'X' } })).statusCode, 404);
   assert.equal((await A.post('/api/org/forms')).status, 200);
@@ -70,14 +73,14 @@ test('zadania i poranny plan dnia mailem', async () => {
     { type: 'task', id: 't4', data: { id: 't4', obj: '', rid: '', title: 'Raport miesięczny', type: 'todo', priority: 4, due: day, time: '10:00', owner: owner.name, done: false } },
     { type: 'task', id: 't5', data: { id: 't5', obj: '', rid: '', title: 'Zamknięte w nowym formacie', due: day, owner: owner.name, done: true, doneAt: day } }
   ] });
-  assert.equal((await A.get('/api/state')).json.db.task.length, 5, 'zadania synchronizują się jak inne rekordy');
+  assert.equal((await A.get('/api/state')).json.db.task.length, 7, 'zadania synchronizują się jak inne rekordy');
   const before = mail.outbox.length;
   assert.equal(await runDigest(env.app), 1);
   const m = mail.outbox.at(-1)!;
   assert.equal(m.to, owner.email);
   assert.ok(m.text.includes('Wysłać cennik') && !m.text.includes('Zrobione wcześniej'));
-  assert.ok(m.text.includes('Odpowiedzieć na zapytanie ze strony'), 'kroki leadów też są w planie');
-  assert.ok(m.text.includes('Konfiguracja konta (Projekt: Wdrożenie Alfa)') && m.text.includes('Szkolenie zespołu klienta'), 'zadania i kroki projektów w planie');
+  assert.ok(m.text.includes('Odpowiedzieć na zapytanie ze strony'), 'zadania ze zgłoszeń są w planie');
+  assert.ok(m.text.includes('Konfiguracja konta (Projekt: Wdrożenie Alfa)') && m.text.includes('Szkolenie zespołu klienta'), 'zadania projektów i kroki sprzed 0.34 w planie');
   assert.ok(m.text.includes('Raport miesięczny o 10:00') && !m.text.includes('Zamknięte w nowym formacie'), 'zadania bez rekordu, z godziną; oba formaty done');
   assert.equal(await runDigest(env.app), 0, 'raz dziennie');
   assert.equal(mail.outbox.length, before + 1);

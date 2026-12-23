@@ -44,7 +44,7 @@ Skrypt jest podzielony komentarzami `/* ===== nazwa ===== */`. Kolejność ma zn
 | analytics | Rejestr modułów, lejek leadów, wyszukiwarka, okresy raportowe, `renderAnalytics` |
 | settings | Ogólne, zespół, etapy lejka, pola obiektów |
 | timeline, drawer, record page | Oś czasu, panel firmy i kontaktu, karta leada i szansy z powiązaniami |
-| modals | Formularze dodawania, następny krok, konwersja, odrzucenie, przegrana |
+| modals | Formularze dodawania, zaplanowanie zadania, konwersja, odrzucenie, przegrana |
 | CSV import / export | Parser CSV, dopasowanie kolumn, import, szablon, eksport |
 | Hermes AI | Panel czatu, tryb lokalny, połączenie z Claude API |
 | voice input | Hermes Voice: rozpoznawanie mowy, parser, podgląd, zapis, dyktowanie |
@@ -64,8 +64,8 @@ klik w element z data-act="rec-won"
 
 Kilka zasad, które warto znać przed zmianami:
 
-- **Okna zablokowane.** Okno następnego kroku ustawia `modalLock`. Wtedy kliknięcie obok i Esc nie zamykają okna, a krzyżyk ma akcję `step-skip`.
-- **Zmiana etapu i statusu** zawsze idzie przez `setStage` lub `setLeadStatus`. Zapisują poprzedni stan, żeby dało się cofnąć zmianę z okna następnego kroku.
+- **Plan rekordu.** Co dalej z klientem mówi `planOf(obj, r)`: najbliższe otwarte zadanie albo spotkanie. `noPlan` wskazuje rekordy bez planu, `addPlan` dodaje zadanie, a `openFollowUp` otwiera okno „Co dalej?”.
+- **Zmiana etapu i statusu** zawsze idzie przez `setStage` lub `setLeadStatus`. Zapisują poprzedni stan, żeby dało się cofnąć zmianę z powiadomienia. Okno `openPlan` pojawia się tylko, gdy rekord nie ma zadania albo brakuje danych wymaganych w etapie.
 - **Otwieranie rekordów** idzie przez `openRecord(obj, id)`. Lead i szansa otwierają pełny ekran (`state.page = 'record'`), a firma i kontakt panel boczny (`openRec`).
 - **Cofanie** działa przez `toast(msg, { label: 'Cofnij', fn })`: funkcja przywraca zapamiętany stan.
 - **Pola edytowalne** mają `data-edit="klucz"`. Obsługa `change` rozpoznaje, czy pole jest w panelu bocznym, czy na karcie rekordu.

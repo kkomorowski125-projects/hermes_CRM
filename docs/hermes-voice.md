@@ -16,7 +16,7 @@ Hermes Voice zamienia jedno nagranie w gotowe, powiązane rekordy: firmę, konta
 1. **Nasłuch.** Okno pokazuje słowa na żywo, a kliknięcie mikrofonu zatrzymuje nagrywanie. Gdy mikrofon jest niedostępny, okno przechodzi na wpisywanie tekstu. Trzy przykładowe zdania pozwalają wypróbować funkcję bez mówienia.
 2. **Rozpoznanie.** „Rozpoznaj dane” uruchamia lokalny parser. Gdy dostępny jest Claude, Hermes AI dopracowuje pola w tle.
 3. **Podgląd.** Cztery karty (Firma, Kontakt, Lead, Szansa) z polami do poprawienia i przełącznikiem „utworzę / pomiń”. Gdy firma lub osoba już istnieje, karta to pokazuje.
-4. **Zapis.** Kontakt dostaje firmę, lead i szansa dostają firmę i kontakt. Treść nagrania trafia do historii jako notatka głosowa. Gdy w nagraniu są lead i szansa, lead od razu jest skonwertowany na tę szansę. Lead i szansa bez kroku dostają krok domyślny.
+4. **Zapis.** Kontakt dostaje firmę, lead i szansa dostają firmę i kontakt. Treść nagrania trafia do historii jako notatka głosowa. Gdy w nagraniu są lead i szansa, lead od razu jest skonwertowany na tę szansę. Krok z nagrania staje się zadaniem.
 
 ## Co rozpoznaje parser
 
@@ -32,7 +32,7 @@ Hermes Voice zamienia jedno nagranie w gotowe, powiązane rekordy: firmę, konta
 | Kwota | „za 40 tysięcy”, „wartość pięćdziesiąt tysięcy złotych”, „120000 zł” | Liczba w zł |
 | Etap | „etap oferta” | Etap z ustawień lejka |
 | Źródło | „źródło polecenie”, „z targów” | Źródło leada |
-| Krok i termin | „następny krok zadzwonić jutro”, „w piątek”, „za tydzień”, „15 listopada” | Krok i data |
+| Zadanie i termin | „zadanie zadzwonić jutro”, „następny krok zadzwonić jutro”, „w piątek”, „za tydzień”, „15 listopada” | Zadanie i data |
 | Miasto, branża, domena | „z Krakowa”, „branża IT”, „strona alfa kropka pl” | Pola firmy |
 
 **Zasady decyzji:** słowo „szansa”, „deal” albo etap tworzy szansę. Słowo „lead”, źródło, krok albo kwota bez szansy tworzy leada. Gdy w nagraniu nie ma żadnej z tych informacji, Hermes proponuje leada z pierwszego zdania.

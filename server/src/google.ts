@@ -11,7 +11,7 @@ import { parseJson } from './context.js';
 import { newId, now } from './security.js';
 import { warsaw } from './routes-growth.js';
 import { parseAddrs, cleanBody } from './routes-inbound.js';
-import { zoned, whenLabel } from './booking.js';
+import { zoned, whenLabel, addRebookTask } from './booking.js';
 
 export const SCOPES = {
   base: ['openid', 'email'],
@@ -204,7 +204,7 @@ async function dropEvent(app: FastifyInstance, acc: Row, a: Rec) {
   await app.db.tx(tx => patchRec(tx, acc.org_id, 'activity', a.id, () => ({ gdel: true })));
   a.gdel = true;
 }
-/** Zmiana terminu, nazwy albo odwołanie w Google: spotkanie, następny krok i rezerwacja z linku w CRM. */
+/** Zmiana terminu, nazwy albo odwołanie w Google: spotkanie, zadanie po odwołaniu i rezerwacja z linku w CRM. */
 async function applyChange(app: FastifyInstance, orgId: string, a: Rec, ch: { at: string; end: string; text: string; location?: string } | null) {
   const seen = sigOf(a);
   const next = await app.db.tx(async tx => {
@@ -213,11 +213,8 @@ async function applyChange(app: FastifyInstance, orgId: string, a: Rec, ch: { at
       return ch ? { ...ch, gsig: sigOf({ ...cur, ...ch }), seq: (Number(cur.seq) || 0) + 1 } : { cancelled: true, gdel: true };
     });
     if (!n) return null;
-    const moved = !!ch && (ch.at !== a.at || ch.end !== endOf(a)), day = String(a.at).slice(0, 10), prefix = String(a.text || '').split(':')[0] + ':';
-    if (!ch || moved) await patchRec(tx, orgId, a.obj, a.rid, r => {
-      if (!String(r.nextStep || '').startsWith(prefix) || r.nextDate !== day) return null;
-      return ch ? { nextDate: ch.at.slice(0, 10) } : { nextStep: 'Ustalić nowy termin spotkania', nextDate: warsaw().day };
-    });
+    const moved = !!ch && (ch.at !== a.at || ch.end !== endOf(a));
+    if (!ch) await addRebookTask(tx, orgId, a.obj, a.rid, String(a.by || ''));
     if (a.bookingId && !ch) await tx.run("UPDATE bookings SET status = 'cancelled' WHERE org_id = ? AND id = ?", [orgId, a.bookingId]);
     if (a.bookingId && moved) {
       const s = rfc(ch!.at), clash = await tx.one("SELECT 1 AS x FROM bookings b JOIN bookings m ON m.id = ? WHERE b.user_id = m.user_id AND b.start_at = ? AND b.status = 'confirmed' AND b.id <> m.id", [a.bookingId, s]);

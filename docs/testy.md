@@ -24,14 +24,14 @@ Wynik pokazuje każdy przypadek (✓ albo ✗) i podsumowanie pliku. Polecenie k
 
 | Plik | Co sprawdza |
 | --- | --- |
-| `tests/rekordy.test.js` | Puste listy, przykładowe dane, filtry i sortowanie list, karta leada i szansy, powiązania kontaktów i firmy, następny krok z pominięciem, konwersja i odrzucenie leada, wygrana i ponowne otwarcie, aktywności z wynikiem rozmowy, usuwanie z cofaniem, szybkie dodawanie, import CSV z osobą kontaktową, Hermes AI, migracja danych z wersji 2 |
-| `tests/zespol-lejek-wyszukiwarka.test.js` | Profile handlowców, filtry opiekuna, edycja etapów lejka, lejek leadów z przeciąganiem, moduły analityki, wyszukiwarka z klawiaturą i zakresami, twarde spacje i brak myślników |
+| `tests/rekordy.test.js` | Puste listy, przykładowe dane, filtry i sortowanie list, karta leada i szansy, powiązania kontaktów i firmy, okno „Co dalej?” z pominięciem, konwersja i odrzucenie leada, wygrana i ponowne otwarcie, aktywności z wynikiem rozmowy, usuwanie z cofaniem, szybkie dodawanie, import CSV z osobą kontaktową, Hermes AI, migracja danych z wersji 2 |
+| `tests/zespol-lejek-wyszukiwarka.test.js` | Profile handlowców, filtry właściciela, edycja etapów lejka, lejek leadów z przeciąganiem, moduły analityki, wyszukiwarka z klawiaturą i zakresami, twarde spacje i brak myślników |
 | `tests/projekty-zadania.test.js` | Tablica projektów i przeciąganie, fazy w ustawieniach, szansa → projekt, karta projektu, usuwanie z zadaniami, parser szybkiego dodawania, widoki i filtry zadań, zadania cykliczne, formularz, kolejka, Pulpit, wyszukiwarka, zapis i stare kopie |
-| `tests/uslugi-nawyki.test.js` | Cel dnia, seria, tydzień, przekładanie, follow-up po zadaniu, „Już zrobione”, wynik rozmowy w kroku, kolejka ze skrótami, MRR i ruchy miesiąca, widok Abonamenty, odnowienia i churn, wdrożenie → abonament, czas pracy, rodzaj projektu |
+| `tests/uslugi-nawyki.test.js` | Cel dnia, seria, tydzień, przekładanie, follow-up po zadaniu, „Już zrobione”, wynik rozmowy przy zadaniu, kolejka ze skrótami, MRR i ruchy miesiąca, widok Abonamenty, odnowienia i churn, wdrożenie → abonament, czas pracy, rodzaj projektu |
 | `tests/waluty-telefony.test.js` | Format kwot, waluty i kursy, zmiana waluty podstawowej, waluta w formularzach i konwersjach, MRR w obcej walucie, normalizacja telefonów, numer kierunkowy, migracja starych danych |
 | `tests/design-system.test.js` | Panel skrótów `?`, ukrywanie listy startowej, tokeny design systemu, kontrast, ograniczony ruch |
 | `tests/animacje.test.js` | Animacja odhaczenia zadania (logika po animacji, odporność na podwójny klik), świętowanie wygranej, cel dnia, kolejka, przełącznik świętowania, ograniczony ruch w systemie, fokus i nazwa okien dialogowych, nazwa „Tablice” w menu |
-| `tests/analityka.test.js` | Okresy od dnia do roku, nawigacja po okresach, cel kwartału, filtr opiekuna |
+| `tests/analityka.test.js` | Okresy od dnia do roku, nawigacja po okresach, cel kwartału, filtr właściciela |
 | `server/test/zaufanie.test.ts` | Łączenie zmian dwóch osób, konflikty, RODO a stare karty, kolejka transakcji SQLite, limit logowania za proxy i bez, waluta oferty, powód zakończenia AI |
 | `server/test/api.test.ts` | Rejestracja, CSRF, synchronizacja i zmiany, zaproszenia, role i widoczność, podgląd, ostatni administrator, 2FA i limit logowania, reset hasła, RODO, kopia i import, AI z limitem |
 | `server/test/google.test.ts` | Kalendarz Google i Gmail z podstawionym Google: zgoda, szyfrowanie, synchronizacja w obie strony, Meet, zaproszenia, przerwane połączenia |
@@ -43,10 +43,11 @@ Wynik pokazuje każdy przypadek (✓ albo ✗) i podsumowanie pliku. Polecenie k
 | `server/test/phase3.test.ts` | Webhooki z podpisem HMAC, automatyzacje dla leadów z formularza, oferty z akceptacją i powiadomieniem, raport tygodniowy |
 | `server/test/frontend.test.ts` | `index.html` w jsdom połączony z prawdziwym API: ekran logowania, wczytanie i zapis danych, zmiany innych osób, zaproszenie z Ustawień, baner podglądu, kolejka niewysłanych zmian po wygaśnięciu sesji, bez sieci i po przeładowaniu, ponowne wysłanie, konflikt dwóch urządzeń |
 | `server/test/kolejka.test.ts` | Kolejka dwóch kart, edycja po konflikcie, awaria magazynu, błędy 400, 403 i 413, `srvPoll` przy lokalnej zmianie, wylogowanie z niewysłaną zmianą |
+| `tests/karta-zadania-0.34.test.js` | Układ karty, zadania z karty, historia z efektem, właściciel i sortowanie list, zamiana dawnych kroków na zadania, kolejka po oknie „Co dalej?” |
 | `tests/zadania.test.js` | Zadania na karcie szansy, lista „Na dziś”, cofanie, zapis, pole NIP w formularzu firmy, pomoc w aplikacji |
 | `tests/importy.test.js` | Eksporty Pipedrive i HubSpot: rozpoznanie, kolumny, mapowanie etapów, statusy, daty, imię i nazwisko z dwóch kolumn, duplikaty |
 | `tests/faza3.test.js` | Automatyzacje (szablony, etap, wygrana, przydział leadów), masowe akcje z cofaniem, zapisane widoki, scalanie duplikatów, katalog produktów, pozycje i wartość szansy, podgląd oferty, raport zespołu |
-| `tests/audyt.test.js` | Zmiany z audytu użyteczności: „Na dziś” na górze pulpitu, szybkie akcje, wynik kontaktu przy „Zrobione”, „To zamyka krok”, szablony wiadomości, przegląd lejka, kategoria prognozy, strona Zespół, cel aktywności, dolny pasek na telefonie, porządek Ustawień |
+| `tests/audyt.test.js` | Zmiany z audytu użyteczności: „Na dziś” na górze pulpitu, szybkie akcje, wynik kontaktu przy „Zrobione”, „To kończy zadanie”, szablony wiadomości, przegląd lejka, kategoria prognozy, strona Zespół, cel aktywności, dolny pasek na telefonie, porządek Ustawień |
 | `tests/kalendarz.test.js` | Wolne terminy (dni, godziny, bufor), dostępność, okno „Umów spotkanie”, zaproszenie .ics, odwołanie, podgląd strony klienta z nowym leadem, spotkania dziś na Pulpicie, „Odbyło się” z kolejnym krokiem, szablon z linkiem |
 | `tests/glos.test.js` | Parser Hermes Voice na przykładowych zdaniach, zapis i powiązania, wykrywanie istniejących rekordów, wejścia głosowe w formularzach i notatkach |
 

@@ -41,8 +41,8 @@ click(`.wk-ev[data-id="${appt.id}"]`);
 ok(!!d.querySelector('#apptCard') && /Demo produktu/.test(txt('#apptCard')) && !!d.querySelector('#apptCard [data-act="appt-move"]'), 'karta spotkania z działaniami');
 ok(/@/.test(txt('#apptCard .ap-who')), 'karta pokazuje kontakt');
 
-/* przełożenie: nowy termin, krok idzie za spotkaniem, historia */
-E(`find('deal', '${id}').nextStep = 'Demo produktu: x'; find('deal', '${id}').nextDate = '${mon}'`);
+/* przełożenie: nowy termin, plan szansy idzie za spotkaniem, historia */
+E(`dropTasks('deal', '${id}')`);
 click('#apptCard [data-act="appt-move"]');
 ok(/Przełóż spotkanie/.test(txt('.modal')) && !d.querySelector('#sch-rec'), 'okno przełożenia bez wyboru klienta');
 const at2 = E(`wkAdd('${mon}', 1)`) + 'T13:00';
@@ -50,7 +50,7 @@ d.querySelector('#sch-d').value = at2.slice(0, 10); d.querySelector('#sch-t').va
 submit('#schForm');
 const moved = E(`db.activity.find(a => a.id === '${appt.id}')`);
 ok(moved.at === at2 && moved.end === at2.slice(0, 11) + '14:00' && moved.seq === 1, 'spotkanie przełożone z tą samą długością');
-ok(E(`find('deal', '${id}').nextDate`) === at2.slice(0, 10), 'następny krok przesunięty');
+ok(E(`planOf('deal', find('deal', '${id}')).due`) === at2.slice(0, 10), 'plan szansy przesunięty razem ze spotkaniem');
 ok(E(`db.activity.some(a => a.rid === '${id}' && /Przełożono spotkanie/.test(a.text))`), 'wpis w historii');
 ok(/Spotkanie przełożone/.test(txt('.modal')) && /SEQUENCE:1/.test(E(`apptIcs(db.activity.find(a => a.id === '${appt.id}'))`)), 'potwierdzenie i zaproszenie z nowym numerem wersji');
 click('[data-act="close-modal"]');

@@ -24,7 +24,11 @@ ok(E(`${by('Wdrożenie CRM')}.stage`) === 'Oferta' && E(`${by('Wdrożenie CRM')}
 ok(E(`${by('Strona www')}.stage`) === 'Wygrana' && E(`${by('Sklep online')}.stage`) === 'Przegrana', 'status won i lost zamyka szanse');
 ok(E(`${by('Audyt')}.stage`) === 'Kontakt' && E(`${by('Audyt')}.close`) === '2026-11-15', 'ręczne mapowanie etapu i data w formacie polskim');
 ok(E('db.company.length') === 3 && E('db.contact.length') === 3, 'firmy i osoby bez duplikatów');
-ok(E(`${by('Wdrożenie CRM')}.nextStep`) && E(`${by('Wdrożenie CRM')}.nextDate`) === E('today'), 'otwarte szanse dostają następny krok');
+ok(E(`noPlan('deal', ${by('Wdrożenie CRM')})`) && E(`todayItems().some(i => i.kind === 'noplan' && i.id === ${by('Wdrożenie CRM')}.id)`), 'otwarte szanse bez zadania w pliku czekają na Home');
+load('deal', 'Deal - Title,Organization - Name,Deal - Next activity subject,Deal - Next activity date\nZ zadaniem,Omega,Zadzwonić po decyzję,2026-12-30', 'z-zadaniem.csv');
+ok(E('imp.map.join()') === 'name,company,_task,_taskDate', 'kolumny z następną aktywnością rozpoznane');
+click('[data-act="imp-run"]');
+ok(E(`tasksOf('deal', ${by('Z zadaniem')}.id).map(t => t.title + t.due + t.type).join()`) === 'Zadzwonić po decyzję2026-12-30call', 'następna aktywność z importu staje się zadaniem');
 ok(E(`db.activity.some(a => a.rid === ${by('Audyt')}.id && /Pipedrive/.test(a.text))`), 'wpis w historii o imporcie');
 
 const hubspot = ['Record ID,Deal Name,Amount,Deal Stage,Close Date,Deal owner,Associated Company,Associated Contact',

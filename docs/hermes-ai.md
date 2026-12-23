@@ -13,7 +13,7 @@ Hermes AI to asystent wbudowany w CRM: odpowiada na pytania o dane, planuje dzie
 
 - **„Ask Hermes AI”** w górnym pasku albo `⌘J`. Panel otwiera się z prawej strony.
 - **„Zapytaj AI”** na karcie rekordu i w panelu firmy lub kontaktu. Pytania bez nazwy dotyczą wtedy tego rekordu.
-- **Podpowiedzi kroków** w oknie następnego kroku i propozycje „Ustaw jako następny krok” w odpowiedziach.
+- **Podpowiedzi zadań** na karcie i w oknie „Co dalej?” oraz przycisk dodający zaproponowane zadanie w odpowiedziach.
 - **Mikrofon** w polu pytania pozwala zadać pytanie głosem.
 
 ## Tryb lokalny
@@ -23,12 +23,12 @@ Bez klucza Hermes rozpoznaje intencję po słowach kluczowych i liczy odpowiedź
 | Pytanie | Odpowiedź |
 | --- | --- |
 | Co mam dziś zrobić? | Lista „Na dziś” i jedna rzecz o największej stawce |
-| Które szanse są zagrożone? | Szanse z krokiem po terminie, bez kroku, długo w etapie, bez kontaktu od 14 dni, po planowanym zamknięciu, duże z jedną osobą po stronie klienta |
+| Które szanse są zagrożone? | Szanse z zadaniem po terminie, bez zadania, długo w etapie, bez kontaktu od 14 dni, po planowanym zamknięciu, duże z jedną osobą po stronie klienta |
 | Jak idzie sprzedaż w tym miesiącu? | Wygrane względem celu, lejek, prognoza ważona, zamknięcia planowane na ten miesiąc |
 | Którym leadem zająć się najpierw? | Otwarte leady: najpierw pasujące do ICP, potem z najlepszych źródeł; czas czekania |
 | Podsumuj … | Stan rekordu, kontakty, ryzyka i trzy ostatnie wpisy z historii |
 | Czy skonwertować go na szansę? | Rada na podstawie statusu i ICP leada |
-| Zasugeruj następny krok | Krok z podpowiedzi etapu i termin, z przyciskiem do ustawienia |
+| Zasugeruj kolejne zadanie | Zadanie z podpowiedzi etapu i termin, z przyciskiem do dodania |
 | Napisz follow up do … | Szkic emaila dopasowany do etapu i ostatniego kontaktu, z kopiowaniem, otwarciem w poczcie i zapisem w historii |
 
 ## Tryb Claude API

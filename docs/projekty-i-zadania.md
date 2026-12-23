@@ -5,7 +5,7 @@ Specyfikacja dwóch modułów z wersji 0.11. Hermes prowadzi teraz klienta przez
 ```
 Pozyskanie (Leady) ──konwersja──▶ Sprzedaż (Szanse) ──wygrana──▶ Delivery (Projekty)
         │                              │                               │
-        └────────── następne kroki i zadania ──▶ Zadania (kolejka) ◀───┘
+        └────────────────── zadania ───────────▶ Zadania (kolejka) ◀───┘
 ```
 
 ## Projekty
@@ -14,16 +14,16 @@ Wzór: Projekty w Pipedrive. Projekt to realizacja tego, co klient kupił: wdro�
 
 ### Skąd się biorą
 
-- **Z wygranej szansy.** Po oznaczeniu szansy jako wygranej Hermes proponuje „Rozpocznij projekt”. Projekt dziedziczy firmę, kontakty, wartość, opiekuna i nazwę, a szansa i projekt są ze sobą powiązane (`deal.projectId` ↔ `project.dealId`).
+- **Z wygranej szansy.** Po oznaczeniu szansy jako wygranej Hermes proponuje „Rozpocznij projekt”. Projekt dziedziczy firmę, kontakty, wartość, właściciela i nazwę, a szansa i projekt są ze sobą powiązane (`deal.projectId` ↔ `project.dealId`).
 - **Ręcznie**, z listy projektów, tablicy albo panelu firmy.
 
 ### Tablica (kanban)
 
 - Kolumny to **fazy realizacji**. Domyślnie: Start, Planowanie, Realizacja, Odbiór. Na końcu stała kolumna **Zakończone**.
-- Przeciągnięcie karty do innej fazy zapisuje zmianę w historii i pyta o następny krok, tak jak w lejku szans. Upuszczenie na „Zakończone” zamyka projekt.
-- **Tablica jest edytowalna** tak samo jak lejek: w Profilu i ustawieniach, w zakładce Tablica projektów, zmieniasz nazwy faz, kolor, podpowiedź kroku i kolejność, dodajesz i usuwasz fazy (projekty z usuniętej fazy przechodzą do sąsiedniej). Fazę można też dodać przyciskiem „Dodaj fazę” na samej tablicy.
-- Karta pokazuje: firmę, nazwę, kondycję, postęp zadań (np. 3 z 5), następny krok i termin końca.
-- Filtry: opiekun, pokaż anulowane i wstrzymane.
+- Przeciągnięcie karty do innej fazy zapisuje zmianę w historii i pyta o zadanie, gdy projekt żadnego nie ma, tak jak w lejku szans. Upuszczenie na „Zakończone” zamyka projekt.
+- **Tablica jest edytowalna** tak samo jak lejek: w Profilu i ustawieniach, w zakładce Tablica projektów, zmieniasz nazwy faz, kolor, podpowiedź zadania i kolejność, dodajesz i usuwasz fazy (projekty z usuniętej fazy przechodzą do sąsiedniej). Fazę można też dodać przyciskiem „Dodaj fazę” na samej tablicy.
+- Karta pokazuje: firmę, nazwę, kondycję, postęp zadań (np. 3 z 5), najbliższe zadanie i termin końca.
+- Filtry: właściciel, pokaż anulowane i wstrzymane.
 
 ### Pola projektu
 
@@ -35,13 +35,12 @@ Wzór: Projekty w Pipedrive. Projekt to realizacja tego, co klient kupił: wdro�
 | `health` | Kondycja: Na torze, Zagrożony, Opóźniony |
 | `value` | Budżet projektu |
 | `start`, `end` | Start i planowany koniec; po terminie karta jest oznaczona |
-| `owner` | Opiekun (kierownik projektu) |
-| `nextStep`, `nextDate` | Następny krok, jak w leadach i szansach |
+| `owner` | Właściciel (kierownik projektu) |
 | `dealId`, `closedAt` | Szansa źródłowa i data zamknięcia |
 
 ### Karta projektu
 
-Ten sam układ co karta szansy: pasek faz, kluczowe liczby (budżet, postęp zadań, termin, kondycja, opiekun), następny krok, **lista zadań projektu z postępem**, kontakty, firma, szczegóły, powiązana szansa i oś czasu.
+Ten sam układ co karta szansy: pasek faz, kluczowe liczby (budżet, postęp zadań, termin, kondycja, właściciel), **lista zadań projektu z postępem**, kontakty, firma, szczegóły, powiązana szansa i oś czasu.
 
 ## Zadania
 
@@ -49,10 +48,9 @@ Wzór: zadania i kolejki w HubSpocie oraz szybkie dodawanie i priorytety z Todoi
 
 ### Co jest zadaniem
 
-Moduł zbiera w jednym miejscu dwa źródła:
+Zadania (`db.task`): dowolna liczba na rekord, z typem, priorytetem, terminem, godziną, osobą odpowiedzialną i powtarzaniem.
 
-1. **Zadania** (`db.task`): dowolna liczba na rekord, z typem, priorytetem, terminem, godziną, osobą odpowiedzialną i powtarzaniem.
-2. **Następne kroki** otwartych leadów, szans i projektów. Pokazują się jako zadania z etykietą „Następny krok”. Zamknięcie takiego zadania otwiera znane okno „Co dalej?”, więc zasada „każdy klient ma następny krok” nadal obowiązuje.
+Zamknięcie ostatniego zadania leada, szansy albo projektu otwiera okno „Co dalej?”, więc klient nie zostaje bez planu. Osobne pole „następny krok” zniknęło w wersji 0.34.
 
 ### Pola zadania
 
@@ -72,7 +70,7 @@ Moduł zbiera w jednym miejscu dwa źródła:
 
 - **Szybkie dodawanie** w stylu Todoist: „Zadzwonić do Jana jutro 10:00 p1 #Meble” rozpoznaje termin (dziś, jutro, pojutrze, dni tygodnia, „za 3 dni”, 12.12), godzinę, priorytet `p1`–`p4`, typ (zadzwonić, mail, spotkanie) i rekord po `#nazwa`. Podgląd rozpoznanych pól pojawia się pod polem.
 - **Widoki:** Na dziś (dziś i zaległe), Po terminie, Nadchodzące, Wszystkie otwarte, Zakończone.
-- **Filtry:** typ zadania, osoba odpowiedzialna, źródło (zadania i/lub następne kroki).
+- **Filtry:** typ zadania, osoba odpowiedzialna.
 - Lista pogrupowana według terminu: Po terminie, Dziś, Jutro, Ten tydzień, Później, Bez terminu. Kółko w kolorze priorytetu zamyka zadanie, klik w wiersz otwiera edycję, chip rekordu otwiera rekord.
 
 ### Kolejka (jak „Start tasks” w HubSpocie)
@@ -80,13 +78,13 @@ Moduł zbiera w jednym miejscu dwa źródła:
 „Rozpocznij kolejkę” bierze zadania z bieżącego widoku i prowadzi przez nie po kolei:
 
 - po lewej zadanie: treść, typ, priorytet, termin, notatka;
-- po prawej kontekst rekordu: firma, kontakty z telefonem i mailem, następny krok, ostatnia aktywność i pole do szybkiego zapisu rozmowy, maila lub notatki w historii rekordu;
+- po prawej kontekst rekordu: firma, kontakty z telefonem i mailem, ostatnia aktywność i pole do szybkiego zapisu rozmowy, maila lub notatki w historii rekordu;
 - akcje: **Zrobione i dalej**, **Przełóż** (jutro, za 3 dni, za tydzień), **Pomiń**, **Zakończ kolejkę**;
 - pasek postępu „Zadanie 2 z 7” i podsumowanie na końcu (zrobione, przełożone, pominięte).
 
 ### Integracje z resztą Hermesa
 
-- Lista „Na dziś” na ekranie Home pokazuje zadania na dziś i zaległe obok następnych kroków.
+- Lista „Na dziś” na ekranie Home pokazuje zadania na dziś i zaległe oraz rekordy bez zadania.
 - Karta leada, szansy i projektu oraz panel firmy i kontaktu mają sekcję „Zadania” z dodawaniem.
 - Zamknięte zadanie zapisuje się w historii powiązanego rekordu („Zrobione”).
 - Zadanie powtarzalne po zamknięciu tworzy kolejne z nowym terminem.
@@ -95,7 +93,7 @@ Moduł zbiera w jednym miejscu dwa źródła:
 ## Zapis i serwer
 
 - Nowe kolekcje `db.project` i `db.task`, nowe ustawienie `settings.phases`. Starsze kopie i dane wczytują się bez zmian, brakujące pola uzupełnia `migrateDb()`.
-- Serwer przyjmuje typy `project` i `task`. Widoczność „tylko swoje” obejmuje projekty (po opiekunie) i zadania (po osobie odpowiedzialnej i rekordzie, którego dotyczą). Fazy projektów są ustawieniem firmy.
+- Serwer przyjmuje typy `project` i `task`. Widoczność „tylko swoje” obejmuje projekty (po właścicielu) i zadania (po osobie odpowiedzialnej i rekordzie, którego dotyczą). Fazy projektów są ustawieniem firmy.
 
 ## Poza zakresem tej wersji
 
@@ -202,5 +200,5 @@ Szczegóły i uzasadnienie: [raport](raporty/zadania-wzorem-todoist-0.30.md).
 - **Pasek kolejki** (`queueBar()`, klasa `.qbar`) jest pierwszym elementem karty i przykleja się pod górnym paskiem; po przewinięciu dostaje klasę `.stuck` i chowa notatkę oraz podgląd następnego zadania.
 - **Akcje i skróty:** `D` lub Enter zrobione i dalej, `S` pomiń, `1` / `3` / `7` przełóż, `←` poprzednie (`queuePrev`), `Esc` zakończ (`queueExit`). Skróty działają tylko na karcie bieżącego zadania; na innej karcie Enter wraca do zadania (`queueBack`).
 - **Liczniki:** `q.res` pamięta wynik każdego zadania (done, moved, skipped), więc „Poprzednie” cofa licznik, a zadanie zamknięte poza paskiem dolicza się przy „Dalej”.
-- **Wyróżnienie:** bieżące zadanie na karcie ma klasę `.q-cur` (wiersz zadania albo blok „Następny krok”).
+- **Wyróżnienie:** bieżące zadanie na karcie ma klasę `.q-cur` (wiersz zadania).
 - Testy: `tests/kolejka-hubspot-0.31.test.js`.
