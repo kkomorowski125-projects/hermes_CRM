@@ -12,6 +12,6 @@
   },
   "engines": { "node": ">=22" },
   "devDependencies": {
-    "jsdom": "^24.1.0"
+    "jsdom": "^31.3.0"
   }
 }
