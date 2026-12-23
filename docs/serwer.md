@@ -84,14 +84,15 @@ Widoczność „Tylko swoje” ukrywa leady, szanse i projekty innych opiekunów
 Rekordy są w jednej tabeli `records` (firma, typ, identyfikator, dane JSON, opiekun, czas zmiany, autor, znacznik usunięcia). Interfejs dalej pracuje na obiekcie `db` w pamięci, a moduł serwera w `index.html` porównuje go z ostatnią wersją z serwera:
 
 1. **Start:** `GET /api/state` zwraca wszystkie widoczne rekordy, ustawienia firmy i kursor czasu.
-2. **Zapis:** każde `save()` planuje synchronizację po 450 ms. Wysyłane są tylko rekordy, które się zmieniły, i identyfikatory usuniętych (`POST /api/sync`). Przy zmienionym rekordzie idą też poprzednie wartości zmienionych pól (`was`), dzięki czemu serwer zapisuje tylko te pola. Ustawienia firmy (tylko zmienione) wysyła administrator, preferencje osoby każdy.
-3. **Zmiany innych:** co 20 sekund i po powrocie do karty `GET /api/changes?since=kursor` zwraca rekordy zmienione od ostatniego razu. Rekord zmieniony na tym urządzeniu czeka, aż zmiana trafi na serwer, a otwarty formularz wstrzymuje pobieranie, żeby jego zapis nie cofnął cudzej zmiany.
-4. **Konflikty:** zmiany w różnych polach łączą się. Gdy dwie osoby zmienią to samo pole, wygrywa późniejszy zapis, a jego autor widzi komunikat z nazwą pola (`conflicts` w odpowiedzi). Odrzucone zmiany (brak uprawnień) wracają do wersji z serwera z komunikatem.
-5. **Bez połączenia:** niewysłane zmiany mają kopię w przeglądarce (`hermes-outbox|firma|osoba|karta` w `localStorage`). Przetrwają odświeżenie, zamknięcie karty i wygaśnięcie sesji, a po ponownym otwarciu trafiają na serwer przed pobraniem danych. Kopia znika po udanym zapisie. Bez internetu nie można otworzyć danych firmy od nowa, można tylko dalej pracować w otwartej karcie.
+2. **Zapis:** każde `save()` od razu dopisuje różnicę do kolejki `hermes-outbox` w IndexedDB i planuje synchronizację po 450 ms. Klucz wpisu to firma, osoba, karta, typ i identyfikator. Karta wysyła i kasuje tylko wpisy, które sama zapisała albo przejęła przy wczytaniu. Przy wpisie jest wersja bazowa z serwera. Przy zmienionym rekordzie idą też poprzednie wartości zmienionych pól (`was`), dzięki czemu serwer zapisuje tylko te pola. Wysyłane są paczki do 1000 zmian (`POST /api/sync`). Ustawienia firmy (tylko zmienione) wysyła administrator, preferencje osoby każdy.
+3. **Zmiany innych:** co 20 sekund i po powrocie do karty `GET /api/changes?since=kursor` zwraca rekordy zmienione od ostatniego razu. Zmiany w różnych polach łączą się z lokalną, niewysłaną zmianą. Gdy obie strony zmieniły to samo pole, na ekranie zostaje wersja z serwera, a lokalna trafia do odłożonych. Otwarte okno wstrzymuje pobieranie, żeby jego zapis nie cofnął cudzej zmiany.
+4. **Po zalogowaniu:** aplikacja pobiera stan, ustawia punkt odniesienia z serwera i nakłada kolejkę tej osoby. Wpisy z zamkniętych kart są przejmowane. Starszy wpis idzie pierwszy. Gdy serwer ma to samo co baza, zmiana idzie na serwer. Gdy serwer ma już tę zmianę, wpis znika. Gdy serwer ma zmiany w innych polach, obie wersje się łączą. Gdy zmieniono to samo pole, zmiana nie nadpisuje serwera i trafia do odłożonych.
+5. **To samo pole przy wysyłce:** jeśli ktoś zapisał to pole, zanim zmiana doszła na serwer, wygrywa późniejszy zapis, a jego autor widzi komunikat z nazwą pola (`conflicts` w odpowiedzi).
+6. **Błędy:** 400 i 413 dzielą paczkę na pół, aż zostanie wadliwy rekord. 403 i nierozdzielny błąd odkładają zmianę. Zmiana rekordu usuniętego na podstawie RODO znika z kolejki. Odłożone nie są ponawiane. Można je pobrać albo odrzucić po potwierdzeniu. 429, 5xx i brak sieci są ponawiane. Gdy zapis do magazynu się nie uda, kolejka przechodzi do pamięci karty, zmiany są wysyłane, a zamknięcie karty ostrzega, jeśli coś zostało niewysłane.
+
+Stan synchronizacji widać pod nazwą firmy w menu: „Zsynchronizowano”, „Niewysłane zmiany: 3”, „Brak połączenia, ponawianie…” albo „Tylko podgląd”. Licznik nie obejmuje zmian odłożonych.
 
 SQLite ma jedno połączenie, więc w trakcie transakcji pozostałe zapytania czekają w kolejce (`server/src/db.ts`).
-
-Stan synchronizacji widać pod nazwą firmy w menu: „Zsynchronizowano”, „Zapisywanie zmian”, „Brak połączenia, ponowię” albo „Tylko podgląd”. Przeglądarka ostrzega przed zamknięciem karty tylko wtedy, gdy nie udało się zapisać kopii zmian.
 
 ## API
 

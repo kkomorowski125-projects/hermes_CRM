@@ -1,0 +1,13 @@
+---
+description: Granice produktu Hermes
+alwaysApply: true
+---
+- Projektuj dla jednej osoby. Nie dodawaj ról, uprawnień, wielu lejków, własnych obiektów ani masowych sekwencji.
+- Rdzeń jest stały: encje, pięć ekranów, model zadania, kolejność w Dziś. Nie dodawaj do niego ustawień.
+- Personalizacja tylko w siedmiu miejscach: etapy, pola własne, playbooki, przepisy, widoki, moduły, uprawnienia agentów. Każde ma limit.
+- Automatyzacja to przepis z parametrami, nie dowolny kreator.
+- Każdy ekran ma jedną główną czynność i jeden główny przycisk.
+- Nowe pole wymaga odpowiedzi: jaką decyzję zmienia? Bez odpowiedzi pole nie powstaje.
+- Pierwszy wybór to automatyzacja, drugi wartość domyślna, trzeci pytanie do użytkownika.
+- Każda zmiana, która usuwa albo zamyka, ma „Cofnij” przez co najmniej 8 sekund.
+- Agent AI proponuje, użytkownik zatwierdza. Agent nigdy sam nie wysyła wiadomości, nie usuwa i nie zamyka spraw.

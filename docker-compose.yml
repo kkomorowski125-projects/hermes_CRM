@@ -28,9 +28,11 @@ services:
     environment:
       DATABASE_URL: postgres://hermes:${POSTGRES_PASSWORD:-hermes}@db:5432/hermes
       PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
-      TRUST_PROXY: ${TRUST_PROXY:-}
+      # Adres klienta podaje tylko Caddy z sieci prywatnej kontenerów
+      TRUST_PROXY: ${TRUST_PROXY:-uniquelocal}
+    # Domyślnie tylko ten komputer. Ruch z internetu przyjmuje Caddy (profil https)
     ports:
-      - "${APP_PORT:-3000}:3000"
+      - "${APP_PORT:-127.0.0.1:3000}:3000"
 
   # Szyfrowane kopie bazy co noc do ./backups (wymaga BACKUP_PASSPHRASE w .env)
   backup:
