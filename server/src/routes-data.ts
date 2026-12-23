@@ -9,7 +9,7 @@ import { dispatch, eventsFor, type HookEvent } from './webhooks.js';
 
 export const TYPES = ['company', 'contact', 'lead', 'deal', 'project', 'task', 'activity'] as const;
 type RType = typeof TYPES[number];
-/** Rekordy z opiekunem (kolumna owner): leady, szanse, projekty i zadania (osoba odpowiedzialna) */
+/** Rekordy z właścicielem (kolumna owner): leady, szanse, projekty i zadania (osoba odpowiedzialna) */
 export const OWNED = ['lead', 'deal', 'project', 'task'];
 /** Rekordy, których historia i zadania znikają razem z nimi przy widoczności „tylko moje” */
 const PARENTS = ['lead', 'deal', 'project'];
@@ -26,7 +26,7 @@ async function loadAll(db: Db, orgId: string, since?: string): Promise<Rec[]> {
     : await db.all('SELECT type, id, data, deleted, updated_at FROM records WHERE org_id = ? AND deleted = 0', [orgId]);
   return rows.map(r => ({ type: r.type, id: r.id, data: parseJson(r.data, {}), deleted: !!Number(r.deleted), updated_at: r.updated_at }));
 }
-/** Widoczność „tylko moje”: leady, szanse i projekty innych opiekunów oraz ich historia są ukryte.
+/** Widoczność „tylko moje”: leady, szanse i projekty innych właścicieli oraz ich historia są ukryte.
  *  Zadanie jest widoczne, gdy jest przypisane do tej osoby (jak w HubSpocie) albo dotyczy jej rekordu. */
 function visibleFilter(c: Ctx, all: Rec[]) {
   if (c.visibility !== 'own' || c.role === 'admin') return all;

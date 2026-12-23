@@ -115,4 +115,4 @@ Migracje bazy uruchamiają się same przy starcie serwera.
 
 1. W prototypie pobierz kopię zapasową (Profil i ustawienia → Ogólne → Pobierz kopię).
 2. Na serwerze zaloguj się jako administrator i wczytaj tę kopię w tym samym miejscu.
-3. Zaproś zespół. Opiekunowie rekordów to imiona i nazwiska, więc osoby powinny przy zaproszeniu podać takie same, jak w profilach handlowców w prototypie.
+3. Zaproś zespół. Właściciele rekordów to imiona i nazwiska, więc osoby powinny przy zaproszeniu podać takie same, jak w profilach handlowców w prototypie.

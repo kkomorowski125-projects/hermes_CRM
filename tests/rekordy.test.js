@@ -23,13 +23,14 @@ click('[data-page="list"][data-obj="lead"]');click('[data-act="open"][data-obj="
 ok(E('state.page')==='record'&&!!d.querySelector('.stagebar'),'lead record page');
 ok(d.querySelectorAll('.rec-side .assoc').length===3,'company + 2 contacts: '+d.querySelectorAll('.rec-side .assoc').length);
 ok(txt('.crumbs').includes('Leady'),'crumbs: '+txt('.crumbs'));
-// complete step → locked; skip X
-click('.rec-next [data-act="done"]');ok(E('modalLock')&&!!d.querySelector('[data-act="step-skip"]'),'locked complete modal with X');
-ok(!!d.querySelector('[data-act="step-convert"]'),'lead close-row convert');
-click('[data-act="step-skip"]');ok(!E('isModal()')&&E("find('lead','l6').nextStep")==='','skip clears step');
-ok(E("db.activity.slice(0,2).map(a=>a.type).join()")==='system,task','skip logged');
-// set step via nextstep
-click('[data-act="nextstep"][data-obj="lead"]');d.querySelector('#ns-text').value='Demo dla dyrektorki';submit('#nextForm');ok(E("find('lead','l6').nextStep")==='Demo dla dyrektorki','set lead step');
+// ostatnie zadanie: wykonane w historii, okno „Co dalej?” można pominąć
+click('#rec-tasks [data-act="task-done"]');ok(!!d.querySelector('#fuForm [data-act="fu-skip"]'),'okno „Co dalej?” z pominięciem');
+ok(!!d.querySelector('[data-act="fu-close"][data-v="convert"]'),'lead close-row convert');
+click('.mfoot [data-act="fu-skip"]');ok(!E('isModal()')&&E("noPlan('lead', find('lead','l6'))"),'pominięcie zostawia leada bez zadania');
+ok(E('db.activity[0].type')==='task'&&/Zadanie wykonane/.test(txt('#rec-tl')),'wykonane zadanie na osi czasu');
+ok(!!d.querySelector('#rec-tasks .no-plan [data-act="plan-hint"]'),'karta podpowiada zadanie, gdy nie ma planu');
+// zadanie z karty
+d.querySelector('#rec-tasks [data-role="tquick"]').value='Demo dla dyrektorki';submit('#rec-tasks .task-quick');ok(E("planOf('lead', find('lead','l6')).title")==='Demo dla dyrektorki'&&E("planOf('lead', find('lead','l6')).due")===E('addDays(1)'),'zadanie dodane z karty, domyślnie na jutro');
 // convert
 click('[data-act="rec-convert"]');submit('#convForm');ok(d.querySelector('#cvErr').className==='warn','convert needs ICP+interest');
 d.querySelector('[name="interest"]').checked=true;d.querySelector('#cv-value').value='18 000';submit('#convForm');
@@ -49,10 +50,10 @@ ok(E("db.activity[0].outcome")==='Nie odebrano'&&!!E("db.activity[0].who"),'call
 click('[data-act="tlf"][data-v="call"]');ok([...d.querySelectorAll('#rec-tl .timeline li')].every(li=>li.className==='t-call'),'timeline filter');
 // won / reopen
 const id=nd.id;click('[data-act="rec-won"]');ok(E(`find('deal','${id}').stage`)==='Wygrana'&&!!d.querySelector('.banner.ok'),'won + banner');
-click('[data-act="rec-reopen"]');ok(E('modalLock'),'reopen asks for step');click('[data-act="step-cancel"]');ok(E(`find('deal','${id}').stage`)==='Wygrana','cancel reverts');
+click('[data-act="rec-reopen"]');ok(/Cofnij/.test(txt('#toast')),'ponowne otwarcie szansy z zadaniem nie pyta o plan');click('[data-act="toast-act"]');ok(E(`find('deal','${id}').stage`)==='Wygrana','cancel reverts');
 // stagebar on deal d2
-click('[data-act="go"][data-page="pipeline"]');click('[data-act="open"][data-id="d2"]');click('[data-act="rec-stage"][data-v="Oferta"]');ok(E('modalLock'),'stagebar → step modal');
-click('[data-act="step-skip"]');ok(E("find('deal','d2').stage")==='Oferta','skip keeps stage');
+click('[data-act="go"][data-page="pipeline"]');click('[data-act="open"][data-id="d2"]');E("dropTasks('deal','d2'); render()");click('[data-act="rec-stage"][data-v="Oferta"]');ok(!!d.querySelector('#planForm [data-act="plan-undo"]'),'stagebar → plan modal');
+click('#planForm .mhead [data-act="close-modal"]');ok(E("find('deal','d2').stage")==='Oferta','skip keeps stage');
 ok(txt('.crumbs').startsWith('Szanse'),'back crumb from pipeline');
 // Esc back
 d.body.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));ok(E('state.page')==='pipeline','Esc → back');
@@ -70,7 +71,7 @@ d.querySelector('#n-_company').value='Firma Testowa';d.querySelector('#n-_cname'
 const L=E('db.lead[0]');ok(L.name==='Firma Testowa'&&L.contacts.length===1&&E(`nameOf('company','${L.company}')`)==='Firma Testowa','quick lead creates company+contact');
 // quick add deal from contact drawer
 click('[data-page="list"][data-obj="contact"]');click('[data-act="open"][data-obj="contact"][data-id="p1"]');click('.drawer [data-act="add"][data-obj="deal"]');
-ok(d.querySelector('#n-_cname').value==='Jan Dąb','preset contact');d.querySelector('#n-name').value='Nowa szafa';d.querySelector('#n-nextStep').value='Wycena';submit('#addForm');
+ok(d.querySelector('#n-_cname').value==='Jan Dąb','preset contact');d.querySelector('#n-name').value='Nowa szafa';d.querySelector('#n-task').value='Wycena';submit('#addForm');
 ok(E("db.deal[0].contacts[0]")==='p1'&&E("db.deal[0].company")==='c1','deal from contact');
 ok(txt('.drawer').includes('Nowa szafa'),'drawer lists new deal');
 click('[data-act="close-drawer"]');

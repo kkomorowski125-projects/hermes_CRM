@@ -15,7 +15,7 @@ Hermes mówi solo founderowi, do kogo się teraz odezwać, i pilnuje, żeby żad
 | Zasada | Co oznacza w praktyce |
 | --- | --- |
 | Jedna czynność naraz | Aplikacja prowadzi do jednej sprawy, nie do pulpitu z wieloma równymi listami |
-| Nawyk przed funkcją | Funkcja wchodzi, gdy wzmacnia codzienny kontakt, następny krok, szybką odpowiedź, zapis od razu albo cotygodniowy przegląd lejka |
+| Nawyk przed funkcją | Funkcja wchodzi, gdy wzmacnia codzienny kontakt, zaplanowane zadanie, szybką odpowiedź, zapis od razu albo cotygodniowy przegląd lejka |
 | Zero prowadzenia bazy | Najpierw automatyczny zapis, potem wartość domyślna, na końcu pytanie |
 | Agent proponuje, człowiek decyduje | Praca AI jest widoczna, uzasadniona i odwracalna |
 | Dane są święte | Żadna zmiana nie ginie. Eksport całości jest zawsze dostępny |
@@ -24,7 +24,7 @@ Rdzeń zostaje stały: firma, osoba, lead, szansa, zadanie, aktywność oraz zas
 
 ## Co już działa w 0.33
 
-- Następny krok przy zmianie etapu i przy zamykaniu zadania.
+- Pytanie o kolejne zadanie przy zmianie etapu i przy zamykaniu ostatniego zadania.
 - Szybkie dodanie leada, kolejka zadań na kartach rekordów, skróty i tryb ciemny.
 - Serwer z kontami, synchronizacją, importem CSV i umawianiem spotkań.
 - Kalendarz Google i Gmail: spotkania i emaile z klientami trafiają do historii.

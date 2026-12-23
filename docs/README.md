@@ -14,7 +14,7 @@
 | [Hermes Voice](hermes-voice.md) | Wprowadzanie głosem i reguły parsera |
 | [Design system](design-system.md) | Kolory, typografia, komponenty |
 | [Język interfejsu](jezyk-interfejsu.md) | Zasady pisania tekstów i dopasowania do układu |
-| [Słownik pojęć](slownik.md) | Lead, szansa, następny krok i inne pojęcia, jednoznacznie |
+| [Słownik pojęć](slownik.md) | Lead, szansa, zadanie i inne pojęcia, jednoznacznie |
 | [Testy](testy.md) | Uruchamianie i pisanie testów, zrzuty ekranu |
 | [Instalacja na Macu](instalacja-mac.md) | Instalator macOS, usługa w tle, aktualizacja |
 | [Projekty i Zadania](projekty-i-zadania.md) | Realizacja po wygranej, zadania, kolejka i szybkie dodawanie |

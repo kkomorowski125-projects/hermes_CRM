@@ -21,7 +21,7 @@ export async function sendWelcome(app: FastifyInstance, u: { id: string; email: 
       '1. Wgraj leady i szanse: z pliku CSV albo prosto z eksportu Pipedrive, HubSpot lub Livespace.',
       '2. Ustaw cel sprzedaży na miesiąc, żeby Hermes liczył postęp i prognozę.',
       '3. Zaproś zespół w Ustawieniach, w zakładce Zespół.',
-      'Każdy otwarty lead i szansa mają w Hermesie następny krok. Rano dostaniesz plan dnia z tym, co czeka.'
+      'Każdy otwarty lead i szansa powinny mieć w Hermesie zaplanowane zadanie. Rano dostaniesz plan dnia z tym, co czeka.'
     ], { label: 'Otwórz Hermesa', url: app.cfg.publicUrl + '/' }, 'Masz pytanie? Odpowiedz na tę wiadomość.')
   }));
 }
@@ -57,12 +57,12 @@ export async function runOnboarding(app: FastifyInstance, at = new Date()) {
         to: a.email, subject: team > 1 ? 'Jak idzie sprzedaż w zespole?' : 'Sprzedajesz z kimś? Zaproś zespół',
         ...layout(team > 1 ? [
           `${first(a.name)}, w ${a.org_name} pracuje już ${team} osób.`,
-          'W Analityce wybierz opiekuna, żeby zobaczyć wyniki każdej osoby względem jej celu. Rola Podgląd przyda się księgowej albo wspólnikowi, który tylko patrzy.',
+          'W Analityce wybierz właściciela, żeby zobaczyć wyniki każdej osoby względem jej celu. Rola Podgląd przyda się księgowej albo wspólnikowi, który tylko patrzy.',
           'Hermes AI odpowie na pytanie „Które szanse są zagrożone?” w kilka sekund.'
         ] : [
           `${first(a.name)}, Hermes działa najlepiej, gdy cały zespół pracuje na jednym lejku.`,
           'W Ustawieniach, w zakładce Zespół, zaprosisz handlowca, wspólnika albo księgową. Każdy dostanie rolę i zobaczy tylko to, co powinien.',
-          'Każdy rano dostaje własny plan dnia, a Ty widzisz, czy żaden klient nie został bez następnego kroku.'
+          'Każdy rano dostaje własny plan dnia, a Ty widzisz, czy żaden klient nie został bez zaplanowanego zadania.'
         ], { label: 'Otwórz Hermesa', url: cfg.publicUrl + '/' })
       }))) sent++;
     }

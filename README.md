@@ -2,7 +2,7 @@
 
 [![Testy](https://github.com/kkomorowski125-projects/hermes_CRM/actions/workflows/tests.yml/badge.svg)](https://github.com/kkomorowski125-projects/hermes_CRM/actions/workflows/tests.yml)
 
-Prosty, AI-native CRM dla małych firm, zaprojektowany dla foundera, który sam sprzedaje. Prowadzi klienta przez trzy procesy: pozyskanie (leady), sprzedaż (szanse) i realizację (projekty). Hermes pilnuje, żeby każdy klient miał następny krok, zbiera wszystkie zadania w jednej liście na dziś, a dane możesz dodawać głosem.
+Prosty, AI-native CRM dla małych firm, zaprojektowany dla foundera, który sam sprzedaje. Prowadzi klienta przez trzy procesy: pozyskanie (leady), sprzedaż (szanse) i realizację (projekty). Hermes pilnuje, żeby każdy klient miał zaplanowane zadanie, zbiera wszystkie zadania w jednej liście na dziś, a dane możesz dodawać głosem.
 
 ![Ekran Home z listą „Na dziś”](docs/img/pulpit.png)
 
@@ -48,14 +48,14 @@ Albo bez Dockera: `cd server && npm install && npm run dev` (baza SQLite w pliku
 | Obszar | Najważniejsze funkcje |
 | --- | --- |
 | Leady i szanse | Osobne obiekty: lead to potencjalny klient, szansa to klient w procesie sprzedaży. Konwersja z checklistą ICP i zainteresowania, odrzucenie z powodem. Każdy obiekt w widoku Lista albo Pipeline. |
-| Następny krok i zadania | Każdy otwarty lead i szansa ma krok z terminem; zamknięcie wymusza kolejny. Do tego dowolnie wiele zadań z terminem i osobą, lista „Na dziś” z grupami Zaległe, Na dziś i Bez planu oraz poranny plan emailem. |
-| Karty rekordów | Pełny ekran jak w HubSpocie czy Pipedrive: pasek etapów z decyzją Wygrana / Przegrana na końcu, kluczowe liczby, firma i wiele kontaktów z emailem i telefonem, aktywności z wynikiem rozmowy, oś czasu z filtrami. |
+| Zadania przy kliencie | Zadania z terminem i osobą na karcie leada i szansy, z odhaczaniem i wynikiem w historii. Zamknięcie ostatniego pyta, co dalej. Do tego lista „Na dziś” z grupami Zaległe, Na dziś i Bez planu oraz poranny plan emailem. |
+| Karty rekordów | Pełny ekran jak w HubSpocie czy Pipedrive: pasek etapów z decyzją Wygrana / Przegrana na końcu, kluczowe liczby, firma i wiele kontaktów z emailem i telefonem, zadania na górze, historia z efektem każdego działania i filtrami. |
 | Oferty i automatyzacje | Katalog produktów, pozycje w szansie z rabatem i VAT, oferta z linkiem do akceptacji online, reguły tworzące zadania i przydzielające leady, webhooki dla Zapiera i Make. |
-| Pipeline | Kanban szans z etapami edytowanymi jak w HubSpocie (prawdopodobieństwo, alarm po N dniach, wymagane dane), kanban leadów i tablica projektów, przeciąganie, widok zwarty, filtr opiekuna. |
+| Pipeline | Kanban szans z etapami edytowanymi jak w HubSpocie (prawdopodobieństwo, alarm po N dniach, wymagane dane), kanban leadów i tablica projektów, przeciąganie, widok zwarty, filtr właściciela. |
 | Projekty | Wdrożenia na tablicy z edytowalnymi fazami i budżetem godzin, abonamenty z MRR, odnowieniami i pakietem godzin, logowanie czasu pracy. |
 | Abonamenty | MRR, ARR, zmiana netto (nowy, ekspansja, utracony MRR), odnowienia z decyzją, klienci do uwagi. |
 | Kalendarz i umawianie | Meeting scheduler jak Cal.com: typy spotkań z własnymi linkami, godziny pracy na każdy dzień, polskie święta, strona dla klienta z kalendarzem miesiąca. Tydzień na siatce godzin, karta spotkania, przekładanie z nowym zaproszeniem .ics. Rezerwacja trafia do CRM jako spotkanie przy szansie albo leadzie. |
-| Zadania | Wszystkie zadania i następne kroki w jednym miejscu, kolejka ze skrótami jak w HubSpocie, pętla follow-up jak w Pipedrive, cel dnia i seria, szybkie dodawanie jak w Todoist. |
+| Zadania | Wszystkie zadania w jednym miejscu, kolejka ze skrótami jak w HubSpocie, pętla follow-up jak w Pipedrive, cel dnia i seria, szybkie dodawanie jak w Todoist. |
 | Design | Modern Precision: tokeny kolorów, Inter, tryb jasny, ciemny i systemowy, dyskretny ruch, wersja mobilna (PWA), spójny język według [zasad pisania](docs/jezyk-interfejsu.md). |
 | Hermes Voice | Dodawanie firmy, kontaktu, leada i szansy głosem, także wszystko naraz, z podglądem przed zapisem. |
 | Hermes AI | Plan dnia, zagrożone szanse, kolejność leadów, podsumowania i szkice wiadomości. Działa lokalnie albo z kluczem Claude API. |

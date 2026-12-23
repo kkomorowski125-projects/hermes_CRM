@@ -41,13 +41,13 @@ click('[data-act="demo-quick"]');
 
   /* odwołanie lokalne da się cofnąć */
   const a = E(`db.activity.find(a => a.type === 'appt' && a.via === 'booking' && !a.cancelled)`);
-  const rec0 = E(`(r => [r.nextStep, r.nextDate])(apptRec(db.activity.find(x => x.id === '${a.id}')))`);
+  const rec0 = E(`(r => [planOf('lead', r), db.task.length])(apptRec(db.activity.find(x => x.id === '${a.id}')))`);
   const n0 = E('db.activity.length');
   E(`openAppt('${a.id}')`);
   click('#apptCard [data-act="appt-cancel"]');
   ok(E(`!!db.activity.find(x => x.id === '${a.id}').cancelled`) && /Cofnij/.test(txt('#toast')), 'odwołano, z przyciskiem Cofnij');
   click('#toast [data-act="toast-act"]');
-  ok(!E(`db.activity.find(x => x.id === '${a.id}').cancelled`) && E('db.activity.length') === n0 && JSON.stringify(E(`(r => [r.nextStep, r.nextDate])(apptRec(db.activity.find(x => x.id === '${a.id}')))`)) === JSON.stringify(rec0), 'Cofnij przywraca spotkanie, krok i historię');
+  ok(!E(`db.activity.find(x => x.id === '${a.id}').cancelled`) && E('db.activity.length') === n0 && JSON.stringify(E(`(r => [planOf('lead', r), db.task.length])(apptRec(db.activity.find(x => x.id === '${a.id}')))`)) === JSON.stringify(rec0), 'Cofnij przywraca spotkanie, zadania i historię');
 
   /* rezerwacja z linku na serwerze: odwołanie wymaga drugiego kliknięcia */
   E(`SRV.on = true; db.activity.find(x => x.id === '${a.id}').bookingId = 'bk_x'`);

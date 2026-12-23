@@ -29,7 +29,7 @@ chg('[data-rate="EUR"]', '4,25');
 /* ---------- formularze i konwersje ---------- */
 E("openAdd('deal')");
 ok(!!d.querySelector('#addForm .money-in select[name="cur"]') && d.querySelector('#addForm [name="cur"]').value === 'PLN', 'formularz szansy: wybór waluty');
-d.querySelector('#n-name').value = 'Licencja Berlin'; d.querySelector('#n-_company').value = 'Berlin GmbH'; d.querySelector('#n-value').value = '12 000'; d.querySelector('#addForm [name="cur"]').value = 'EUR'; d.querySelector('#n-nextStep').value = 'Demo'; submit('#addForm');
+d.querySelector('#n-name').value = 'Licencja Berlin'; d.querySelector('#n-_company').value = 'Berlin GmbH'; d.querySelector('#n-value').value = '12 000'; d.querySelector('#addForm [name="cur"]').value = 'EUR'; d.querySelector('#n-task').value = 'Demo'; submit('#addForm');
 const nd = E("db.deal.find(x=>x.name==='Licencja Berlin')");
 ok(nd && nd.cur === 'EUR' && nd.value === 12000, 'nowa szansa w euro');
 E("openConvert('l2')");

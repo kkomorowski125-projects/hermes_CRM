@@ -23,13 +23,13 @@ click('.split-mic');ok(E('vc.open')&&E("vc.phase")==='type','voice opens (type f
 click('[data-act="vc-example"][data-i="0"]');ok(d.querySelector('#vc-text').value.startsWith('Nowy lead'),'example fills');
 click('[data-act="vc-process"]');await wait(50);ok(E("vc.phase")==='review'&&d.querySelectorAll('.vc-card.on').length===3,'review: '+d.querySelectorAll('.vc-card.on').length+' cards on');
 click('[data-act="vc-save"]');
-const l=E("db.lead[0]");ok(l.name==='Kwiaciarnia Róża'&&l.contacts.length===1&&l.source==='Polecenie'&&l.value===8000&&l.nextDate===E('addDays(1)'),'lead saved: '+JSON.stringify([l.name,l.source,l.value,l.nextStep,l.nextDate]));
+const l=E("db.lead[0]");ok(l.name==='Kwiaciarnia Róża'&&l.contacts.length===1&&l.source==='Polecenie'&&l.value===8000&&E("planOf('lead',db.lead[0]).due")===E('addDays(1)')&&/zadzwonić/i.test(E("planOf('lead',db.lead[0]).title")),'lead saved: '+JSON.stringify([l.name,l.source,l.value,E("planOf('lead',db.lead[0])")]));
 ok(E(`find('company','${l.company}').city`)==='Kraków','company city');ok(E(`find('contact','${l.contacts[0]}').role`)==='Właścicielka','contact role');
 ok(E("db.activity.find(a=>a.rid===db.lead[0].id&&a.type==='note').text").startsWith('Notatka głosowa'),'note logged');
 // deal with existing company
 E("openVoice('')");d.querySelector('#vc-text').value=E('VOICE_EX[1]');click('[data-act="vc-process"]');await wait(50);
 ok(d.querySelector('.vc-match')&&d.body.textContent.includes('Istnieje w bazie'),'existing match shown');
-click('[data-act="vc-save"]');const dd=E('db.deal[0]');ok(dd.company==='c1'&&dd.contacts[0]==='p1'&&dd.stage==='Oferta'&&dd.value===40000,'deal linked to existing: '+JSON.stringify([dd.name,dd.stage,dd.value,dd.nextDate]));
+click('[data-act="vc-save"]');const dd=E('db.deal[0]');ok(dd.company==='c1'&&dd.contacts[0]==='p1'&&dd.stage==='Oferta'&&dd.value===40000,'deal linked to existing: '+JSON.stringify([dd.name,dd.stage,dd.value,E("planOf('deal',db.deal[0])")]));
 // hint from add form
 E("openAdd('contact')");click('.voice-inline');ok(E("vc.hint")==='contact','hint from form');click('[data-act="vc-close"]');ok(!E('isModal()'),'close');
 // dictate button present

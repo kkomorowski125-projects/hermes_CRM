@@ -35,7 +35,7 @@ export function cityOf(addr: string) {
 const OPEN_DEAL = (d: any) => d.stage !== 'Wygrana' && d.stage !== 'Przegrana';
 const OPEN_LEAD = (l: any) => !['Skonwertowany', 'Odrzucony'].includes(l.status);
 
-/** Poranny plan: zadania i kroki z terminem na dziś lub wcześniej, wysyłane raz dziennie każdej osobie. */
+/** Poranny plan: zadania z terminem na dziś lub wcześniej, wysyłane raz dziennie każdej osobie. */
 export async function runDigest(app: FastifyInstance, at = new Date()) {
   const { db, cfg } = app;
   const { day } = warsaw(at);
@@ -56,8 +56,9 @@ export async function runDigest(app: FastifyInstance, at = new Date()) {
       const where = t.obj ? label(t.obj, t.rid) : '';
       items.push(`${t.title}${t.time ? ' o ' + t.time : ''}${where ? ` (${where})` : ''}${t.due < day ? ', po terminie' : ''}`);
     }
+    /* dane sprzed 0.34, których żadna przeglądarka jeszcze nie zamieniła na zadania */
     for (const r of recs.filter(r => ((r.type === 'deal' && OPEN_DEAL(r)) || (r.type === 'lead' && OPEN_LEAD(r)) || (r.type === 'project' && (r.status || 'Aktywny') === 'Aktywny')) && r.nextDate && r.nextDate <= day && mine(r.owner)))
-      items.push(`${r.nextStep || 'Następny krok'} (${label(r.type, r.id)})${r.nextDate < day ? ', po terminie' : ''}`);
+      items.push(`${r.nextStep || 'Odezwać się do klienta'} (${label(r.type, r.id)})${r.nextDate < day ? ', po terminie' : ''}`);
     await db.run('INSERT INTO digests (user_id, org_id, day) VALUES (?, ?, ?)', [p.user_id, p.org_id, day]);
     if (!items.length) continue;
     const first = String(p.name).split(/\s+/)[0];
@@ -149,13 +150,14 @@ export default async function growthRoutes(app: FastifyInstance) {
     const recs = (await db.all("SELECT type, data FROM records WHERE org_id = ? AND deleted = 0 AND type IN ('company', 'contact')", [f.org_id])).map(r => ({ type: r.type, ...parseJson<any>(r.data, {}) }));
     const low = (s: unknown) => String(s || '').trim().toLowerCase();
     const put: { type: string; data: Record<string, unknown> }[] = [];
+    const fresh: Record<string, unknown>[] = []; /* nowa firma i osoba dostają tego samego właściciela co lead */
     let comp = company ? recs.find(r => r.type === 'company' && low(r.name) === low(company)) : null;
-    if (company && !comp) { comp = { id: newId('c'), name: company, created: w.day }; put.push({ type: 'company', data: comp }); }
+    if (company && !comp) { comp = { id: newId('c'), name: company, owner: '', created: w.day }; fresh.push(comp); put.push({ type: 'company', data: comp }); }
     let person = email ? recs.find(r => r.type === 'contact' && low(r.email) === email) : null;
-    if (!person && (name || email || phone)) { person = { id: newId('p'), name: name || email || phone, email, phone, company: comp?.id || '', created: w.day }; put.push({ type: 'contact', data: person }); }
+    if (!person && (name || email || phone)) { person = { id: newId('p'), name: name || email || phone, email, phone, company: comp?.id || '', owner: '', created: w.day }; fresh.push(person); put.push({ type: 'contact', data: person }); }
     const src = ['Strona www', 'Polecenie', 'Targi', 'Cold mailing', 'LinkedIn', 'Inne'].includes(v('source')) ? v('source') : 'Strona www';
-    const lead = { id: newId('l'), name: company || name || email, company: comp?.id || '', contacts: person ? [person.id] : [], source: src, status: 'Nowy', statusAt: w.day, icp: '', disqReason: '', dealId: '', value: Number(v('value').replace(/[^\d.]/g, '')) || 0, owner: admin?.name || '', nextStep: 'Odpowiedzieć na zapytanie ze strony', nextDate: w.day, created: w.day };
-    /* automatyzacje z Ustawień: przydział opiekuna i zadania dla nowego leada */
+    const lead = { id: newId('l'), name: company || name || email, company: comp?.id || '', contacts: person ? [person.id] : [], source: src, status: 'Nowy', statusAt: w.day, icp: '', disqReason: '', dealId: '', value: Number(v('value').replace(/[^\d.]/g, '')) || 0, owner: admin?.name || '', created: w.day };
+    /* automatyzacje z Ustawień: przydział właściciela i zadania dla nowego leada */
     const orgRow = await db.one('SELECT settings FROM orgs WHERE id = ?', [f.org_id]);
     const rules = (parseJson<any>(orgRow?.settings, {}).rules || []).filter((r: any) => r && r.on === 'lead' && (!r.source || r.source === src));
     for (const r of rules.filter((r: any) => r.do === 'owner' && r.owner)) {
@@ -166,13 +168,15 @@ export default async function growthRoutes(app: FastifyInstance) {
         if (pick) lead.owner = pick.n;
       } else lead.owner = r.owner;
     }
+    for (const r of fresh) r.owner = lead.owner;
     put.push({ type: 'lead', data: lead });
+    put.push({ type: 'task', data: { id: newId('t'), title: 'Odpowiedzieć na zapytanie ze strony', type: phone ? 'call' : 'email', priority: 2, due: w.day, time: '', obj: 'lead', rid: lead.id, owner: lead.owner, notes: '', recur: '', done: false, doneAt: '', created: w.day } });
     put.push({ type: 'activity', data: { id: newId('a'), obj: 'lead', rid: lead.id, type: 'note', text: `Zgłoszenie z formularza na stronie${message ? ': ' + message : '.'}`, at: w.at } });
     for (const r of rules.filter((r: any) => r.do === 'task' && r.title))
       put.push({ type: 'task', data: { id: newId('t'), obj: 'lead', rid: lead.id, title: String(r.title).slice(0, 200), due: warsaw(new Date(Date.now() + (Number(r.days) || 0) * 864e5)).day, owner: lead.owner, done: '', created: w.day, auto: true } });
     await db.tx(async tx => {
       for (const r of put) await tx.run('INSERT INTO records (org_id, type, id, data, owner, updated_at, updated_by, deleted) VALUES (?, ?, ?, ?, ?, ?, ?, 0)',
-        [f.org_id, r.type, r.data.id, JSON.stringify(r.data), r.type === 'lead' ? (lead.owner || null) : null, t, null]);
+        [f.org_id, r.type, r.data.id, JSON.stringify(r.data), r.type === 'lead' || r.type === 'task' ? (lead.owner || null) : null, t, null]);
       await audit(tx, { orgId: f.org_id }, 'record_created', 'lead', lead.id, { name: lead.name, via: 'form' });
     });
     void dispatch(app, f.org_id, [{ event: 'lead.created', data: lead }]).catch(() => {});

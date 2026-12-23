@@ -23,8 +23,8 @@ E(`setStage(find('deal', '${deal}'), 'Wygrana')`);
 ok(E('db.task.at(-1).title') === 'Wystawić fakturę i wysłać umowę', 'wygrana tworzy zadanie');
 ok(E(`db.activity.some(a => a.rid === '${deal}' && /Automatyzacja/.test(a.text))`), 'automatyzacja w historii');
 E("settings.rules.push({ id: 'rr', on: 'lead', do: 'owner', owner: '__rr' }); settings.team.push({ id: 'u2', name: 'Ola K.' })");
-E("openAdd('lead')"); d.querySelector('#n-_company').value = 'Nowa Firma'; d.querySelector('#n-nextStep').value = 'Zadzwonić'; submit('#addForm');
-ok(E('db.lead[0].name') === 'Nowa Firma' && E('db.lead[0].owner') !== '', 'nowy lead dostaje opiekuna z reguły');
+E("openAdd('lead')"); d.querySelector('#n-_company').value = 'Nowa Firma'; d.querySelector('#n-task').value = 'Zadzwonić'; submit('#addForm');
+ok(E('db.lead[0].name') === 'Nowa Firma' && E('db.lead[0].owner') !== '', 'nowy lead dostaje właściciela z reguły');
 
 /* masowe akcje */
 E("state.page = 'list'; state.obj = 'deal'; state.filter.deal = 'open'; render()");
@@ -32,7 +32,7 @@ const n = d.querySelectorAll('[data-act="bsel"]').length;
 click('[data-act="bsel-all"]');
 ok(E('state.sel.ids.size') === n && /Zaznaczono: /.test(txt('.bulk')), 'zaznacz wszystkie i pasek akcji');
 chg('[data-bulk="owner"]', 'Ola K.');
-ok(E('db.deal.filter(x => isOpen(x) && x.owner === "Ola K.").length') === n, 'zmiana opiekuna dla zaznaczonych');
+ok(E('db.deal.filter(x => isOpen(x) && x.owner === "Ola K.").length') === n, 'zmiana właściciela dla zaznaczonych');
 click('[data-act="toast-act"]');
 ok(E('db.deal.filter(x => x.owner === "Ola K.").length') === 0, 'cofnięcie zmiany masowej');
 const before = E('db.deal.length');

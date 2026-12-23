@@ -21,10 +21,10 @@ Dane wgrywasz z plików CSV (np. z Excela, Google Sheets albo innego CRM), a wyc
 
 | Obiekt | Kolumny |
 | --- | --- |
-| Firmy | Nazwa (wymagana), Domena, Branża, Miasto, Pracownicy, NIP |
-| Kontakty | Imię i nazwisko (wymagane), Email, Telefon, Firma, Stanowisko |
-| Leady | Nazwa leada albo Firma albo Osoba kontaktowa (jedna z nich wymagana), Status, Dopasowanie do ICP, Źródło, Szacowana wartość, Następny krok, Termin kroku, Opiekun, Powód odrzucenia, Osoba kontaktowa, Email osoby, Telefon osoby |
-| Szanse | Nazwa szansy (wymagana), Firma, Wartość, Etap, Następny krok, Termin kroku, Planowane zamknięcie, Opiekun, Powód przegranej, Osoba kontaktowa, Email osoby, Telefon osoby |
+| Firmy | Nazwa (wymagana), Domena, Branża, Miasto, Pracownicy, NIP, Właściciel |
+| Kontakty | Imię i nazwisko (wymagane), Email, Telefon, Firma, Stanowisko, Właściciel |
+| Leady | Nazwa leada albo Firma albo Osoba kontaktowa (jedna z nich wymagana), Status, Dopasowanie do ICP, Źródło, Szacowana wartość, Najbliższe zadanie, Termin zadania, Właściciel, Powód odrzucenia, Osoba kontaktowa, Email osoby, Telefon osoby |
+| Szanse | Nazwa szansy (wymagana), Firma, Wartość, Etap, Najbliższe zadanie, Termin zadania, Planowane zamknięcie, Właściciel, Powód przegranej, Osoba kontaktowa, Email osoby, Telefon osoby |
 
 Własne pola z Ustawień też są dostępne do dopasowania. Przycisk „Pobierz szablon” w oknie importu zapisuje plik z poprawnymi nagłówkami.
 
@@ -42,7 +42,7 @@ Eksport z innego CRM wgrywasz tak samo jak zwykły plik CSV. Hermes rozpoznaje �
 
 **Etapy:** okno importu szans pokazuje każdy etap z pliku z liczbą szans i proponuje etap Twojego lejka: tę samą nazwę, wygraną i przegraną, a potem słowa kluczowe (np. „Proposal Made” to Oferta, „Negotiations Started” to Negocjacje). Każde przypisanie możesz zmienić. Status `won` i `lost` zamyka szansę niezależnie od etapu.
 
-**Po imporcie** otwarte leady i szanse dostają następny krok na dziś (z podpowiedzi etapu), szanse bez daty zamknięcia planowane zamknięcie za 30 dni, a w historii każdego rekordu jest wpis, skąd pochodzi. Daty `RRRR-MM-DD GG:MM` z eksportów są rozumiane.
+**Po imporcie** kolumny „Najbliższe zadanie” i „Termin zadania” (albo „Następny krok” ze starszych plików) zamieniają się w zadania. Rekordy bez nich czekają na Home w grupie „Bez planu”. Szanse bez daty zamknięcia dostają planowane zamknięcie za 30 dni, a w historii każdego rekordu jest wpis, skąd pochodzi. Daty `RRRR-MM-DD GG:MM` z eksportów są rozumiane.
 
 ## Co dzieje się z powiązaniami
 

@@ -347,3 +347,17 @@ test('stan Google po czasie: zamknięta karta bez błędu, a wpisywane hasło ni
   assert.equal((b.d.querySelector('#srv-p1') as HTMLInputElement).value, 'wpisuje');
   assert.deepEqual(b.errs, []); b.close();
 });
+
+test('dawny „następny krok” na serwerze zamienia się w jedno zadanie, także przy dwóch urządzeniach', async () => {
+  await A.post('/api/sync', { upserts: [{ type: 'deal', id: 'krok1', data: { id: 'krok1', name: 'Stary format', stage: 'Oferta', contacts: [], owner: owner.name, nextStep: 'Zadzwonić po decyzję', nextDate: '2026-12-30' } }] });
+  const one = browser(A.cookie), two = browser(A.cookie);
+  await Promise.all([ready(one), ready(two)]);
+  await Promise.all([one, two].map(x => until(() => x.E("db.task.some(t => t.rid === 'krok1')"), 'zadanie w aplikacji')));
+  await one.E('srvSync()'); await two.E('srvSync()');
+  const st = (await A.get('/api/state')).json.db;
+  assert.deepEqual(st.task.filter((t: any) => t.rid === 'krok1').map((t: any) => [t.title, t.due, t.type, t.owner, t.done]), [['Zadzwonić po decyzję', '2026-12-30', 'call', owner.name, false]]);
+  assert.equal(st.deal.find((d: any) => d.id === 'krok1').nextStep, '');
+  assert.equal(st.deal.find((d: any) => d.id === 'krok1').name, 'Stary format');
+  assert.deepEqual([...one.errs, ...two.errs], []);
+  one.close(); two.close();
+});

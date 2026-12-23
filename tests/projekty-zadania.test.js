@@ -6,7 +6,7 @@ const ev = (type, el, id) => { const e = new w.Event(type, { bubbles: true, canc
 click('[data-act="demo-quick"]');
 
 /* ---------- dane ---------- */
-ok(E('db.project.length') === 9 && E('subs().length') === 5 && E('db.task.length') === 10, 'dane demo: 4 wdrożenia, 5 abonamentów i 10 zadań');
+ok(E('db.project.length') === 9 && E('subs().length') === 5 && E("db.task.filter(t => /^t\\d+$/.test(t.id)).length") === 10 && !E('REC_OBJS.some(o => db[o].some(r => isLive(o, r) && r.nextStep))'), 'dane demo: 4 wdrożenia, 5 abonamentów, 10 zadań i dawne kroki zamienione na zadania');
 ok(E("find('deal','d6').projectId") === 'j1' && E("find('project','j1').dealId") === 'd6', 'szansa i projekt powiązane w obie strony');
 ok(/Projekty\s*7/.test(txt('.nav')) && /Zadania\s*\d+/.test(txt('.nav')) && /Abonamenty\s*6,1\stys\./.test(txt('.nav')), 'menu: Projekty, Abonamenty z MRR i Zadania z licznikiem');
 
@@ -16,18 +16,18 @@ click('[data-act="pview"][data-v="project"]');
 ok(txt('h1').startsWith('Tablica wdrożeń'), 'widok tablicy wdrożeń w Lejku');
 ok(d.querySelectorAll('.kcol[data-phase]').length === E('settings.phases.length') && !!d.querySelector('.kcol[data-pstatus="Zakończony"]'), 'kolumny = fazy + Zakończone');
 ok(d.querySelectorAll('.proj-card').length === 4, 'karty: 3 aktywne i 1 zakończony');
-ok(/1 z 4/.test(txt('.proj-card[data-id="j1"]')), 'karta pokazuje postęp zadań');
+ok(/1 z 5/.test(txt('.proj-card[data-id="j1"]')), 'karta pokazuje postęp zadań');
 ok(E('addTarget()[0]') === 'project' && !!d.querySelector('#addMenu .am-item.cur[data-obj="project"]'), 'menu Dodaj wyróżnia projekt na tablicy projektów');
 
 ev('drop', d.querySelector('.kcol[data-phase="Odbiór"]'), 'project:j1');
-ok(E("find('project','j1').phase") === 'Odbiór' && E('modalLock') && !!d.querySelector('#nextForm'), 'przeciągnięcie zmienia fazę i pyta o krok');
-click('[data-act="step-cancel"]');
+ok(E("find('project','j1').phase") === 'Odbiór' && !d.querySelector('#planForm') && /Faza: Odbiór/.test(txt('#toast')), 'przeciągnięcie zmienia fazę, a projekt z zadaniami nie pyta o plan');
+click('[data-act="toast-act"]');
 ok(E("find('project','j1').phase") === 'Realizacja' && !E("db.activity.some(a=>a.obj==='project'&&a.rid==='j1'&&a.text==='Realizacja → Odbiór')"), 'cofnięcie zmiany fazy');
 
 ev('drop', d.querySelector('.kcol[data-pstatus="Zakończony"]'), 'project:j4');
-ok(E("find('project','j4').status") === 'Zakończony' && E("find('project','j4').closedAt") === E('today') && E("find('project','j4').nextStep") === '', 'upuszczenie na Zakończone zamyka projekt');
+ok(E("find('project','j4').status") === 'Zakończony' && E("find('project','j4').closedAt") === E('today') && E("todayItems().every(i => i.id !== 'j4')"), 'upuszczenie na Zakończone zamyka projekt');
 click('[data-act="toast-act"]');
-ok(E("find('project','j4').status") === 'Aktywny' && !!E("find('project','j4').nextStep"), 'cofnięcie zakończenia');
+ok(E("find('project','j4').status") === 'Aktywny', 'cofnięcie zakończenia');
 
 click('[data-act="phase-add"]');
 d.querySelector('#pq-name').value = 'Szkolenie'; submit('#phaseQuickForm');
@@ -65,20 +65,19 @@ ok(/Otwórz projekt/.test(txt('.banner.ok')) && !d.querySelector('.rh-acts [data
 /* ---------- karta projektu ---------- */
 E("openRecord('project','j1')");
 ok(d.querySelectorAll('.stagebar .sb').length === E('settings.phases.length') + 1 && !!d.querySelector('#rec-tasks'), 'karta: pasek faz i zadania projektu');
-ok(/Postęp zadań\s*25%/.test(txt('.rh-kpis')), 'KPI postępu zadań');
+ok(/Postęp zadań\s*20%/.test(txt('.rh-kpis')), 'KPI postępu zadań');
 click('[data-act="proj-status"][data-v="Wstrzymany"]');
 ok(E("find('project','j1').status") === 'Wstrzymany' && /wstrzymany/i.test(txt('.banner')), 'wstrzymanie projektu');
 click('.banner [data-act="proj-status"]'); ok(E("find('project','j1').status") === 'Aktywny', 'wznowienie projektu');
-click('#rec-head [data-act="rec-stage"][data-v="Odbiór"]'); click('[data-act="step-skip"]');
-ok(E("find('project','j1').phase") === 'Odbiór', 'zmiana fazy z paska');
+click('#rec-head [data-act="rec-stage"][data-v="Odbiór"]'); ok(E("find('project','j1').phase") === 'Odbiór', 'zmiana fazy z paska');
 chg('#e-health', 'Zagrożony'); ok(E("find('project','j1').health") === 'Zagrożony' && /Budżet godzin pali się/.test(txt('.banner')) && /Zagrożony/.test(txt('.rh-meta')), 'kondycja i ostrzeżenie o budżecie godzin');
-E("find('project','j1').nextStep='Odbiór z klientem'"); E('render()');
-click('.nextbox [data-act="done"]');
-ok(!!d.querySelector('[data-act="step-pdone"]'), 'zamknięcie kroku oferuje zakończenie projektu');
-ok(/Umówić odbiór/.test(txt('.sugg') || ''), 'podpowiedź kroku z ustawień fazy');
-click('[data-act="step-pdone"]');
-ok(E("find('project','j1').status") === 'Zakończony' && /zakończon/i.test(txt('.banner.ok')) && !!d.querySelector('.banner [data-act="start-sub"]'), 'zakończenie wdrożenia z okna kroku proponuje abonament');
-click('.banner [data-act="proj-status"]'); click('[data-act="step-skip"]');
+const keep = E("dropTasks('project','j1').map(t => t.id)"); E("find('project','j1').nextStep='Odbiór z klientem'; stepsToTasks(); render()");
+click('#rec-tasks .trow:not(.done) [data-act="task-done"]');
+ok(!!d.querySelector('[data-act="fu-close"][data-v="pdone"]'), 'zamknięcie ostatniego zadania oferuje zakończenie projektu');
+ok(/Umówić odbiór/.test(txt('.sugg') || ''), 'podpowiedź zadania z ustawień fazy');
+click('[data-act="fu-close"][data-v="pdone"]');
+ok(E("find('project','j1').status") === 'Zakończony' && /zakończon/i.test(txt('.banner.ok')) && !!d.querySelector('.banner [data-act="start-sub"]'), 'zakończenie wdrożenia z okna „Co dalej?” proponuje abonament');
+click('.banner [data-act="proj-status"]'); E('closeModal()'); E(`undropTasks(db.task.filter(t => ${JSON.stringify(keep)}.includes(t.id)))`);
 
 /* ---------- lista projektów ---------- */
 click('[data-act="go"][data-page="list"][data-obj="project"]');
@@ -88,9 +87,9 @@ click('[data-act="lfilter"][data-v="done"]'); ok(d.querySelectorAll('#rows tbody
 click('[data-act="lfilter"][data-v="sub"]'); ok(d.querySelectorAll('#rows tbody tr').length === 4, 'filtr abonamentów');
 
 /* ---------- usuwanie projektu z zadaniami ---------- */
-const tN = E('db.task.length');
+const tN = E('db.task.length'), tJ = E("tasksOf('project','j1').length");
 E("deleteRecord('project','j1')");
-ok(!E("find('project','j1')") && E('db.task.length') === tN - 4 && E("find('deal','d6').projectId") === '', 'usunięcie projektu usuwa jego zadania i link w szansie');
+ok(!E("find('project','j1')") && E('db.task.length') === tN - tJ && tJ >= 4 && !E("db.task.some(t => t.obj === 'project' && t.rid === 'j1')") && E("find('deal','d6').projectId") === '', 'usunięcie projektu usuwa jego zadania i link w szansie');
 click('[data-act="toast-act"]');
 ok(!!E("find('project','j1')") && E('db.task.length') === tN && E("find('deal','d6').projectId") === 'j1', 'cofnięcie przywraca projekt, zadania i link');
 
@@ -124,9 +123,7 @@ ok(cnt('open') === E('allTasks().filter(t=>!t.done).length'), 'widok Wszystkie o
 click('[data-act="tview"][data-v="open"]'); click('[data-act="ttype"][data-v="call"]');
 ok([...d.querySelectorAll('.trow')].every(r => /Telefon/.test(r.textContent)) && d.querySelectorAll('.trow').length > 0, 'filtr typu: telefony');
 click('[data-act="ttype"][data-v=""]');
-chg('[data-role="tsrc"]', 'tasks'); ok(!d.querySelector('.trow .tcheck.step'), 'filtr źródła: tylko zadania');
-chg('[data-role="tsrc"]', 'steps'); ok(d.querySelectorAll('.trow').length === d.querySelectorAll('.trow .tcheck.step').length, 'filtr źródła: tylko następne kroki');
-chg('[data-role="tsrc"]', 'all');
+ok(!d.querySelector('[data-role="tsrc"]') && E('taskList("open").every(t => t.renewal || db.task.includes(t))'), 'jedno źródło zadań, bez osobnych następnych kroków');
 ok(d.querySelectorAll('.tgroup').length >= 3 && txt('.tgroup') .startsWith('Po terminie'), 'grupy według terminu');
 
 /* ---------- zamykanie zadań ---------- */
@@ -137,10 +134,11 @@ click('[data-act="toast-act2"]'); ok(!E("db.task.find(t=>t.id==='t2').done") && 
 const t8due = E("db.task.find(t=>t.id==='t8').due");
 click('[data-act="task-done"][data-id="t8"]');
 ok(E("db.task.some(t=>t.id!=='t8'&&t.title===db.task.find(x=>x.id==='t8').title&&!t.done&&t.recur==='weekly')") && E(`db.task.filter(t=>t.recur==='weekly'&&!t.done)[0].due`) === E(`nextDue('${t8due}','weekly')`), 'zadanie cykliczne tworzy kolejne');
-click('[data-act="task-done"][data-id="s:deal:d3"]');
-ok(!!d.querySelector('#nextForm') && E('stepCtx.mode') === 'complete', 'następny krok w Zadaniach otwiera „Co dalej?”');
-d.querySelector('#ns-text').value = 'Wysłać umowę'; submit('#nextForm');
-ok(E("find('deal','d3').nextStep") === 'Wysłać umowę', 'zamknięcie kroku z listy zadań');
+const d3 = E("tasksOf('deal','d3').filter(t => !t.done).map(t => t.id)"); E(`${JSON.stringify(d3.slice(1))}.forEach(i => { taskById(i).done = true; }); render()`);
+click(`[data-act="task-done"][data-id="${d3[0]}"]`);
+ok(!!d.querySelector('#fuForm') && E(`taskById('${d3[0]}').done`), 'ostatnie zadanie szansy otwiera „Co dalej?”');
+d.querySelector('#fu-title').value = 'Wysłać umowę'; submit('#fuForm');
+ok(E("planOf('deal', find('deal','d3')).title") === 'Wysłać umowę', 'kolejne zadanie z okna „Co dalej?”');
 
 /* ---------- formularz zadania ---------- */
 click('[data-act="add"][data-obj="task"]');
@@ -182,12 +180,13 @@ ok(!!E('state.queue') && E('state.queue.ids.length') === openN && /Zadanie 1 z/.
 click('[data-act="q-skip"]'); ok(E('state.queue.i') === 1 && E('state.queue.skipped') === 1, 'pominięcie zadania');
 const cur = E('queueCur()');
 click('[data-act="q-move"][data-d="3"]');
-ok((cur.step ? E(`find('${cur.obj}','${cur.rid}').nextDate`) : E(`db.task.find(t=>t.id==='${cur.id}').due`)) === E('addDays(3)') && E('state.queue.moved') === 1, 'przełożenie zadania');
-E("state.queue.ids=['s:deal:d2','t1','t9']; state.queue.i=0; queueShow(); render()");
+ok(E(`db.task.find(t=>t.id==='${cur.id}').due`) === E('addDays(3)') && E('state.queue.moved') === 1, 'przełożenie zadania');
+const d2 = E("tasksOf('deal','d2').find(t => !t.done).id");
+E("state.queue.ids=['" + d2 + "','t1','t9']; state.queue.i=0; queueShow(); render()");
 click('[data-act="q-done"]');
-ok(!!d.querySelector('#nextForm') && E('state.queue.waitStep'), 'krok w kolejce: okno „Co dalej?”');
-d.querySelector('#ns-text').value = 'Zadzwonić po decyzję'; submit('#nextForm');
-ok(E('state.queue.i') === 1 && E('queueCur().id') === 't1', 'po zapisaniu kroku kolejka idzie dalej');
+ok(!!d.querySelector('#fuForm') && E('state.queue.waitStep'), 'ostatnie zadanie rekordu w kolejce: okno „Co dalej?”');
+d.querySelector('#fu-title').value = 'Zadzwonić po decyzję'; submit('#fuForm');
+ok(E('state.queue.i') === 1 && E('queueCur().id') === 't1', 'po zapisaniu zadania kolejka idzie dalej');
 ok(E("state.page") === 'record' && E("state.rec.id") === E("db.task.find(t=>t.id==='t1').rid") && /Bartek Sowa/.test(txt('#main')) && !!d.querySelector('#main a[href^="tel:"]'), 'kolejka otwiera kartę rekordu z kontaktem i telefonem');
 click('[data-act="q-done"]'); ok(E("db.task.find(t=>t.id==='t1').done") && E('queueCur().id') === 't9', 'zrobione i dalej');
 click('[data-act="q-done"]');
@@ -198,11 +197,11 @@ click('[data-act="q-exit"]'); ok(!E('state.queue') && !d.querySelector('.q-top, 
 
 /* ---------- integracje ---------- */
 click('[data-act="go"][data-page="overview"]');
-ok([...d.querySelectorAll('.task .kind-pill')].some(x => x.textContent === 'Zadanie'), 'Pulpit: zadania w „Na dziś”');
+ok(d.querySelectorAll('.task [data-act="task-done"]').length > 0, 'Pulpit: zadania w „Na dziś”');
 const pt = d.querySelector('.task [data-act="task-done"]'); const ptId = pt.dataset.id; click(pt);
 ok(E(`db.task.find(t=>t.id==='${ptId}').done`), 'Pulpit: zamknięcie zadania');
 E("openRecord('deal','d3')");
-ok(/Spotkanie z prezesem Pontonu/.test(txt('#rec-tasks')), 'karta szansy: sekcja zadań');
+ok(/Wysłać umowę/.test(txt('#rec-tasks')) && !!d.querySelector('#rec-tasks [data-act="task-done"]'), 'karta szansy: sekcja zadań z odhaczaniem');
 inp('#rec-tasks [data-role="tquick"]', 'Wysłać próbne wydruki w piątek'); submit('#rec-tasks .task-quick');
 ok(E("db.task.some(t=>t.title==='Wysłać próbne wydruki'&&t.obj==='deal'&&t.rid==='d3')"), 'zadanie dodane z karty jest powiązane z rekordem');
 E("openRecord('company','c6')");

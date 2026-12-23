@@ -82,7 +82,7 @@ export default async function offerRoutes(app: FastifyInstance) {
     const b = (req.body || {}) as Record<string, any>;
     const deal = await db.one("SELECT data, owner FROM records WHERE org_id = ? AND type = 'deal' AND id = ? AND deleted = 0", [c.org.id, String(b.dealId || '')]);
     if (!deal) throw new HttpError(404, 'not_found', 'Nie ma takiej szansy.');
-    if (c.visibility === 'own' && c.role !== 'admin' && deal.owner && deal.owner !== c.user.name) throw new HttpError(403, 'not_owner', 'To szansa innego opiekuna.');
+    if (c.visibility === 'own' && c.role !== 'admin' && deal.owner && deal.owner !== c.user.name) throw new HttpError(403, 'not_owner', 'To szansa innego właściciela.');
     const items = clean(b.items);
     if (!items.length) throw bad('items', 'Dodaj co najmniej jedną pozycję z ilością.');
     const w = warsaw();
