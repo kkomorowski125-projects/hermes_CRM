@@ -140,3 +140,29 @@ test('wiadomość wychodzi z Gmaila i zostaje w historii', async () => {
   assert.equal(b.E(`db.activity.filter(a => a.type === 'email' && a.text === 'Wysłano: Oferta\\n\\nDzień dobry').length`), 1);
   await done(b);
 });
+
+test('Ustawienia: synchronizacja i odłączenie konta przyciskami', async () => {
+  await connect();
+  const b = await open();
+  b.E("state.page = 'settings'; state.settingsObj = 'general'; render()");
+  await until(() => b.d.querySelector('[data-act="google-off"]'), 'przycisk odłączenia');
+  const n = calls.length;
+  click(b, '[data-act="google-sync"]');
+  await until(() => calls.length > n && b.d.querySelector('[data-act="google-sync"]:not([disabled])'), 'synchronizacja');
+  await tick(200);
+  click(b, '[data-act="google-off"]');
+  assert.match(b.d.querySelector('[data-act="google-off"]')!.textContent!, /Na pewno odłączyć/);
+  assert.equal((await env.db.all('SELECT user_id FROM google_accounts')).length, 1, 'pierwsze kliknięcie tylko pyta');
+  click(b, '[data-act="google-off"]');
+  await until(() => b.d.querySelector('#googleRow a[href="/api/google/connect?f=calendar,gmail"]'), 'odłączone');
+  assert.equal((await env.db.all('SELECT user_id FROM google_accounts')).length, 0);
+  assert.equal((await env.db.all('SELECT gid FROM google_events')).length, 0);
+  assert.ok(calls.some(c => c.url.pathname === '/revoke'), 'dostęp cofnięty w Google');
+  await done(b);
+});
+test('każdy przycisk z obsługą w srvAction reaguje na kliknięcie', () => {
+  const src = HTML.slice(HTML.indexOf('async function srvAction'), HTML.indexOf("document.addEventListener('click', e => {\n  const t = e.target.closest('[data-act]'); if (!t) return;\n  const a = t.dataset.act;\n  if (a === 'auth-mode'"));
+  const acts = [...src.matchAll(/case '([a-z0-9-]+)'/g)].map(m => m[1]);
+  assert.ok(acts.includes('google-off') && acts.includes('hook-del'));
+  assert.deepEqual(acts.filter(a => a !== 'auth-mode' && !/^(srv|google|hook)-/.test(a)), []);
+});

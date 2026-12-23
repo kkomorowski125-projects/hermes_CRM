@@ -10694,7 +10694,7 @@ function srvGoogleRow() {
   if (!g.available) return isAdmin() ? `<div class="set-row"><div><h3>Kalendarz Google i Gmail</h3><p>Spotkania w obie strony i emaile z klientami w historii. Administrator serwera włącza integrację kluczami Google (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET i TOKEN_KEY).</p></div><div class="acts"><span class="tag"><i class="dot" style="background:var(--amber)"></i>Wyłączone na serwerze</span></div></div>` : '';
   const con = (f, label) => `<a class="ghost-button sm" href="/api/google/connect?f=${f}">${G_ICON}${label}</a>`;
   const last = a && [a.calendarSyncedAt, a.gmailSyncedAt].filter(Boolean).sort().pop();
-  const info = !a ? 'Spotkania z Hermesa trafią do Twojego Kalendarza Google, a spotkania z klientami z Google do Hermesa. Zajęte godziny znikną z linku do umawiania. Po połączeniu Gmaila emaile z klientami z CRM same zapiszą się w historii, a ich treść zobaczy cały zespół. Pozostałej poczty Hermes nie zapisuje.'
+  const info = !a ? 'Spotkania z Hermesa trafią do Twojego Kalendarza Google, a spotkania z klientami z Google do Hermesa. Zajęte godziny znikną z linku do umawiania. Po połączeniu Gmaila emaile z klientami same zapiszą się w historii, a ich treść zobaczy cały zespół. Klient to osoba lub firma z otwartym leadem, szansą albo projektem. Pozostałej poczty i nazw innych spotkań Hermes nie zapisuje.'
     : a.status === 'expired' ? 'Google cofnął dostęp. Połącz konto ponownie, żeby wznowić synchronizację.'
     : a.status === 'error' ? `Ostatnia synchronizacja nie powiodła się: ${esc(a.lastError || 'nieznany błąd')}. Hermes spróbuje ponownie za kilka minut.`
     : `Połączono ${esc(a.email)}. ${last ? `Ostatnia synchronizacja: ${esc(when(last))}.` : 'Pierwsza synchronizacja trwa.'}${a.gmail ? ' Treść emaili z klientami widzi cały zespół.' : ''}`;
@@ -10845,7 +10845,7 @@ async function srvAction(a, t) {
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t) return;
   const a = t.dataset.act;
-  if (a === 'auth-mode' || (SRV.on && a.startsWith('srv-'))) { e.preventDefault(); srvAction(a, t); }
+  if (a === 'auth-mode' || (SRV.on && /^(srv|google|hook)-/.test(a))) { e.preventDefault(); srvAction(a, t); }
 });
 document.addEventListener('submit', async e => {
   const f = e.target;

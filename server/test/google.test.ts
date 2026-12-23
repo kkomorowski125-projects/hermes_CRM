@@ -327,6 +327,58 @@ test('Gmail: przerwana synchronizacja nie gubi maila, a treść obcych nie jest 
   assert.ok(!state.calls.some(c => /messages\/m8\?format=full/.test(c)));
 });
 
+test('dostęp cofnięty w Google: od razu „połącz ponownie”, a odłączenie nadal działa', async () => {
+  const prev = globalThis.fetch;
+  globalThis.fetch = (async (url: any, init: any) => {
+    const u = String(url);
+    if (u === `${G}/token`) return json({ error: 'invalid_grant' }, 400);
+    if (u.startsWith(`${G}/revoke`)) return json({ error: 'invalid_token' }, 400);
+    return u.startsWith(G) ? json({ error: { message: 'Invalid Credentials' } }, 401) : prev(url, init);
+  }) as typeof fetch;
+  try {
+    const r = await sync();
+    assert.equal(r.status, 502); assert.match(r.json.message, /Połącz konto ponownie/);
+    assert.equal((await A.get('/api/google')).json.account.status, 'expired');
+    assert.equal((await A.del('/api/google')).status, 200);
+    assert.equal((await A.get('/api/google')).json.account, null);
+  } finally { globalThis.fetch = prev; }
+  assert.equal((await connect()).location, 'http://test/?google=ok', 'ponowne połączenie');
+  await sync();
+});
+
+test('do CRM trafiają tylko klienci: nie dostawca, nie prywatne wydarzenie, nie automat', async () => {
+  const mail = (id: string, from: string) => ({ id, internalDate: String(Date.now()), labelIds: ['INBOX'], payload: { headers: [{ name: 'From', value: from }, { name: 'To', value: owner.email }, { name: 'Subject', value: 'Temat ' + id }, { name: 'Message-ID', value: `<${id}@x>` }], mimeType: 'text/plain', body: { data: b64('Treść ' + id) } } });
+  const ev = (id: string, h: string, emails: string[], o = {}) => ({ id, status: 'confirmed', summary: 'Nazwa ' + id, start: { dateTime: `${day(11)}T${h}:00:00Z` }, end: { dateTime: `${day(11)}T${h}:30:00Z` }, attendees: emails.map(email => ({ email })), ...o });
+  await A.post('/api/sync', { upserts: [
+    { type: 'company', id: 'c5', data: { id: 'c5', name: 'Biuro', domain: 'biuro.pl' } },
+    { type: 'contact', id: 'p5', data: { id: 'p5', name: 'Księgowa', email: 'ewa@biuro.pl', company: 'c5' } },
+    { type: 'company', id: 'c6', data: { id: 'c6', name: 'Projektowa', domain: 'projektowa.pl' } },
+    { type: 'project', id: 'pr6', data: { id: 'pr6', name: 'Wdrożenie', company: 'c6', status: 'Aktywny' } },
+    { type: 'contact', id: 'p7', data: { id: 'p7', name: 'Jan', email: 'jan@gmail.com' } },
+    { type: 'lead', id: 'l7', data: { id: 'l7', name: 'Jan', contacts: ['p7'], status: 'Odrzucony' } }
+  ] });
+  Object.assign(state.mails, { k1: mail('k1', 'ewa@biuro.pl'), k2: mail('k2', 'nowy@biuro.pl'), k3: mail('k3', 'ola@projektowa.pl'), k4: mail('k4', 'noreply@projektowa.pl'), k5: mail('k5', 'jan@gmail.com') });
+  state.events.push(ev('ek1', '08', ['ewa@biuro.pl']), ev('ek2', '10', ['anna@alfa.pl'], { visibility: 'private' }), ev('ek3', '12', ['ewa@biuro.pl', 'anna@alfa.pl']));
+  state.calls = [];
+  assert.equal((await sync()).status, 200);
+  const list = await acts(), mids = list.map((a: any) => a.mid), gids = list.map((a: any) => a.gcal);
+  assert.deepEqual(['k1', 'k2', 'k3', 'k4', 'k5'].filter(k => mids.includes(`<${k}@x>`)), ['k3'], 'tylko firma z projektem');
+  assert.ok(!state.calls.some(c => /messages\/k[1245]\?format=full/.test(c)), 'treść pozostałych nie jest pobierana');
+  assert.deepEqual(['ek1', 'ek2', 'ek3'].filter(k => gids.includes(k)), ['ek3']);
+  assert.equal(list.find((a: any) => a.gcal === 'ek3').who, 'p1', 'klient nie musi być pierwszym gościem');
+  const emails = (await state0()).contact.map((c: any) => c.email);
+  assert.ok(emails.includes('ola@projektowa.pl') && !emails.includes('nowy@biuro.pl') && !emails.includes('noreply@projektowa.pl'));
+  assert.equal((await env.db.all("SELECT gid FROM google_events WHERE gid IN ('ek1', 'ek2') AND busy = 1")).length, 2, 'godziny nadal zajęte');
+  /* nowy lead: od teraz jego spotkania i nowe maile się zapisują; spotkanie, które już jest w CRM, nie zmienia nazwy po oznaczeniu jako prywatne */
+  Object.assign(state.events.find(e => e.id === 'ek3'), { visibility: 'private', summary: 'Tajne' });
+  state.mails.k6 = mail('k6', 'ewa@biuro.pl');
+  await A.post('/api/sync', { upserts: [{ type: 'lead', id: 'l5', data: { id: 'l5', name: 'Biuro', company: 'c5', status: 'Nowy' } }] });
+  await sync();
+  const after = await acts();
+  assert.ok(after.some((a: any) => a.mid === '<k6@x>') && after.some((a: any) => a.gcal === 'ek1'));
+  assert.equal(after.find((a: any) => a.gcal === 'ek3').text, 'Nazwa ek3');
+});
+
 test('rezerwacja z linku: Google zaprasza klienta, a odwołanie kasuje wydarzenie', async () => {
   const page = (await A.get('/api/booking')).json.page.id;
   const days = (await client(env.app).get(`/api/public/booking/${page}/slots`)).json.days;

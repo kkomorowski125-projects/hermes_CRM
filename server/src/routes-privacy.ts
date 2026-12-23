@@ -17,8 +17,8 @@ const page = (contact: string) => {
 <h2>Dane z konta Google</h2>
 <p>Połączenie konta jest dobrowolne. Hermes używa wtedy:</p>
 <ul><li><b>Adresu email i podstawowych danych profilu</b> do logowania i rozpoznania konta.</li>
-<li><b>Kalendarza</b> do pokazania zajętych godzin, zapisania w CRM spotkań z klientami oraz tworzenia i zmiany wydarzeń. Z pozostałych wydarzeń zapisujemy tylko godziny, bez nazw.</li>
-<li><b>Gmaila</b> do wysyłania wiadomości, które napiszesz w Hermesie, i do zapisania w historii kontaktu korespondencji z osobami z CRM. Przy pozostałych wiadomościach sprawdzamy tylko nagłówki (między innymi nadawcę i odbiorców) i zapisujemy sam identyfikator. Załączników nie pobieramy.</li></ul>
+<li><b>Kalendarza</b> do pokazania zajętych godzin, zapisania w CRM spotkań z klientami oraz tworzenia i zmiany wydarzeń. Z pozostałych wydarzeń i z wydarzeń oznaczonych jako prywatne zapisujemy tylko godziny, bez nazw.</li>
+<li><b>Gmaila</b> do wysyłania wiadomości, które napiszesz w Hermesie, i do zapisania w historii kontaktu korespondencji z klientami, czyli osobami i firmami z leadem, szansą albo projektem w CRM. Przy pozostałych wiadomościach sprawdzamy tylko nagłówki (między innymi nadawcę i odbiorców) i zapisujemy sam identyfikator. Załączników nie pobieramy.</li></ul>
 <p>Spotkania i korespondencję zapisane w CRM widzi cały zespół Twojej firmy w Hermesie.</p>
 <p>Korzystanie przez Hermes CRM z informacji otrzymanych z interfejsów API Google i ich przekazywanie innym aplikacjom jest zgodne z <a href="https://developers.google.com/terms/api-services-user-data-policy">zasadami dotyczącymi danych użytkownika w usługach Google API</a>, w tym z wymaganiami ograniczonego użycia (Limited Use). Nie sprzedajemy tych danych, nie używamy ich do reklam ani do trenowania ogólnych modeli AI.</p>
 <h2>Komu przekazujemy dane</h2>

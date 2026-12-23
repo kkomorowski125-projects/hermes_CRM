@@ -6,7 +6,7 @@ Hermes mówi solo founderowi, do kogo się teraz odezwać, i pilnuje, żeby żad
 
 **Nie dla kogo:** zespoły handlowe, call center, e-commerce i firmy, które potrzebują raportów dla zarządu.
 
-**Stan na 23 grudnia 2026:** wersja 0.33.0. Aktualny stan kodu: [stan-projektu.md](stan-projektu.md). Część zakresu Fazy 0 dotycząca zaufania do danych jest już zrobiona.
+**Stan na 23 grudnia 2026:** wersja 0.33.1. Aktualny stan kodu: [stan-projektu.md](stan-projektu.md). Część zakresu Fazy 0 dotycząca zaufania do danych jest już zrobiona.
 
 **Audyt (wersja 0.29.3):** proponowana kolejność to zaufanie do danych, prostota dla solo foundera, agent AI i automatyzacja bez ustawiania. Szczegóły: [`raporty/audyt-0.29.3.md`](raporty/audyt-0.29.3.md). Audyt powstał przed połączeniem z 0.31, więc część ustaleń jest już nieaktualna.
 
