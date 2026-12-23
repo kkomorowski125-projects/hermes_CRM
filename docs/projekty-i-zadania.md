@@ -19,9 +19,9 @@ Wzór: Projekty w Pipedrive. Projekt to realizacja tego, co klient kupił: wdro�
 
 ### Tablica (kanban)
 
-- Kolumny to **fazy delivery**. Domyślnie: Kick-off, Planowanie, Realizacja, Odbiór. Na końcu stała kolumna **Zakończone**.
+- Kolumny to **fazy realizacji**. Domyślnie: Start, Planowanie, Realizacja, Odbiór. Na końcu stała kolumna **Zakończone**.
 - Przeciągnięcie karty do innej fazy zapisuje zmianę w historii i pyta o następny krok, tak jak w lejku szans. Upuszczenie na „Zakończone” zamyka projekt.
-- **Tablica jest edytowalna** tak samo jak lejek: w Ustawieniach → Projekty zmieniasz nazwy faz, kolor, podpowiedź kroku i kolejność, dodajesz i usuwasz fazy (projekty z usuniętej fazy przechodzą do sąsiedniej). Fazę można też dodać przyciskiem „Dodaj fazę” na samej tablicy.
+- **Tablica jest edytowalna** tak samo jak lejek: w Profilu i ustawieniach, w zakładce Tablica projektów, zmieniasz nazwy faz, kolor, podpowiedź kroku i kolejność, dodajesz i usuwasz fazy (projekty z usuniętej fazy przechodzą do sąsiedniej). Fazę można też dodać przyciskiem „Dodaj fazę” na samej tablicy.
 - Karta pokazuje: firmę, nazwę, kondycję, postęp zadań (np. 3 z 5), następny krok i termin końca.
 - Filtry: opiekun, pokaż anulowane i wstrzymane.
 
@@ -86,7 +86,7 @@ Moduł zbiera w jednym miejscu dwa źródła:
 
 ### Integracje z resztą Hermesa
 
-- Pulpit „Na dziś” pokazuje zadania na dziś i zaległe obok następnych kroków.
+- Lista „Na dziś” na ekranie Home pokazuje zadania na dziś i zaległe obok następnych kroków.
 - Karta leada, szansy i projektu oraz panel firmy i kontaktu mają sekcję „Zadania” z dodawaniem.
 - Zamknięte zadanie zapisuje się w historii powiązanego rekordu („Zrobione”).
 - Zadanie powtarzalne po zamknięciu tworzy kolejne z nowym terminem.
@@ -123,7 +123,7 @@ Podzadania, przypomnienia push i mailowe, szablony projektów, wykres Gantta, w�
 
 ### Nawyki
 
-- **Dzienny cel** (domyślnie 5 zamkniętych zadań i kroków, ustawiany w Ustawieniach) z paskiem postępu na Pulpicie i w Zadaniach.
+- **Dzienny cel** (domyślnie 5 zamkniętych zadań i kroków, ustawiany w Profilu i ustawieniach) z postępem na ekranie Home i w Zadaniach.
 - **Seria**: liczba kolejnych dni roboczych z osiągniętym celem.
 - **Czysta lista**: komunikat, gdy wszystko na dziś jest zrobione.
 - **Tydzień** w stylu kalendarza aktywności Pipedrive: 7 dni z liczbą zadań, klik filtruje listę do dnia.
@@ -143,7 +143,7 @@ Typowy klient: szansa sprzedaży z opłatą wdrożeniową i abonamentem → wdro
 
 | Rodzaj | Do czego | Kluczowe pola |
 | --- | --- | --- |
-| **Wdrożenie** | Jednorazowa realizacja z fazami na tablicy | Opłata wdrożeniowa, budżet godzin, start, planowany go-live |
+| **Wdrożenie** | Jednorazowa realizacja z fazami na tablicy | Opłata wdrożeniowa, budżet godzin, start, planowane uruchomienie |
 | **Abonament** | Usługa cykliczna (opieka, licencja, retainer) | MRR, pakiet, start rozliczeń, okres umowy, data odnowienia, godziny w pakiecie miesięcznym |
 
 - Szansa ma pola **Opłata wdrożeniowa** (`value`) i **Abonament miesięczny** (`mrr`).
@@ -158,14 +158,14 @@ Typowy klient: szansa sprzedaży z opłatą wdrożeniową i abonamentem → wdro
 
 ### Widok Abonamenty
 
-- Wskaźniki: MRR, ARR, liczba klientów, średni MRR na klienta, nowy MRR, rozszerzenia, churn i zmiana netto w tym miesiącu.
+- Wskaźniki: MRR, ARR, liczba klientów, średni MRR na klienta, nowy MRR, ekspansja, utracony MRR i zmiana netto w tym miesiącu.
 - Wykres MRR z 6 miesięcy, odnowienia w ciągu 60 dni, klienci zagrożeni (kondycja albo brak kontaktu od 45 dni).
 - Tabela abonamentów.
 
 ### Odnowienia
 
 - 30 dni przed datą odnowienia abonament pojawia się w Zadaniach jako zadanie „Odnowienie”.
-- Okno odnowienia: przedłuż o okres umowy, zmień MRR (upsell lub downsell) albo zakończ z powodem (churn). Każda zmiana MRR trafia do historii MRR, z której liczą się wskaźniki.
+- Okno odnowienia: przedłuż o okres umowy, zmień MRR (upsell lub downsell) albo zakończ z powodem (rezygnacja). Każda zmiana MRR trafia do historii MRR, z której liczą się wskaźniki.
 
 ### Moduł Analityki
 

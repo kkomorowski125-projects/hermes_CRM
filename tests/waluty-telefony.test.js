@@ -9,7 +9,7 @@ const M = (...a) => E(`money(${a.map(x => JSON.stringify(x)).join(',')})`);
 ok(M(54000) === '54 000 zł' && M(1250.5, 'EUR') === '1 250,50 €' && M(-300) === '−300 zł' && M(0, 'USD') === '0 $' && M(999, 'GBP') === '999 £', 'format: grupy cyfr, grosze tylko gdy są, znak minus, symbol waluty');
 ok(E("moneyH(54000, 'EUR')") === '<span class="amt">54 000<small> €</small></span>', 'kwota w HTML: liczba i mniejszy symbol waluty');
 ok(E("kzlC(61000)") === '61 tys. zł' && E("kzlC(-1500,'EUR')") === '−1,5 tys. €', 'skrót „tys.” z walutą');
-ok(!!d.querySelector('.metric strong .amt small') && /234\s000\szł/.test(txt('.metric.featured strong')), 'Pulpit: kwoty z mniejszym symbolem waluty');
+ok(!!d.querySelector('.metric strong .amt small') && /\d\szł$/.test(txt('.metric.featured strong')) && /pokrycie/.test(txt('.metric.featured')), 'Home: kwoty z mniejszym symbolem waluty, kafel celu z pokryciem');
 
 /* ---------- waluty i przeliczanie ---------- */
 ok(E("curOf(find('lead','l2'))") === 'EUR' && E("curOf(find('deal','d1'))") === 'PLN', 'rekord ma walutę, brak waluty = waluta podstawowa');

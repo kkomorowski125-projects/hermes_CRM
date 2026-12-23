@@ -6,44 +6,45 @@ Hermes prowadzi Cię przez sprzedaż od pierwszego kontaktu do wygranej. Ten prz
 
 1. [Pierwsze uruchomienie](#pierwsze-uruchomienie)
 2. [Jak myśli Hermes: leady i szanse](#jak-myśli-hermes-leady-i-szanse)
-3. [Pulpit i lista „Na dziś”](#pulpit-i-lista-na-dziś)
-4. [Następny krok](#następny-krok)
-5. [Lejek szans i lejek leadów](#lejek-szans-i-lejek-leadów)
-6. [Listy obiektów](#listy-obiektów)
-7. [Karta leada i karta szansy](#karta-leada-i-karta-szansy)
-8. [Firmy i kontakty](#firmy-i-kontakty)
-9. [Dodawanie rekordów i głos](#dodawanie-rekordów-i-głos)
-10. [Wyszukiwarka](#wyszukiwarka)
-11. [Analityka](#analityka)
-12. [Kalendarz i umawianie spotkań](#kalendarz-i-umawianie-spotkań)
-13. [Dzwonienie: dialer równoległy](#dzwonienie-dialer-równoległy)
+3. [Nawigacja](#nawigacja)
+4. [Home i lista „Na dziś”](#home-i-lista-na-dziś)
+5. [Następny krok](#następny-krok)
+6. [Pipeline szans i leadów](#pipeline-szans-i-leadów)
+7. [Listy obiektów](#listy-obiektów)
+8. [Karta leada i karta szansy](#karta-leada-i-karta-szansy)
+9. [Firmy i kontakty](#firmy-i-kontakty)
+10. [Dodawanie rekordów i głos](#dodawanie-rekordów-i-głos)
+11. [Wyszukiwarka](#wyszukiwarka)
+12. [Analityka](#analityka)
+13. [Kalendarz i umawianie spotkań](#kalendarz-i-umawianie-spotkań)
 14. [Zespół i przegląd lejka](#zespół-i-przegląd-lejka)
 15. [Hermes AI](#hermes-ai)
-16. [Ustawienia](#ustawienia)
+16. [Profil i ustawienia](#profil-i-ustawienia)
 17. [Produkty i oferty](#produkty-i-oferty)
 18. [Automatyzacje](#automatyzacje)
 19. [Masowe akcje, widoki i duplikaty](#masowe-akcje-widoki-i-duplikaty)
 20. [Hermes na telefonie](#hermes-na-telefonie)
-21. [Projekty](#projekty)
-22. [Zadania i kolejka](#zadania-i-kolejka)
-23. [Nawyki i follow-up](#nawyki-i-follow-up)
-24. [Wdrożenia i abonamenty](#wdrożenia-i-abonamenty)
-25. [Waluty, kwoty i telefony](#waluty-kwoty-i-telefony)
-26. [Cofanie i bezpieczeństwo danych](#cofanie-i-bezpieczeństwo-danych)
+21. [Dzwonienie: dialer równoległy](#dzwonienie-dialer-równoległy)
+22. [Projekty](#projekty)
+23. [Zadania i kolejka](#zadania-i-kolejka)
+24. [Nawyki i follow-up](#nawyki-i-follow-up)
+25. [Wdrożenia i abonamenty](#wdrożenia-i-abonamenty)
+26. [Waluty, kwoty i telefony](#waluty-kwoty-i-telefony)
+27. [Cofanie i bezpieczeństwo danych](#cofanie-i-bezpieczeństwo-danych)
 
 ## Pierwsze uruchomienie
 
-![Pusty Hermes z listą „Zacznij tutaj”](img/start-pusty.png)
+![Pusty Hermes na ekranie Home](img/start-pusty.png)
 
-Hermes startuje pusty. Lista **„Zacznij tutaj”** na Pulpicie prowadzi przez pięć kroków:
+Hermes startuje pusty, bez kreatora. Na ekranie Home masz dwa przyciski: **„Dodaj leada”** i **„Wczytaj przykładowe dane”**, które pokazują Hermesa z lejkiem, historią i projektami.
 
-1. **Profil:** imię i nazwa firmy. Hermes podpisuje nimi szkice wiadomości i ustawia Cię jako opiekuna nowych rekordów.
+Zanim zaczniesz pracę na własnych danych, kliknij swoje imię na dole panelu bocznego. Lista startowa w Profilu i ustawieniach prowadzi przez trzy kroki i znika, gdy je wykonasz:
+
+1. **Profil i firmę:** imię i nazwę firmy. Hermes podpisuje nimi szkice wiadomości i ustawia Cię jako opiekuna nowych rekordów.
 2. **Cel sprzedaży na miesiąc:** podstawa postępu, prognozy i pokrycia celu.
-3. **Firmy i kontakty:** z pliku CSV albo ręcznie.
-4. **Pierwszy lead:** ręcznie, głosem albo jako szansa.
-5. **Hermes AI** (opcjonalnie): klucz Claude API.
+3. **Hermes AI** (opcjonalnie): klucz Claude API.
 
-Chcesz najpierw zobaczyć aplikację w akcji? Kliknij **„Wczytaj dane demo”**. Usuniesz je w Ustawieniach przyciskiem „Wyczyść wszystko”.
+Firmy i kontakty wgrasz z pliku CSV ikoną importu na liście. Przykładowe dane usuniesz w Profilu i ustawieniach przyciskiem „Wyczyść wszystko”.
 
 ## Jak myśli Hermes: leady i szanse
 
@@ -56,25 +57,44 @@ Chcesz najpierw zobaczyć aplikację w akcji? Kliknij **„Wczytaj dane demo”*
 
 **Konwersja** wymaga zaznaczenia, że klient pasuje do ICP i jest zainteresowany. Szansa przejmuje firmę, wszystkie kontakty i historię leada, a lead dostaje status „Skonwertowany” z linkiem do szansy.
 
-## Pulpit i lista „Na dziś”
+## Nawigacja
 
-Pulpit zaczyna się od listy **„Na dziś”** i największych szans, a pod nimi są wskaźniki: wartość lejka z postępem celu, prognoza ważona, otwarte leady i liczba zadań na dziś. Nowe konto zamiast tego widzi kartę „Zacznij tutaj”.
+Panel boczny ma trzy sekcje:
 
-Lista **„Na dziś”** zbiera:
+| Sekcja | Co zawiera |
+| --- | --- |
+| **CRM** | Kontakty, Firmy, Leady, Szanse |
+| **Sales Activities** | Zadania, Kalendarz, Dzwonienie |
+| **Projects** | Projekty, Abonamenty |
 
-- kroki z terminem na dziś i po terminie (czerwone), z leadów i szans;
-- rekordy bez zaplanowanego kroku (żółte kółko z plusem);
-- nowe leady, które czekają na pierwszy kontakt.
+Nad nimi jest **Home**, pod nimi Zespół i Analityka. Przycisk **‹** obok wyszukiwarki (albo `⌘[`) wraca do poprzedniej karty lub widoku, tam gdzie było przewinięcie. Twoje imię na dole otwiera **Profil i ustawienia**. Leady, Szanse i Projekty otwierają się w widoku, którego używałeś ostatnio: **Lista** albo **Pipeline**.
+
+## Home i lista „Na dziś”
+
+![Home z listą „Na dziś”](img/pulpit.png)
+
+Home zaczyna się od listy **„Na dziś”** i największych szans, a pod nimi są cztery kafelki: cel miesiąca z pokryciem, prognoza ważona, otwarte leady i postęp celu dnia. Podtytuł mówi, ile rzeczy jest zaległych, ile na dziś i ile bez planu.
+
+Lista **„Na dziś”** ma trzy grupy:
+
+- **Zaległe:** kroki i zadania po terminie. Na czerwono jest tylko termin.
+- **Na dziś:** kroki i zadania z terminem na dziś.
+- **Bez planu:** leady i szanse bez następnego kroku oraz nowe leady, które czekają na pierwszy kontakt.
 
 Kliknięcie kółka zamyka zadanie, a kliknięcie tytułu otwiera kartę rekordu. Przy każdej pozycji są **szybkie akcje**: telefon (na komputerze otwiera aplikację do dzwonienia, na telefonie od razu dzwoni), **„Napisz”** z szablonem wiadomości i **„Zrobione”**.
 
-**Szablony wiadomości.** „Napisz” na liście, karcie rekordu i w podglądzie otwiera okno z gotowym tekstem: follow up, przypomnienie o ofercie, podziękowanie po spotkaniu, umówienie rozmowy. Hermes sam wstawia imię, formę „Pan” lub „Pani”, firmę i Twój podpis. Wiadomość otwiera się w Twojej poczcie, a w historii zostaje wpis. Własne szablony dodasz w Ustawieniach → Szablony.
+**Szablony wiadomości.** „Napisz” na liście, karcie rekordu i w podglądzie otwiera okno z gotowym tekstem: follow-up, przypomnienie o ofercie, podziękowanie po spotkaniu, umówienie rozmowy. Hermes sam wstawia imię, formę „Pan” lub „Pani”, firmę i Twój podpis. Wiadomość otwiera się w Twojej poczcie, a w historii zostaje wpis. Własne szablony dodasz w Profilu i ustawieniach, w zakładce Szablony.
 
-Na telefonie aplikacja ma dolny pasek: Dziś, Lejek, przycisk „+” do szybkiego dodawania, Leady i Więcej.
+<details>
+<summary>Home w trybie ciemnym</summary>
+
+![Home w trybie ciemnym](img/pulpit-ciemny.png)
+
+</details>
 
 ## Następny krok
 
-![Okno „Zrobione, co dalej?”](img/nastepny-krok.png)
+![Okno „Zrobione. Co dalej?”](img/nastepny-krok.png)
 
 To serce Hermesa. Każdy otwarty lead i każda otwarta szansa ma krok z terminem.
 
@@ -83,19 +103,21 @@ To serce Hermesa. Każdy otwarty lead i każda otwarta szansa ma krok z terminem
 - Gdy dodajesz wpis w historii na karcie, zaznacz **„To zamyka krok”**, a Hermes od razu poprosi o kolejny.
 - Zamiast kolejnego kroku możesz zamknąć rekord: szansę jako wygraną lub przegraną, leada przez konwersję lub odrzucenie.
 - Okno nie zamyka się przez kliknięcie obok ani klawisz Esc. Krok możesz **świadomie pominąć krzyżykiem ✕**. Rekord trafia wtedy na listę „bez planu”, a w historii zostaje ślad.
-- Ta sama zasada działa przy zmianie etapu lub statusu. Zmianę można cofnąć przyciskiem „Cofnij zmianę etapu”.
+- Ta sama zasada działa przy zmianie etapu lub statusu. Jeśli etap wymaga danych (np. Oferta wymaga wartości i daty zamknięcia), okno od razu o nie pyta. Zmianę można cofnąć przyciskiem „Cofnij zmianę etapu”.
 
-## Lejek szans i lejek leadów
+## Pipeline szans i leadów
 
-![Lejek szans](img/lejek-szans.png)
+![Pipeline szans](img/lejek-szans.png)
 
-**Lejek szans** to kanban z kolumną na każdy etap. Kolumna pokazuje sumę wartości i prawdopodobieństwo etapu, a karta pokazuje następny krok i oznaczenie szans stojących w etapie 14 dni lub dłużej. Przeciągnięcie karty do innej kolumny zmienia etap i pyta o następny krok. Przycisk **„Etapy”** prowadzi do edycji etapów.
+**Pipeline szans** to kanban z kolumną na każdy etap. Kolumny są przyciemnione, a karty jasne i lekko uniesione, więc łatwo je odróżnić także w trybie ciemnym. Kolumna pokazuje sumę wartości i prawdopodobieństwo etapu, a karta następny krok i znacznik, gdy szansa stoi w etapie dłużej niż alarm ustawiony dla tego etapu. Przeciągnięcie karty do innej kolumny zmienia etap i pyta o następny krok. Ostatnio wygrane szanse są w wąskiej kolumnie „Wygrana” po prawej, a upuszczenie na nią karty oznacza wygraną.
 
-![Lejek leadów](img/lejek-leadow.png)
+Nad tablicą są: przełącznik **Lista / Pipeline**, widok zwarty, wybór opiekuna, **„Przegląd lejka”** i menu **„⋯”** z edycją etapów i pokazywaniem przegranych. Pasek ostrzeżeń w jednej linii mówi, ile kroków jest po terminie i od której szansy zacząć.
 
-**Lejek leadów** włączasz przełącznikiem „Szanse / Leady”. Kolumny to Nowy, W kontakcie, Kwalifikacja i Szansa sprzedaży (konwersje z 30 dni). Karta pokazuje ocenę ICP i czas czekania na pierwszy kontakt. Przeciągnięcie do kolumny „Szansa sprzedaży” otwiera konwersję, a odrzucone leady pokażesz przyciskiem.
+**Edycja etapów** działa jak w HubSpocie: zmieniasz nazwę, prawdopodobieństwo wygranej, alarm (po ilu dniach w etapie), podpowiedź kroku i wymagane dane, dodajesz i usuwasz etapy oraz ustawiasz kolejność.
 
-Gdy w zespole jest więcej niż jedna osoba, oba lejki mają filtr opiekuna.
+![Pipeline leadów](img/lejek-leadow.png)
+
+**Pipeline leadów** ma kolumny Nowy, W kontakcie, Kwalifikacja i Szansa sprzedaży (konwersje z 30 dni). Karta pokazuje ocenę ICP i czas czekania na pierwszy kontakt. Przeciągnięcie do kolumny „Szansa sprzedaży” otwiera konwersję, a odrzucone leady pokażesz w menu „⋯”.
 
 ## Listy obiektów
 
@@ -104,10 +126,13 @@ Gdy w zespole jest więcej niż jedna osoba, oba lejki mają filtr opiekuna.
 Każdy obiekt (Leady, Szanse, Firmy, Kontakty) ma listę z:
 
 - podsumowaniem w czterech kafelkach, z czwartym „wymaga uwagi”;
-- filtrami: otwarte, skonwertowane, odrzucone, wygrane, przegrane, cisza 30+ dni;
+- szybkimi filtrami: otwarte, skonwertowane, odrzucone, wygrane, przegrane, bez kontaktu 30+ dni;
 - sortowaniem po kliknięciu w nagłówek kolumny (rosnąco, malejąco, bez sortowania);
 - wyszukiwarką w obrębie listy i filtrem opiekuna;
+- edycją wartości wprost w tabeli: po zapisie komórka krótko się podświetla;
 - eksportem i importem CSV oraz przyciskiem dodawania z mikrofonem.
+
+Długie listy pokazują po 100 wierszy, a kolejne wczytasz przyciskiem „Pokaż jeszcze”.
 
 Na liście leadów status „Nowy” pokazuje, ile dni lead czeka na pierwszy kontakt.
 
@@ -117,22 +142,31 @@ Na liście leadów status „Nowy” pokazuje, ile dni lead czeka na pierwszy ko
 
 Kliknięcie leada lub szansy w dowolnym miejscu otwiera pełny ekran rekordu.
 
-**Nagłówek:** nazwa (edytujesz ją, klikając), firma, główny kontakt, etap lub status, akcje Wygrana / Przegrana albo Konwertuj / Odrzuć, Zapytaj AI i Usuń. Pod nim klikalny pasek etapów i kluczowe liczby.
+**Nagłówek:** nazwa (edytujesz ją, klikając), firma, główny kontakt i etap lub status. Po prawej: Napisz, Umów, Zapytaj AI i menu „⋯” z usuwaniem. Pod nim jest klikalny **pasek etapów**. Jego koniec to decyzja: **Wygrana / Przegrana** na szansie, **Konwertuj / Odrzuć** na leadzie. Niżej są kluczowe liczby: wartość, prognoza ważona, planowane zamknięcie (kliknięcie prowadzi do pola daty), ostatni kontakt i opiekun.
 
 **Lewa kolumna:**
 
 - **Następny krok** z przyciskami „Zrobione” i „Zmień”.
-- **Kontakty:** dowolna liczba osób. Przycisk „Powiąż” otwiera wyszukiwarkę, w której możesz też utworzyć nową osobę. Hermes podpowiada osoby z tej samej firmy, a kontakt główny ustawiasz flagą. Odłączenie można cofnąć.
+- **Zadania** przypięte do rekordu.
+- **Kontakty:** dowolna liczba osób, a przy każdej email i telefon jako linki z kopiowaniem. Przycisk „Powiąż” otwiera wyszukiwarkę, w której możesz też utworzyć nową osobę. Hermes podpowiada osoby z tej samej firmy, a kontakt główny ustawiasz flagą. Odłączenie można cofnąć.
 - **Firma:** powiązanie, zmiana lub odłączenie. Powiązanie kontaktu bez firmy uzupełnia firmę automatycznie.
 - **Szczegóły:** wszystkie pola, także własne.
 - **Powiązane rekordy:** źródłowy lead albo szansa z leada oraz inne rekordy tej firmy.
 
 **Prawa kolumna:**
 
-- **Dodawanie aktywności:** notatka, telefon, email, spotkanie. Przy telefonie wybierasz wynik rozmowy, a przy telefonie, emailu i spotkaniu osobę, z którą rozmawiałeś. Mikrofon pozwala dyktować treść.
-- **Oś czasu** pogrupowana według dni, z filtrami. Na górze zaplanowany krok. Oś pokazuje też wpisy z kontaktów rekordu i ze źródłowego leada.
+- **Produkty i oferta** (na szansie).
+- **Dodawanie aktywności:** notatka, telefon, email, spotkanie. Przy telefonie wybierasz wynik rozmowy, a przy telefonie, emailu i spotkaniu osobę, z którą była rozmowa. Mikrofon pozwala dyktować treść.
+- **Aktywność:** oś czasu pogrupowana według dni, z filtrami. Pokazuje też wpisy z kontaktów rekordu i ze źródłowego leada.
 
 Pierwsza zapisana rozmowa z nowym leadem zmienia jego status na „W kontakcie”.
+
+<details>
+<summary>Karta leada</summary>
+
+![Karta leada](img/karta-leada.png)
+
+</details>
 
 ## Firmy i kontakty
 
@@ -142,7 +176,7 @@ Firmy i kontakty otwierają się w panelu bocznym. Panel zawiera dane do edycji,
 
 ![Hermes Voice](img/glos-nasluch.png)
 
-Przycisk **„Dodaj”** w górnym pasku otwiera menu: lead, szansa, firma, kontakt, spotkanie albo głos. Każda pozycja ma klawisz (`L`, `S`, `F`, `K`, `M`, `V`), a obiekt z bieżącej strony jest wyróżniony. Klawisz `N` od razu dodaje to, co pasuje do widoku: na liście dany obiekt, w Lejku szansę, w pozostałych miejscach leada. Formularz leada i szansy od razu tworzy firmę i osobę kontaktową.
+Przycisk **„Dodaj”** w górnym pasku otwiera menu: lead, szansa, firma, kontakt, spotkanie albo głos. Każda pozycja ma klawisz (`L`, `S`, `F`, `K`, `M`, `V`), a obiekt z bieżącej strony jest wyróżniony. Klawisz `N` od razu dodaje to, co pasuje do widoku: na liście i w pipeline dany obiekt, w pozostałych miejscach leada. Formularz leada i szansy od razu tworzy firmę i osobę kontaktową.
 
 Ikona **mikrofonu** przy przycisku dodawania (albo klawisz `V`) otwiera Hermes Voice. Mówisz naturalnie, a Hermes rozpoznaje firmę, kontakt, leada i szansę, także wszystko naraz.
 
@@ -181,20 +215,40 @@ Otwierasz ją polem w górnym pasku, skrótem `⌘K` albo klawiszem `/`.
 
 ![Kalendarz](img/kalendarz.png)
 
-Strona **Kalendarz** zbiera spotkania z klientami: nadchodzące według dni i te, które minęły, a czekają na podsumowanie. Spotkania na dziś widać też nad listą „Na dziś” na Pulpicie.
+Strona **Kalendarz** ma trzy zakładki. **Spotkania** pokazuje tydzień na siatce godzin: Twoje godziny pracy w tle, spotkania jako bloki, święta w nagłówku dnia. Strzałki zmieniają tydzień, „Dziś” wraca do bieżącego. Kliknij wolne miejsce, żeby umówić spotkanie na tę godzinę. Przełącznik **Lista** pokazuje nadchodzące spotkania według dni, typy spotkań z linkami i najbliższe wolne terminy; na telefonie lista jest domyślna. Pod spodem są spotkania, które minęły i czekają na podsumowanie. Spotkania na dziś widać też nad listą „Na dziś” na ekranie Home.
 
-**Link do umawiania.** Klient otwiera Twój link, wybiera wolny dzień i godzinę, podaje imię, email i firmę, a Hermes sam:
+![Tydzień w Kalendarzu](img/kalendarz-tydzien.png)
 
-- znajduje kontakt po adresie email albo go zakłada, razem z firmą;
+**Karta spotkania.** Kliknięcie spotkania pokazuje termin, miejsce i osobę z emailem i telefonem. Stąd przełożysz albo odwołasz spotkanie, pobierzesz zaproszenie i przejdziesz do karty klienta. Po terminie zapiszesz, czy spotkanie się odbyło.
+
+**Przełóż.** Wybierz nowy dzień i godzinę z dostępności albo wpisz dowolne. Następny krok przesuwa się razem ze spotkaniem, a w historii zostaje wpis. Nowe zaproszenie ma ten sam identyfikator, więc kalendarz klienta przesunie wpis zamiast dodać drugi. Klient, który umówił się przez link, dostaje je mailem sam.
+
+![Przełożenie spotkania](img/kalendarz-przeloz.png)
+
+**Typy spotkań.** Każdy rodzaj rozmowy (np. 15 minut przez telefon na start, 60 minut demo w biurze) to osobny typ: nazwa, czas, miejsce, opis dla klienta i własny adres. Przełącznikiem ukrywasz typ, ikoną oka widzisz go oczami klienta, ikoną linku kopiujesz adres.
+
+![Typy spotkań](img/kalendarz-typy.png)
+
+**Dostępność.** Godziny pracy ustawiasz dla każdego dnia osobno; przycisk przy godzinach kopiuje je na pozostałe dni pracy. Obok są zasady wspólne dla wszystkich typów: dni wolne od pracy w Polsce zamknięte (przełącznik „Bez świąt”), przerwa po spotkaniu, najwcześniejszy możliwy termin, ile dni naprzód i wyłącznik umawiania. Zmiany zapisują się od razu. Hermes pokazuje tylko terminy, w których nie masz innego spotkania w CRM.
+
+![Dostępność](img/kalendarz-dostepnosc.png)
+
+**Strona dla klienta.** Klient otwiera Twój link, wybiera rodzaj spotkania, dzień i godzinę, wypełnia krótki formularz: imię i nazwisko, email, telefon i opcjonalnie krótki opis. Wtedy Hermes sam:
+
+- znajduje kontakt po adresie email albo go zakłada;
 - zapisuje spotkanie przy otwartej szansie tej osoby, a gdy jej nie ma, przy leadzie; bez obu zakłada nowego leada ze źródłem „Kalendarz”;
 - ustawia następny krok na dzień spotkania;
 - wysyła Tobie i klientowi potwierdzenie z zaproszeniem do kalendarza (Google, Outlook, Apple).
 
-Klient może odwołać spotkanie z maila. Wtedy następnym krokiem staje się „Ustalić nowy termin spotkania”. Link wyślesz szablonem „Wybór terminu” albo przyciskiem „Wyślij klientowi”. Bez serwera link nie działa, ale „Podgląd strony dla klienta” pozwala przetestować rezerwację.
+![Strona dla klienta](img/strona-klienta-termin.png)
 
-**Dostępność** ustawiasz przyciskiem „Dostępność”: nazwę i czas spotkania, dni, godziny, przerwę po spotkaniu, minimalne wyprzedzenie, ile dni naprzód i miejsce lub link do rozmowy. Hermes pokazuje tylko terminy, w których nie masz innego spotkania w CRM.
+![Formularz klienta](img/strona-klienta-formularz.png)
 
-**Umów spotkanie sam.** Przycisk „Umów” na karcie szansy, leada, firmy lub kontaktu otwiera okno z wolnymi terminami. Wybierasz osobę, temat, czas i godzinę (albo wpisujesz dowolną), a potem wysyłasz zaproszenie mailem z plikiem `.ics`.
+Link ogólny pokazuje wszystkie włączone typy, a link typu prowadzi od razu do kalendarza. Klient może odwołać spotkanie z emaila. Wtedy następnym krokiem staje się „Ustalić nowy termin spotkania”. Link wyślesz szablonem „Wybór terminu” albo przyciskiem „Wyślij klientowi”. Bez serwera link nie działa, ale „Strona dla klienta” otwiera podgląd, w którym możesz przetestować rezerwację.
+
+**Umów spotkanie sam.** Przycisk „Umów” na karcie szansy, leada, firmy lub kontaktu albo kliknięcie w tydzień otwiera okno z wolnymi terminami. Zacznij od rodzaju spotkania: typ wypełni nazwę, czas i miejsce („Inne” zostawia je wolne). Wybierz osobę: szansę, leada albo kontakt. Nowej osoby nie musisz najpierw dodawać: wybierz „Nowa osoba”, a Hermes założy kontakt i leada. Potem dzień i godzinę albo wpisz dowolną. Hermes ostrzeże, gdy termin koliduje z innym spotkaniem, wypada w święto albo poza Twoimi godzinami pracy; terminu z przeszłości nie zapisze. Na koniec wyślesz zaproszenie mailem z plikiem `.ics`.
+
+Spotkania zapisują się w Kalendarzu Hermesa i blokują te godziny na stronie klienta. Synchronizacja z Kalendarzem Google (zajętość i wpisy w obie strony) to kolejny etap.
 
 **Po spotkaniu** kliknij „Odbyło się”: wpis zamienia się w spotkanie w historii, liczy się jako kontakt w analityce, a Hermes od razu pyta o kolejny krok. „Odwołaj” i krzyżyk „Nie odbyło się” zostawiają ślad w historii.
 
@@ -204,10 +258,10 @@ Zakładka **Zespół** pojawia się, gdy w firmie są co najmniej dwie osoby. To
 
 - **Prognoza miesiąca:** cel, wygrane, szanse „Pewne” i „Możliwe” z terminem w tym miesiącu oraz luka do celu. Kategorię prognozy (Lejek, Możliwe, Pewne) handlowiec ustawia na karcie szansy.
 - **Lejek na osobę:** otwarte szanse, pewne w miesiącu, wygrane wobec celu, kroki po terminie, rekordy bez kroku, szanse stojące ponad 14 dni i zamknięcia w ciągu 14 dni. Kliknięcie osoby pokazuje szanse, które wymagają uwagi.
-- **Aktywność w tym tygodniu:** telefony, maile i spotkania każdej osoby wobec celu tygodniowego, który ustawisz tutaj.
+- **Aktywność w tym tygodniu:** telefony, emaile i spotkania każdej osoby wobec celu tygodniowego, który ustawisz tutaj.
 - **Raport CSV** do pobrania.
 
-**Przegląd lejka** to cotygodniowy nawyk na 10 minut. Hermes pokazuje po kolei szanse, które wymagają decyzji: bez kroku, po terminie, stojące za długo w etapie albo z minionym terminem zamknięcia. Przy każdej ustalasz krok, zmieniasz etap, zamykasz ją albo pomijasz. Przycisk jest na stronie Lejek, w Zespole, a na liście „Na dziś” przypomina się, gdy od ostatniego przeglądu minął tydzień.
+**Przegląd lejka** to cotygodniowy nawyk na 10 minut. Hermes pokazuje po kolei szanse, które wymagają decyzji: bez kroku, po terminie, stojące za długo w etapie albo z minionym terminem zamknięcia. Przy każdej ustalasz krok, zmieniasz etap, zamykasz ją albo pomijasz. Przycisk jest nad pipeline'em szans i w Zespole, a na liście „Na dziś” przypomina się, gdy od ostatniego przeglądu minął tydzień.
 
 ## Hermes AI
 
@@ -215,15 +269,20 @@ Przycisk **„Ask Hermes AI”** (`⌘J`) otwiera panel rozmowy. Na karcie rekor
 
 Bez klucza Hermes AI działa lokalnie i rozumie pytania o plan dnia, zagrożone szanse, wyniki miesiąca, kolejność leadów, podsumowania rekordów, następne kroki i szkice maili. Z kluczem Claude API odpowiada na dowolne pytania o dane w CRM. Szczegóły w [Hermes AI](hermes-ai.md).
 
-## Ustawienia
+## Profil i ustawienia
+
+Otwierasz je, klikając swoje imię na dole panelu bocznego. Na górze jest karta profilu z Twoimi wynikami w tym miesiącu, niżej zakładki:
 
 | Zakładka | Co tam jest |
 | --- | --- |
-| Ogólne | Profil, cel miesięczny, klucz Claude API i model, kopia zapasowa, eksport CSV, dane demo, czyszczenie danych |
+| Ogólne | Profil i firma, cel miesięczny, waluta i kursy, numer kierunkowy, cel dnia, przypomnienia, wygląd (jasny, ciemny, systemowy), świętowanie sukcesów, Hermes AI, kopia zapasowa z zajętym miejscem, przykładowe dane i czyszczenie danych |
 | Zespół | Profile handlowców: imię, email, rola, cel indywidualny, otwarty lejek |
-| Lejek | Etapy szans: nazwa, prawdopodobieństwo, podpowiedź kroku, kolejność, dodawanie i usuwanie |
+| Etapy | Etapy szans: nazwa, prawdopodobieństwo, alarm, podpowiedź kroku, wymagane dane, kolejność |
+| Tablica projektów | Fazy projektów: nazwa, kolor, podpowiedź kroku, kolejność |
 | Szablony | Szablony wiadomości z polami {imie}, {pan_pani}, {firma}, {szansa}, {krok}, {podpis}; dodawanie, usuwanie i przywracanie domyślnych |
 | Zaawansowane | Automatyzacje, produkty i oferty oraz pola leadów, szans, firm i kontaktów (zmiana nazw i własne pola) |
+
+Administrator widzi wszystkie zakładki, pozostałe osoby tylko Ogólne i Zespół.
 
 ![Edycja etapów](img/ustawienia-etapy.png)
 
@@ -233,17 +292,24 @@ Bez klucza Hermes AI działa lokalnie i rozumie pytania o plan dnia, zagrożone 
 - Zmiana imienia handlowca przenosi się na wszystkie jego rekordy.
 - Usunięcie profilu przekazuje jego rekordy właścicielowi konta.
 
+<details>
+<summary>Zakładka Zespół</summary>
+
+![Profile handlowców](img/ustawienia-zespol.png)
+
+</details>
+
 ## Produkty i oferty
 
-Na karcie szansy panel **Produkty i oferta** zbiera pozycje: z katalogu (Ustawienia, Produkty) albo własne. Każda ma ilość, cenę netto, rabat w procentach i stawkę VAT (23, 8, 5, 0 albo zwolnienie). Wartość szansy liczy się sama z sumy netto, więc prognoza i analityka zawsze zgadzają się z ofertą.
+Na karcie szansy panel **Produkty i oferta** zbiera pozycje: z katalogu (Profil i ustawienia → Zaawansowane → Produkty i oferty) albo własne. Każda ma ilość, cenę netto, rabat w procentach i stawkę VAT (23, 8, 5, 0 albo zwolnienie). Wartość szansy liczy się sama z sumy netto, więc prognoza i analityka zawsze zgadzają się z ofertą.
 
-- **Podgląd i PDF** pokazuje ofertę z danymi sprzedawcy z Ustawień; z okna drukujesz ją albo zapisujesz jako PDF.
+- **Podgląd i PDF** pokazuje ofertę z danymi sprzedawcy z Profilu i ustawień; z okna drukujesz ją albo zapisujesz jako PDF.
 - **Utwórz ofertę z linkiem** (z serwerem) nadaje numer, np. `OF/2026/10/001`, i kopiuje link do strony oferty dla klienta. Klient widzi ofertę na telefonie i komputerze, może ją wydrukować i zaakceptować, wpisując imię i nazwisko.
-- Otwarcie oferty przez klienta i jej akceptacja trafiają do historii szansy, a autor oferty dostaje maila. Status każdej oferty widać pod pozycjami.
+- Otwarcie oferty przez klienta i jej akceptacja trafiają do historii szansy, a autor oferty dostaje email. Status każdej oferty widać pod pozycjami.
 
 ## Automatyzacje
 
-W Ustawieniach, w zakładce **Automatyzacje**, ustawisz reguły „kiedy, wtedy”. Gotowe szablony dodasz jednym kliknięciem: faktura i umowa po wygranej, follow up 3 dni po wejściu w etap Oferta, powrót do przegranego klienta po 90 dniach, przydział nowych leadów po kolei.
+W Profilu i ustawieniach, w zakładce **Zaawansowane → Automatyzacje**, ustawisz reguły „kiedy, wtedy”. Gotowe szablony dodasz jednym kliknięciem: faktura i umowa po wygranej, follow-up 3 dni po wejściu w etap Oferta, powrót do przegranego klienta po 90 dniach, przydział nowych leadów po kolei.
 
 | Kiedy | Wtedy |
 | --- | --- |
@@ -263,26 +329,20 @@ Zadanie dostaje opiekun rekordu. Każde zadziałanie reguły jest wpisane w hist
 
 Na ekranie do 600 px Hermes przełącza się w układ mobilny. Najlepiej dodać go do ekranu początkowego (Safari: Udostępnij, Do ekranu początkowego), wtedy działa jak aplikacja na pełnym ekranie.
 
-- **Dolny pasek**: Dziś, Lejek, Leady i Więcej. Plus pośrodku otwiera wybór: lead, szansa, firma, kontakt, spotkanie albo dodawanie głosem.
+- **Dolny pasek**: Home, Szanse, Leady i Więcej. Plus pośrodku otwiera wybór: lead, szansa, firma, kontakt, spotkanie albo dodawanie głosem.
 - **Nagłówek**: na karcie rekordu strzałka wraca tam, skąd przyszedłeś. Po przewinięciu w nagłówku widać tytuł strony, a przy przewijaniu w dół nagłówek się chowa.
 - **Arkusze**: formularze, Hermes AI i karty firm otwierają się od dołu. Zamykasz je ruchem w dół albo krzyżykiem.
 - **Na dziś**: przesuń zadanie w prawo, żeby oznaczyć je jako zrobione.
-- **Lejek**: przewijaj kolumny palcem albo stuknij etap w pasku nad nimi. Przytrzymaj kartę, żeby przenieść ją do innego etapu.
+- **Pipeline**: przewijaj kolumny palcem albo stuknij etap w pasku nad nimi. Przytrzymaj kartę, żeby przenieść ją do innego etapu.
 - **Listy**: rekordy są kartami z wartością, etapem i następnym krokiem.
 
-<p><img src="img/telefon-pulpit.png" alt="Pulpit na telefonie" width="240"> <img src="img/telefon-lejek.png" alt="Lejek na telefonie" width="240"> <img src="img/telefon-dodaj.png" alt="Menu dodawania na telefonie" width="240"></p>
-
-## Cofanie i bezpieczeństwo danych
-
-Usunięcie rekordu, odłączenie kontaktu lub firmy, odrzucenie leada, usunięcie etapu, profilu lub modułu, wczytanie danych demo i wyczyszczenie danych cofniesz z powiadomienia na dole ekranu (przez około 7 sekund). Zmianę etapu lub statusu cofasz w oknie następnego kroku.
-
-Dane zapisują się automatycznie w tej przeglądarce. Wyczyszczenie danych przeglądarki je usuwa, dlatego regularnie pobieraj **kopię zapasową** w Ustawieniach.
+<p><img src="img/telefon-pulpit.png" alt="Home na telefonie" width="200"> <img src="img/telefon-lejek.png" alt="Pipeline na telefonie" width="200"> <img src="img/telefon-lista.png" alt="Lista leadów na telefonie" width="200"> <img src="img/telefon-etap.png" alt="Zmiana etapu na telefonie" width="200"> <img src="img/telefon-dodaj.png" alt="Menu dodawania na telefonie" width="200"></p>
 
 ## Dzwonienie: dialer równoległy
 
 ![Lista do dzwonienia](img/dialer-lista.png)
 
-Strona **Dzwonienie** służy do sesji zimnych telefonów. Hermes bierze otwarte leady z numerem telefonu osoby kontaktowej, ustawia najpierw nowe i zaległe, a te, do których już dziś dzwoniłeś, pomija. Pojedyncze osoby odznaczysz na liście.
+Strona **Dzwonienie** służy do sesji zimnych telefonów. Hermes bierze otwarte leady z numerem telefonu osoby kontaktowej, ustawia najpierw nowe i zaległe, a osoby, do których już dziś dzwoniono, pomija. Pojedyncze osoby odznaczysz na liście.
 
 **Dialer równoległy** wybiera od 1 do 5 numerów naraz i łączy Cię z pierwszą osobą, która odbierze. Pozostałe linie rozłącza, zanim ktoś odbierze, a te leady wracają na początek kolejki. Trzy linie to rozsądny start: więcej linii daje więcej rozmów, ale rośnie ryzyko, że ktoś odbierze, gdy już rozmawiasz (licznik „Porzucone”, cel poniżej 3%).
 
@@ -302,19 +362,21 @@ W trakcie rozmowy widzisz skrypt z imieniem i firmą, ostatnie kontakty i pole n
 
 Enter albo ⌘↵ zapisuje wynik i od razu wybiera kolejne numery. Spacja włącza pauzę. Nieodebrane połączenia i poczta głosowa też trafiają do historii leada, a nieodebrane wracają na koniec listy (najwyżej dwie próby w sesji).
 
-**Z mojego telefonu** to wersja bez operatora: jedna osoba po drugiej, przycisk „Zadzwoń” otwiera połączenie w telefonie albo na Macu, a wynik zapisujesz tak samo. Klawisze Q, W, E, R oznaczają: nie odebrał, poczta głosowa, zajęte, zły numer.
+**Z mojego telefonu** to wersja bez operatora: jedna osoba po drugiej, przycisk „Zadzwoń” otwiera połączenie w telefonie albo na Macu, a wynik zapisujesz tak samo. Klawisze Q, W, E, R oznaczają: nie odebrano, poczta głosowa, zajęte, zły numer.
 
 Dopóki Hermes nie ma podłączonego operatora telefonii, dialer równoległy działa jako symulacja do nauki i pokazu. Przycisk „Przykładowa lista 40 firm” dodaje leady do ćwiczeń, a „Cofnij” w powiadomieniu je usuwa.
 
 Pamiętaj, że telefon z ofertą wymaga wcześniejszej zgody odbiorcy, także firmy (art. 398 Prawa komunikacji elektronicznej).
+
 ## Projekty
 
 ![Tablica projektów](img/projekty-tablica.png)
 
-Projekt to delivery dla klienta po wygranej szansie. Po oznaczeniu szansy jako wygranej Hermes proponuje **„Rozpocznij projekt”**: projekt przejmuje firmę, kontakty, budżet i opiekuna, a szansa linkuje do projektu.
+Projekt to realizacja dla klienta po wygranej szansie. Po oznaczeniu szansy jako wygranej Hermes proponuje **„Rozpocznij projekt”** (w banerze na karcie szansy i w powiadomieniu): projekt przejmuje firmę, kontakty, budżet i opiekuna, a szansa linkuje do projektu.
 
-- **Tablica projektów** (Tablice → Projekty) ma kolumnę na każdą fazę i kolumnę Zakończone. Przeciągnięcie karty zmienia fazę i pyta o następny krok, upuszczenie na Zakończone zamyka projekt. Karta pokazuje kondycję, postęp zadań, następny krok i termin.
-- **Fazy** edytujesz w Ustawieniach → Tablica projektów (nazwa, kolor, podpowiedź kroku, kolejność) albo dodajesz kolumną „Dodaj fazę” na tablicy.
+- **Tablica projektów** (Projects → Projekty, widok Pipeline) ma kolumnę na każdą fazę i kolumnę Zakończone. Przeciągnięcie karty zmienia fazę i pyta o następny krok, upuszczenie na Zakończone zamyka projekt. Karta pokazuje kondycję, postęp zadań, następny krok i termin.
+- **Fazy** edytujesz w Profilu i ustawieniach, w zakładce Tablica projektów (nazwa, kolor, podpowiedź kroku, kolejność), albo dodajesz kolumną „Dodaj fazę” na tablicy. Domyślne fazy to Start, Planowanie, Realizacja i Odbiór.
+
 ![Karta projektu](img/karta-projektu.png)
 
 - **Karta projektu** ma pasek faz, budżet, postęp zadań, termin, kondycję, listę zadań projektu, kontakty, firmę i oś czasu. Projekt można wstrzymać, wznowić, zakończyć albo anulować.
@@ -327,18 +389,19 @@ Zadania zbierają w jednym miejscu zadania i następne kroki z leadów, szans i 
 
 - **Szybkie dodawanie:** wpisz np. „Zadzwonić do Jana jutro 10:00 p1 #Meble”. Hermes rozpozna termin, godzinę, priorytet, powtarzanie („co tydzień”) i rekord po `#nazwa`, a pod polem pokaże, co zrozumiał.
 - **Widoki:** Na dziś, Po terminie, Nadchodzące, Wszystkie otwarte, Zakończone, z filtrem typu, źródła i osoby.
+
 ![Kolejka zadań](img/kolejka-zadan.png)
 
-- **Kolejka:** „Rozpocznij kolejkę” prowadzi przez zadania z bieżącego widoku jedno po drugim. Obok zadania widać rekord, kontakty z telefonem i mailem, ostatnią aktywność i pole do zapisania rozmowy. Akcje: Zrobione i dalej, Przełóż, Pomiń.
+- **Kolejka:** „Rozpocznij kolejkę” prowadzi przez zadania z bieżącego widoku jedno po drugim. Obok zadania widać rekord, kontakty z telefonem i emailem, ostatnią aktywność i pole do zapisania rozmowy. Akcje: Zrobione i dalej, Przełóż, Pomiń.
 - Zamknięte zadanie trafia do historii rekordu. Zadanie cykliczne tworzy kolejne. Zamknięcie następnego kroku otwiera okno „Co dalej?”.
 
 ## Nawyki i follow-up
 
-![Zadania z celem dnia](img/zadania.png)
+![Okno „Zrobione. Co dalej?” po zamknięciu zadania](img/follow-up.png)
 
-- **Cel dnia** (Ustawienia → Ogólne) to liczba zamkniętych zadań i kroków. Pierścień na górze Zadań i pasek na Pulpicie pokazują postęp, a **seria** liczy kolejne dni robocze z osiągniętym celem.
+- **Cel dnia** (Profil i ustawienia → Ogólne) to liczba zamkniętych zadań i kroków. Pierścień na górze Zadań i kafelek „Na dziś” na ekranie Home pokazują postęp, a **seria** liczy kolejne dni robocze z osiągniętym celem.
 - **Tydzień** obok celu pokazuje liczbę zadań na 7 dni. Klik w dzień filtruje listę.
-- **Zamykanie zadania:** jeśli klient zostałby bez zaplanowanego działania, Hermes zapyta „Zrobione. Co dalej?”: wynik rozmowy, notatka, czas pracy i kolejne działanie. „Bez kolejnego działania” pomija to świadomie.
+- **Zamykanie zadania:** jeśli klient zostałby bez następnego kroku, Hermes zapyta „Zrobione. Co dalej?”: wynik rozmowy, notatka, czas pracy i następny krok. „Pomiń planowanie” pomija to świadomie.
 - **Dodawanie zadania:** wybierz typ, rekord, termin i godzinę jednym kliknięciem. „Już zrobione” zapisuje działanie od razu w historii.
 - **Kolejka:** `D` zrobione i dalej, `S` pomiń, `1` / `3` / `7` przełóż, `Esc` zakończ.
 
@@ -349,11 +412,25 @@ Zadania zbierają w jednym miejscu zadania i następne kroki z leadów, szans i 
 - Projekt ma rodzaj: **Wdrożenie** (opłata jednorazowa, fazy, budżet godzin) albo **Abonament** (MRR, pakiet, okres umowy, odnowienie, godziny w pakiecie).
 - Szansa ma pole „Abonament miesięczny (MRR)”. Po zakończeniu wdrożenia Hermes proponuje **„Uruchom abonament”** z tą kwotą.
 - **Zaloguj czas** na karcie projektu. Wdrożenie ostrzega, gdy godziny palą się szybciej niż postęp zadań; abonament pokazuje zużycie pakietu w miesiącu.
-- **Abonamenty** w menu: MRR, ARR, zmiana netto miesiąca, wykres 6 miesięcy, odnowienia i klienci do uwagi.
+- **Abonamenty** w sekcji Projects: MRR, ARR, zmiana netto miesiąca (nowy, ekspansja, utracony MRR), wykres 6 miesięcy, odnowienia i klienci do uwagi.
+
+<details>
+<summary>Karta abonamentu</summary>
+
+![Karta abonamentu](img/karta-abonamentu.png)
+
+</details>
+
 - 30 dni przed odnowieniem w Zadaniach pojawia się zadanie „Odnowienie”. Okno decyzji pozwala przedłużyć umowę, zmienić MRR albo zapisać rezygnację z powodem.
 
 ## Waluty, kwoty i telefony
 
 - Każdy lead, szansa i projekt ma **walutę** (PLN, EUR, GBP, USD), wybieraną obok kwoty w formularzu albo w szczegółach rekordu. Konwersje przenoszą walutę dalej.
-- **Waluta podstawowa i kursy** są w Ustawieniach → Ogólne. Sumy, prognoza, cel i MRR liczą się w walucie podstawowej, a karta rekordu w obcej walucie pokazuje przeliczenie.
-- **Telefony** zapisują się z numerem kierunkowym: wpisz 531 349 225, a Hermes zapisze +48 531 349 225. Numer zagraniczny wpisz z plusem. Domyślny numer kierunkowy zmienisz w Ustawieniach.
+- **Waluta podstawowa i kursy** są w Profilu i ustawieniach, w zakładce Ogólne. Sumy, prognoza, cel i MRR liczą się w walucie podstawowej, a karta rekordu w obcej walucie pokazuje przeliczenie.
+- **Telefony** zapisują się z numerem kierunkowym: wpisz 531 349 225, a Hermes zapisze +48 531 349 225. Numer zagraniczny wpisz z plusem. Domyślny numer kierunkowy zmienisz w Profilu i ustawieniach.
+
+## Cofanie i bezpieczeństwo danych
+
+Usunięcie rekordu, odłączenie kontaktu lub firmy, odrzucenie leada, usunięcie etapu, profilu lub modułu, wczytanie przykładowych danych i wyczyszczenie danych cofniesz z powiadomienia na dole ekranu (przez około 7 sekund). Zmianę etapu lub statusu cofasz w oknie następnego kroku.
+
+Dane zapisują się automatycznie w tej przeglądarce. Wyczyszczenie danych przeglądarki je usuwa, dlatego regularnie pobieraj **kopię zapasową** w Profilu i ustawieniach. Gdy zapis w przeglądarce się nie uda albo miejsca zostaje mało, Hermes pokaże alarm z przyciskiem „Pobierz kopię”.

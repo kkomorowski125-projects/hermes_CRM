@@ -9,7 +9,7 @@ const mm = reduce => w => { w.matchMedia = q => ({ matches: reduce && /reduce/.t
   let w = boot(mm(false));
   let { d, errs, click, key, txt, E } = kit(w);
   click('[data-act="demo-quick"]');
-  ok(/Tablice/.test(txt('.sidebar')) && !/\bLejek\b/.test(txt('.sidebar')), 'menu: „Tablice” zamiast „Lejek”');
+  ok(/Szanse/.test(txt('.sidebar')) && /Leady/.test(txt('.sidebar')) && !/Tablice|\bLejek\b/.test(txt('.sidebar')), 'menu 0.22: Leady i Szanse w sekcji CRM, bez „Tablic”');
 
   click('[data-act="go"][data-page="tasks"]');
   click('[data-act="tview"][data-v="open"]');
@@ -27,7 +27,7 @@ const mm = reduce => w => { w.matchMedia = q => ({ matches: reduce && /reduce/.t
   ok(d.querySelectorAll('#fx .fx-burst i').length >= 20 && d.querySelectorAll('#fx .fx-burst i').length <= 26 && d.querySelector('#toast').classList.contains('win'), 'wygrana: subtelne świętowanie (ok. 24 elementy) i zielone powiadomienie');
   ok(/% celu na|Cel na .* osiągnięty/.test(txt('#toast')), 'wygrana: powiadomienie pokazuje postęp celu miesiąca');
   ok(d.querySelector('.kmini[data-id="d3"]').classList.contains('landed'), 'wygrana: karta podświetlona w kolumnie Wygrana');
-  await wait(1450);
+  await wait(2000); /* wygrana może też domknąć cel miesiąca: druga animacja startuje po 380 ms */
   ok(!d.querySelector('#fx .fx-burst'), 'cząsteczki usuwane po animacji');
 
   /* 0.16: przeciąganie szansy pokazuje strefy Wygrana / Przegrana */
@@ -64,7 +64,7 @@ const mm = reduce => w => { w.matchMedia = q => ({ matches: reduce && /reduce/.t
   d.querySelector('#ns-text').value = 'Zadzwonić po decyzję';
   d.querySelector('#nextForm').dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
   ok(d.querySelector(`.deal-card[data-id="${nsId}"] .next.fresh`), 'nowy krok: karta potwierdza zaplanowanie');
-  await wait(1450);
+  await wait(2000); /* wygrana może też domknąć cel miesiąca: druga animacja startuje po 380 ms */
 
   /* przełącznik świętowania */
   E("state.page='settings'; state.settingsObj='general'; render()");

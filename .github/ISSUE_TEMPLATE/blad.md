@@ -15,6 +15,6 @@ Krótki opis błędu.
 **Czego się spodziewałeś**
 
 **Środowisko**
-Przeglądarka i wersja, system, dane demo czy własne.
+Przeglądarka i wersja, system, przykładowe dane czy własne.
 
 **Zrzut ekranu** (jeśli pomaga)

@@ -33,7 +33,7 @@ export function cityOf(addr: string) {
 }
 
 const OPEN_DEAL = (d: any) => d.stage !== 'Wygrana' && d.stage !== 'Przegrana';
-const OPEN_LEAD = (l: any) => ['Nowy', 'W kontakcie', 'Kwalifikacja'].includes(l.status);
+const OPEN_LEAD = (l: any) => !['Skonwertowany', 'Odrzucony'].includes(l.status);
 
 /** Poranny plan: zadania i kroki z terminem na dziś lub wcześniej, wysyłane raz dziennie każdej osobie. */
 export async function runDigest(app: FastifyInstance, at = new Date()) {

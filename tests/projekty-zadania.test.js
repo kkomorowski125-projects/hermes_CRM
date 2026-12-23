@@ -31,7 +31,7 @@ ok(E("find('project','j4').status") === 'Aktywny' && !!E("find('project','j4').n
 
 click('[data-act="phase-add"]');
 d.querySelector('#pq-name').value = 'Szkolenie'; submit('#phaseQuickForm');
-ok(E('phaseNames().join()') === 'Kick-off,Planowanie,Realizacja,Odbiór,Szkolenie' && !!d.querySelector('.kcol[data-phase="Szkolenie"]'), 'dodanie fazy z tablicy');
+ok(E('phaseNames().join()') === 'Start,Planowanie,Realizacja,Odbiór,Szkolenie' && !!d.querySelector('.kcol[data-phase="Szkolenie"]'), 'dodanie fazy z tablicy');
 click('[data-act="phase-add"]'); d.querySelector('#pq-name').value = 'odbiór'; submit('#phaseQuickForm');
 ok(/już istnieje/.test(txt('#pqErr')), 'duplikat fazy odrzucony'); E('closeModal()');
 
@@ -43,8 +43,8 @@ ok(E("find('project','j1').phase") === 'Wykonanie' && E("field('project','phase'
 chg('#ph-c-0', 'violet'); ok(E('settings.phases[0].color') === 'violet', 'zmiana koloru fazy');
 click('[data-act="phase-move"][data-i="4"][data-d="-1"]'); ok(E('phaseNames()[3]') === 'Szkolenie', 'zmiana kolejności faz');
 click('[data-act="phase-del"][data-i="0"]'); click('[data-act="phase-del"][data-i="0"]');
-ok(!E("phaseNames().includes('Kick-off')") && E("find('project','j4').phase") === 'Planowanie', 'usunięcie fazy przenosi projekty do sąsiedniej');
-click('[data-act="toast-act"]'); ok(E('phaseNames()[0]') === 'Kick-off' && E("find('project','j4').phase") === 'Kick-off', 'cofnięcie usunięcia fazy');
+ok(!E("phaseNames().includes('Start')") && E("find('project','j4').phase") === 'Planowanie', 'usunięcie fazy przenosi projekty do sąsiedniej');
+click('[data-act="toast-act"]'); ok(E('phaseNames()[0]') === 'Start' && E("find('project','j4').phase") === 'Start', 'cofnięcie usunięcia fazy');
 d.querySelector('#pf-name').value = 'Analiza'; d.querySelector('#pf-pos').value = '1'; submit('#phaseForm');
 ok(E('phaseNames()[1]') === 'Analiza', 'dodanie fazy na wybranej pozycji');
 

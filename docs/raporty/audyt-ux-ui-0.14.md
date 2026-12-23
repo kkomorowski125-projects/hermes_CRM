@@ -151,4 +151,4 @@ Wszystkie zmiany są w `index.html` (CSS i drobny JavaScript). Logika danych, se
 | 4. Tryb ciemny | Niewykonane | Blokuje go ok. 300 kolorów wpisanych na sztywno poza tokenami. Najpierw trzeba je przenieść na tokeny, inaczej tryb ciemny miałby nieczytelne miejsca. |
 | 5. Dostępność okien dialogowych | Wdrożone, bez testu z czytnikiem | Fokus do pierwszego pola, pułapka Tab, powrót fokusu, `aria-labelledby`. VoiceOver i NVDA nadal nie były użyte. |
 | 6. Pomoc w aplikacji | Bez zmian | Kolejka i szybkie dodawanie już pokazują podpowiedzi przy polu. Centrum pomocy wymaga decyzji o treści i miejscu. |
-| Nowe: animacje | Wdrożone | Osobny raport: `docs/animacje.md`. |
+| Nowe: animacje | Wdrożone | Osobny raport: [`animacje-0.16.md`](animacje-0.16.md). |

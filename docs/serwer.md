@@ -141,11 +141,11 @@ Gdy w konfiguracji są `GOOGLE_CLIENT_ID` i `GOOGLE_CLIENT_SECRET` (albo odpowie
 | --- | --- |
 | Konto Google lub Microsoft już połączone | Logowanie, a przy włączonej 2FA jeszcze kod z aplikacji |
 | Google z potwierdzonym adresem, który ma konto w Hermesie | Połączenie kont i logowanie |
-| Microsoft z adresem, który ma konto w Hermesie | Odmowa z prośbą o zalogowanie hasłem i połączenie konta w Ustawieniach, bo Microsoft nie zawsze potwierdza adres |
+| Microsoft z adresem, który ma konto w Hermesie | Odmowa z prośbą o zalogowanie hasłem i połączenie konta w Profilu i ustawieniach, bo Microsoft nie zawsze potwierdza adres |
 | Link z zaproszeniem | Przyjęcie, gdy potwierdzony adres Google zgadza się z zaproszeniem |
 | Nowa osoba | Pytanie o nazwę firmy i założenie konta administratora (gdy `SIGNUP=open`) |
 
-Konto założone przez Google lub Microsoft nie ma hasła; można je ustawić w Ustawieniach. Ostatniego sposobu logowania nie da się odłączyć.
+Konto założone przez Google lub Microsoft nie ma hasła; można je ustawić w Profilu i ustawieniach. Ostatniego sposobu logowania nie da się odłączyć.
 
 ## Maile
 
@@ -157,7 +157,7 @@ Zadania (`task`) synchronizują się jak pozostałe rekordy i podlegają tym sam
 
 ## Formularz leada i webhook
 
-Administrator tworzy formularz w Ustawieniach → Ogólne i dostaje adres oraz gotowy kod HTML. Adres przyjmuje zwykły formularz HTML (z polem `redirect` przekierowuje po wysłaniu na stronę podziękowania) i JSON z Zapiera, Make czy własnego skryptu. Pola: `name`, `email`, `phone`, `company`, `message`, opcjonalnie `value` i `source`. Ukryte pole `website` odsiewa boty, a limit to 20 zgłoszeń na godzinę z jednego adresu IP. Zgłoszenie tworzy albo odnajduje firmę i kontakt (po nazwie i adresie email), zakłada leada ze źródłem „Strona www”, krokiem na dziś i opiekunem administratorem oraz zapisuje wiadomość w historii.
+Administrator tworzy formularz w Profilu i ustawieniach (zakładka Ogólne) i dostaje adres oraz gotowy kod HTML. Adres przyjmuje zwykły formularz HTML (z polem `redirect` przekierowuje po wysłaniu na stronę podziękowania) i JSON z Zapiera, Make czy własnego skryptu. Pola: `name`, `email`, `phone`, `company`, `message`, opcjonalnie `value` i `source`. Ukryte pole `website` odsiewa boty, a limit to 20 zgłoszeń na godzinę z jednego adresu IP. Zgłoszenie tworzy albo odnajduje firmę i kontakt (po nazwie i adresie email), zakłada leada ze źródłem „Strona www”, krokiem na dziś i opiekunem administratorem oraz zapisuje wiadomość w historii.
 
 ## Maile w historii przez BCC
 
@@ -172,7 +172,7 @@ Obsługiwane formaty: Postmark Inbound (JSON), prosty JSON (`from`, `to`, `cc`, 
 
 ## Webhooki (Zapier, Make)
 
-Administrator dodaje w Ustawieniach adres `https://` i wybiera zdarzenia: `lead.created`, `lead.status_changed`, `deal.created`, `deal.stage_changed`, `deal.won`, `deal.lost`, `offer.accepted`, `meeting.booked`, `meeting.cancelled`. Zdarzenia powstają przy synchronizacji (porównanie poprzedniej i nowej wersji rekordu), przy leadach z formularza i przy akceptacji oferty. Treść to JSON z polami `event`, `label`, `at`, `org`, `data` (rekord z `company_name` i `contacts_detail`) oraz `previous` przy zmianach. Nagłówek `x-hermes-signature: sha256=…` to HMAC SHA 256 treści z sekretem pokazanym raz przy tworzeniu. Nieudana dostawa jest ponawiana raz, a wynik ostatniej widać w Ustawieniach. Firma ma najwyżej 10 webhooków.
+Administrator dodaje w Profilu i ustawieniach adres `https://` i wybiera zdarzenia: `lead.created`, `lead.status_changed`, `deal.created`, `deal.stage_changed`, `deal.won`, `deal.lost`, `offer.accepted`, `meeting.booked`, `meeting.cancelled`. Zdarzenia powstają przy synchronizacji (porównanie poprzedniej i nowej wersji rekordu), przy leadach z formularza i przy akceptacji oferty. Treść to JSON z polami `event`, `label`, `at`, `org`, `data` (rekord z `company_name` i `contacts_detail`) oraz `previous` przy zmianach. Nagłówek `x-hermes-signature: sha256=…` to HMAC SHA 256 treści z sekretem pokazanym raz przy tworzeniu. Nieudana dostawa jest ponawiana raz, a wynik ostatniej widać w Ustawieniach. Firma ma najwyżej 10 webhooków.
 
 ## Oferty
 
@@ -188,7 +188,7 @@ Każda osoba z rolą administratora lub handlowca ma własną stronę `/umow/<id
 1. Kontakt po adresie email (bez względu na wielkość liter) albo nowy kontakt; firma po nazwie, po domenie adresu (z pominięciem darmowych skrzynek) albo nowa.
 2. Spotkanie trafia do otwartej szansy tej osoby lub jej firmy, a gdy jej nie ma, do otwartego leada. Bez obu Hermes zakłada leada ze źródłem „Kalendarz” i opiekunem właścicielem strony.
 3. W historii powstaje wpis `appt` (umówione spotkanie z godziną końca, miejscem i `bookingId`) oraz notatka systemowa, a następny krok zmienia się na spotkanie, jeśli był pusty albo późniejszy.
-4. Klient i handlowiec dostają potwierdzenie z zaproszeniem `.ics` (METHOD:REQUEST), a webhooki zdarzenie `meeting.booked`.
+4. Klient i handlowiec dostają potwierdzenie z zaproszeniem `.ics` (METHOD:REQUEST), a webhooki zdarzenie `meeting.booked`. Przełożenie przez handlowca wysyła klientowi zaktualizowane zaproszenie (ten sam UID, wyższy SEQUENCE) i zdarzenie `meeting.moved`.
 
 **Odwołanie** z linku w mailu albo przez handlowca w Kalendarzu oznacza spotkanie jako odwołane, ustawia krok „Ustalić nowy termin spotkania”, wysyła drugiej stronie odwołanie `.ics` (METHOD:CANCEL) i zdarzenie `meeting.cancelled`. Limity: 10 rezerwacji na godzinę z jednego adresu IP na stronę, ukryte pole `website` przeciw botom. Usunięcie osoby na żądanie RODO czyści też jej dane w rezerwacjach.
 
@@ -219,7 +219,7 @@ Na karcie kontaktu administrator ma sekcję „Dane osobowe (RODO)”:
 - **Pobierz dane osoby** (art. 15 i 20): plik JSON z danymi kontaktu, nazwą firmy, leadami i szansami, w których występuje, oraz wpisami historii.
 - **Usuń trwale** (art. 17): treść kontaktu i wpisy jego historii są zastępowane pustym znacznikiem, kontakt znika z leadów i szans, a z innych wpisów usuwane jest powiązanie z osobą.
 
-Obie operacje, tak jak logowanie, eksport, import, zmiany rekordów i uprawnień, trafiają do dziennika zmian (Ustawienia → Zespół → Dziennik zmian).
+Obie operacje, tak jak logowanie, eksport, import, zmiany rekordów i uprawnień, trafiają do dziennika zmian (Profil i ustawienia → Zespół → Dziennik zmian).
 
 ## Bezpieczeństwo
 

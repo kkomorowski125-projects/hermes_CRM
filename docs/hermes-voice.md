@@ -9,7 +9,6 @@ Hermes Voice zamienia jedno nagranie w gotowe, powiązane rekordy: firmę, konta
 | Ikona mikrofonu przy przycisku dodawania w górnym pasku albo klawisz `V` | Rozpoznaje wszystko, co padło w nagraniu |
 | Ikona mikrofonu przy „Dodaj leada”, „Dodaj szansę” itd. na listach | Jak wyżej, ale zawsze tworzy rekord danego typu |
 | „Wypełnij głosem” w formularzu dodawania | Jak wyżej, dla typu formularza |
-| „Powiedz” na liście „Zacznij tutaj” | Pierwszy lead głosem |
 | Mikrofon w notatkach i w polu Hermes AI | Dyktowanie samego tekstu, bez rozpoznawania pól |
 
 ## Jak przebiega nagranie
@@ -40,7 +39,7 @@ Hermes Voice zamienia jedno nagranie w gotowe, powiązane rekordy: firmę, konta
 
 ## Dopracowanie przez AI
 
-Gdy w Ustawieniach jest klucz Claude API (albo aplikacja działa jako artefakt na claude.ai i użytkownik się zgodzi), transkrypcja trafia do Claude z instrukcją zwrócenia JSON w tym samym kształcie co parser. Wynik uzupełnia pola, których parser nie znalazł, i może zmienić decyzję, które rekordy utworzyć. Nieznane etapy i źródła są odrzucane. Gdy AI jest niedostępne, zostaje wynik parsera.
+Gdy w Profilu i ustawieniach jest klucz Claude API (albo aplikacja działa jako artefakt na claude.ai i użytkownik się zgodzi), transkrypcja trafia do Claude z instrukcją zwrócenia JSON w tym samym kształcie co parser. Wynik uzupełnia pola, których parser nie znalazł, i może zmienić decyzję, które rekordy utworzyć. Nieznane etapy i źródła są odrzucane. Gdy AI jest niedostępne, zostaje wynik parsera.
 
 ## Wymagania i ograniczenia
 

@@ -1,0 +1,23 @@
+# Cotygodniowe aktualizacje zależności w jednym zbiorczym pull requeście na ekosystem.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      testy: { patterns: ["*"] }
+    commit-message: { prefix: "Zależności" }
+  - package-ecosystem: npm
+    directory: /server
+    schedule: { interval: weekly, day: monday }
+    groups:
+      serwer: { patterns: ["*"], update-types: [minor, patch] }
+    commit-message: { prefix: "Zależności serwera" }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    commit-message: { prefix: "CI" }
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: monthly }
+    commit-message: { prefix: "Docker" }
