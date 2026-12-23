@@ -10845,7 +10845,7 @@ async function srvAction(a, t) {
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t) return;
   const a = t.dataset.act;
-  if (a === 'auth-mode' || (SRV.on && a.startsWith('srv-'))) { e.preventDefault(); srvAction(a, t); }
+  if (a === 'auth-mode' || (SRV.on && /^(srv|google|hook)-/.test(a))) { e.preventDefault(); srvAction(a, t); }
 });
 document.addEventListener('submit', async e => {
   const f = e.target;

@@ -80,9 +80,11 @@ export async function accessToken(app: FastifyInstance, acc: Row): Promise<strin
   acc.access_token = seal(key, j.access_token); acc.access_expires = exp;
   return j.access_token;
 }
-export async function gfetch(app: FastifyInstance, acc: Row, url: string, init: { method?: string; body?: unknown } = {}): Promise<any> {
+export async function gfetch(app: FastifyInstance, acc: Row, url: string, init: { method?: string; body?: unknown } = {}, again = false): Promise<any> {
   const tok = await accessToken(app, acc);
   const res = await fetch(url, { method: init.method || 'GET', signal: AbortSignal.timeout(20e3), headers: { authorization: `Bearer ${tok}`, accept: 'application/json', ...(init.body ? { 'content-type': 'application/json' } : {}) }, body: init.body ? JSON.stringify(init.body) : undefined });
+  /* dostęp cofnięty w ustawieniach konta Google: odświeżenie tokena od razu pokaże „połącz ponownie”, a nie dopiero po godzinie */
+  if (res.status === 401 && !again) { acc.access_expires = ''; return gfetch(app, acc, url, init, true); }
   if (res.status === 204) return null;
   const j: any = await res.json().catch(() => ({}));
   if (!res.ok) throw new GoogleError(res.status, j?.error?.message || `Google ${res.status}`);
@@ -358,6 +360,7 @@ export async function syncGmail(app: FastifyInstance, acc: Row, user: User) {
   const day = warsaw().day, url = (id: string) => `${E.gmail}/users/me/messages/${encodeURIComponent(id)}`;
   let logged = 0;
   for (const id of batch) {
+    if (!(await db.one('SELECT 1 AS x FROM google_accounts WHERE user_id = ? AND created_at = ?', [user.id, acc.created_at]))) break; /* odłączone w trakcie */
     /* najpierw same nagłówki: treść pobieramy tylko, gdy po drugiej stronie jest klient */
     let m: any;
     try { m = await gfetch(app, acc, `${url(id)}?format=metadata&metadataHeaders=From&metadataHeaders=To&metadataHeaders=Cc&metadataHeaders=Subject&metadataHeaders=Message-ID`); }
@@ -410,6 +413,13 @@ async function locked<T>(userId: string, fn: () => Promise<T>): Promise<T> {
   const p = before.catch(() => null).then(fn);
   running.set(userId, p);
   try { return await p; } finally { if (running.get(userId) === p) running.delete(userId); }
+}
+/** Odłączenie działa od razu; synchronizacja, która jeszcze trwała, mogła dopisać zajęte godziny, więc po niej sprzątamy drugi raz. */
+export async function forget(app: FastifyInstance, userId: string) {
+  await app.db.run('DELETE FROM google_accounts WHERE user_id = ?', [userId]);
+  const clean = () => app.db.run('DELETE FROM google_events WHERE user_id = ? AND NOT EXISTS (SELECT 1 FROM google_accounts a WHERE a.user_id = google_events.user_id)', [userId]);
+  await clean();
+  if (running.has(userId)) void locked(userId, clean).catch(e => app.log.warn({ userId, err: e?.message }, 'Sprzątanie po odłączeniu Google nieudane'));
 }
 /** Konto osoby, która nadal jest w tej firmie i może zapisywać dane. */
 const account = (app: FastifyInstance, userId: string) => app.db.one(`SELECT a.*, u.name AS user_name, u.email AS user_email FROM google_accounts a JOIN users u ON u.id = a.user_id

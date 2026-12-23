@@ -12,6 +12,9 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Automatyczni nadawcy (np. `noreply@`) z domeny klienta nie tworzą nowych kontaktów.
 
 ### Naprawione
+- W Ustawieniach działają przyciski „Odłącz” i „Synchronizuj teraz” przy koncie Google oraz „Test” i „Usuń” przy webhookach. Dotąd kliknięcie nic nie robiło.
+- Dostęp cofnięty w ustawieniach konta Google Hermes rozpoznaje przy najbliższej synchronizacji i proponuje ponowne połączenie.
+- Odłączenie w trakcie synchronizacji zatrzymuje ją i nie zostawia zajętych godzin.
 - Spotkanie, w którym klient nie był pierwszym zaproszonym gościem, było pomijane.
 
 ## [0.33.0] · 23 grudnia 2026

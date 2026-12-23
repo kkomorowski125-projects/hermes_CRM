@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyReply } from 'fastify';
 import { HttpError, bad, need, audit, parseJson } from './context.js';
 import { newToken, now, sha256 } from './security.js';
-import { SCOPES, endpoints, googleOn, has, seal, unseal, tokenKey, gfetch, mime, syncAccount, inviteGuest, GoogleError, type Feature } from './google.js';
+import { SCOPES, endpoints, googleOn, has, seal, unseal, tokenKey, gfetch, mime, syncAccount, inviteGuest, forget, GoogleError, type Feature } from './google.js';
 
 const b64url = (b: Buffer) => b.toString('base64url');
 const claimsOf = (jwt: string) => { try { return JSON.parse(Buffer.from(String(jwt).split('.')[1] || '', 'base64url').toString('utf8')); } catch { return {}; } };
@@ -129,8 +129,7 @@ export default async function googleRoutes(app: FastifyInstance) {
     const a = await db.one('SELECT refresh_token FROM google_accounts WHERE user_id = ?', [c.user.id]);
     if (a) {
       try { await fetch(`${endpoints(cfg).revoke}?token=${encodeURIComponent(unseal(tokenKey(cfg), a.refresh_token))}`, { method: 'POST', signal: AbortSignal.timeout(10e3) }); } catch { /* dostęp i tak usuwamy po naszej stronie */ }
-      await db.run('DELETE FROM google_accounts WHERE user_id = ?', [c.user.id]);
-      await db.run('DELETE FROM google_events WHERE user_id = ?', [c.user.id]);
+      await forget(app, c.user.id);
       await audit(db, { orgId: c.org.id, userId: c.user.id }, 'google_disconnected');
     }
     return { ok: true };

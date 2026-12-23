@@ -327,6 +327,25 @@ test('Gmail: przerwana synchronizacja nie gubi maila, a treść obcych nie jest 
   assert.ok(!state.calls.some(c => /messages\/m8\?format=full/.test(c)));
 });
 
+test('dostęp cofnięty w Google: od razu „połącz ponownie”, a odłączenie nadal działa', async () => {
+  const prev = globalThis.fetch;
+  globalThis.fetch = (async (url: any, init: any) => {
+    const u = String(url);
+    if (u === `${G}/token`) return json({ error: 'invalid_grant' }, 400);
+    if (u.startsWith(`${G}/revoke`)) return json({ error: 'invalid_token' }, 400);
+    return u.startsWith(G) ? json({ error: { message: 'Invalid Credentials' } }, 401) : prev(url, init);
+  }) as typeof fetch;
+  try {
+    const r = await sync();
+    assert.equal(r.status, 502); assert.match(r.json.message, /Połącz konto ponownie/);
+    assert.equal((await A.get('/api/google')).json.account.status, 'expired');
+    assert.equal((await A.del('/api/google')).status, 200);
+    assert.equal((await A.get('/api/google')).json.account, null);
+  } finally { globalThis.fetch = prev; }
+  assert.equal((await connect()).location, 'http://test/?google=ok', 'ponowne połączenie');
+  await sync();
+});
+
 test('do CRM trafiają tylko klienci: nie dostawca, nie prywatne wydarzenie, nie automat', async () => {
   const mail = (id: string, from: string) => ({ id, internalDate: String(Date.now()), labelIds: ['INBOX'], payload: { headers: [{ name: 'From', value: from }, { name: 'To', value: owner.email }, { name: 'Subject', value: 'Temat ' + id }, { name: 'Message-ID', value: `<${id}@x>` }], mimeType: 'text/plain', body: { data: b64('Treść ' + id) } } });
   const ev = (id: string, h: string, emails: string[], o = {}) => ({ id, status: 'confirmed', summary: 'Nazwa ' + id, start: { dateTime: `${day(11)}T${h}:00:00Z` }, end: { dateTime: `${day(11)}T${h}:30:00Z` }, attendees: emails.map(email => ({ email })), ...o });
