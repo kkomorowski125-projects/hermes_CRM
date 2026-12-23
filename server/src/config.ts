@@ -5,6 +5,13 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const num = (v: string | undefined, d: number) => (v && !Number.isNaN(Number(v)) ? Number(v) : d);
 
+/** „true” oznaczałoby wiarę w nagłówek od każdego, czyli limity do obejścia, dlatego zawężamy je do sieci prywatnej. */
+export const proxyTrust = (v = ''): false | string => {
+  const s = v.trim();
+  if (!s || s === '0' || s === 'false') return false;
+  return s === 'true' ? 'loopback,uniquelocal' : s;
+};
+
 export const config = {
   port: num(process.env.PORT, 3000),
   host: process.env.HOST || '0.0.0.0',
@@ -19,6 +26,8 @@ export const config = {
   publicUrl: (process.env.PUBLIC_URL || 'http://localhost:3000').replace(/\/$/, ''),
   /** Ciasteczka tylko przez HTTPS (włącz w produkcji) */
   secureCookies: process.env.SECURE_COOKIES === 'true',
+  /** Komu wierzyć w nagłówku X-Forwarded-For: puste = nikomu, loopback = proxy na tej samej maszynie, uniquelocal = proxy w sieci prywatnej (Caddy z docker compose), albo adresy po przecinku */
+  trustProxy: proxyTrust(process.env.TRUST_PROXY),
   sessionDays: num(process.env.SESSION_DAYS, 30),
   /** Rejestracja nowych firm: open (każdy) albo closed (tylko zaproszenia) */
   signup: (process.env.SIGNUP || 'open') as 'open' | 'closed',

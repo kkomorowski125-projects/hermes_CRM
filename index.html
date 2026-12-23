@@ -7679,10 +7679,10 @@ async function askAI(q) {
   ai.busy = true; renderAI();
   if (aiLive()) {
     try {
-      const text = await callClaude();
-      ai.msgs.push({ role: 'assistant', text, html: md(text) });
+      const { text, cut } = await callClaude();
+      ai.msgs.push({ role: 'assistant', text, html: md(text) + (cut ? '<p class="ai-err"><b>Odpowiedź jest ucięta.</b> Poproś o krótszą wersję albo napisz „dokończ”.</p>' : '') });
     } catch (e) {
-      ai.msgs.push({ role: 'assistant', text: '', html: `<p class="ai-err">Nie udało się połączyć z Claude (${esc(e.message)}). Odpowiadam w trybie lokalnym:</p>${localAnswer(q)}` });
+      ai.msgs.push({ role: 'assistant', text: '', html: `<p class="ai-err">Nie udało się uzyskać odpowiedzi od Claude (${esc(e.message)}). Odpowiadam w trybie lokalnym:</p>${localAnswer(q)}` });
     }
   } else {
     await new Promise(r => setTimeout(r, 380));
@@ -7705,6 +7705,32 @@ function crmContext() {
     historia: [...db.activity].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 80).map(a => ({ kiedy: a.at, typ: actTitle(a), dotyczy: `${SCHEMA[a.obj] ? SCHEMA[a.obj].one : a.obj}: ${nameOf(a.obj, a.rid) || '?'}`, tresc: a.text }))
   };
 }
+/* Limit obejmuje też myślenie modelu, dlatego jest dużo wyższy niż długość samej odpowiedzi. */
+const AI_MAX = 16000;
+async function claudeSend(messages, system) {
+  if (SRV.on) { const r = await api('/api/ai/messages', 'POST', { system, messages, max_tokens: AI_MAX }); return { text: r.text || '', stop: r.stop || null }; }
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': aiCfg.key, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({ model: aiCfg.model || 'claude-sonnet-5-5', max_tokens: AI_MAX, system, messages })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error((data.error && data.error.message) || `HTTP ${res.status}`);
+  return { text: (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim(), stop: data.stop_reason || null };
+}
+/* Odpowiedź odmowna, pusta albo przerwana nigdy nie udaje gotowej */
+const aiCut = stop => stop === 'max_tokens' || stop === 'model_context_window_exceeded';
+function aiCheck(r) {
+  if (r.stop === 'refusal') throw new Error('Claude odmówił odpowiedzi na to pytanie');
+  if (!r.text) throw new Error(aiCut(r.stop) ? 'zabrakło miejsca na odpowiedź' : 'przyszła pusta odpowiedź');
+  return { text: r.text, cut: aiCut(r.stop) };
+}
+/* JSON z odpowiedzi modelu; ucięty obiekt odrzucamy w całości */
+function aiJson(r) {
+  const { text, cut } = aiCheck(r), a = text.indexOf('{'), b = text.lastIndexOf('}');
+  if (cut || a < 0 || b < a) throw new Error('niepełna odpowiedź');
+  return JSON.parse(text.slice(a, b + 1));
+}
 async function callClaude() {
   const c = ctxRec();
   const system = `Jesteś Hermes, asystentem AI wbudowanym w CRM dla foundera, który sam sprzedaje (B2B, Polska). Odpowiadasz po polsku, krótko i konkretnie, jak doświadczony handlowiec. Opierasz się wyłącznie na danych CRM poniżej; jeśli czegoś w nich nie ma, mówisz to wprost i niczego nie wymyślasz. Kwoty podajesz w zł. Proponując działania, podajesz konkretny następny krok z terminem. Wiadomości email piszesz gotowe do wysłania, w formie „Pan/Pani”, podpisane „${firstName() || '[Twoje imię]'}”. Używasz krótkich list i oszczędnych **pogrubień**. Nie używasz myślników, półpauz ani dywizów jako znaków interpunkcyjnych; zamiast nich stawiasz przecinek, dwukropek albo kropkę.${c ? `\nUżytkownik ma teraz otwarty rekord: ${ctxLabel()}. Pytania bez podanej nazwy dotyczą tego rekordu.` : ''}\n\nDane CRM (JSON):\n${JSON.stringify(crmContext())}`;
@@ -7717,15 +7743,7 @@ async function callClaude() {
     else messages.push({ role, content });
   }
   while (messages.length && messages[0].role !== 'user') messages.shift();
-  if (SRV.on) return (await api('/api/ai/messages', 'POST', { system, messages: messages.slice(-14), max_tokens: 1200 })).text || '(pusta odpowiedź)';
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-api-key': aiCfg.key, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
-    body: JSON.stringify({ model: aiCfg.model || 'claude-sonnet-5-5', max_tokens: 1200, system, messages: messages.slice(-14) })
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error((data.error && data.error.message) || `HTTP ${res.status}`);
-  return (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim() || '(pusta odpowiedź)';
+  return aiCheck(await claudeSend(messages.slice(-14), system));
 }
 
 /* --- local mode: answers computed from CRM data --- */
@@ -8039,18 +8057,8 @@ Zasady: "want" mówi, które rekordy utworzyć. Lead to potencjalny klient do kw
 Notatka: """${text}"""`;
 }
 async function aiExtract(text) {
-  if (SRV.on) {
-    if (!aiLive()) return null;
-    const t = (await api('/api/ai/messages', 'POST', { messages: [{ role: 'user', content: voicePrompt(text) }], max_tokens: 800 })).text || '';
-    return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
-  }
-  if (aiCfg.key) {
-    const res = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': aiCfg.key, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify({ model: aiCfg.model || 'claude-sonnet-5-5', max_tokens: 800, messages: [{ role: 'user', content: voicePrompt(text) }] }) });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error((data.error && data.error.message) || `HTTP ${res.status}`);
-    const t = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('');
-    return JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
-  }
+  if (aiLive()) return aiJson(await claudeSend([{ role: 'user', content: voicePrompt(text) }]));
+  if (SRV.on) return null;
   const sample = await getSample();
   if (!sample) return null;
   return sample.json(voicePrompt(text), { modelTier: 'quick' });
@@ -9694,6 +9702,82 @@ async function srvLoad() {
   SRV.orgSeen = JSON.stringify(ORG_PICK(set));
   srvBaseline(st.cursor);
 }
+/* Zmiany względem ostatniego stanu z serwera. „was” to poprzednie wartości zmienionych pól: dzięki nim serwer
+   łączy zmiany dwóch osób w różnych polach i wykrywa, gdy obie zmieniły to samo pole. */
+function fieldsBefore(base, data) {
+  const was = {};
+  for (const k of new Set([...Object.keys(base), ...Object.keys(data)])) if (JSON.stringify(base[k]) !== JSON.stringify(data[k])) was[k] = base[k] === undefined ? null : base[k];
+  return was;
+}
+const partDiff = (now, before) => { const b = before ? JSON.parse(before) : {}; return Object.fromEntries(Object.entries(JSON.parse(now)).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify(b[k]))); };
+function srvDiff() {
+  const cur = srvRecords(), ups = [], dels = [];
+  for (const [k, j] of cur) {
+    const base = SRV.shadow.get(k); if (base === j) continue;
+    const i = k.indexOf('|'), data = JSON.parse(j), u = { type: k.slice(0, i), id: k.slice(i + 1), data };
+    u.was = base ? fieldsBefore(JSON.parse(base), data) : null; /* null: nowy rekord */
+    ups.push(u);
+  }
+  for (const k of SRV.shadow.keys()) if (!cur.has(k)) { const i = k.indexOf('|'); dels.push({ type: k.slice(0, i), id: k.slice(i + 1) }); }
+  const org = orgPart(), pref = prefPart(), body = { upserts: ups, deletes: dels };
+  if (org !== SRV.orgShadow && isAdmin()) body.settings = partDiff(org, SRV.orgShadow);
+  if (pref !== SRV.prefShadow) body.prefs = partDiff(pref, SRV.prefShadow);
+  return { cur, org, pref, body, any: !!(ups.length || dels.length || body.settings || body.prefs) };
+}
+
+/* ---- niewysłane zmiany: kopia w przeglądarce, żeby przetrwały odświeżenie, zamknięcie karty i wygaśnięcie sesji ---- */
+/* Każda karta ma własny klucz, a zmiany wracają tylko do tej samej osoby w tej samej firmie. */
+const OUTBOX = 'hermes-outbox|', TAB_ID = Math.random().toString(36).slice(2, 10);
+const outboxPrefix = (s = SRV.s) => `${OUTBOX}${s.org.id}|${s.user.id}|`;
+const outboxKeys = prefix => { const out = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(prefix)) out.push(k); } return out; };
+let outboxWarned = false;
+function outboxWrite(body) {
+  try { localStorage.setItem(outboxPrefix() + TAB_ID, JSON.stringify(body)); return true; }
+  catch (e) { if (!outboxWarned) { outboxWarned = true; toast('Brak miejsca na kopię niewysłanych zmian. Nie zamykaj karty, dopóki nie wróci połączenie.'); } return false; }
+}
+function outboxClear() { try { localStorage.removeItem(outboxPrefix() + TAB_ID); } catch (e) {} }
+/* Zapisuje to, co jeszcze nie trafiło na serwer; false tylko wtedy, gdy są zmiany i nie ma ich gdzie zapisać */
+function outboxKeep() {
+  if (!SRV.on || !SRV.s || readOnly()) return true;
+  const d = srvDiff();
+  return !d.any || outboxWrite(d.body);
+}
+function outboxWaiting() { try { return outboxKeys(OUTBOX).length > 0; } catch (e) { return false; } }
+/* Zmiany z poprzedniego otwarcia: najpierw na serwer, dopiero potem pobieramy aktualny stan. */
+async function outboxFlush(session) {
+  const failed = [], notes = [];
+  let keys = []; try { keys = outboxKeys(outboxPrefix(session)); } catch (e) {}
+  for (const k of keys) {
+    const raw = localStorage.getItem(k);
+    let body = null; try { body = JSON.parse(raw); } catch (e) {}
+    if (body && session.role !== 'viewer') {
+      try { const r = await api('/api/sync', 'POST', body); notes.push(r); }
+      catch (e) { if (e.status === 401) throw e; failed.push({ k, raw, body }); continue; }
+    }
+    if (localStorage.getItem(k) === raw) localStorage.removeItem(k);
+  }
+  return { failed, notes };
+}
+/* Serwer nie przyjął zapisanych zmian: nakładamy je na świeży stan i ponawiamy zwykłą drogą. */
+function outboxReplay(body) {
+  for (const u of body.upserts || []) {
+    if (!db[u.type] || !u.data) continue;
+    const r = db[u.type].find(x => x.id === u.id);
+    if (!r) { db[u.type].push(u.data); continue; }
+    for (const f of Object.keys(u.was || u.data)) if (f in u.data) r[f] = u.data[f]; else delete r[f];
+  }
+  for (const d of body.deletes || []) if (db[d.type]) db[d.type] = db[d.type].filter(x => x.id !== d.id);
+  if (body.settings) applySettingsFrom({ ...JSON.parse(orgPart()), ...body.settings });
+  if (body.prefs) Object.assign(settings, body.prefs);
+}
+function syncNotes(list) {
+  const rejected = list.flatMap(r => r.rejected || []), conflicts = list.flatMap(r => r.conflicts || []);
+  if (rejected.length) toast(rejected.some(x => x.reason === 'not_owner') ? 'Część zmian dotyczy rekordów innego opiekuna. Przywrócono wersję z serwera.' : 'Serwer odrzucił część zmian. Przywrócono wersję z serwera.');
+  else if (conflicts.length) {
+    const c = conflicts[0], f = c.fields.map(k => field(c.type, k)).find(Boolean), r = find(c.type, c.id);
+    toast(`Ktoś zmienił w tym samym czasie to samo pole${f ? ` „${f.label}”` : ''}${r && r.name ? ` w „${r.name}”` : ''}. Została Twoja wersja, sprawdź ją.`);
+  }
+}
 function setSync(st) {
   if (SRV.status === st) return;
   SRV.status = st;
@@ -9707,28 +9791,24 @@ function srvQueue() {
 async function srvSync() {
   if (!SRV.on || !SRV.s || readOnly()) return;
   if (SRV.busy) { SRV.again = true; return; }
-  const cur = srvRecords(), ups = [], dels = [];
-  for (const [k, j] of cur) if (SRV.shadow.get(k) !== j) { const i = k.indexOf('|'); ups.push({ type: k.slice(0, i), id: k.slice(i + 1), data: JSON.parse(j) }); }
-  for (const k of SRV.shadow.keys()) if (!cur.has(k)) { const i = k.indexOf('|'); dels.push({ type: k.slice(0, i), id: k.slice(i + 1) }); }
-  const org = orgPart(), pref = prefPart(), body = { upserts: ups, deletes: dels };
-  if (org !== SRV.orgShadow && isAdmin()) body.settings = JSON.parse(org);
-  if (pref !== SRV.prefShadow) body.prefs = JSON.parse(pref);
-  if (!ups.length && !dels.length && !body.settings && !body.prefs) { SRV.pending = false; return; }
+  const { cur, org, pref, body, any } = srvDiff(), ups = body.upserts, dels = body.deletes;
+  if (!any) { SRV.pending = false; outboxClear(); return; }
+  outboxWrite(body);
   SRV.busy = true; setSync('saving');
   try {
     const r = await api('/api/sync', 'POST', body);
     for (const u of ups) SRV.shadow.set(rkey(u.type, u.id), cur.get(rkey(u.type, u.id)));
     for (const d of dels) SRV.shadow.delete(rkey(d.type, d.id));
-    if (body.settings) { SRV.orgShadow = org; SRV.orgSeen = JSON.stringify(ORG_PICK(body.settings)); }
+    if (body.settings) SRV.orgShadow = org;
     if (body.prefs) SRV.prefShadow = pref;
     SRV.pending = false; setSync('ok');
-    if (r.rejected && r.rejected.length) {
-      toast(r.rejected.some(x => x.reason === 'not_owner') ? 'Część zmian dotyczy rekordów innego opiekuna. Przywrócono wersję z serwera.' : 'Serwer odrzucił część zmian. Przywrócono wersję z serwera.');
-      await srvLoad(); srvRender(true);
-    }
+    const rest = srvDiff();
+    if (rest.any) { SRV.pending = true; SRV.again = true; outboxWrite(rest.body); } else outboxClear();
+    syncNotes([r]);
+    if (r.rejected && r.rejected.length) { await srvLoad(); outboxClear(); srvRender(true); }
   } catch (e) {
     if (e.status === 401) return srvExpired();
-    if (e.status === 403) { toast(e.message); await srvLoad().catch(() => {}); srvRender(true); setSync('ok'); }
+    if (e.status === 403) { toast(e.message); await srvLoad().then(outboxClear).catch(() => {}); srvRender(true); setSync('ok'); }
     else { setSync('error'); setTimeout(srvQueue, 5000); }
   } finally {
     SRV.busy = false;
@@ -9755,18 +9835,19 @@ function applySettingsFrom(set) {
   syncStages(); syncPhases();
 }
 async function srvPoll() {
-  if (!SRV.on || !SRV.s || SRV.busy || document.hidden) return;
+  /* z otwartym formularzem czekamy: inaczej jego zapis cofnąłby świeżą zmianę innej osoby */
+  if (!SRV.on || !SRV.s || SRV.busy || document.hidden || isModal()) return;
   let r;
   try { r = await api('/api/changes?since=' + encodeURIComponent(SRV.cursor)); }
   catch (e) { if (e.status === 401) srvExpired(); else setSync('error'); return; }
-  if (SRV.busy) return;
+  if (SRV.busy || isModal()) return;
   if (SRV.status === 'error') setSync('ok');
-  let changed = false;
+  let changed = false, skipped = false;
   for (const c of r.changes || []) {
     if (!db[c.type]) continue;
     const k = rkey(c.type, c.id), base = SRV.shadow.get(k) ?? null;
     const i = db[c.type].findIndex(x => x.id === c.id), local = i < 0 ? null : JSON.stringify(db[c.type][i]);
-    if (local !== base) continue; /* niezapisana zmiana na tym urządzeniu wygrywa i zaraz trafi na serwer */
+    if (local !== base) { skipped = true; continue; } /* najpierw wyślemy zmianę z tego urządzenia, serwer połączy obie wersje */
     const inc = c.data ? JSON.stringify(c.data) : null;
     if (inc === base) continue;
     if (!c.data) { db[c.type].splice(i, 1); SRV.shadow.delete(k); }
@@ -9779,13 +9860,14 @@ async function srvPoll() {
   if (changed) db.activity.sort((a, b) => String(b.at).localeCompare(String(a.at)));
   const seen = JSON.stringify(ORG_PICK(r.settings || {}));
   if (seen !== SRV.orgSeen && orgPart() === SRV.orgShadow) { applySettingsFrom(r.settings); SRV.orgSeen = seen; SRV.orgShadow = orgPart(); changed = true; }
-  if (r.cursor) SRV.cursor = r.cursor;
+  if (r.cursor && !skipped) SRV.cursor = r.cursor;
   if (changed || SRV.stale) srvRender(false);
 }
 function srvExpired() {
   if (!SRV.on) return;
+  outboxKeep();
   clearInterval(SRV.poll); SRV.s = null;
-  showAuth('login', 'Sesja wygasła. Zaloguj się ponownie. Zmiany zapisane do tej chwili są na serwerze.');
+  showAuth('login', outboxWaiting() ? 'Sesja wygasła. Zaloguj się ponownie, a niewysłane zmiany z tego urządzenia trafią na serwer.' : 'Sesja wygasła. Zaloguj się ponownie. Zmiany zapisane do tej chwili są na serwerze.');
 }
 
 /* ---- logowanie, rejestracja, zaproszenie, reset hasła ---- */
@@ -10003,7 +10085,7 @@ async function srvAction(a, t) {
   try {
     switch (a) {
       case 'auth-mode': AUTH.mode = t.dataset.m; AUTH.err = ''; AUTH.msg = ''; AUTH.link = ''; AUTH.code = false; renderAuth(); return;
-      case 'srv-logout': await api('/api/auth/logout', 'POST', {}); location.replace(location.pathname); return;
+      case 'srv-logout': await srvSync(); await api('/api/auth/logout', 'POST', {}); location.replace(location.pathname); return;
       case 'srv-copy': { const i = $(t.dataset.src); if (!i) return; i.select(); try { await navigator.clipboard.writeText(i.value); } catch (e) { document.execCommand && document.execCommand('copy'); } toast('Skopiowano link'); return; }
       case 'srv-2fa-on': SRV.totp = await api('/api/auth/2fa/setup', 'POST', {}); renderSettings(); setTimeout(() => { const i = $('#srv-otp'); if (i) i.focus(); }, 0); return;
       case 'srv-2fa-cancel': SRV.totp = null; renderSettings(); return;
@@ -10119,8 +10201,12 @@ window.addEventListener('error', e => {
 });
 window.addEventListener('beforeunload', e => {
   if (!SRV.on || !SRV.s || readOnly()) return;
-  if (SRV.busy || SRV.pending || SRV.status === 'error') { e.preventDefault(); e.returnValue = ''; }
+  const kept = outboxKeep();
+  /* kopia zmian zostaje w przeglądarce i wróci po otwarciu; ostrzegamy tylko, gdy nie udało się jej zapisać */
+  if (!kept) { e.preventDefault(); e.returnValue = ''; }
 });
+window.addEventListener('pagehide', outboxKeep);
+document.addEventListener('visibilitychange', () => { if (document.hidden) outboxKeep(); });
 
 async function srvBoot() {
   const P = new URLSearchParams(location.search);
@@ -10142,10 +10228,17 @@ async function srvBoot() {
   if (oerr || oinfo) history.replaceState(null, '', location.pathname);
   if (oerr && r.status === 401) { await showAuth('login', '', OAUTH_ERR[oerr] || 'Logowanie nie powiodło się.'); return true; }
   if (r.status === 401) { await showAuth('login'); return true; }
-  try { await srvLoad(); } catch (e) { await showAuth('login', e.message); return true; }
+  let left = { failed: [], notes: [] };
+  /* SRV.s ustawia dopiero srvLoad razem z danymi: wcześniej nie ma z czym porównać zmian */
+  try { left = await outboxFlush(await r.json()); await srvLoad(); } catch (e) { await showAuth('login', e.message); return true; }
   document.body.classList.remove('auth-on');
   state.recent = []; openRec = null;
-  srvRender(true);
+  if (left.failed.length) {
+    left.failed.forEach(f => outboxReplay(f.body));
+    if (outboxKeep()) left.failed.forEach(f => { if (localStorage.getItem(f.k) === f.raw) localStorage.removeItem(f.k); });
+    srvQueue();
+  }
+  srvRender(true); syncNotes(left.notes);
   api('/api/ai/status').then(u => { SRV.aiUse = u; }).catch(() => {});
   api('/api/me/identities').then(x => { SRV.ids = x; if (state.page === 'settings') renderSettings(); }).catch(() => {});
   if (oinfo === 'linked') { state.page = 'settings'; state.settingsObj = 'general'; render(); toast('Połączono konto logowania'); }
@@ -10158,7 +10251,7 @@ function showOffline() {
   let L = $('#authLayer');
   if (!L) { L = document.createElement('div'); L.id = 'authLayer'; document.body.appendChild(L); }
   document.body.classList.add('auth-on');
-  L.innerHTML = `<div class="auth" role="main"><div class="auth-card"><div class="auth-brand">${LOGO}<span>Hermes</span></div><h1>Brak połączenia</h1><p class="auth-sub">Hermes potrzebuje internetu, żeby pokazać aktualne dane firmy. Sprawdź połączenie i spróbuj ponownie.</p><button class="primary-button" style="width:100%;justify-content:center;height:46px" data-act="srv-retry">Spróbuj ponownie</button></div></div>`;
+  L.innerHTML = `<div class="auth" role="main"><div class="auth-card"><div class="auth-brand">${LOGO}<span>Hermes</span></div><h1>Brak połączenia</h1><p class="auth-sub">Hermes potrzebuje internetu, żeby pokazać aktualne dane firmy. Sprawdź połączenie i spróbuj ponownie.${outboxWaiting() ? ' Niewysłane zmiany są zapisane na tym urządzeniu i trafią na serwer po połączeniu.' : ''}</p><button class="primary-button" style="width:100%;justify-content:center;height:46px" data-act="srv-retry">Spróbuj ponownie</button></div></div>`;
   window.addEventListener('online', () => location.reload(), { once: true });
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-act="srv-retry"]')) location.reload(); });

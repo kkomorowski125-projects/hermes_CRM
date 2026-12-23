@@ -1,5 +1,6 @@
 // Dane CRM: pełny stan, synchronizacja zmian z przeglądarki, zmiany od innych osób, eksport, import i RODO.
 import type { FastifyInstance } from 'fastify';
+import { isDeepStrictEqual } from 'node:util';
 import type { Db } from './db.js';
 import { HttpError, bad, need, audit, parseJson, type Ctx } from './context.js';
 import { now } from './security.js';
@@ -40,6 +41,18 @@ const group = (recs: Rec[]) => {
   db.activity.sort((a, b) => String(b.at).localeCompare(String(a.at)));
   return db;
 };
+/** Nakłada na rekord z bazy tylko pola zmienione w przeglądarce. „was” to wartości tych pól sprzed zmiany:
+ *  gdy baza ma już inną wartość niż „was”, ktoś zmienił to samo pole w tym samym czasie i wygrywa późniejszy zapis. */
+export function mergeRecord(stored: Record<string, any>, data: Record<string, any>, was: Record<string, unknown>) {
+  const same = (a: unknown, b: unknown) => isDeepStrictEqual(a ?? null, b ?? null);
+  const out = { ...stored }, conflicts: string[] = [];
+  for (const k of Object.keys(was)) {
+    if (k === 'id') continue;
+    if (!same(stored[k], was[k]) && !same(stored[k], data[k])) conflicts.push(k);
+    if (k in data) out[k] = data[k]; else delete out[k];
+  }
+  return { data: out, conflicts };
+}
 const cursorOf = (recs: Rec[], fallback: string) => recs.reduce((m, r) => (r.updated_at > m ? r.updated_at : m), fallback);
 
 function settingsFor(c: Ctx) {
@@ -76,11 +89,13 @@ export default async function dataRoutes(app: FastifyInstance) {
     const ups = Array.isArray(b.upserts) ? b.upserts : [], dels = Array.isArray(b.deletes) ? b.deletes : [];
     if (ups.length + dels.length > 5000) throw bad('too_large', 'Za dużo zmian naraz.');
     const rejected: { type: string; id: string; reason: string }[] = [];
+    const conflicts: { type: string; id: string; fields: string[] }[] = [];
     const t = now();
     const own = c.visibility === 'own' && c.role !== 'admin';
     const hookEvents: HookEvent[] = [];
+    const lock = db.kind === 'pg' ? ' FOR UPDATE' : '';
     await db.tx(async tx => {
-      const existing = async (type: string, id: string) => tx.one('SELECT data, owner, deleted FROM records WHERE org_id = ? AND type = ? AND id = ?', [c.org.id, type, id]);
+      const existing = async (type: string, id: string) => tx.one(`SELECT data, owner, deleted FROM records WHERE org_id = ? AND type = ? AND id = ?${lock}`, [c.org.id, type, id]);
       const parentHidden = async (obj: string, rid: string) => {
         if (!own || !PARENTS.includes(obj)) return false;
         const p = await existing(obj, rid);
@@ -94,9 +109,19 @@ export default async function dataRoutes(app: FastifyInstance) {
       /* własne zadania zawsze; zadania innych osób tylko na własnym rekordzie */
       const taskForbidden = async (data: any) => !!data && data.owner !== c.user.name && ((await parentHidden(data.obj, data.rid)) || (!!data.owner && !(await parentMine(data.obj, data.rid))));
       for (const u of ups) {
-        const type = String(u?.type), id = String(u?.id || ''), data = u?.data;
+        const type = String(u?.type), id = String(u?.id || '');
+        let data = u?.data;
         if (!TYPES.includes(type as RType) || !id || id.length > 80 || !data || typeof data !== 'object' || data.id !== id) { rejected.push({ type, id, reason: 'invalid' }); continue; }
         const prev = await existing(type, id);
+        const stored = prev ? parseJson<any>(prev.data, {}) : null;
+        /* dane usunięte na prośbę osoby (RODO) nie wracają ze starej karty ani z kolejki offline */
+        if (stored?.erased) { rejected.push({ type, id, reason: 'erased' }); continue; }
+        /* was: null oznacza nowy rekord; jeśli już jest w bazie, to ponowienie po zerwanym połączeniu i też go scalamy */
+        if (prev && !Number(prev.deleted) && typeof u.was === 'object') {
+          const m = mergeRecord(stored, data, u.was || Object.fromEntries(Object.keys(data).map(k => [k, null])));
+          data = m.data;
+          if (m.conflicts.length) conflicts.push({ type, id, fields: m.conflicts });
+        }
         if (own && PARENTS.includes(type) && ((prev && prev.owner && prev.owner !== c.user.name) || (data.owner && data.owner !== c.user.name))) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
         if (own && type === 'task' && ((prev && !Number(prev.deleted) && await taskForbidden(parseJson<any>(prev.data, {}))) || await taskForbidden(data))) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
         if (type === 'activity' && await parentHidden(data.obj, data.rid)) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
@@ -117,17 +142,19 @@ export default async function dataRoutes(app: FastifyInstance) {
         if (type !== 'activity' && type !== 'task') await audit(tx, { orgId: c.org.id, userId: c.user.id }, 'record_deleted', type, id, { name: parseJson<any>(prev.data, {}).name });
       }
       if (b.settings && typeof b.settings === 'object' && c.role === 'admin') {
-        const next = { ...c.org.settings, ...Object.fromEntries(ORG_KEYS.filter(k => k in b.settings!).map(k => [k, b.settings![k]])) } as Record<string, any>;
+        const cur = await tx.one(`SELECT settings FROM orgs WHERE id = ?${lock}`, [c.org.id]);
+        const next = { ...parseJson<any>(cur?.settings, {}), ...Object.fromEntries(ORG_KEYS.filter(k => k in b.settings!).map(k => [k, b.settings![k]])) } as Record<string, any>;
         const name = typeof next.company === 'string' && next.company.trim() ? next.company.trim().slice(0, 200) : c.org.name;
         await tx.run('UPDATE orgs SET settings = ?, name = ? WHERE id = ?', [JSON.stringify(next), name, c.org.id]);
       }
       if (b.prefs && typeof b.prefs === 'object') {
-        const p = { ...c.user.prefs, ...Object.fromEntries(PREF_KEYS.filter(k => k in b.prefs!).map(k => [k, b.prefs![k]])) };
+        const cur = await tx.one(`SELECT prefs FROM users WHERE id = ?${lock}`, [c.user.id]);
+        const p = { ...parseJson<any>(cur?.prefs, {}), ...Object.fromEntries(PREF_KEYS.filter(k => k in b.prefs!).map(k => [k, b.prefs![k]])) };
         await tx.run('UPDATE users SET prefs = ? WHERE id = ?', [JSON.stringify(p), c.user.id]);
       }
     });
     void dispatch(app, c.org.id, hookEvents).catch(e => app.log.error(e, 'Webhooki nieudane'));
-    return { ok: true, rejected, cursor: t };
+    return { ok: true, rejected, conflicts, cursor: t };
   });
 
   /** Kopia zapasowa w formacie prototypu (Ustawienia → Pobierz kopię działa tak samo). */

@@ -19,7 +19,7 @@ Prosty, AI-native CRM dla małych firm, zaprojektowany dla foundera, który sam 
 
 </details>
 
-> **Status:** wersja 0.29, prototyp gotowy do codziennej pracy jednej osoby i do pilotażu z serwerem. Ostatnie wersje upraszczają pracę zamiast dokładać funkcje: nowa nawigacja, bezpieczny zapis, szybkie listy, spójny język i dyskretny ruch. Szczegóły w [historii zmian](CHANGELOG.md), [stanie projektu](docs/stan-projektu.md) i [roadmapie](docs/roadmapa.md).
+> **Status:** wersja 0.30, prototyp gotowy do codziennej pracy jednej osoby i do pilotażu z serwerem. Ostatnie wersje upraszczają pracę zamiast dokładać funkcje: nowa nawigacja, bezpieczny zapis, szybkie listy, spójny język i dyskretny ruch. Szczegóły w [historii zmian](CHANGELOG.md), [stanie projektu](docs/stan-projektu.md) i [roadmapie](docs/roadmapa.md).
 
 ## Szybki start
 

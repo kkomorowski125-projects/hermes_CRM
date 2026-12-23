@@ -19,15 +19,19 @@ async function until(fn: () => unknown, what: string, ms = 3000) {
 }
 
 /** Otwiera aplikację jak przeglądarka z ciasteczkiem danej osoby (pusty = niezalogowany). */
-function browser(cookie: string, search = '') {
+function browser(cookie: string, search = '', stored: Record<string, string> = {}) {
   const errs: string[] = [];
   let jar = cookie;
+  const net = { down: false, sync: 0 };
   const dom = new JSDOM(HTML, {
     runScripts: 'dangerously', url: 'http://localhost/' + search, pretendToBeVisual: true,
     beforeParse(w: any) {
+      for (const [k, v] of Object.entries(stored)) w.localStorage.setItem(k, v);
       w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = () => {};
       w.URL.createObjectURL = () => 'blob:x'; w.URL.revokeObjectURL = () => {};
       w.fetch = async (url: string, opt: any = {}) => {
+        if (net.down) throw new TypeError('Failed to fetch');
+        if (net.sync && url === '/api/sync') return { ok: false, status: net.sync, headers: { get: () => '' }, json: async () => ({}) };
         const res = await env.app.inject({ method: opt.method || 'GET', url, payload: opt.body, headers: { ...(opt.headers || {}), ...(jar ? { cookie: jar } : {}) } });
         const sc = res.headers['set-cookie'];
         if (sc) { const v = (Array.isArray(sc) ? sc[0] : sc).split(';')[0]; jar = v.endsWith('=') ? '' : v; }
@@ -38,7 +42,7 @@ function browser(cookie: string, search = '') {
   const w = dom.window as any;
   opened.push(w);
   w.addEventListener('error', (e: any) => errs.push(e.message));
-  return { w, d: w.document as Document, E: (s: string) => w.eval(s), errs, close: () => w.close() };
+  return { w, d: w.document as Document, E: (s: string) => w.eval(s), errs, net, close: () => w.close() };
 }
 
 const A = client(env.app);
@@ -121,4 +125,84 @@ test('zespół: zaproszenie z Ustawień, rola podglądu i Hermes AI bez klucza',
   assert.equal(v.d.querySelectorAll('[data-act="stab"]').length, 2, 'podgląd widzi tylko Ogólne i Zespół');
   assert.deepEqual([...b.errs, ...v.errs], []);
   b.close(); v.close();
+});
+
+const outbox = (b: ReturnType<typeof browser>): Record<string, string> => JSON.parse(b.E('JSON.stringify(Object.fromEntries(outboxKeys(OUTBOX).map(k => [k, localStorage.getItem(k)])))'));
+async function put(id: string, extra: object = {}) {
+  await A.post('/api/sync', { upserts: [{ type: 'company', id, data: { id, name: 'Firma ' + id, city: 'Łódź', industry: 'IT', ...extra } }] });
+}
+const company = async (id: string) => (await A.get('/api/state')).json.db.company.find((c: any) => c.id === id);
+
+test('zmiany bez sieci wracają po odświeżeniu i łączą się ze zmianą innej osoby', async () => {
+  await put('off1');
+  const b = browser(A.cookie);
+  await until(() => b.E('SRV.s && SRV.cursor'), 'sesja');
+  b.net.down = true;
+  b.E(`find('company', 'off1').city = 'Gdynia'; db.company.push({ id: 'off2', name: 'Dodana offline' }); save()`);
+  await b.E('srvSync()');
+  const kept = outbox(b);
+  assert.equal(Object.keys(kept).length, 1);
+  b.close();
+  await put('off1', { industry: 'Handel' });
+
+  const c = browser(A.cookie, '', kept);
+  await until(() => c.E(`SRV.cursor && find('company', 'off2')`), 'zmiany po odświeżeniu');
+  assert.equal(c.E(`find('company', 'off1').city`), 'Gdynia');
+  assert.deepEqual([(await company('off1')).city, (await company('off1')).industry], ['Gdynia', 'Handel']);
+  assert.ok(await company('off2'));
+  assert.deepEqual(outbox(c), {});
+  assert.deepEqual(c.errs, []);
+  c.close();
+});
+
+test('serwer chwilowo nie przyjmuje zapisu: zmiany z kopii widać i są ponawiane', async () => {
+  await put('off3');
+  const b = browser(A.cookie);
+  await until(() => b.E('SRV.s && SRV.cursor'), 'sesja');
+  b.net.down = true;
+  b.E(`find('company', 'off3').city = 'Sopot'; settings.target = 333000; save()`);
+  await b.E('srvSync()');
+  const kept = outbox(b); b.close();
+  const c = browser(A.cookie, '', kept); c.net.sync = 500;
+  await until(() => c.E(`SRV.cursor && find('company', 'off3')?.city === 'Sopot'`), 'kopia nałożona na stan z serwera');
+  assert.equal(Object.keys(outbox(c)).length, 1);
+  c.net.sync = 0;
+  await until(() => c.E('!SRV.busy'), 'koniec nieudanej próby');
+  await c.E('srvSync()');
+  assert.equal((await company('off3')).city, 'Sopot');
+  assert.equal((await A.get('/api/state')).json.settings.target, 333000);
+  assert.deepEqual(outbox(c), {});
+  c.close();
+});
+
+test('otwarty formularz nie cofa zmiany innej osoby', async () => {
+  await put('off4');
+  const b = browser(A.cookie);
+  await until(() => b.E('SRV.s && SRV.cursor'), 'sesja');
+  b.E(`document.querySelector('#modalLayer').innerHTML = '<div>formularz</div>'`);
+  await put('off4', { industry: 'Usługi' });
+  await b.E('srvPoll()');
+  b.E(`Object.assign(find('company', 'off4'), { city: 'Radom', industry: 'IT' }); document.querySelector('#modalLayer').innerHTML = ''; save()`);
+  await b.E('srvSync()'); await b.E('srvPoll()');
+  assert.deepEqual([(await company('off4')).city, (await company('off4')).industry], ['Radom', 'Usługi']);
+  assert.equal(b.E(`find('company', 'off4').industry`), 'Usługi');
+  b.close();
+});
+
+test('zamknięcie karty przed wczytaniem danych nie zapisuje pustej kopii', async () => {
+  const b = browser(A.cookie);
+  assert.equal(b.E('SRV.s'), null);
+  b.E(`window.dispatchEvent(new Event('pagehide'))`);
+  await until(() => b.E('SRV.s && SRV.cursor'), 'sesja');
+  b.E(`window.dispatchEvent(new Event('pagehide'))`);
+  assert.deepEqual(outbox(b), {});
+  b.close();
+});
+
+test('kopia zmian innej osoby nie trafia na to konto', async () => {
+  const b = browser(A.cookie, '', { 'hermes-outbox|inna|u_x|t': JSON.stringify({ upserts: [{ type: 'company', id: 'obca', data: { id: 'obca', name: 'Obca' }, was: null }] }) });
+  await until(() => b.E('SRV.s && SRV.cursor'), 'sesja');
+  assert.equal(await company('obca'), undefined);
+  assert.equal(Object.keys(outbox(b)).length, 1);
+  b.close();
 });

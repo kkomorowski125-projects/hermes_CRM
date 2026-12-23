@@ -39,7 +39,7 @@ W Ustawieniach → Ogólne wpisz klucz Claude API i model (domyślnie `claude-so
 - dane CRM jako JSON: leady, szanse, firmy, kontakty, 80 ostatnich wpisów historii, cel i wynik miesiąca;
 - ostatnie 14 wiadomości rozmowy.
 
-Gdy połączenie się nie uda, Hermes odpowiada w trybie lokalnym i pokazuje komunikat błędu.
+Limit odpowiedzi to 16 000 tokenów i obejmuje też myślenie modelu. Ucięta odpowiedź ma widoczne ostrzeżenie. Gdy połączenie się nie uda, Claude odmówi albo przyśle pustą odpowiedź, Hermes odpowiada w trybie lokalnym i podaje powód. Niepełne dane z notatki głosowej są odrzucane w całości.
 
 ## Bezpieczeństwo
 

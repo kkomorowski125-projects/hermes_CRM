@@ -28,6 +28,7 @@ services:
     environment:
       DATABASE_URL: postgres://hermes:${POSTGRES_PASSWORD:-hermes}@db:5432/hermes
       PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}
+      TRUST_PROXY: ${TRUST_PROXY:-}
     ports:
       - "${APP_PORT:-3000}:3000"
 

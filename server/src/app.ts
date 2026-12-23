@@ -24,7 +24,7 @@ const VERSION = JSON.parse(fs.readFileSync(new URL('../package.json', import.met
 
 export async function buildApp(overrides: Partial<Config> = {}, opts: { db?: Db; logger?: boolean; mailer?: Mailer } = {}) {
   const cfg: Config = { ...baseConfig, ...overrides };
-  const app = Fastify({ logger: opts.logger === false ? false : { level: cfg.logLevel, redact: ['req.headers.cookie', 'req.headers.authorization'] }, bodyLimit: 10 * 1024 * 1024, trustProxy: true, genReqId: () => crypto.randomUUID().slice(0, 13) });
+  const app = Fastify({ logger: opts.logger === false ? false : { level: cfg.logLevel, redact: ['req.headers.cookie', 'req.headers.authorization'] }, bodyLimit: 10 * 1024 * 1024, trustProxy: cfg.trustProxy, genReqId: () => crypto.randomUUID().slice(0, 13) });
   const alert = alerter(cfg.alertWebhook, app.log);
   app.decorate('alert', alert);
   const db = opts.db || await openDb({ databaseUrl: cfg.databaseUrl, sqlitePath: cfg.sqlitePath });

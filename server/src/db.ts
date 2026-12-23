@@ -3,6 +3,7 @@
 import pg from 'pg';
 import fs from 'node:fs';
 import path from 'node:path';
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { MIGRATIONS } from './migrations.js';
 
 export type Row = Record<string, any>;
@@ -48,21 +49,48 @@ async function sqliteDb(file: string): Promise<Db> {
   const d = new DatabaseSync(file);
   d.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
   const norm = (p: unknown[]) => p.map(v => (typeof v === 'boolean' ? (v ? 1 : 0) : v === undefined ? null : v)) as any[];
-  let depth = 0;
-  const db: Db = {
+  const direct: Db = {
     kind: 'sqlite',
     async all(sql, p = []) { return d.prepare(sql).all(...norm(p)) as Row[]; },
     async one(sql, p = []) { return d.prepare(sql).get(...norm(p)) as Row | undefined; },
     async run(sql, p = []) { return Number(d.prepare(sql).run(...norm(p)).changes); },
-    async tx(fn) {
-      if (depth) return fn(db);
-      depth++; d.exec('BEGIN');
-      try { const r = await fn(db); d.exec('COMMIT'); return r; }
-      catch (e) { d.exec('ROLLBACK'); throw e; } finally { depth--; }
-    },
+    tx: fn => fn(direct),
     async close() { d.close(); }
   };
-  return db;
+  /* Jedno połączenie obsługuje wszystkie żądania, więc w trakcie transakcji reszta czeka w kolejce.
+     Bez tego zapis innego żądania trafiałby do cudzej transakcji i znikał razem z jej wycofaniem.
+     Kontekst rozpoznaje zapytania z wnętrza otwartej transakcji, żeby nie czekały same na siebie. */
+  const current = new AsyncLocalStorage<{ open: boolean }>();
+  let tail: Promise<void> = Promise.resolve();
+  let waiting = 0;
+  const queued = async <T>(fn: () => Promise<T>): Promise<T> => {
+    if (current.getStore()?.open || !waiting) return fn();
+    return locked(fn);
+  };
+  const locked = async <T>(fn: () => Promise<T>): Promise<T> => {
+    const before = tail;
+    let release!: () => void;
+    tail = new Promise(r => { release = r; });
+    waiting++;
+    await before;
+    try { return await fn(); } finally { waiting--; release(); }
+  };
+  return {
+    kind: 'sqlite',
+    all: (sql, p) => queued(() => direct.all(sql, p)),
+    one: (sql, p) => queued(() => direct.one(sql, p)),
+    run: (sql, p) => queued(() => direct.run(sql, p)),
+    async tx(fn) {
+      if (current.getStore()?.open) return fn(direct);
+      return locked(async () => {
+        const ctx = { open: true };
+        d.exec('BEGIN');
+        try { const r = await current.run(ctx, () => fn(direct)); d.exec('COMMIT'); return r; }
+        catch (e) { d.exec('ROLLBACK'); throw e; } finally { ctx.open = false; }
+      });
+    },
+    close: () => queued(() => direct.close())
+  };
 }
 
 export async function openDb(opts: { databaseUrl?: string; sqlitePath?: string }): Promise<Db> {

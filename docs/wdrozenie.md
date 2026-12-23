@@ -35,13 +35,14 @@ Aplikacja działa na porcie 3000. Pierwsze konto założone na ekranie logowania
 | `DIGEST_HOUR` | `7` | Godzina porannego planu (czas polski); puste wyłącza |
 | `ALERT_WEBHOOK_URL` | puste | Alerty o błędach serwera |
 | `BACKUP_PASSPHRASE`, `BACKUP_HOUR`, `BACKUP_KEEP_DAYS` | puste, `1`, `14` | Szyfrowane kopie bazy |
+| `TRUST_PROXY` | puste | Zaufane proxy: `uniquelocal` dla Caddy z docker compose, `loopback,uniquelocal` dla proxy na tym samym serwerze |
 | `DOMAIN`, `APP_PORT` | puste, `3000` | Domena dla Caddy, port aplikacji na serwerze |
 | `INBOUND_DOMAIN`, `INBOUND_SECRET` | puste | Maile w historii przez BCC |
 | `ONBOARDING_MAILS` | `true` | Seria powitalna dla nowych firm |
 
 ## HTTPS
 
-Najprościej przez wbudowany profil z Caddy: ustaw w `.env` `DOMAIN=crm.twojafirma.pl`, `PUBLIC_URL=https://crm.twojafirma.pl`, `SECURE_COOKIES=true`, `APP_PORT=127.0.0.1:3000` i uruchom:
+Najprościej przez wbudowany profil z Caddy: ustaw w `.env` `DOMAIN=crm.twojafirma.pl`, `PUBLIC_URL=https://crm.twojafirma.pl`, `SECURE_COOKIES=true`, `APP_PORT=127.0.0.1:3000`, `TRUST_PROXY=uniquelocal` i uruchom:
 
 ```bash
 docker compose --profile https up -d --build
@@ -55,7 +56,9 @@ crm.twojafirma.pl {
 }
 ```
 
-Potem ustaw `PUBLIC_URL=https://crm.twojafirma.pl` i `SECURE_COOKIES=true`.
+Potem ustaw `PUBLIC_URL=https://crm.twojafirma.pl`, `SECURE_COOKIES=true`, `APP_PORT=127.0.0.1:3000` i `TRUST_PROXY=loopback,uniquelocal`.
+
+`TRUST_PROXY` mówi, od kogo serwer przyjmuje adres klienta (nagłówek `X-Forwarded-For`). Bez proxy zostaw puste: inaczej limity prób logowania i formularzy da się obejść. Za proxy ustaw je koniecznie: inaczej wszyscy klienci dzielą jeden limit. **Przy aktualizacji do 0.30 dopisz tę zmienną, jeśli używasz HTTPS.**
 
 ## Kopie zapasowe
 
