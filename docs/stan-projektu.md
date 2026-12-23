@@ -45,8 +45,9 @@ Otwórz nową rozmowę i napisz na przykład: „Kontynuujemy Hermes CRM, repozy
 | Zadania | 0.30, 0.31 | Lista wzorem Todoist, kolory terminów, klawisz Q, gesty na telefonie. Kolejka otwiera kartę leada, szansy albo projektu i prowadzi przez zadania po kolei |
 | Zaufanie | 0.32 (na GitHubie wcześniej jako 0.30) | Łączenie zmian dwóch osób, bezpieczne transakcje SQLite, rozpoznawanie uciętych odpowiedzi AI, waluta w ofercie |
 | Połączenie linii | 0.32 | Kolejka niewysłanych zmian w IndexedDB, limity prób na konto i adres, nowe okno zadania, jedna wersja na serwerze i na GitHubie |
+| Google | 0.33 | Kalendarz Google w obie strony, Google Meet, zaproszenia, Gmail w historii klienta, polityka prywatności |
 
-Testy: 34 pliki jsdom w `tests/` i 76 testów serwera w `server/test/`, zielone na SQLite i PostgreSQL. CI powtarza je przy pull requeście. `npm run check` porównuje wersję aplikacji i serwera.
+Testy: 34 pliki jsdom w `tests/` i 103 testy serwera w `server/test/`, zielone na SQLite i PostgreSQL. CI powtarza je przy pull requeście. `npm run check` porównuje wersję aplikacji i serwera.
 
 ## Gdzie co leży
 
@@ -58,24 +59,24 @@ Testy: 34 pliki jsdom w `tests/` i 76 testów serwera w `server/test/`, zielone 
 
 ## Otwarte sprawy
 
-Priorytety na kolejne wersje wyznacza [audyt 0.29.3](raporty/audyt-0.29.3.md): ryzyka P0 są zamknięte w 0.32, następne w kolejności są prostota i agent AI.
+Priorytety na kolejne wersje wyznacza [audyt 0.29.3](raporty/audyt-0.29.3.md): ryzyka P0 są zamknięte w 0.32. Z audytu nadal otwarte są między innymi waluta w danych dla AI i akceptacja oferty, która nie zmienia etapu szansy. Dalej w kolejności są prostota i agent AI.
 
 1. **Pierwsza instalacja na prawdziwym Macu.** Instalator przeszedł symulację na Linuksie; trzeba potwierdzić start w tle, ikonę i pobranie Node.js. W razie błędu potrzebny jest plik `~/Library/Application Support/Hermes CRM/hermes.log`.
 2. **Codzienna sprzedaż jednej osoby.** Najbliższa praca to zaufanie do danych, kopia lokalna, wygodny follow-up i import bazy. Szczegóły są w `docs/roadmapa.md`.
 3. **Z audytu designu (kolejne iteracje):** przypięta kolumna nazwy w tabelach, fonty serwowane lokalnie (RODO).
 4. **Dialer na żywo** czeka na operatora telefonii (np. Twilio) i serwer; do tego czasu działa symulacja i tryb z własnego telefonu. Test `kalendarz.test.js` ustawia odbyte spotkanie na 0:00 dzisiaj, więc przechodzi o każdej porze (poza pierwszą minutą doby).
-5. **Umawianie spotkań** nie sprawdza jeszcze zajętości w Kalendarzu Google; czeka na synchronizację z Google (bloker poniżej). Na gałęzi `google-integracja` leży niedokończony szkic integracji (`server/src/google.ts`, `routes-google.ts`, migracja 6, test), oznaczony jako WIP i nie do scalenia przed weryfikacją aplikacji u Google.
+5. **Kalendarz Google i Gmail** działają od 0.33 (opis w `docs/serwer.md`). Weryfikacja aplikacji u Google nie jest potrzebna poniżej 100 osób, ale do tego czasu Google pokazuje ostrzeżenie.
 6. **Zgodność danych.** Dane zapisane przez 0.20 i nowsze nie otworzą się w starszej wersji (brak typu `project`), więc powrót do 0.19 wymaga kopii sprzed aktualizacji. Od 0.25 wyniki rozmów „Nie odebrał(a)” zmieniają nazwę na „Nie odebrano” przy wczytaniu.
 7. **Dane w przeglądarce** mieszczą ok. 5 MB (`localStorage`). Hermes ostrzega od 80%; następny krok to trwalszy zapis lokalny.
 8. **Webhooki** obejmują tylko leady, szanse i oferty; projekty i zadania nie wysyłają zdarzeń.
 
 ## Blokery po stronie foundera
 
-Pełna tabela jest w `docs/roadmapa.md`. Na start codziennej pracy wystarczy Mac. Telefon, kalendarz i praca poza domem wymagają serwera w UE i domeny. Nadal czekają: dostawca SMTP, klucze Google i Microsoft, weryfikacja aplikacji u Google, umowa powierzenia i regulamin.
+Pełna tabela jest w `docs/roadmapa.md`. Na start codziennej pracy wystarczy Mac. Telefon, kalendarz i praca poza domem wymagają serwera i domeny. Nadal czekają: dostawca SMTP, klucz Claude API na serwerze, klucze Microsoft, umowa powierzenia i regulamin.
 
 ## Proponowany następny krok
 
-Używać Hermesa w codziennej sprzedaży i domykać Fazę 0 z `docs/roadmapa.md`. Priorytety porównać z audytem 0.29.3, bo część jego ustaleń zamknęła już wersja 0.31.
+Używać Hermesa w codziennej sprzedaży i domykać Fazę 0 z `docs/roadmapa.md`. Priorytety porównać z audytem 0.29.3, bo część jego ustaleń zamknęły już wersje 0.31 do 0.33.
 
 ## Uruchomienie dla programisty
 

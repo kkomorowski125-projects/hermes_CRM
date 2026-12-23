@@ -22,11 +22,12 @@ Hermes mówi solo founderowi, do kogo się teraz odezwać, i pilnuje, żeby żad
 
 Rdzeń zostaje stały: firma, osoba, lead, szansa, zadanie, aktywność oraz zasada, że każda otwarta sprawa ma kolejny krok. Dopasowanie jest w siedmiu miejscach: etapy, pola własne, playbooki, przepisy, widoki, moduły i uprawnienia agentów.
 
-## Co już działa w 0.32
+## Co już działa w 0.33
 
 - Następny krok przy zmianie etapu i przy zamykaniu zadania.
 - Szybkie dodanie leada, kolejka zadań na kartach rekordów, skróty i tryb ciemny.
 - Serwer z kontami, synchronizacją, importem CSV i umawianiem spotkań.
+- Kalendarz Google i Gmail: spotkania i emaile z klientami trafiają do historii.
 - Okno zadania z tytułem bez ramki, pigułkami i „Dodaj kolejne” (weszło z `main` 21 grudnia).
 
 ## Fazy
@@ -36,7 +37,7 @@ Rdzeń zostaje stały: firma, osoba, lead, szansa, zadanie, aktywność oraz zas
 | 0. Zaufanie | 0.32 | Dane nie giną, jest kopia lokalna, follow-up mieści się na ekranie, import rozumie prawdziwą bazę | I do II 2027 |
 | 1. Jeden stan | 0.40 | Telefon i laptop razem, jedna liczba zadań | III do IV 2027 |
 | 2. Dziś | 0.50 | Jedna najważniejsza czynność, follow-up w dwóch ruchach, pięć pozycji menu | V do VII 2027 |
-| 3. Twoje 20% | 0.60 | Pakiety startowe, playbooki, przepisy, pola własne, kalendarz Google | VII do IX 2027 |
+| 3. Twoje 20% | 0.60 | Pakiety startowe, playbooki, przepisy, pola własne (kalendarz Google gotowy w 0.33) | VII do IX 2027 |
 | 4. Agenci | 0.70 | Skrzynka propozycji, dostęp dla własnego agenta, trzech agentów wbudowanych | IX do XI 2027 |
 | 5. Dla founderów | 1.0 | Hosting, samodzielny start, pierwsi testerzy | XI do XII 2027 |
 

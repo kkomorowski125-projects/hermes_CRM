@@ -27,7 +27,7 @@ Oceny są autorskie, oparte na testach i przeglądzie kodu, bez badań z użytko
 
 ## Potwierdzone problemy
 
-Aktualizacja: problemy P0 (1 do 5) są naprawione w wersji 0.30.0.
+Stan w wersji 0.33.1: problemy P0 (1 do 5) są naprawione. Punkty 6 i 7 są nadal otwarte, punktów 8 i 9 nie sprawdzano ponownie.
 
 | Nr | Problem | Skutek | Priorytet |
 | --- | --- | --- | --- |
@@ -45,6 +45,8 @@ Punkt 4 sprawdzono na atrapie API, bez prawdziwego klucza. Ustalenia dotyczące 
 
 ## Kierunek rozwoju
 
+Numery wersji są z dnia audytu. „Zaufanie” trafiło na serwer w 0.32.0, a synchronizacja Gmaila i Kalendarza z punktu 4 weszła w 0.33.0. Pozostałe etapy dostaną kolejne numery.
+
 1. **Zaufanie (0.30):** punkty 1 do 5 i ustalenia bezpieczeństwa. Bramka: żaden potwierdzony zapis nie ginie.
 2. **Prostota (0.31):** tryb solo z menu Dziś, Pipeline, Kontakty, Kalendarz, reszta włączana w ustawieniach; jeden język menu; Lead jako pierwszy etap zamiast osobnego pipeline’u (do decyzji).
 3. **Agent (0.32):** AI z narzędziami (znajdź, dodaj zadanie, zmień etap, zaplanuj spotkanie, przygotuj mail). Każda zmiana jako propozycja do zatwierdzenia i z cofnięciem.
@@ -52,4 +54,4 @@ Punkt 4 sprawdzono na atrapie API, bez prawdziwego klucza. Ustalenia dotyczące 
 
 Nie teraz: dialer na żywo, rozbudowa projektów i abonamentów, funkcje dla dużych zespołów.
 
-Do uzgodnienia: roadmapa zakłada 300 firm MŚP z zespołami oraz 2 do 3 programistów, a cel produktu to solo founder albo bardzo mały zespół.
+Roadmapa od 0.32.0 opisuje solo foundera, zgodnie z celem produktu.
