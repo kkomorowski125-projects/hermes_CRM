@@ -4,6 +4,8 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 
 ## [Nieopublikowane]
 
+## [0.33.0] · 23 grudnia 2026
+
 ### Dodane
 - Kalendarz Google: spotkania w obie strony, link Google Meet, zaproszenia wysyłane przez Google, zajęte godziny w linku do umawiania i przy planowaniu spotkania.
 - Gmail: emaile z klientami z CRM zapisują się w historii kontaktu, a „Napisz wiadomość” wysyła z Gmaila zalogowanej osoby.

@@ -1,6 +1,6 @@
 # Stan projektu i jak wrócić do pracy
 
-Ostatnia aktualizacja: 23 grudnia 2026, wersja **0.32.0**, która łączy wersję z serwera (0.31.0) z wydaniem „Zaufanie” z GitHuba. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
+Ostatnia aktualizacja: 23 grudnia 2026, wersja **0.33.0** (Kalendarz Google i Gmail). Poprzednia, 0.32.0, połączyła wersję z serwera (0.31.0) z wydaniem „Zaufanie” z GitHuba. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
 
 ## Jak wznowić pracę
 
