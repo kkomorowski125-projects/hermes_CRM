@@ -14,13 +14,16 @@ export function hashPassword(pw: string): string {
   const key = crypto.scryptSync(pw, salt, LEN, { N, r: R, p: P });
   return `scrypt$${N}$${R}$${P}$${salt.toString('base64')}$${key.toString('base64')}`;
 }
-export function verifyPassword(pw: string, stored: string): boolean {
+export function verifyPassword(pw: string, stored: string | null | undefined): boolean {
+  if (!stored) return false; /* konto założone przez Google lub Microsoft nie ma hasła */
   const [alg, n, r, p, salt, key] = stored.split('$');
   if (alg !== 'scrypt') return false;
   const want = Buffer.from(key, 'base64');
   const got = crypto.scryptSync(pw, Buffer.from(salt, 'base64'), want.length, { N: +n, r: +r, p: +p });
   return crypto.timingSafeEqual(want, got);
 }
+/** Hasz bez pokrycia: logowanie na nieistniejące konto trwa tyle samo co na istniejące. */
+export const DUMMY_HASH = hashPassword(crypto.randomBytes(18).toString('base64'));
 export const passwordProblem = (pw: string) => (typeof pw !== 'string' || pw.length < 10 ? 'Hasło musi mieć co najmniej 10 znaków.' : '');
 
 /* ---- TOTP ---- */
@@ -61,7 +64,11 @@ export function limiter(max: number, windowMs: number) {
   const hits = new Map<string, number[]>();
   return (key: string) => {
     const t = Date.now(), arr = (hits.get(key) || []).filter(x => t - x < windowMs);
-    arr.push(t); hits.set(key, arr);
-    return arr.length <= max;
+    /* zablokowana próba nie przedłuża blokady, więc nikt nie zamknie cudzego konta na stałe */
+    const ok = arr.length < max;
+    if (ok) arr.push(t);
+    hits.set(key, arr);
+    if (hits.size > 5000) for (const [k, v] of hits) if (!v.length || t - v[v.length - 1] >= windowMs) hits.delete(k);
+    return ok;
   };
 }

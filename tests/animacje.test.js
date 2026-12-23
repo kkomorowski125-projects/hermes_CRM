@@ -27,7 +27,7 @@ const mm = reduce => w => { w.matchMedia = q => ({ matches: reduce && /reduce/.t
   ok(d.querySelectorAll('#fx .fx-burst i').length >= 20 && d.querySelectorAll('#fx .fx-burst i').length <= 26 && d.querySelector('#toast').classList.contains('win'), 'wygrana: subtelne świętowanie (ok. 24 elementy) i zielone powiadomienie');
   ok(/% celu na|Cel na .* osiągnięty/.test(txt('#toast')), 'wygrana: powiadomienie pokazuje postęp celu miesiąca');
   ok(d.querySelector('.kmini[data-id="d3"]').classList.contains('landed'), 'wygrana: karta podświetlona w kolumnie Wygrana');
-  await wait(1450);
+  await wait(2000); /* wygrana, która domyka cel miesiąca, dokłada drugą porcję po 380 ms, a każda znika po 1400 ms */
   ok(!d.querySelector('#fx .fx-burst'), 'cząsteczki usuwane po animacji');
 
   /* 0.16: przeciąganie szansy pokazuje strefy Wygrana / Przegrana */

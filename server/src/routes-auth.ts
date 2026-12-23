@@ -3,14 +3,18 @@ import type { FastifyInstance } from 'fastify';
 import { COOKIE, HttpError, bad, createSession, need, audit, members, ROLE_LABEL, type Role } from './context.js';
 import { layout } from './mail.js';
 import { sendWelcome } from './onboarding.js';
-import { hashPassword, verifyPassword, passwordProblem, newId, newToken, now, sha256, inHours, inDays, newTotpSecret, verifyTotp, totpUri, limiter } from './security.js';
+import { hashPassword, verifyPassword, passwordProblem, newId, newToken, now, sha256, inHours, inDays, newTotpSecret, verifyTotp, totpUri, limiter, DUMMY_HASH } from './security.js';
 
 const emailOk = (e: unknown) => typeof e === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim()) && e.length <= 200;
 const str = (v: unknown, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 export default async function authRoutes(app: FastifyInstance) {
   const { db, cfg } = app;
-  const loginLimit = limiter(10, 15 * 60e3);
+  /* Logowanie: 10 prób na konto z jednego adresu, 30 z adresu na wszystkie konta i 50 na konto ze wszystkich adresów. */
+  const Q = 15 * 60e3;
+  const loginLimit = limiter(10, Q), loginIp = limiter(30, Q), loginAccount = limiter(50, Q);
+  const registerIp = limiter(20, 60 * 60e3), resetIp = limiter(10, Q), resetAccount = limiter(3, Q), confirmIp = limiter(20, Q), inviteIp = limiter(20, Q), secretUser = limiter(10, Q);
+  const guard = (ok: boolean) => { if (!ok) throw new HttpError(429, 'too_many', 'Za dużo prób. Spróbuj za 15 minut.'); };
 
   app.get('/api/session', async req => {
     const c = need(req);
@@ -26,6 +30,7 @@ export default async function authRoutes(app: FastifyInstance) {
 
   app.post('/api/auth/register', async (req, reply) => {
     if (cfg.signup === 'closed') throw new HttpError(403, 'signup_closed', 'Rejestracja nowych firm jest wyłączona. Poproś o zaproszenie.');
+    if (!registerIp(req.ip)) throw new HttpError(429, 'too_many', 'Za dużo prób. Spróbuj za godzinę.');
     const b = (req.body || {}) as Record<string, unknown>;
     const name = str(b.name), company = str(b.company), email = str(b.email).toLowerCase(), password = String(b.password || '');
     if (!name) throw bad('name', 'Podaj imię i nazwisko.');
@@ -48,9 +53,10 @@ export default async function authRoutes(app: FastifyInstance) {
   app.post('/api/auth/login', async (req, reply) => {
     const b = (req.body || {}) as Record<string, unknown>;
     const email = str(b.email).toLowerCase(), password = String(b.password || '');
-    if (!loginLimit(email + '|' + req.ip)) throw new HttpError(429, 'too_many', 'Za dużo prób logowania. Spróbuj za 15 minut.');
+    if (!loginIp(req.ip) || !loginLimit(email + '|' + req.ip) || !loginAccount(email)) throw new HttpError(429, 'too_many', 'Za dużo prób logowania. Spróbuj za 15 minut.');
     const u = await db.one('SELECT * FROM users WHERE email = ?', [email]);
-    if (!u || !verifyPassword(password, u.password_hash)) throw new HttpError(401, 'bad_credentials', 'Nieprawidłowy email lub hasło.');
+    const passOk = verifyPassword(password, u?.password_hash || DUMMY_HASH);
+    if (!u || !u.password_hash || !passOk) throw new HttpError(401, 'bad_credentials', 'Nieprawidłowy email lub hasło.');
     if (Number(u.totp_enabled)) {
       if (!b.code) throw new HttpError(401, 'totp_required', 'Podaj kod z aplikacji uwierzytelniającej.');
       if (!verifyTotp(u.totp_secret, String(b.code))) throw new HttpError(401, 'totp_invalid', 'Nieprawidłowy kod. Sprawdź czas w telefonie i spróbuj ponownie.');
@@ -82,18 +88,21 @@ export default async function authRoutes(app: FastifyInstance) {
   /* reset hasła: link ważny 2 godziny; bez wysyłki maili link wraca w odpowiedzi w trybie deweloperskim */
   app.post('/api/auth/reset/request', async req => {
     const email = str(((req.body || {}) as Record<string, unknown>).email).toLowerCase();
+    guard(resetIp(req.ip));
     const u = await db.one('SELECT id FROM users WHERE email = ?', [email]);
     let link: string | undefined;
-    if (u) {
+    /* odpowiedź jest taka sama dla każdego adresu; nadmiar próśb o jedno konto po cichu nie wysyła maila */
+    if (u && resetAccount(email)) {
       const token = newToken();
       await db.run('INSERT INTO password_resets (id, user_id, expires_at) VALUES (?, ?, ?)', [sha256(token), u.id, inHours(2)]);
       link = `${cfg.publicUrl}/?reset=${token}`;
       app.log.info({ email, link: cfg.dev ? link : undefined }, 'Link do resetu hasła');
-      await app.mail.send({ to: email, subject: 'Ustaw nowe hasło w Hermes CRM', ...layout(['Otrzymaliśmy prośbę o zmianę hasła do Twojego konta w Hermes CRM.', 'Link jest ważny 2 godziny i działa tylko raz. Jeśli to nie Ty, zignoruj tę wiadomość: hasło się nie zmieni.'], { label: 'Ustaw nowe hasło', url: link }) });
+      void app.mail.send({ to: email, subject: 'Ustaw nowe hasło w Hermes CRM', ...layout(['Otrzymaliśmy prośbę o zmianę hasła do Twojego konta w Hermes CRM.', 'Link jest ważny 2 godziny i działa tylko raz. Jeśli to nie Ty, zignoruj tę wiadomość: hasło się nie zmieni.'], { label: 'Ustaw nowe hasło', url: link }) });
     }
     return { ok: true, mail: app.mail.enabled, ...(cfg.dev ? { link } : {}) };
   });
   app.post('/api/auth/reset/confirm', async req => {
+    guard(confirmIp(req.ip));
     const b = (req.body || {}) as Record<string, unknown>;
     const r = await db.one('SELECT * FROM password_resets WHERE id = ?', [sha256(String(b.token || ''))]);
     if (!r || r.used_at || r.expires_at < now()) throw bad('token', 'Link wygasł albo został już użyty. Poproś o nowy.');
@@ -107,6 +116,7 @@ export default async function authRoutes(app: FastifyInstance) {
   });
   app.post('/api/auth/password', async req => {
     const c = need(req);
+    guard(secretUser('haslo|' + c.user.id));
     const b = (req.body || {}) as Record<string, unknown>;
     const u = (await db.one('SELECT password_hash FROM users WHERE id = ?', [c.user.id]))!;
     if (u.password_hash && !verifyPassword(String(b.current || ''), u.password_hash)) throw bad('current', 'Obecne hasło jest nieprawidłowe.');
@@ -126,6 +136,7 @@ export default async function authRoutes(app: FastifyInstance) {
   });
   app.post('/api/auth/2fa/enable', async req => {
     const c = need(req);
+    guard(secretUser('2fa|' + c.user.id));
     const u = (await db.one('SELECT totp_secret FROM users WHERE id = ?', [c.user.id]))!;
     if (!u.totp_secret || !verifyTotp(u.totp_secret, String(((req.body || {}) as Record<string, unknown>).code || ''))) throw bad('code', 'Nieprawidłowy kod.');
     await db.run('UPDATE users SET totp_enabled = 1 WHERE id = ?', [c.user.id]);
@@ -134,6 +145,7 @@ export default async function authRoutes(app: FastifyInstance) {
   });
   app.post('/api/auth/2fa/disable', async req => {
     const c = need(req);
+    guard(secretUser('haslo|' + c.user.id));
     const u = (await db.one('SELECT password_hash FROM users WHERE id = ?', [c.user.id]))!;
     if (!verifyPassword(String(((req.body || {}) as Record<string, unknown>).password || ''), u.password_hash)) throw bad('password', 'Nieprawidłowe hasło.');
     await db.run('UPDATE users SET totp_enabled = 0, totp_secret = NULL WHERE id = ?', [c.user.id]);
@@ -161,6 +173,7 @@ export default async function authRoutes(app: FastifyInstance) {
     return { org: inv.org_name, email: inv.email, role: inv.role, roleLabel: ROLE_LABEL[inv.role as Role], existingUser: exists };
   });
   app.post('/api/invites/:token/accept', async (req, reply) => {
+    guard(inviteIp(req.ip));
     const inv = await db.one('SELECT * FROM invites WHERE id = ?', [sha256((req.params as any).token)]);
     if (!inv || inv.accepted_at || inv.expires_at < now()) throw new HttpError(404, 'invite_invalid', 'Zaproszenie wygasło albo zostało już użyte.');
     const b = (req.body || {}) as Record<string, unknown>;

@@ -270,7 +270,7 @@ tr.row:hover td:first-child{box-shadow:inset 3px 0 var(--lime)}
 .attain i{display:block;height:100%}
 .attain b{width:38px;font-size:13px;color:var(--text)}
 .src{display:flex;flex-direction:column;gap:14px;padding:18px 22px 22px}
-.src>div{display:grid;grid-template-columns:120px 40px minmax(0,1fr) 110px;align-items:center;gap:12px;font-size:13px}
+.src>div{display:grid;grid-template-columns:minmax(0,120px) 28px minmax(24px,1fr) 88px;align-items:center;gap:10px;font-size:13px}
 .src span{color:var(--ink2);font-weight:500}
 .src b{font-weight:600}
 .src small{color:var(--faint);font-size:12px;text-align:right}
@@ -292,7 +292,8 @@ tr.row:hover td:first-child{box-shadow:inset 3px 0 var(--lime)}
 @keyframes din{from{opacity:0;transform:translateX(18px)}}
 .drawer>header{min-height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 22px;border-bottom:1px solid var(--border);color:var(--faint);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .drawer>header div{display:flex;gap:6px}
-.sq-btn{width:34px;height:34px;display:grid;place-items:center;padding:0}
+.sq-btn{width:34px;height:34px;display:grid;place-items:center;padding:0;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);color:var(--text-3)}
+.sq-btn:hover:not(:disabled){background:var(--surface-3);color:var(--text-1)}
 
 .hero{display:flex;align-items:center;gap:14px;padding:22px 22px 16px}
 .hero-av{width:54px;height:54px;display:grid;place-items:center;flex-shrink:0;border-radius:10px;font:700 15px var(--display)}
@@ -818,7 +819,7 @@ button.sb.on:hover{background:var(--accent-hover);color:var(--on-strong)}
 .cols.dense{gap:6px}
 .colx.dense{gap:6px;font-size:11px}
 .colb.sel .v{color:var(--accent-ink)}
-.colb.sel .stack{box-shadow:0 0 0 2px #fff,0 0 0 3px var(--accent-2)}
+.colb.sel .stack{box-shadow:0 0 0 2px var(--surface),0 0 0 3px var(--accent-2)}
 .colx span.sel{color:var(--accent-ink);font-weight:700}
 @media (max-width:1180px){.act-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:820px){.act-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.pnav span{min-width:110px}}
@@ -1009,7 +1010,7 @@ body.auth-on>*:not(#authLayer):not(.toast){display:none!important}
 .task-form{display:grid;gap:8px;padding-top:4px}.task-form .fin{height:38px}.task-form-row{display:flex;gap:8px;flex-wrap:wrap}.task-form-row .fin{flex:1;min-width:120px}
 .nip-row .fin{flex:1}.nip-row .ghost-button{white-space:nowrap}
 .srv-form{display:grid;gap:8px;width:min(460px,100%)}.srv-form textarea.fin{font-size:12px}.srv-form>div:last-child{display:flex;gap:8px;flex-wrap:wrap}
-.switch{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text);cursor:pointer}.switch input{width:18px;height:18px;accent-color:var(--accent)}
+.check-line{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--text);cursor:pointer}.check-line input{flex-shrink:0;width:18px;height:18px;margin:0;accent-color:var(--accent)}
 .imp-src{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);font-size:13px}
 .imp-stages{margin-top:16px}.imp-stages h3{margin:0 0 4px;font-size:14px}.imp-stages .hint{margin:0 0 8px}
 .side-help{display:flex;align-items:center;gap:9px;width:100%;margin:0 0 12px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--mute);font-size:13px;text-align:left}.side-help:hover{background:var(--surface);color:var(--ink)}.side-help span{flex:1}.side-help kbd{padding:1px 6px;border:1px solid var(--line);border-radius:4px;background:var(--surface);font:500 11px var(--ui)}
@@ -1034,7 +1035,7 @@ body.auth-on>*:not(#authLayer):not(.toast){display:none!important}
 @media print{body.print-offer>*:not(#modalLayer){display:none!important}body.print-offer .mhead,body.print-offer .mfoot,body.print-offer .mlayer::before{display:none!important}body.print-offer .modal{position:static;box-shadow:none;border:0;max-width:none;width:auto}body.print-offer .mlayer{position:static;background:none;padding:0}}
 @media (max-width:600px){.offer-set{grid-template-columns:1fr}.od-parties{grid-template-columns:1fr}}
 .hook{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line2)}.hook>div{display:grid;gap:2px;min-width:0}.hook b{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hook small{font-size:12px;color:var(--mute)}
-.hook-form{display:grid;gap:8px}.hook-form .fin{height:38px}.hook-ev{display:flex;flex-wrap:wrap;gap:6px 14px}.hook-ev .switch{font-size:13px}
+.hook-form{display:grid;gap:8px}.hook-form .fin{height:38px}.hook-ev{display:flex;flex-wrap:wrap;gap:6px 14px}.hook-ev .check-line{font-size:13px}
 .metrics.compact{gap:12px;margin-top:14px}.metrics.compact .metric{padding:16px 18px;min-height:0}.metrics.compact .metric strong{font-size:26px;margin:6px 0 4px}.metrics.compact .sparkline{display:none}.metrics.compact .metric p{font-size:12px}
 .qa{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex-shrink:0}.qa-b{display:inline-grid;place-items:center;height:32px;min-width:32px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none;cursor:pointer}.qa-b:hover{border-color:var(--accent-2);color:var(--accent-ink)}
 .qa-done{display:inline-flex;gap:6px;font-size:13px;font-weight:500}.task .qa{opacity:.9}
@@ -1959,7 +1960,8 @@ body{background:radial-gradient(560px 380px at 0 0,rgba(91,97,184,.24),transpare
 .subs-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr)!important;margin-bottom:14px}
 .mrr-bars{display:flex;align-items:flex-end;gap:10px;padding:8px 4px 0}
 .mrr-bars .mb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
-.mrr-bars .mb b{width:100%;max-width:44px;border-radius:6px 6px 2px 2px}
+.mrr-bars .mb b{width:100%;max-width:44px;border-radius:6px 6px 2px 2px;background:var(--accent-soft-2)}
+.mrr-bars .mb:last-child b{background:var(--accent)}
 
 .mrr-bars em{font-style:normal;font-size:11px;font-weight:700;color:var(--ink2)}
 .mrr-bars span{font-size:11px;color:var(--faint);text-transform:capitalize}
@@ -1981,7 +1983,7 @@ strong .amt small,strong small.cur{font-size:.62em}
 .fx{display:block;margin-top:2px;font-size:11px}
 .money-in{display:flex;align-items:stretch;gap:0}
 .money-in .fin{flex:1;min-width:0;border-top-right-radius:0;border-bottom-right-radius:0;text-align:right;font-variant-numeric:tabular-nums}
-.money-in .cur-sel,.money-in .cur-tag{flex-shrink:0;display:flex;align-items:center;min-width:76px;padding:0 10px;border:1px solid var(--line);border-left:0;border-radius:0 8px 8px 0;color:var(--ink2);font-size:13px;font-weight:600}
+.money-in .cur-sel,.money-in .cur-tag{flex-shrink:0;display:flex;align-items:center;min-width:76px;padding:0 10px;border:1px solid var(--line);border-left:0;border-radius:0 8px 8px 0;background:var(--surface-2);color:var(--ink2);font-size:13px;font-weight:600}
 .money-in .cur-tag{justify-content:center;min-width:46px}
 .cur-set{flex-wrap:wrap;justify-content:flex-end}
 .rate-in span{color:var(--mute);font-size:12px;font-weight:600;white-space:nowrap}
@@ -2804,6 +2806,27 @@ body.tdrag .week::after{content:attr(data-hint);position:absolute;left:50%;top:-
   .qb-main h2{font-size:16px}
   .qb-acts .primary-button{flex:1}
 }
+/* Układ w pośrednich szerokościach okna i przy powiększeniu innym niż 100% */
+.search{min-width:0}.search span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdue-m [class^="due-"]{display:inline-flex;align-items:center;gap:4px}
+.toolbar>.seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.toolbar>.seg::-webkit-scrollbar{display:none}.toolbar>.seg button{flex-shrink:0}
+.deal-card .lc-tags{min-width:0}.deal-card .top>.avatar,.deal-card .lc-tags>:last-child{flex-shrink:0}
+.deal-card .lc-tags>.stale{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.proj-card footer{flex-wrap:wrap;gap:2px 8px}
+.av-rule{padding:8px 0}.av-rule select{flex-shrink:0}
+.colb .v{white-space:nowrap}
+.deal-card .lc-tags>.stale{display:block}
+.target{gap:8px}.target>span{min-width:0}.target small{overflow:hidden;text-overflow:ellipsis}
+.save-alert.err{background:linear-gradient(var(--danger-bg),var(--danger-bg)),var(--surface)}
+@media (max-width:600px){.save-alert{left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));width:auto;max-width:none;transform:none;flex-wrap:wrap}.save-alert p{flex:1 1 200px}.save-alert>button{flex:1 1 auto;justify-content:center}}
+.colx span{min-width:0}
+.mod .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1320px){.mod .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cols-chart{gap:8px;padding:18px 14px}.cols-y{width:32px}.cols,.colx{gap:4px;padding-left:0;padding-right:0}.colx{font-size:10px}.colb .v{font-size:11px}}
+@media (max-width:1400px){.mrr-moves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1320px){.av-grid{grid-template-columns:1fr}}
+@media (min-width:821px) and (max-width:1180px){.dir-stats article:nth-child(odd){border-left:0}.dir-stats article:nth-child(n+3){border-top:1px solid var(--border-2)}}
+@media (min-width:601px) and (max-width:820px){.dir-stats article{border-left:0}.dir-stats article+article{border-top:1px solid var(--border-2)}}
 </style>
 </head>
 <body>
@@ -3448,6 +3471,26 @@ function migrateDb() {
     if (typeof t.done === 'string') { if (t.done && !t.doneAt) t.doneAt = t.done; t.done = !!t.done; } else t.done = !!t.done;
   }
 }
+/* Nazwy etapów przychodzą też z importu i z serwera: do 60 znaków, bez pustych, kolor tylko z palety.
+   Skrócona nazwa zmienia się razem z rekordami, żeby żaden nie wypadł z etapu. */
+function cleanStages(key, coll, prop) {
+  const out = [];
+  for (const x of settings[key]) {
+    if (!x || typeof x !== 'object') continue;
+    const old = x.name, name = String(old ?? '').trim().slice(0, 60).trim();
+    if (!name) continue;
+    if (name !== old) for (const r of db[coll] || []) if (r && r[prop] === old) r[prop] = name;
+    if (out.some(y => y.name === name)) continue;
+    out.push({ ...x, name, ...(x.color && !Object.hasOwn(TONE, x.color) ? { color: 'gray' } : {}) });
+  }
+  return out;
+}
+function cleanAllStages() {
+  const st = cleanStages('stages', 'deal', 'stage'), ls = cleanStages('leadStages', 'lead', 'status'), ph = cleanStages('phases', 'project', 'phase');
+  settings.stages = st.length ? st : DEFAULT_STAGES.map(x => ({ ...x }));
+  settings.leadStages = ls.length ? ls : DEFAULT_LEAD_STAGES.map(x => ({ ...x }));
+  settings.phases = ph.length ? ph : DEFAULT_PHASES.map(x => ({ ...x }));
+}
 function applyState(s) {
   if (!s || typeof s !== 'object' || !s.db) return false;
   for (const o of DATA_KEYS) db[o] = Array.isArray(s.db[o]) ? s.db[o] : [];
@@ -3459,6 +3502,7 @@ function applyState(s) {
   if (!Array.isArray(settings.leadStages) || !settings.leadStages.length) settings.leadStages = DEFAULT_LEAD_STAGES.map(x => ({ ...x }));
   if (!settings.objView || typeof settings.objView !== 'object') settings.objView = { lead: 'board', deal: 'board', project: 'board' };
   if (!Array.isArray(settings.phases) || !settings.phases.length) settings.phases = DEFAULT_PHASES.map(x => ({ ...x }));
+  cleanAllStages();
   syncStages(); syncPhases();
   migrateDb(); syncLeadStages();
   const old = !s.v || s.v < 3;
@@ -4065,7 +4109,7 @@ function startProject(dealId) {
 }
 function phaseSettingsHTML() {
   const ph = settings.phases;
-  return `<section class="panel" style="max-width:1120px">
+  return `<section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Fazy tablicy projektów</h2><p>Kolumny tablicy projektów. Zmień nazwę, kolor i podpowiedź kroku, kolejność ustawisz strzałkami.</p></div><button class="text-button" data-act="go" data-page="pipeline" data-view="project">Zobacz tablicę ${ic('arrow', 15)}</button></div>
       <div class="tablewrap settings"><table>
         <thead><tr><th scope="col" style="width:44px">#</th><th scope="col">Nazwa fazy</th><th scope="col">Kolor</th><th scope="col">Podpowiedź następnego kroku</th><th scope="col">Projekty</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead>
@@ -4201,7 +4245,7 @@ function renewalTasks() {
 function mrrSeries(n = 6) { const out = []; for (let i = n - 1; i >= 0; i--) { const k = prevMonth(thisMonth, i); out.push({ k, v: subs().reduce((a, p) => a + mrrAt(p, k === thisMonth ? today : monthEnd(k)), 0) }); } return out; }
 function mrrBars(series, h = 120) {
   const max = Math.max(1, ...series.map(x => x.v));
-  return `<div class="mrr-bars" style="height:${h}px">${series.map(x => `<div class="mb" data-tip="${esc(monthName(x.k))}: ${money(x.v)} MRR"><b style="height:${Math.max(2, Math.round(x.v / max * (h - 34)))}px"></b><em>${kzl(x.v)}</em><span>${esc(monthName(x.k).slice(0, 3))}</span></div>`).join('')}</div>`;
+  return `<div class="mrr-bars" style="height:${h}px">${series.map(x => `<div class="mb" data-tip="${esc(monthName(x.k))}: ${money(x.v)} MRR"><b style="height:${Math.max(2, Math.round(x.v / max * (h - 52)))}px"></b><em>${kzl(x.v)}</em><span>${esc(monthName(x.k).slice(0, 3))}</span></div>`).join('')}</div>`;
 }
 const atRisk = p => p.status === 'Aktywny' && ((p.health && p.health !== 'Na torze') || (() => { const t = lastTouch('project', p); return !t || dayDiff(t) < -45; })() || (hoursCap(p) && hoursUsed(p) > hoursCap(p)));
 function renderSubs() {
@@ -5546,7 +5590,7 @@ function teamRows() {
 function renderTeamSettings(head) {
   const rows = teamRows(), owners = ownerList();
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1120px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Profile handlowców</h2><p>Opiekunowie leadów i szans. Cel indywidualny jest opcjonalny, bez niego dzielimy cel firmy po równo.</p></div></div>
       <div class="tablewrap settings"><table>
         <thead><tr><th scope="col">Imię i nazwisko</th><th scope="col">Email</th><th scope="col">Rola</th><th scope="col">Cel miesięczny</th><th scope="col">Otwarty lejek</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead>
@@ -5578,7 +5622,7 @@ function renderTeamSettings(head) {
 function renderPipelineSettings(head) {
   const st = settings.stages;
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1120px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Etapy lejka sprzedaży</h2><p>Zmień nazwę, prawdopodobieństwo i podpowiedź kroku. Kolejność ustawisz strzałkami.</p></div><button class="text-button" data-act="go" data-page="pipeline">Zobacz lejek ${ic('arrow', 15)}</button></div>
       <div class="tablewrap settings"><table>
         <thead><tr><th scope="col" style="width:44px">#</th><th scope="col">Nazwa etapu</th><th scope="col">Prawdopodobieństwo</th><th scope="col">Podpowiedź następnego kroku</th><th scope="col">Szanse</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead>
@@ -5617,7 +5661,7 @@ function startList() {
     [db.lead.length > 0 || db.deal.length > 0, 'Dodaj pierwszego leada', 'Hermes od razu zaproponuje pierwszy krok.', `<button class="primary-button sm" data-act="add" data-obj="lead">${ic('plus', 15)}Dodaj leada</button>`]
   ], n = steps.filter(x => x[0]).length;
   if (n === steps.length) return '';
-  return `<section class="panel start-list" aria-label="Pierwsze kroki" style="max-width:1040px"><div class="panel-head"><div class="ttl"><h2>Pierwsze kroki · ${n} z ${steps.length}</h2><p>Kilka minut i Hermes jest gotowy do codziennej sprzedaży.</p></div><button class="text-button" data-act="onb-hide">Ukryj</button></div>
+  return `<section class="panel start-list" aria-label="Pierwsze kroki"><div class="panel-head"><div class="ttl"><h2>Pierwsze kroki · ${n} z ${steps.length}</h2><p>Kilka minut i Hermes jest gotowy do codziennej sprzedaży.</p></div><button class="text-button" data-act="onb-hide">Ukryj</button></div>
     ${steps.map(([ok, t, d, b], i) => `<div class="onb-row${ok ? ' done' : ''}"><span class="onb-num">${ok ? ic('tick', 15) : i + 1}</span><div><h4>${esc(t)}</h4><p>${esc(d)}</p></div><div class="onb-acts">${ok ? '<span class="onb-ok">Gotowe</span>' : b}</div></div>`).join('')}</section>`;
 }
 function renderSettings() {
@@ -5632,7 +5676,7 @@ function renderSettings() {
   if (o === 'general') {
     const total = OBJS.reduce((a, x) => a + db[x].length, 0);
     main.innerHTML = head + startList() + `
-    <section class="panel" style="max-width:1040px">
+    <section class="panel">
 ${SRV.on ? srvProfileRows() : `
       <div class="set-row"><div><h3>Profil i firma</h3><p>Twoje imię i nazwa firmy. Hermes wita Cię po imieniu, podpisuje nim szkice wiadomości i ustawia Cię jako opiekuna nowych szans.</p></div>
         <div class="acts"><label class="field-search" style="width:220px;background:var(--surface)"><span class="sr">Imię i nazwisko</span><input type="text" data-setting="userName" value="${esc(settings.userName)}" placeholder="Imię i nazwisko" autocomplete="name"></label><label class="field-search" style="width:220px;background:var(--surface)"><span class="sr">Nazwa firmy</span><input type="text" data-setting="company" value="${esc(settings.company)}" placeholder="Nazwa firmy" autocomplete="organization"></label></div></div>
@@ -5672,7 +5716,7 @@ ${isAdmin() ? `      <div class="set-row"><div><h3>Przykładowe dane</h3><p>Wczy
   if (o === 'phases') { main.innerHTML = head + phaseSettingsHTML(); return; }
   const S = SCHEMA[o];
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1040px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">${pad(OBJS.indexOf(o) + 1)}</span><h2>Pola obiektu: ${S.one.toLowerCase()}</h2><p>Kliknij nazwę, żeby ją zmienić</p></div></div>
       <div class="tablewrap settings"><table>
         <thead><tr><th scope="col">Nazwa pola</th><th scope="col">Typ</th><th scope="col">Opcje</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead>
@@ -5784,7 +5828,7 @@ function stageBar(obj, r) {
     const st = openStages(), cur = st.indexOf(r.stage), won = r.stage === 'Wygrana', lost = r.stage === 'Przegrana';
     return `<div class="stagebar" role="group" aria-label="Etap szansy">${st.map((s, i) => {
       const cls = (won || lost || i < cur) ? 'done' : i === cur ? 'on' : '';
-      return `<button class="sb ${cls}" data-act="rec-stage" data-v="${s}" title="${i === cur ? 'Obecny etap' : 'Przenieś do etapu ' + s}"${i === cur ? ' aria-current="step"' : ''}><span>${s}</span>${i === cur ? `<em>${daysIn(r)} ${plural(daysIn(r), 'dzień', 'dni', 'dni')} · ${Math.round(stageProb(s) * 100)}%</em>` : ''}</button>`;
+      return `<button class="sb ${cls}" data-act="rec-stage" data-v="${esc(s)}" title="${i === cur ? 'Obecny etap' : 'Przenieś do etapu ' + esc(s)}"${i === cur ? ' aria-current="step"' : ''}><span>${esc(s)}</span>${i === cur ? `<em>${daysIn(r)} ${plural(daysIn(r), 'dzień', 'dni', 'dni')} · ${Math.round(stageProb(s) * 100)}%</em>` : ''}</button>`;
     }).join('')}${won || lost ? `<span class="sb end ${won ? 'won' : 'lost'}"><span>${won ? 'Wygrana' : 'Przegrana'}</span></span>` : `<span class="sb-close"><button class="primary-button sm won-btn" data-act="rec-won">${ic('tick', 15)}Wygrana</button><button class="ghost-button sm" data-act="rec-lost">${ic('close', 15)}Przegrana</button></span>`}</div>`;
   }
   if (obj === 'project' && isSub(r)) {
@@ -5802,7 +5846,7 @@ function stageBar(obj, r) {
   const st = OPEN_LEAD, cur = st.indexOf(r.status), conv = r.status === 'Skonwertowany', disq = r.status === 'Odrzucony';
   return `<div class="stagebar" role="group" aria-label="Status leada">${st.map((s, i) => {
     const cls = (conv || disq || i < cur) ? 'done' : i === cur ? 'on' : '';
-    return `<button class="sb ${cls}" data-act="rec-stage" data-v="${s}" title="${i === cur ? 'Obecny status' : 'Zmień status na ' + s}"${i === cur ? ' aria-current="step"' : ''}><span>${s}</span>${i === cur ? `<em>od ${esc(rel(r.statusAt || r.created) || 'dziś')}</em>` : ''}</button>`;
+    return `<button class="sb ${cls}" data-act="rec-stage" data-v="${esc(s)}" title="${i === cur ? 'Obecny status' : 'Zmień status na ' + esc(s)}"${i === cur ? ' aria-current="step"' : ''}><span>${esc(s)}</span>${i === cur ? `<em>od ${esc(rel(r.statusAt || r.created) || 'dziś')}</em>` : ''}</button>`;
   }).join('')}${conv || disq ? `<span class="sb end ${conv ? 'won' : 'lost'}"><span>${conv ? 'Szansa sprzedaży' : 'Odrzucony'}</span></span>` : `<span class="sb-close"><button class="primary-button sm" data-act="rec-convert">${ic('arrow', 15)}Konwertuj</button><button class="ghost-button sm" data-act="rec-disq">${ic('close', 15)}Odrzuć</button></span>`}</div>`;
 }
 function recBanner(obj, r) {
@@ -5944,7 +5988,7 @@ function renderAutoSettings(head) {
   const rules = settings.rules || [], st = openStages(), owners = ownerList(), src = field('lead', 'source').options.map(o => o[0]);
   const f = state.ruleForm || { on: 'stage', do: 'task' };
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1040px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Automatyzacje</h2><p>Hermes sam dodaje zadania i przydziela leady, gdy coś się wydarzy. Reguły działają w aplikacji i dla leadów z formularza na stronie.</p></div></div>
       ${rules.length ? `<ul class="rules">${rules.map(r => `<li><span class="rule-ic">${ic('bolt', 15)}</span><span>${esc(ruleText(r))}</span><button class="text-button danger" data-act="rule-del" data-id="${esc(r.id)}">${ic('trash', 15)}Usuń</button></li>`).join('')}</ul>` : '<div class="rules-empty"><p>Nie masz jeszcze reguł. Zacznij od gotowej:</p></div>'}
       <div class="rule-tpls">${RULE_TEMPLATES.filter(tp => !rules.some(r => r.on === tp.on && r.do === tp.do && (r.title || '') === (tp.title || '') && (r.stage || '') === (tp.stage || ''))).filter(tp => tp.on !== 'stage' || st.includes(tp.stage)).map((tp, i) => `<button class="chip-btn" data-act="rule-tpl" data-i="${RULE_TEMPLATES.indexOf(tp)}">${ic('plus', 13)}${esc(tp.label)}</button>`).join('')}</div>
@@ -5966,7 +6010,7 @@ function renderProductSettings(head) {
   const P = settings.products || [], o = settings.offer || {};
   const vatSel = (v, attrs) => `<select class="in" ${attrs}>${[[23, '23%'], [8, '8%'], [5, '5%'], [0, '0%'], [-1, 'zw.']].map(([k, l]) => `<option value="${k}"${+v === k ? ' selected' : ''}>${l}</option>`).join('')}</select>`;
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1120px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Katalog produktów i usług</h2><p>Pozycje, które dodasz do szansy jednym kliknięciem. Ceny netto.</p></div></div>
       ${P.length ? `<div class="tablewrap settings"><table><thead><tr><th scope="col">Nazwa</th><th scope="col">Jednostka</th><th scope="col">Cena netto</th><th scope="col">VAT</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead><tbody>${P.map(x => `<tr>
         <td style="width:40%"><label class="sr" for="pr-n-${x.id}">Nazwa</label><input class="in" id="pr-n-${x.id}" data-prod="name" data-id="${x.id}" value="${esc(x.name)}"></td>
@@ -5985,7 +6029,7 @@ function renderProductSettings(head) {
         <div><button class="primary-button" type="submit">${ic('plus', 16)}Dodaj do katalogu</button></div>
       </form>
     </section>
-    <section class="panel" style="max-width:1120px;margin-top:14px">
+    <section class="panel" style="margin-top:14px">
       <div class="panel-head"><div class="ttl"><span class="idx">02</span><h2>Oferta</h2><p>Dane sprzedawcy i stałe zapisy, które trafią na każdą ofertę.</p></div></div>
       <div class="offer-set">
         <div class="f"><label for="of-seller">Sprzedawca</label><input id="of-seller" class="fin" data-offer="seller" value="${esc(o.seller || settings.company || '')}" placeholder="Nazwa firmy"></div>
@@ -7243,7 +7287,7 @@ document.addEventListener('submit', e => {
 function renderTemplateSettings(head) {
   const T = templates();
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1040px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Szablony wiadomości</h2><p>Gotowe wiadomości do klientów. Pola w nawiasach Hermes uzupełni sam: {pan_pani}, {imie}, {osoba}, {firma}, {szansa}, {krok}, {podpis}.</p></div><button class="text-button" data-act="tpl-reset">Przywróć domyślne</button></div>
       <div class="tpls">${T.map(t => `<div class="tpl">
         <div class="tpl-row"><label class="sr" for="tp-n-${t.id}">Nazwa</label><input class="in tpl-name" id="tp-n-${t.id}" data-tpl="name" data-id="${esc(t.id)}" value="${esc(t.name)}"><button class="text-button danger" data-act="tpl-del" data-id="${esc(t.id)}">${ic('trash', 15)}Usuń</button></div>
@@ -10338,6 +10382,7 @@ function applySettingsFrom(set) {
   if (Array.isArray(set.stages) && set.stages.length) settings.stages = set.stages;
   if (Array.isArray(set.leadStages) && set.leadStages.length) settings.leadStages = set.leadStages;
   if (Array.isArray(set.phases) && set.phases.length) settings.phases = set.phases;
+  cleanAllStages();
   for (const o of OBJS) {
     const custom = ((set.custom && set.custom[o]) || []).filter(f => f && f.key && f.label && TYPES[f.type]);
     SCHEMA[o].fields = SCHEMA[o].fields.filter(f => f.core).concat(custom);
@@ -10511,7 +10556,7 @@ function srvProfileRows() {
         <form id="srvPass" class="srv-inline acts" novalidate>${SRV.ids && !SRV.ids.hasPassword ? '' : `<label class="sr" for="srv-p1">Obecne hasło</label><input class="fin" id="srv-p1" name="current" type="password" placeholder="Obecne hasło" autocomplete="current-password">`}<label class="sr" for="srv-p2">Nowe hasło</label><input class="fin" id="srv-p2" name="next" type="password" placeholder="Nowe hasło" title="Co najmniej 10 znaków" autocomplete="new-password"><button class="ghost-button sm" type="submit">Zmień hasło</button></form></div>
       ${srvIdentityRow()}
       <div class="set-row"><div><h3>Poranny plan dnia</h3><p>Codziennie rano email z zadaniami i krokami na dziś, także tymi po terminie. Wysyłamy go tylko, gdy coś czeka.</p></div>
-        <div class="acts"><label class="switch"><input type="checkbox" data-srv="digest"${settings.digest === false ? '' : ' checked'}><span>Wysyłaj mi plan dnia</span></label></div></div>
+        <div class="acts"><label class="check-line"><input type="checkbox" data-srv="digest"${settings.digest === false ? '' : ' checked'}><span>Wysyłaj mi plan dnia</span></label></div></div>
       ${srvMailboxRow()}
       ${isAdmin() ? srvFormRow() : ''}
       ${isAdmin() ? srvHookRow() : ''}
@@ -10527,7 +10572,7 @@ function srvHookRow() {
       ${H.webhooks.map(w => `<div class="hook"><div><b>${esc(w.url)}</b><small>${w.events.map(e => esc(H.events[e] || e)).join(', ')}${w.last_at ? ` · ostatnio: ${ok(w.last_status) ? 'przyjęte' : 'błąd ' + (w.last_status || 'połączenia')}` : ''}</small></div><span class="row-acts"><button class="text-button" data-act="hook-test" data-id="${esc(w.id)}">Test</button><button class="text-button danger" data-act="hook-del" data-id="${esc(w.id)}">Usuń</button></span></div>`).join('')}
       ${SRV.hookSecret ? `<div class="srv-linkbox"><p><b>Sekret do weryfikacji podpisu.</b> Pokazujemy go tylko teraz.</p><div class="auth-link"><label class="sr" for="srv-hook-secret">Sekret</label><input class="fin" id="srv-hook-secret" readonly value="${esc(SRV.hookSecret)}"><button class="ghost-button sm" data-act="srv-copy" data-src="#srv-hook-secret">Kopiuj</button></div></div>` : ''}
       <form id="hookForm" class="hook-form" novalidate><label class="sr" for="hk-url">Adres webhooka</label><input class="fin" id="hk-url" name="url" placeholder="https://hooks.zapier.com/…" autocomplete="off">
-        <div class="hook-ev">${Object.entries(H.events).map(([k, l]) => `<label class="switch"><input type="checkbox" name="ev" value="${k}"${['lead.created', 'deal.won'].includes(k) ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>
+        <div class="hook-ev">${Object.entries(H.events).map(([k, l]) => `<label class="check-line"><input type="checkbox" name="ev" value="${k}"${['lead.created', 'deal.won'].includes(k) ? ' checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>
         <div><button class="ghost-button sm" type="submit">${ic('plus', 15)}Dodaj webhook</button></div></form>
     </div></div>`;
 }
@@ -10570,7 +10615,7 @@ function renderSrvTeam(head) {
   const s = SRV.s, adm = isAdmin(), owners = ownerList();
   const sel = (id, k, opts, v) => `<select class="in" id="mm-${k}-${id}" data-mm="${k}" data-id="${id}"${adm ? '' : ' disabled'}>${opts.map(([a, b]) => `<option value="${a}"${a === v ? ' selected' : ''}>${b}</option>`).join('')}</select>`;
   main.innerHTML = head + `
-    <section class="panel" style="max-width:1180px">
+    <section class="panel">
       <div class="panel-head"><div class="ttl"><span class="idx">01</span><h2>Zespół</h2><p>${adm ? 'Rola decyduje, co ktoś może zmieniać. Widoczność „tylko swoje” ukrywa leady i szanse innych opiekunów.' : 'Osoby z dostępem do danych firmy. Role i zaproszenia zmienia administrator.'}</p></div></div>
       <div class="tablewrap settings"><table>
         <thead><tr><th scope="col">Osoba</th><th scope="col">Stanowisko</th><th scope="col">Rola</th><th scope="col">Widoczność</th><th scope="col">Cel miesięczny</th><th scope="col">Otwarty lejek</th><th scope="col"><span class="sr">Akcje</span></th></tr></thead>
@@ -10596,7 +10641,7 @@ function renderSrvTeam(head) {
       </form>
       ${SRV.invites.length ? `<div class="srv-invites"><h3>Oczekujące zaproszenia</h3><ul>${SRV.invites.map(i => `<li><span><b>${esc(i.email)}</b> · ${esc((ROLE_OPTS.find(r => r[0] === i.role) || ['', i.role])[1])} · ważne do ${esc(fdate(String(i.expires_at).slice(0, 10)))}</span><button class="text-button danger" data-act="srv-inv-del" data-id="${esc(i.id)}">Anuluj</button></li>`).join('')}</ul></div>` : ''}` : ''}
     </section>
-    ${adm ? `<section class="panel" style="max-width:1180px;margin-top:14px">
+    ${adm ? `<section class="panel" style="margin-top:14px">
       <div class="panel-head"><div class="ttl"><span class="idx">02</span><h2>Dziennik zmian</h2><p>Kto i kiedy zmienił dane firmy. Pokazujemy 50 ostatnich wpisów.</p></div><button class="text-button" data-act="srv-audit">${SRV.audit ? 'Odśwież' : 'Pokaż dziennik'}</button></div>
       ${SRV.audit ? `<div class="tablewrap settings"><table><thead><tr><th scope="col">Kiedy</th><th scope="col">Kto</th><th scope="col">Co</th></tr></thead><tbody>${SRV.audit.map(a => `<tr><td class="mute" style="white-space:nowrap">${esc((d => fdate(isoD(d)) + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()))(new Date(a.at)))}</td><td>${esc(a.user_name || 'System')}</td><td>${esc(auditText(a))}</td></tr>`).join('') || '<tr><td colspan="3" class="mute">Brak wpisów</td></tr>'}</tbody></table></div>` : ''}
     </section>` : ''}`;

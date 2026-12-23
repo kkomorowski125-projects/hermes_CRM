@@ -4,12 +4,25 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 
 ## [Nieopublikowane]
 
+### Bezpieczeństwo
+- Nazwa etapu nie może już uruchomić kodu na karcie leada i szansy. Nazwy etapów i faz z importu są skracane do 60 znaków, puste odpadają, a kolor pochodzi tylko z palety.
+- Limity prób działają na konto i na adres: logowanie, rejestracja, reset hasła, zaproszenia, zmiana hasła i 2FA. Serwer wierzy nagłówkowi `X-Forwarded-For` tylko od sieci z `TRUST_PROXY`.
+- Logowanie i prośba o reset hasła nie zdradzają, czy konto istnieje. Logowanie hasłem na konto założone przez Google lub Microsoft daje zwykłą odmowę zamiast błędu serwera.
+- Docker Compose wystawia port 3000 tylko lokalnie. Z internetu wchodzi się przez Caddy.
+- Aktualizacja `nodemailer` do 11.1 i `semver`.
+
 ### Dodane
 - Kolejka niewysłanych zmian w przeglądarce. Notatka zostaje po wygaśnięciu sesji, braku sieci i przeładowaniu karty, a po zalogowaniu wraca na serwer. Każda karta pilnuje własnych wpisów. Odłożoną zmianę można pobrać albo odrzucić.
 - Licencja MIT (`LICENSE`).
 - `docs/przewodnik-techniczny.md`: wprowadzenie dla programisty (architektura, uruchomienie, dług techniczny, pierwsze zadania).
 - `tools/screenshots.js`: odtwarza wszystkie 33 zrzuty z `docs/img` w headless Chrome, bez dodatkowych zależności. Zastępuje `tools/screenshots.py` (Playwright).
 - Dependabot: cotygodniowe aktualizacje zależności aplikacji i serwera, comiesięczne GitHub Actions i obrazu Docker.
+
+### Naprawione
+- Ustawienia: opisy przy polach wyboru („Wysyłaj mi plan dnia”, zdarzenia webhooków) nie nachodzą na siebie. Panele wszystkich zakładek mają tę samą szerokość.
+- Wykres MRR ma widoczne słupki we właściwych proporcjach. W Analityce na telefonie miesiące stoją pod swoimi słupkami.
+- Tryb ciemny: przyciski z ikoną i wybór waluty nie mają szarego tła systemowego, a pasek o konflikcie zapisu zasłania treść pod spodem. Na telefonie pasek nie przykrywa menu.
+- Średnie szerokości okna: dostępność w kalendarzu, zakładki listy projektów, znaczniki na kartach, zmiany MRR, źródła leadów i pole wyszukiwania mieszczą się w swoich ramkach.
 
 ### Zmienione
 - Wskaźnik synchronizacji pokazuje liczbę niewysłanych zmian. Przy konflikcie zostaje nowsza wersja z serwera, a lokalna zmiana jest do pobrania.

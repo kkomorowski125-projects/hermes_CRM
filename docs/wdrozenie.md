@@ -35,7 +35,8 @@ Aplikacja działa na porcie 3000. Pierwsze konto założone na ekranie logowania
 | `DIGEST_HOUR` | `7` | Godzina porannego planu (czas polski); puste wyłącza |
 | `ALERT_WEBHOOK_URL` | puste | Alerty o błędach serwera |
 | `BACKUP_PASSPHRASE`, `BACKUP_HOUR`, `BACKUP_KEEP_DAYS` | puste, `1`, `14` | Szyfrowane kopie bazy |
-| `DOMAIN`, `APP_PORT` | puste, `3000` | Domena dla Caddy, port aplikacji na serwerze |
+| `DOMAIN`, `APP_PORT` | puste, `127.0.0.1:3000` | Domena dla Caddy, port aplikacji na serwerze (domyślnie tylko lokalnie) |
+| `TRUST_PROXY` | puste, w Compose `uniquelocal` | Sieci proxy, którym serwer wierzy w sprawie adresu klienta (limity prób). Bez proxy zostaw puste |
 | `INBOUND_DOMAIN`, `INBOUND_SECRET` | puste | Maile w historii przez BCC |
 | `ONBOARDING_MAILS` | `true` | Seria powitalna dla nowych firm |
 

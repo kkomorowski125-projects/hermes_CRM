@@ -19,6 +19,8 @@ export const config = {
   publicUrl: (process.env.PUBLIC_URL || 'http://localhost:3000').replace(/\/$/, ''),
   /** Ciasteczka tylko przez HTTPS (włącz w produkcji) */
   secureCookies: process.env.SECURE_COOKIES === 'true',
+  /** Komu wierzyć w sprawie adresu klienta (X-Forwarded-For): lista adresów lub sieci proxy, np. uniquelocal. Puste = nikomu */
+  trustProxy: (process.env.TRUST_PROXY || '').trim(),
   sessionDays: num(process.env.SESSION_DAYS, 30),
   /** Rejestracja nowych firm: open (każdy) albo closed (tylko zaproszenia) */
   signup: (process.env.SIGNUP || 'open') as 'open' | 'closed',
