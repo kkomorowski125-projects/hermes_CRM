@@ -3208,6 +3208,13 @@ const planState = p => !p ? 'none' : p.due && p.due < today ? 'late' : p.due ===
 const planLate = (obj, r) => planState(planOf(obj, r)) === 'late';
 const noPlan = (obj, r) => !planOf(obj, r);
 /* podpowiedź kolejnego działania dla etapu, statusu albo fazy */
+/* podpowiedź bez zadania, które przy tym rekordzie jest już zrobione */
+const freshHint = (obj, r) => {
+  const did = h => !!h && db.task.some(t => t.done && !t.dropped && t.obj === obj && t.rid === r.id && norm(t.title) === norm(h));
+  const h = planHint(obj, r); if (!did(h)) return h;
+  const next = obj === 'lead' && r.status === LEAD_NEW() ? LEAD_HINT[LEAD_TOUCHED()] || '' : '';
+  return did(next) ? '' : next;
+};
 const planHint = (obj, r) => obj === 'deal' ? stageHint(r.stage) : obj === 'lead' ? LEAD_HINT[r.status] || '' : obj === 'project' ? (isSub(r) ? (r.renewal && dayDiff(r.renewal) <= 45 ? 'Rozmowa o odnowieniu i wynikach' : 'Przegląd z klientem: wyniki i kolejne potrzeby') : phaseHint(r.phase)) : '';
 /* wiersz „co dalej” na kartach tablic */
 function nextLine(obj, r, live) {
@@ -3950,7 +3957,7 @@ function renderOverview() {
         <div class="goalbar big"><i style="width:${Math.min(100, att)}%"></i></div>
         <p>${gap ? `Brakuje <b>${money(gap)}</b> · pokrycie <b class="${cov < 1 ? 'cov-bad' : cov < 3 ? 'cov-mid' : 'cov-ok'}">${cov.toFixed(1).replace('.', ',')}×</b>` : '<b>Cel osiągnięty.</b> Wszystko ponad to premia.'}</p>
       </article>`; })()}
-      <article class="metric" data-tip="Wartość szans pomnożona przez prawdopodobieństwo etapu: Nowe 10%, Kontakt 25%, Oferta 50%, Negocjacje 75%"><div class="metric-label"><span>Prognoza ważona</span><span class="metric-icon">${ic('pipeline', 17)}</span></div><strong>${moneyH(weighted(open))}</strong><p>${noTask ? `<i class="dot" style="background:var(--amber)"></i><b>${noTask}</b> ${plural(noTask, 'szansa', 'szanse', 'szans')} bez zadania` : `<b>${open.length}</b> otwartych szans, każda z zadaniem`}</p></article>
+      <article class="metric" data-tip="Wartość szans pomnożona przez prawdopodobieństwo etapu: Nowe 10%, Kontakt 25%, Oferta 50%, Negocjacje 75%"><div class="metric-label"><span>Prognoza ważona</span><span class="metric-icon">${ic('pipeline', 17)}</span></div><strong>${moneyH(weighted(open))}</strong><p>${noTask ? `<i class="dot" style="background:var(--amber)"></i><b>${noTask}</b> ${plural(noTask, 'szansa', 'szanse', 'szans')} bez zadania` : open.length ? `<b>${open.length}</b> ${plural(open.length, 'otwarta szansa', 'otwarte szanse', 'otwartych szans')}, każda z zadaniem` : 'Brak otwartych szans'}</p></article>
       <article class="metric"><div class="metric-label"><span>Otwarte leady</span><span class="metric-icon">${ic('lead', 17)}</span></div><strong>${openLeads.length}</strong><p>${waiting.length ? `<i class="dot" style="background:var(--lateDot)"></i><b>${waiting.length}</b> ${plural(waiting.length, 'czeka', 'czekają', 'czeka')} na pierwszy kontakt` : `Skuteczność szans: <b>${wr === null ? 'brak' : wr + '%'}</b>`}</p></article>
       <article class="metric"><div class="metric-label"><span>Na dziś</span><span class="metric-icon">${ic('check', 17)}</span></div><strong>${items.length}</strong><p>${lateN ? `<i class="dot" style="background:var(--lateDot)"></i>${lateN} ${plural(lateN, 'zaległa', 'zaległe', 'zaległych')} · ` : ''}<span class="nowrap">Cel dnia: <b>${doneOn(today)}/${taskGoal()}</b></span>${streakDays() ? ` · seria ${streakDays()}` : ''}</p><div class="goalbar"><i style="width:${Math.min(100, doneOn(today) / taskGoal() * 100)}%"></i></div></article>
     </section>
@@ -7612,7 +7619,7 @@ function recTasks(obj, r, drawer) {
   const prog = obj === 'project' && ts.length ? `<div class="rt-prog">${progressBar(r, false)}<span>${done.length} z ${ts.length} zrobione · ${progressOf(r).pct}%</span></div>` : '';
   const rec = isRec(obj), live = !rec || isLive(obj, r), tools = rec && !drawer;
   const appts = tools ? db.activity.filter(a => apptOpen(a) && ((a.obj === obj && a.rid === r.id) || (obj === 'deal' && r.leadId && a.obj === 'lead' && a.rid === r.leadId))).sort((a, b) => a.at.localeCompare(b.at)) : [];
-  const hint = planHint(obj, r);
+  const hint = freshHint(obj, r);
   const empty = open.length || appts.length ? '' : tools && live
     ? `<div class="no-plan">${ic('flag', 15)}<span><b>Brak zaplanowanego zadania.</b> Co zrobisz jako następne?</span>${hint ? `<button class="chip-btn sm" data-act="plan-hint" data-obj="${obj}" data-id="${r.id}" data-t="${esc(hint)}" title="Dodaj zadanie na jutro">${ic('plus', 13)}${esc(hint)}</button>` : ''}</div>`
     : `<p class="hint">${ts.length ? 'Wszystkie zadania zrobione.' : 'Brak zadań.'}</p>`;
@@ -7764,7 +7771,7 @@ let planCtx = null;
 function openPlan(obj, id, title, m = {}) {
   const r = find(obj, id); if (!r) return;
   planCtx = { obj, id, ...m };
-  const p = planOf(obj, r), hint = planHint(obj, r), miss = obj === 'deal' && m.stage ? dealMissing(r) : [];
+  const p = planOf(obj, r), hint = freshHint(obj, r), miss = obj === 'deal' && m.stage ? dealMissing(r) : [];
   modal(`<form id="planForm" data-obj="${obj}" data-id="${id}" novalidate>
     ${mhead(esc(recLabel(obj, r)) + ' · ' + esc(obj === 'deal' ? r.stage : obj === 'project' ? (isSub(r) ? 'Abonament' : r.phase) : r.status), esc(title || 'Zaplanuj zadanie'))}
     <div class="mbody">

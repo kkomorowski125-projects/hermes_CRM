@@ -86,4 +86,13 @@ k.E("db.task.push({ ...db.task[0], id: 'q2', rid: 'x3', title: 'Drugie', done: f
 k.click('[data-act="q-done"]');
 k.d.querySelector('#fu-title').value = 'Dalej'; k.submit('#fuForm');
 ok(k.E('queueCur().id') === 'q2' && k.E('state.queue.i') === 1, 'kolejka nie gubi zadania po oknie „Co dalej?”');
-done(errs.concat(k.errs));
+
+/* podpowiedź nie powtarza zadania, które jest już zrobione; pusty Home nie mówi o „każdej szansie” */
+const w3 = boot(), z = kit(w3);
+ok(z.txt('#main').includes('Brak otwartych szans') && !/0 otwartych szans/.test(z.txt('#main')), 'pusty Home: „Brak otwartych szans”');
+z.E("db.lead.push({ id: 'n1', name: 'Nowy lead', status: 'Nowy', contacts: [] }); _ix = null; openRecord('lead','n1')");
+const h1 = z.d.querySelector('[data-act="plan-hint"]').dataset.t;
+z.E(`db.task.push({ id: 'n2', title: ${JSON.stringify(h1)}, type: 'call', priority: 4, due: today, time: '', obj: 'lead', rid: 'n1', owner: '', done: true, doneAt: today }); _ix = null; render()`);
+const h2 = z.d.querySelector('[data-act="plan-hint"]');
+ok(!h2 || h2.dataset.t !== h1, 'podpowiedź po wykonaniu: ' + (h2 ? h2.dataset.t : 'brak'));
+done(errs.concat(k.errs, z.errs));
