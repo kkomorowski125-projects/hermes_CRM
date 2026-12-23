@@ -32,6 +32,7 @@ Aplikacja działa na porcie 3000. Pierwsze konto założone na ekranie logowania
 | `SMTP_URL`, `MAIL_FROM` | puste | Wysyłka maili (sekcja Maile) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | puste | Logowanie Google oraz Kalendarz i Gmail |
 | `TOKEN_KEY` | puste | Sekret szyfrujący tokeny Google w bazie. Przy PostgreSQL bez niego Kalendarz i Gmail są wyłączone |
+| `PRIVACY_CONTACT` | puste | Email do spraw danych osobowych na stronie `/prywatnosc` |
 | `GOOGLE_SYNC_MINUTES` | `5` | Co ile minut synchronizować Kalendarz i Gmaila (0 = bez cyklu) |
 | `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET`, `MICROSOFT_TENANT` | puste, `common` | Logowanie Microsoft |
 | `DIGEST_HOUR` | `7` | Godzina porannego planu (czas polski); puste wyłącza |
@@ -80,7 +81,7 @@ Ustaw `SMTP_URL` (np. `smtps://użytkownik:hasło@smtp.dostawca.pl:465`) i `MAIL
 ## Kalendarz Google i Gmail
 
 1. W [Google Cloud](https://console.cloud.google.com) załóż projekt i włącz **Google Calendar API** oraz **Gmail API**.
-2. Ekran zgody: odbiorcy „External” ze statusem „In production” albo „Internal”, gdy cały zespół jest w jednym Google Workspace. W trybie „Testing” dostęp wygasa po 7 dniach.
+2. Ekran zgody: odbiorcy „External” ze statusem „In production” albo „Internal”, gdy cały zespół jest w jednym Google Workspace. W trybie „Testing” dostęp wygasa po 7 dniach. Przed publikacją Google wymaga strony głównej i polityki prywatności: podaj `https://twoja-domena` i `https://twoja-domena/prywatnosc` (Hermes ma tę stronę, sprawdź jej treść przed użyciem).
 3. Dodaj zakresy `calendar.events`, `gmail.send` i `gmail.readonly`.
 4. W kliencie OAuth typu „Aplikacja internetowa” dodaj adres przekierowania `https://twoja-domena/api/google/callback`, obok adresu logowania z poprzedniej sekcji.
 5. W `.env` ustaw `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` i `TOKEN_KEY` (`openssl rand -base64 32`), a potem uruchom `docker compose up -d`. Zachowaj `TOKEN_KEY` razem z hasłem kopii zapasowych.

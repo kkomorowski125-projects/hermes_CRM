@@ -8,6 +8,7 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Kalendarz Google: spotkania w obie strony, link Google Meet, zaproszenia wysyłane przez Google, zajęte godziny w linku do umawiania i przy planowaniu spotkania.
 - Gmail: emaile z klientami z CRM zapisują się w historii kontaktu, a „Napisz wiadomość” wysyła z Gmaila zalogowanej osoby.
 - Ustawienia: łączenie, synchronizacja i odłączenie konta Google. Integrację włączają `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` i `TOKEN_KEY`.
+- Publiczna polityka prywatności pod `/prywatnosc`, wymagana przez Google. Kontakt ustawia `PRIVACY_CONTACT`.
 
 ## [0.32.0] · 23 grudnia 2026
 

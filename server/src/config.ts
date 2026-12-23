@@ -58,6 +58,8 @@ export const config = {
   inboundSecret: process.env.INBOUND_SECRET || '',
   /** Seria powitalna: mail po rejestracji, w dniu 2 i 5 */
   onboardingMails: process.env.ONBOARDING_MAILS !== 'false',
+  /** Email do spraw danych osobowych na stronie /prywatnosc */
+  privacyContact: process.env.PRIVACY_CONTACT || '',
   /** Klucz szyfrujący tokeny Google w bazie, wymagany przy PostgreSQL; przy SQLite pusty = losowy klucz w pliku .token-key obok bazy */
   tokenKey: process.env.TOKEN_KEY || '',
   /** Synchronizacja Kalendarza i Gmaila co tyle minut (0 = wyłączona) */

@@ -359,3 +359,13 @@ test('PostgreSQL bez TOKEN_KEY: integracja wyłączona', () => {
   assert.equal(googleOn({ ...base, tokenKey: '' }), false);
   assert.equal(googleOn(base), true);
 });
+
+test('polityka prywatności jest publiczna i podaje kontakt z konfiguracji', async () => {
+  const e = await freshApp({ privacyContact: 'dane@firma.pl<b>' });
+  try {
+    const r = await e.app.inject({ url: '/prywatnosc' });
+    assert.equal(r.statusCode, 200);
+    assert.match(r.body, /Limited Use/);
+    assert.ok(r.body.includes('mailto:dane@firma.pl&lt;b&gt;'), 'kontakt jest escapowany');
+  } finally { await e.close(); }
+});

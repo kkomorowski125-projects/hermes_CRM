@@ -66,6 +66,7 @@ Zmienne środowiskowe opisuje [`.env.example`](../.env.example), a wdrożenie [w
 | `src/routes-offers.ts` | Oferty: numer, strona dla klienta, akceptacja |
 | `src/reports.ts` | Raport tygodniowy dla administratorów |
 | `src/monitor.ts` | Alerty o błędach na webhook, zgłoszenia błędów z przeglądarki |
+| `src/routes-privacy.ts` | Publiczna polityka prywatności `/prywatnosc` |
 | `src/app.ts` | Złożenie aplikacji, nagłówki bezpieczeństwa, serwowanie `index.html` |
 
 ## Role i widoczność
