@@ -119,7 +119,7 @@ Jeden plik HTML z czystym JavaScriptem, bez frameworka i bez zależności w prze
 ## Ograniczenia
 
 - Bez serwera dane są tylko w tej przeglądarce, a klucz Claude API jest trzymany lokalnie; to tryb prototypu.
-- Brak płatności oraz integracji z Gmailem, Outlookiem i kalendarzami (kolejne etapy roadmapy).
+- Brak płatności i integracji z Outlookiem (kolejne etapy roadmapy). Kalendarz Google i Gmail działają w trybie serwera.
 - Bez serwera przeglądarka mieści około 5 MB danych; Hermes ostrzega przy 80% i proponuje kopię.
 - Aplikację na telefon instaluje się z przeglądarki (PWA); natywna aplikacja jest w fazie 4.
 - Rozpoznawanie mowy zależy od przeglądarki; Firefox go nie obsługuje.

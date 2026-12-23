@@ -6299,9 +6299,9 @@ function openMsg(obj, id, tplId) {
       <div class="f"><label for="mg-subj">Temat</label><input id="mg-subj" class="fin" name="subject" value="${esc(fillTpl(tp.subject, obj, r, person))}"></div>
       <div class="f"><label for="mg-body">Treść</label><textarea id="mg-body" class="fin msg-body" name="body" rows="9">${esc(fillTpl(tp.body, obj, r, person))}</textarea></div>
       <label class="close-step"><input type="checkbox" name="log" checked><span>Zapisz w historii jako wysłany email</span></label>
-      <p class="hint">Wiadomość otworzy się w Twoim programie pocztowym, więc wyjdzie z Twojego adresu. Szablony zmienisz w Profilu i ustawieniach, w zakładce Szablony.</p>
+      <p class="hint">${gMail() ? `Wiadomość wyjdzie od razu z Twojego Gmaila (${esc(SRV.google.account.email)}).` : 'Wiadomość otworzy się w Twoim programie pocztowym, więc wyjdzie z Twojego adresu.'} Szablony zmienisz w Profilu i ustawieniach, w zakładce Szablony.</p>
     </div>
-    <div class="mfoot"><button type="button" class="ghost-button" data-act="msg-copy">${ic('copy', 16)}Kopiuj treść</button><button type="submit" class="primary-button"${people.length ? '' : ' disabled'}>${ic('mail', 16)}Otwórz w poczcie</button></div></form>`, 'wide');
+    <div class="mfoot"><button type="button" class="ghost-button" data-act="msg-copy">${ic('copy', 16)}Kopiuj treść</button><button type="submit" class="primary-button"${people.length ? '' : ' disabled'}>${ic('mail', 16)}${gMail() ? 'Wyślij' : 'Otwórz w poczcie'}</button></div></form>`, 'wide');
 }
 document.addEventListener('click', e => {
   const q = e.target.closest('[data-qa="call"]');
@@ -6333,6 +6333,16 @@ document.addEventListener('submit', e => {
   const el = n => f.elements.namedItem(n), to = find('contact', msgCtx.to);
   if (!to || !to.email) { toast('Brak adresu email odbiorcy'); return; }
   const subject = el('subject').value.trim(), body = el('body').value;
+  if (gMail()) {
+    if (!subject) { toast('Podaj temat wiadomości'); el('subject').focus(); return; }
+    const b = f.querySelector('[type="submit"]'), ctx = msgCtx, log = el('log').checked; if (b.disabled) return;
+    b.disabled = true;
+    api('/api/google/gmail/send', 'POST', { to: to.email, subject, text: body }).then(() => {
+      if (log) { logAct(ctx.obj, r.id, 'email', `Wysłano: ${subject}${body.trim() ? '\n\n' + body.trim().slice(0, 2000) : ''}`, { who: to.id, via: 'gmail' }); save(); }
+      if (msgCtx === ctx) closeModal(); render(); refreshDrawer(); toast(`Wysłano do ${to.name}`);
+    }).catch(err => { b.disabled = false; toast(err.message || 'Gmail nie przyjął wiadomości'); });
+    return;
+  }
   const href = `mailto:${encodeURIComponent(to.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   if (el('log').checked) logAct(msgCtx.obj, r.id, 'email', `Wysłano: ${subject}`, { who: to.id });
   closeModal(); render(); refreshDrawer();
@@ -6754,7 +6764,16 @@ function daysLabel(days) {
   return run ? `${BK_DOW[d[0] - 1]} do ${BK_DOW[d[d.length - 1] - 1]}` : d.map(x => BK_DOW[x - 1]).join(', ');
 }
 /** Zajęte przedziały: zaplanowane spotkania moje albo bez opiekuna. */
-const bkBusy = skip => db.activity.filter(a => isAppt(a) && a.id !== skip && (!a.by || a.by === me())).map(a => ({ s: +atDate(a.at), e: +atDate(apptEnd(a)) }));
+const bkBusy = skip => db.activity.filter(a => isAppt(a) && a.id !== skip && (!a.by || a.by === me())).map(a => ({ s: +atDate(a.at), e: +atDate(apptEnd(a)) })).concat(gBusy(skip));
+/** Zajęte godziny z Kalendarza Google. Spotkania, które Hermes już zna, liczymy raz, z CRM (pomijane jest też to właśnie przekładane). */
+const gBusy = skip => ((SRV.google && SRV.google.busy) || []).map(b => ({ s: Date.parse(b.s), e: Date.parse(b.e) })).filter(b => !db.activity.some(a => isAppt(a) && a.via === 'google' && +atDate(a.at) === b.s && +atDate(apptEnd(a)) === b.e));
+const gCal = () => !!(SRV.on && SRV.google && SRV.google.account && SRV.google.account.calendar && SRV.google.account.status !== 'expired');
+const gMail = () => !!(SRV.on && SRV.google && SRV.google.account && SRV.google.account.gmail && SRV.google.account.status !== 'expired');
+/** Zaproszenie z Google wysyła osoba, w której kalendarzu jest spotkanie. */
+const gInvites = a => gCal() && a.by === me() && !a.gro;
+/** Odwołanie wyśle klientowi email: rezerwacja z linku albo spotkanie, na które zaprosił go Google. */
+const apptMails = a => SRV.on && (!!a.bookingId || (gInvites(a) && !!a.gcal && (!!a.ginv || a.via === 'google')));
+const apptLoc = a => (/^https:\/\/[^\s"<>]+$/.test(a.location || '') ? `<a href="${esc(a.location)}" target="_blank" rel="noopener noreferrer">${esc(a.location)}</a>` : esc(a.location || ''));
 /** Wolne terminy z ustawień dostępności, w czasie lokalnym (ta sama zasada co na serwerze). */
 function bkSlots(s = bk(), busy = bkBusy(), now = Date.now()) {
   const out = [], dur = s.duration * 6e4, buf = s.buffer * 6e4, step = (s.duration <= 15 ? 15 : 30) * 6e4, earliest = now + s.notice * 36e5;
@@ -6868,7 +6887,7 @@ function calMeetings(s, upcoming, nowAt) {
     const p = apptPerson(a), r = apptRec(a);
     return `<div class="ag-row${a.via === 'booking' ? ' via' : ''}"><div class="ag-time"><b>${a.at.slice(11, 16)}</b><small>do ${apptEnd(a).slice(11, 16)}</small></div>
       <button class="ag-body" data-act="open" data-obj="${a.obj}" data-id="${a.rid}"><b>${esc(a.text)}</b><span>${esc([...new Set([p && p.name, r && recLabel(a.obj, r)].filter(Boolean))].join(' · ') || 'Bez powiązania')}</span>${a.location ? `<small>${esc(a.location)}</small>` : ''}</button>
-      ${a.via === 'booking' ? '<span class="tag ag-tag">Przez link</span>' : ''}
+      ${a.via === 'booking' ? '<span class="tag ag-tag">Przez link</span>' : a.via === 'google' ? '<span class="tag ag-tag">Z Google</span>' : ''}
       <span class="ag-acts">${done ? `<button class="qa-b qa-done" data-act="appt-done" data-id="${a.id}">${ic('tick', 15)}<span>Odbyło się</span></button><button class="qa-b" data-act="appt-noshow" data-id="${a.id}" title="Nie odbyło się" aria-label="Nie odbyło się">${ic('close', 15)}</button>`
         : `${p && p.email ? `<button class="qa-b" data-act="appt-ics" data-id="${a.id}" title="Zaproszenie do kalendarza" aria-label="Pobierz zaproszenie">${ic('download', 15)}</button>` : ''}<button class="qa-b" data-act="appt-move" data-id="${a.id}">Przełóż</button><button class="qa-b" data-act="appt-cancel" data-id="${a.id}">Odwołaj</button>`}</span></div>`;
   };
@@ -6950,9 +6969,9 @@ function openAppt(id) {
   const go = r ? `<button type="button" class="${done || !gone ? 'primary-button' : 'ghost-button'}" data-act="appt-go" data-id="${a.id}">${ic('open', 16)}Otwórz kartę</button>` : '';
   const foot = done ? go
     : gone ? `<button type="button" class="text-button" data-act="appt-noshow" data-id="${a.id}" style="margin-right:auto">Nie odbyło się</button>${go}<button type="button" class="primary-button" data-act="appt-done" data-id="${a.id}">${ic('tick', 16)}Odbyło się</button>`
-    : `<button type="button" class="text-button danger" data-act="appt-cancel" data-id="${a.id}" style="margin-right:auto">Odwołaj</button>${p && p.email ? `<button type="button" class="ghost-button" data-act="appt-ics" data-id="${a.id}" title="Pobierz zaproszenie .ics">${ic('download', 16)}Zaproszenie</button>` : ''}<button type="button" class="ghost-button" data-act="appt-move" data-id="${a.id}">${ic('clock', 16)}Przełóż</button>${go}`;
+    : `<button type="button" class="text-button danger" data-act="appt-cancel" data-id="${a.id}" style="margin-right:auto">Odwołaj</button>${p && p.email ? (gInvites(a) ? (a.via === 'google' || a.ginv || a.bookingId ? '' : `<button type="button" class="ghost-button" data-act="appt-ginvite" data-id="${a.id}" title="Google wyśle zaproszenie na ${esc(p.email)}">${ic('mail', 16)}Zaproś</button>`) : `<button type="button" class="ghost-button" data-act="appt-ics" data-id="${a.id}" title="Pobierz zaproszenie .ics">${ic('download', 16)}Zaproszenie</button>`) : ''}<button type="button" class="ghost-button" data-act="appt-move" data-id="${a.id}">${ic('clock', 16)}Przełóż</button>${go}`;
   modal(`<div id="apptCard">${mhead(r ? esc(recLabel(a.obj, r)) : 'Kalendarz', done ? 'Spotkanie odbyło się' : gone ? 'Spotkanie do podsumowania' : 'Spotkanie')}
-    <div class="mbody"><div class="appt-card"><span class="t-ic">${ic('meet', 18)}</span><div><b>${esc(a.text)}</b><span>${esc(apptWhen(a))}</span>${a.location ? `<small>${esc(a.location)}</small>` : ''}</div>${a.via === 'booking' ? '<span class="tag">Przez link</span>' : ''}</div>
+    <div class="mbody"><div class="appt-card"><span class="t-ic">${ic('meet', 18)}</span><div><b>${esc(a.text)}</b><span>${esc(apptWhen(a))}</span>${a.location ? `<small>${apptLoc(a)}</small>` : ''}</div>${a.via === 'booking' ? '<span class="tag">Przez link</span>' : a.via === 'google' ? '<span class="tag">Z Google</span>' : ''}</div>
       ${p ? `<div class="ap-who"><span class="ap-av">${esc(initials(p.name))}</span><div><b>${esc(p.name)}</b><span>${[p.email ? `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : '', p.phone ? `<a href="${esc(telHref(p.phone))}">${esc(fmtPhone(p.phone))}</a>` : ''].filter(Boolean).join(' · ') || 'Brak danych kontaktowych'}</span></div></div>` : ''}
       ${gone ? '<p class="hint">Spotkanie minęło. Zapisz, czy się odbyło, a Hermes zapyta o kolejny krok.</p>' : ''}
     </div>
@@ -6966,6 +6985,7 @@ function schWarn(at, dur, skip) {
   const st = +atDate(at), en = st + dur * 6e4;
   const c = db.activity.find(a => isAppt(a) && a.id !== skip && (!a.by || a.by === me()) && st < +atDate(apptEnd(a)) && en > +atDate(a.at));
   if (c) return `Koliduje z: ${c.text}, ${c.at.slice(11, 16)} do ${apptEnd(c).slice(11, 16)}.`;
+  const g = gBusy().find(b => st < b.e && en > b.s); if (g) return `W Kalendarzu Google masz wtedy zajęte: ${toAt(new Date(g.s)).slice(11, 16)} do ${toAt(new Date(g.e)).slice(11, 16)}.`;
   const hol = holidayOf(at.slice(0, 10)); if (hol) return `To dzień wolny: ${hol}.`;
   const w = bk().week[(atDate(at).getDay() || 7) - 1], endAt = toAt(new Date(en));
   if (!w.on || at.slice(11, 16) < w.from || endAt.slice(0, 10) !== at.slice(0, 10) || endAt.slice(11, 16) > w.to) return 'Poza Twoimi godzinami pracy.';
@@ -7069,14 +7089,14 @@ function apptSaved(a, moved) {
   if (moved) {
     modal(`${mhead(esc(r ? recLabel(a.obj, r) : 'Kalendarz'), 'Spotkanie przełożone')}
     <div class="mbody"><div class="appt-card"><span class="t-ic">${ic('meet', 18)}</span><div><b>${esc(a.text)}</b><span>${esc(apptWhen(a))}</span>${a.location ? `<small>${esc(a.location)}</small>` : ''}</div></div>
-    <p class="hint">${a.bookingId && SRV.on ? `${p ? esc(p.name) : 'Klient'} dostanie mailem nowe zaproszenie, które przesunie wpis w kalendarzu.` : p && p.email ? `Wyślij nowe zaproszenie: ${esc(p.name)} dostanie plik .ics, który przesunie wpis w kalendarzu.` : 'Daj znać klientowi o nowym terminie.'}</p></div>
-    <div class="mfoot"><button type="button" class="ghost-button" data-act="close-modal">Gotowe</button>${p && p.email && !(a.bookingId && SRV.on) ? `<button type="button" class="primary-button" data-act="appt-invite" data-id="${a.id}">${ic('mail', 16)}Wyślij nowe zaproszenie</button>` : ''}</div>`);
+    <p class="hint">${a.bookingId && SRV.on ? `${p ? esc(p.name) : 'Klient'} dostanie mailem nowe zaproszenie, które przesunie wpis w kalendarzu.` : p && p.email && gInvites(a) ? `Termin zmieni się też w Twoim Kalendarzu Google. Wyślij nowe zaproszenie, żeby ${esc(p.name)} dostał(a) wiadomość z Google.` : p && p.email ? `Wyślij nowe zaproszenie: ${esc(p.name)} dostanie plik .ics, który przesunie wpis w kalendarzu.` : 'Daj znać klientowi o nowym terminie.'}</p></div>
+    <div class="mfoot"><button type="button" class="ghost-button" data-act="close-modal">Gotowe</button>${p && p.email && !(a.bookingId && SRV.on) ? `<button type="button" class="primary-button" data-act="${gInvites(a) ? 'appt-ginvite' : 'appt-invite'}" data-id="${a.id}">${ic('mail', 16)}Wyślij nowe zaproszenie</button>` : ''}</div>`);
     return;
   }
   modal(`${mhead(esc(r ? recLabel(a.obj, r) : 'Kalendarz'), 'Spotkanie zapisane')}
     <div class="mbody"><div class="appt-card"><span class="t-ic">${ic('meet', 18)}</span><div><b>${esc(a.text)}</b><span>${esc(apptWhen(a))}</span>${a.location ? `<small>${esc(a.location)}</small>` : ''}</div></div>
-    <p class="hint">Spotkanie jest w Kalendarzu i w historii klienta${r && r.nextDate === a.at.slice(0, 10) ? ', a następny krok ustawiliśmy na dzień spotkania' : ''}. ${p && p.email ? `Wyślij zaproszenie: ${esc(p.name)} dostanie plik .ics i doda spotkanie do swojego kalendarza.` : 'Dodaj osobie kontaktowej email, żeby wysłać jej zaproszenie do kalendarza.'}</p></div>
-    <div class="mfoot"><button type="button" class="ghost-button" data-act="close-modal">Gotowe</button>${p && p.email ? `<button type="button" class="primary-button" data-act="appt-invite" data-id="${a.id}">${ic('mail', 16)}Wyślij zaproszenie</button>` : ''}</div>`);
+    <p class="hint">Spotkanie jest w Kalendarzu i w historii klienta${r && r.nextDate === a.at.slice(0, 10) ? ', a następny krok ustawiliśmy na dzień spotkania' : ''}. ${p && p.email && gInvites(a) ? `Hermes doda je do Twojego Kalendarza Google${/google meet/i.test(a.location || '') ? ' i utworzy link Meet' : ''}. Zaproszenie dla klienta wyśle Google, gdy klikniesz przycisk.` : p && p.email ? `Wyślij zaproszenie: ${esc(p.name)} dostanie plik .ics i doda spotkanie do swojego kalendarza.` : 'Dodaj osobie kontaktowej email, żeby wysłać jej zaproszenie do kalendarza.'}</p></div>
+    <div class="mfoot"><button type="button" class="ghost-button" data-act="close-modal">Gotowe</button>${p && p.email ? `<button type="button" class="primary-button" data-act="${gInvites(a) ? 'appt-ginvite' : 'appt-invite'}" data-id="${a.id}">${ic('mail', 16)}Wyślij zaproszenie</button>` : ''}</div>`);
 }
 
 /* ---- typ spotkania: dodawanie i edycja ---- */
@@ -7201,8 +7221,8 @@ document.addEventListener('click', e => {
   }
   if (a === 'appt-cancel' || a === 'appt-noshow') {
     const x = find2(t.dataset.id); if (!x) return;
-    const remote = a === 'appt-cancel' && x.bookingId && SRV.on;
-    /* odwołanie rezerwacji z linku wysyła klientowi email: drugi klik potwierdza */
+    const remote = a === 'appt-cancel' && apptMails(x);
+    /* odwołanie, o którym klient dostanie email (rezerwacja z linku, zaproszenie z Google): drugi klik potwierdza */
     if (remote && t.dataset.sure !== '1') { const html = t.innerHTML, had = t.classList.contains('danger'); t.dataset.sure = '1'; t.classList.add('danger'); t.textContent = 'Odwołać? Klient dostanie email'; setTimeout(() => { if (t.isConnected) { delete t.dataset.sure; if (!had) t.classList.remove('danger'); t.innerHTML = html; } }, 4000); return; }
     if ($('#apptCard')) closeModal();
     const r = apptRec(x), snapR = r ? { nextStep: r.nextStep, nextDate: r.nextDate } : null, n0 = db.activity.length;
@@ -7210,6 +7230,14 @@ document.addEventListener('click', e => {
     const added = db.activity.slice(0, db.activity.length - n0).map(y => y.id);
     const undo = remote ? null : { label: 'Cofnij', fn: () => { delete x.cancelled; delete x.noshow; if (r && snapR) Object.assign(r, snapR); db.activity = db.activity.filter(y => !added.includes(y.id)); save(); render(); refreshDrawer(); toast('Spotkanie wróciło do kalendarza'); } };
     toast(a === 'appt-noshow' ? 'Zapisano: spotkanie się nie odbyło' : remote ? 'Odwołano spotkanie, klient dostanie wiadomość' : 'Odwołano spotkanie', undo);
+    return;
+  }
+  if (a === 'appt-ginvite') {
+    const x = find2(t.dataset.id), p = x && apptPerson(x); if (!x || !p || !p.email || t.disabled) return;
+    t.disabled = true;
+    srvSettled().then(() => api('/api/google/invite', 'POST', { id: x.id }))
+      .then(r => { logAct(x.obj, x.rid, 'email', `Wysłano zaproszenie z Kalendarza Google: ${x.text}`, { who: p.id }); closeModal(); save(); render(); refreshDrawer(); toast(`Google wysłał zaproszenie na ${r.email}`); srvPoll(); })
+      .catch(err => { t.disabled = false; toast(err.message || 'Nie udało się wysłać zaproszenia'); });
     return;
   }
   if (a === 'appt-ics') { const x = find2(t.dataset.id); if (x) downloadText('spotkanie.ics', apptIcs(x, apptPerson(x)), 'text/calendar'); return; }
@@ -10605,6 +10633,7 @@ function srvProfileRows() {
       ${srvIdentityRow()}
       <div class="set-row"><div><h3>Poranny plan dnia</h3><p>Codziennie rano email z zadaniami i krokami na dziś, także tymi po terminie. Wysyłamy go tylko, gdy coś czeka.</p></div>
         <div class="acts"><label class="check-line"><input type="checkbox" data-srv="digest"${settings.digest === false ? '' : ' checked'}><span>Wysyłaj mi plan dnia</span></label></div></div>
+      ${srvGoogleRow()}
       ${srvMailboxRow()}
       ${isAdmin() ? srvFormRow() : ''}
       ${isAdmin() ? srvHookRow() : ''}
@@ -10638,6 +10667,33 @@ function srvFormRow() {
   const code = one ? `<form action="${one.url}" method="post">\n  <input name="name" placeholder="Imię i nazwisko" required>\n  <input name="email" type="email" placeholder="Email">\n  <input name="phone" placeholder="Telefon">\n  <input name="company" placeholder="Firma">\n  <textarea name="message" placeholder="W czym możemy pomóc?"></textarea>\n  <input name="website" style="display:none" tabindex="-1" autocomplete="off">\n  <button type="submit">Wyślij</button>\n</form>` : '';
   return `<div class="set-row"><div><h3>Formularz leada na stronę</h3><p>Zgłoszenie z Twojej strony od razu tworzy leada z firmą, kontaktem i krokiem na dziś. Ten sam adres przyjmuje JSON z Zapiera, Make albo innego narzędzia.</p></div>
         <div class="acts srv-form">${one ? `<div class="auth-link"><label class="sr" for="srv-form-url">Adres formularza</label><input class="fin" id="srv-form-url" readonly value="${esc(one.url)}"><button class="ghost-button sm" data-act="srv-copy" data-src="#srv-form-url">Kopiuj adres</button></div><label class="sr" for="srv-form-code">Kod HTML formularza</label><textarea class="fin" id="srv-form-code" rows="6" readonly>${esc(code)}</textarea><div><button class="ghost-button sm" data-act="srv-copy" data-src="#srv-form-code">Kopiuj kod HTML</button><button class="ghost-button sm danger" data-act="srv-form-del" data-id="${esc(one.id)}">Wyłącz formularz</button></div>` : '<button class="ghost-button sm" data-act="srv-form-new">Utwórz formularz</button>'}</div></div>`;
+}
+const GOOGLE_ERR = { session: 'Zaloguj się do Hermesa i połącz Google jeszcze raz.', state: 'Łączenie z Google wygasło albo zostało przerwane. Spróbuj jeszcze raz.', cancelled: 'Łączenie z Google zostało anulowane.', provider: 'Google nie potwierdził połączenia. Spróbuj jeszcze raz.', scope: 'Na ekranie zgody Google zaznacz dostęp do Kalendarza lub Gmaila i spróbuj jeszcze raz.', offline: 'Google nie dał stałego dostępu. Odłącz Hermesa na myaccount.google.com/permissions i połącz ponownie.', off: 'Integracja z Google nie jest włączona na serwerze.', role: 'Rola podglądu nie może łączyć konta Google.' };
+async function srvGoogleLoad() {
+  try { SRV.google = await api('/api/google'); } catch (e) { return; }
+  if (state.page === 'settings' && state.settingsObj === 'general' && !isModal()) renderSettings();
+}
+/** Czeka, aż ostatni zapis dotrze na serwer (np. spotkanie przed wysłaniem zaproszenia). */
+async function srvSettled(ms = 8000) {
+  await srvOutboxFlush();
+  srvSync().catch(() => {});
+  for (const t0 = Date.now(); Date.now() - t0 < ms;) { if (!SRV.busy && !SRV.unsent && !SRV.captureDirty) return; await new Promise(ok => setTimeout(ok, 60)); }
+  throw new Error('Zmiany nie dotarły jeszcze na serwer. Spróbuj za chwilę.');
+}
+function srvGoogleRow() {
+  const g = SRV.google; if (!g || SRV.s.role === 'viewer') return '';
+  const a = g.account, when = iso => { const x = new Date(iso); return `${isoD(x) === today ? 'dziś' : fdate(isoD(x))}, ${pad(x.getHours())}:${pad(x.getMinutes())}`; };
+  if (!g.available) return isAdmin() ? `<div class="set-row"><div><h3>Kalendarz Google i Gmail</h3><p>Spotkania w obie strony i emaile z klientami w historii. Administrator serwera włącza integrację kluczami Google (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET i TOKEN_KEY).</p></div><div class="acts"><span class="tag"><i class="dot" style="background:var(--amber)"></i>Wyłączone na serwerze</span></div></div>` : '';
+  const con = (f, label) => `<a class="ghost-button sm" href="/api/google/connect?f=${f}">${G_ICON}${label}</a>`;
+  const last = a && [a.calendarSyncedAt, a.gmailSyncedAt].filter(Boolean).sort().pop();
+  const info = !a ? 'Spotkania z Hermesa trafią do Twojego Kalendarza Google, a spotkania z klientami z Google do Hermesa. Zajęte godziny znikną z linku do umawiania. Po połączeniu Gmaila emaile z klientami z CRM same zapiszą się w historii, a ich treść zobaczy cały zespół. Pozostałej poczty Hermes nie zapisuje.'
+    : a.status === 'expired' ? 'Google cofnął dostęp. Połącz konto ponownie, żeby wznowić synchronizację.'
+    : a.status === 'error' ? `Ostatnia synchronizacja nie powiodła się: ${esc(a.lastError || 'nieznany błąd')}. Hermes spróbuje ponownie za kilka minut.`
+    : `Połączono ${esc(a.email)}. ${last ? `Ostatnia synchronizacja: ${esc(when(last))}.` : 'Pierwsza synchronizacja trwa.'}${a.gmail ? ' Treść emaili z klientami widzi cały zespół.' : ''}`;
+  const tag = (on, label) => on ? `<span class="tag"><i class="dot" style="background:${a.status === 'ok' ? 'var(--ok)' : 'var(--amber)'}"></i>${label}</span>` : '';
+  const both = a ? [a.calendar && 'calendar', a.gmail && 'gmail'].filter(Boolean).join(',') : '';
+  return `<div class="set-row" id="googleRow"><div><h3>Kalendarz Google i Gmail</h3><p>${info}</p></div>
+        <div class="acts">${!a ? con('calendar,gmail', 'Połącz Kalendarz i Gmaila') + con('calendar', 'Tylko Kalendarz') : `${tag(a.calendar, 'Kalendarz')}${tag(a.gmail, 'Gmail')}${a.status === 'expired' ? con(both || 'calendar', 'Połącz ponownie') : `${a.gmail && a.calendar ? '' : con('calendar,gmail', a.gmail ? 'Dodaj Kalendarz' : 'Dodaj Gmaila')}<button class="ghost-button sm" data-act="google-sync">Synchronizuj teraz</button>`}<button class="ghost-button sm" data-act="google-off">Odłącz</button>`}</div></div>`;
 }
 function srvIdentityRow() {
   const x = SRV.ids; if (!x || (!x.available.google && !x.available.microsoft && !x.identities.length)) return '';
@@ -10694,7 +10750,7 @@ function renderSrvTeam(head) {
       ${SRV.audit ? `<div class="tablewrap settings"><table><thead><tr><th scope="col">Kiedy</th><th scope="col">Kto</th><th scope="col">Co</th></tr></thead><tbody>${SRV.audit.map(a => `<tr><td class="mute" style="white-space:nowrap">${esc((d => fdate(isoD(d)) + ', ' + pad(d.getHours()) + ':' + pad(d.getMinutes()))(new Date(a.at)))}</td><td>${esc(a.user_name || 'System')}</td><td>${esc(auditText(a))}</td></tr>`).join('') || '<tr><td colspan="3" class="mute">Brak wpisów</td></tr>'}</tbody></table></div>` : ''}
     </section>` : ''}`;
 }
-const AUDIT_TXT = { login: 'Logowanie', org_created: 'Założenie konta firmy', record_created: 'Utworzenie', record_updated: 'Zmiana', record_deleted: 'Usunięcie', export: 'Eksport kopii danych', import: 'Import kopii danych', gdpr_export: 'Eksport danych osoby (RODO)', gdpr_erase: 'Usunięcie danych osoby (RODO)', invite_created: 'Zaproszenie', invite_accepted: 'Przyjęcie zaproszenia', member_updated: 'Zmiana uprawnień', member_removed: 'Usunięcie z zespołu', reset_link_created: 'Link do zmiany hasła', '2fa_enabled': 'Włączenie weryfikacji dwuetapowej', '2fa_disabled': 'Wyłączenie weryfikacji dwuetapowej', ai_first_use_today: 'Pierwsze dziś zapytanie do Hermes AI', identity_linked: 'Połączenie konta logowania', identity_unlinked: 'Odłączenie konta logowania', form_created: 'Utworzenie formularza leada', form_deleted: 'Wyłączenie formularza leada', mailbox_created: 'Nowy adres BCC', offer_created: 'Utworzenie oferty', offer_accepted: 'Akceptacja oferty przez klienta', webhook_created: 'Dodanie webhooka', webhook_deleted: 'Usunięcie webhooka' };
+const AUDIT_TXT = { google_connected: 'Połączenie konta Google', google_disconnected: 'Odłączenie konta Google', google_invited: 'Zaproszenie z Kalendarza Google', gmail_sent: 'Email wysłany z Gmaila', login: 'Logowanie', org_created: 'Założenie konta firmy', record_created: 'Utworzenie', record_updated: 'Zmiana', record_deleted: 'Usunięcie', export: 'Eksport kopii danych', import: 'Import kopii danych', gdpr_export: 'Eksport danych osoby (RODO)', gdpr_erase: 'Usunięcie danych osoby (RODO)', invite_created: 'Zaproszenie', invite_accepted: 'Przyjęcie zaproszenia', member_updated: 'Zmiana uprawnień', member_removed: 'Usunięcie z zespołu', reset_link_created: 'Link do zmiany hasła', '2fa_enabled': 'Włączenie weryfikacji dwuetapowej', '2fa_disabled': 'Wyłączenie weryfikacji dwuetapowej', ai_first_use_today: 'Pierwsze dziś zapytanie do Hermes AI', identity_linked: 'Połączenie konta logowania', identity_unlinked: 'Odłączenie konta logowania', form_created: 'Utworzenie formularza leada', form_deleted: 'Wyłączenie formularza leada', mailbox_created: 'Nowy adres BCC', offer_created: 'Utworzenie oferty', offer_accepted: 'Akceptacja oferty przez klienta', webhook_created: 'Dodanie webhooka', webhook_deleted: 'Usunięcie webhooka' };
 function auditText(a) {
   let d = a.detail; try { d = typeof d === 'string' ? JSON.parse(d) : d; } catch (e) { d = null; }
   const what = AUDIT_TXT[a.action] || a.action;
@@ -10748,6 +10804,16 @@ async function srvAction(a, t) {
       case 'srv-form-del': {
         if (!t.dataset.armed) { t.dataset.armed = '1'; t.textContent = 'Na pewno? Kliknij ponownie'; return; }
         await api('/api/org/forms/' + encodeURIComponent(t.dataset.id), 'DELETE'); SRV.forms = null; renderSettings(); toast('Wyłączono formularz'); return;
+      }
+      case 'google-sync': {
+        if (t.disabled) return; t.disabled = true; t.textContent = 'Synchronizuję…';
+        try { await api('/api/google/sync', 'POST', {}); toast('Zsynchronizowano z Google'); }
+        finally { await srvGoogleLoad(); renderSettings(); }
+        await srvPoll(); return;
+      }
+      case 'google-off': {
+        if (!t.dataset.armed) { t.dataset.armed = '1'; t.textContent = 'Na pewno odłączyć?'; return; }
+        await api('/api/google', 'DELETE'); await srvGoogleLoad(); renderSettings(); toast('Odłączono Google. Zapisane spotkania i emaile zostają w historii'); return;
       }
       case 'srv-id-del': await api('/api/me/identities/' + t.dataset.p, 'DELETE'); SRV.ids = await api('/api/me/identities'); renderSettings(); toast('Odłączono konto logowania'); return;
       case 'srv-inv-del': await api('/api/org/invites/' + encodeURIComponent(t.dataset.id), 'DELETE'); toast('Anulowano zaproszenie'); await srvRefreshTeam(); return;
@@ -10853,8 +10919,8 @@ async function srvBoot() {
   if (P.get('reset')) { AUTH.token = P.get('reset'); await showAuth('reset'); return true; }
   if (P.get('oauth_signup')) { AUTH.token = P.get('oauth_signup'); history.replaceState(null, '', location.pathname); await showAuth('oauth-signup'); return true; }
   if (P.get('oauth_totp')) { AUTH.token = P.get('oauth_totp'); history.replaceState(null, '', location.pathname); await showAuth('oauth-totp'); return true; }
-  const oerr = P.get('oauth_error'), oinfo = P.get('oauth');
-  if (oerr || oinfo) history.replaceState(null, '', location.pathname);
+  const oerr = P.get('oauth_error'), oinfo = P.get('oauth'), gerr = P.get('google_error'), gok = P.get('google');
+  if (oerr || oinfo || gerr || gok) history.replaceState(null, '', location.pathname);
   if (oerr && r.status === 401) { await showAuth('login', '', OAUTH_ERR[oerr] || 'Logowanie nie powiodło się.'); return true; }
   if (r.status === 401) { await showAuth('login'); return true; }
   try { await srvLoad(); } catch (e) { await showAuth('login', e.message); return true; }
@@ -10866,6 +10932,9 @@ async function srvBoot() {
   api('/api/me/identities').then(x => { SRV.ids = x; if (state.page === 'settings') renderSettings(); }).catch(() => {});
   if (oinfo === 'linked') { state.page = 'settings'; state.settingsObj = 'general'; render(); toast('Połączono konto logowania'); }
   else if (oerr) toast(OAUTH_ERR[oerr] || 'Logowanie nie powiodło się.');
+  srvGoogleLoad();
+  clearInterval(SRV.gpoll); SRV.gpoll = setInterval(() => { if (SRV.s && !document.hidden) srvGoogleLoad(); }, 5 * 60e3);
+  if (gerr || gok) { state.page = 'settings'; state.settingsObj = 'general'; render(); toast(gerr ? GOOGLE_ERR[gerr] || 'Nie udało się połączyć Google.' : 'Połączono Google. Pierwsza synchronizacja potrwa chwilę'); if (gok) setTimeout(() => { srvGoogleLoad(); srvPoll(); }, 6000); }
   SRV.poll = setInterval(srvPoll, 20000);
   srvInstallable();
   return true;

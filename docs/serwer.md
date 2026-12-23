@@ -56,6 +56,7 @@ Zmienne środowiskowe opisuje [`.env.example`](../.env.example), a wdrożenie [w
 | `src/routes-org.ts` | Zespół, role, widoczność, zaproszenia, dziennik zmian |
 | `src/routes-data.ts` | Stan, synchronizacja, zmiany, kopia, import, RODO |
 | `src/routes-ai.ts` | Hermes AI przez serwer z limitem dziennym |
+| `src/google.ts`, `src/routes-google.ts` | Kalendarz Google i Gmail: łączenie konta, synchronizacja, zaproszenia, wysyłka |
 | `src/routes-oauth.ts` | Logowanie Google i Microsoft (OpenID Connect z PKCE), połączone konta |
 | `src/routes-growth.ts` | Dane firmy po NIP, formularz leada na stronę, poranny plan dnia mailem |
 | `src/mail.ts` | Wysyłka maili przez SMTP i szablon wiadomości |
@@ -150,6 +151,25 @@ Gdy w konfiguracji są `GOOGLE_CLIENT_ID` i `GOOGLE_CLIENT_SECRET` (albo odpowie
 | Nowa osoba | Pytanie o nazwę firmy i założenie konta administratora (gdy `SIGNUP=open`) |
 
 Konto założone przez Google lub Microsoft nie ma hasła; można je ustawić w Profilu i ustawieniach. Ostatniego sposobu logowania nie da się odłączyć.
+
+## Kalendarz Google i Gmail
+
+Każda osoba łączy własne konto (`google.ts`, `routes-google.ts`). Token odświeżania jest w bazie zaszyfrowany AES-256-GCM kluczem `TOKEN_KEY`. Zgodę musi dokończyć ta sama sesja, która ją zaczęła.
+
+| Co | Jak działa |
+| --- | --- |
+| Z Google do CRM | Spotkania z kontaktem z CRM albo z osobą z domeny firmy z CRM (14 dni wstecz, 90 naprzód; cykliczne 14 dni naprzód). Pozostałe wydarzenia to tylko zajęte godziny, bez nazw |
+| Z CRM do Google | Własne przyszłe spotkania, około 2 sekundy po zapisie. Miejsce „Google Meet” zamienia się w link do rozmowy |
+| Zmiana po obu stronach | Wygrywa Hermes. Zmiana tylko w Google przenosi też następny krok i rezerwację z linku |
+| Zaproszenia | Klient dostaje email od Google po kliknięciu „Wyślij zaproszenie” albo po rezerwacji z linku. Odwołanie takiego spotkania też wysyła email, dlatego Hermes prosi o drugie kliknięcie |
+| Usunięcie w CRM | Usuwa z Google wydarzenie utworzone przez Hermesa. Wydarzenie utworzone w Google zostaje i nie wraca do CRM |
+| Gmail | Treść pobierana jest tylko dla wiadomości z osobami z CRM (pierwszy raz 14 dni wstecz) i trafia do historii kontaktu, widocznej dla zespołu. Bez załączników |
+| Wysyłka | „Napisz wiadomość” wysyła z Gmaila zalogowanej osoby |
+| Odłączenie | Cofa dostęp w Google i usuwa tokeny. Wpisy w historii zostają |
+
+Usunięcie danych osoby (RODO) nie kasuje jej wydarzeń ani wiadomości z kont Google.
+
+API: `GET /api/google`, `GET /api/google/connect?f=calendar,gmail`, `GET /api/google/callback`, `POST /api/google/sync`, `POST /api/google/invite`, `POST /api/google/gmail/send`, `DELETE /api/google`.
 
 ## Maile
 

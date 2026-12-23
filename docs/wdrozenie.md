@@ -30,7 +30,9 @@ Aplikacja działa na porcie 3000. Pierwsze konto założone na ekranie logowania
 | `NODE_ENV` | w obrazie `production` | Poza `production` linki resetu hasła wracają w odpowiedzi API |
 | `LOG_LEVEL` | `info` | Poziom logów |
 | `SMTP_URL`, `MAIL_FROM` | puste | Wysyłka maili (sekcja Maile) |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | puste | Logowanie Google |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | puste | Logowanie Google oraz Kalendarz i Gmail |
+| `TOKEN_KEY` | puste | Sekret szyfrujący tokeny Google w bazie. Przy PostgreSQL bez niego Kalendarz i Gmail są wyłączone |
+| `GOOGLE_SYNC_MINUTES` | `5` | Co ile minut synchronizować Kalendarz i Gmaila (0 = bez cyklu) |
 | `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET`, `MICROSOFT_TENANT` | puste, `common` | Logowanie Microsoft |
 | `DIGEST_HOUR` | `7` | Godzina porannego planu (czas polski); puste wyłącza |
 | `ALERT_WEBHOOK_URL` | puste | Alerty o błędach serwera |
@@ -74,6 +76,17 @@ Ustaw `SMTP_URL` (np. `smtps://użytkownik:hasło@smtp.dostawca.pl:465`) i `MAIL
 
 - **Google:** w Google Cloud Console utwórz klienta OAuth typu „Aplikacja internetowa”, dodaj adres przekierowania `https://twoja-domena/api/auth/oauth/google/callback` i wpisz `GOOGLE_CLIENT_ID` oraz `GOOGLE_CLIENT_SECRET`. Zakresy: `openid`, `email`, `profile`.
 - **Microsoft:** w Microsoft Entra (Rejestracje aplikacji) dodaj aplikację z typem konta „dowolna organizacja i konta osobiste”, przekierowanie internetowe `https://twoja-domena/api/auth/oauth/microsoft/callback`, utwórz klucz tajny i wpisz `MICROSOFT_CLIENT_ID` oraz `MICROSOFT_CLIENT_SECRET`. `MICROSOFT_TENANT` zostaw `common` albo wpisz identyfikator jednej organizacji.
+
+## Kalendarz Google i Gmail
+
+1. W [Google Cloud](https://console.cloud.google.com) załóż projekt i włącz **Google Calendar API** oraz **Gmail API**.
+2. Ekran zgody: odbiorcy „External” ze statusem „In production” albo „Internal”, gdy cały zespół jest w jednym Google Workspace. W trybie „Testing” dostęp wygasa po 7 dniach.
+3. Dodaj zakresy `calendar.events`, `gmail.send` i `gmail.readonly`.
+4. W kliencie OAuth typu „Aplikacja internetowa” dodaj adres przekierowania `https://twoja-domena/api/google/callback`, obok adresu logowania z poprzedniej sekcji.
+5. W `.env` ustaw `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` i `TOKEN_KEY` (`openssl rand -base64 32`), a potem uruchom `docker compose up -d`. Zachowaj `TOKEN_KEY` razem z hasłem kopii zapasowych.
+6. Każda osoba klika „Połącz Kalendarz i Gmaila” w Profilu i ustawieniach.
+
+Do 100 osób Google [nie wymaga weryfikacji aplikacji](https://support.google.com/cloud/answer/13464323), ale przy „External” pokazuje ostrzeżenie o niezweryfikowanej aplikacji. Udostępnienie Hermesa innym firmom wymaga weryfikacji, a czytanie Gmaila także corocznego audytu bezpieczeństwa.
 
 ## Maile w historii (BCC)
 

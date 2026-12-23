@@ -78,7 +78,8 @@ Te prace czekają na decyzję albo dostęp, którego nie da się załatwić w ko
 | Serwer w UE i domena | Praca z telefonu, kalendarz, testerzy | Docker Compose, HTTPS z Caddy, kopie, monitoring | Wybrać dostawcę, kupić domenę, uruchomić według `docs/wdrozenie.md` |
 | Klucze Google i Microsoft | Logowanie jednym kliknięciem | Pełny przepływ OAuth z testami | Założyć aplikacje OAuth i wpisać klucze w `.env` |
 | Dostawca maili (SMTP) | Zaproszenia, potwierdzenia spotkań, poranny plan | Wysyłka, szablony, odbiór Postmark i JSON | Założyć konto i rekordy SPF, DKIM oraz MX |
-| Weryfikacja aplikacji u Google | Synchronizacja Kalendarza | Umawianie bez Google, plan awaryjny BCC | Złożyć wniosek o zakres kalendarza |
+| Klucze Google dla Kalendarza i Gmaila | Synchronizacja na serwerze | Pełna integracja z testami | Projekt w Google Cloud według `docs/wdrozenie.md` |
+| Weryfikacja aplikacji u Google | Udostępnienie integracji ponad 100 osobom | Do 100 osób nie jest wymagana | Wniosek o zakresy, a dla czytania Gmaila coroczny audyt |
 | Umowa powierzenia i regulamin | Praca z danymi innych founderów | Eksport i usunięcie danych osoby, dziennik zmian | Dokumenty od prawnika |
 | Klucz GUS (REGON) | Branża i wielkość firmy po NIP | Nazwa, adres i miasto z Białej listy | Wniosek o klucz do API BIR w GUS |
 

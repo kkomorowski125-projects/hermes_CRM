@@ -34,6 +34,8 @@ Wynik pokazuje każdy przypadek (✓ albo ✗) i podsumowanie pliku. Polecenie k
 | `tests/analityka.test.js` | Okresy od dnia do roku, nawigacja po okresach, cel kwartału, filtr opiekuna |
 | `server/test/zaufanie.test.ts` | Łączenie zmian dwóch osób, konflikty, RODO a stare karty, kolejka transakcji SQLite, limit logowania za proxy i bez, waluta oferty, powód zakończenia AI |
 | `server/test/api.test.ts` | Rejestracja, CSRF, synchronizacja i zmiany, zaproszenia, role i widoczność, podgląd, ostatni administrator, 2FA i limit logowania, reset hasła, RODO, kopia i import, AI z limitem |
+| `server/test/google.test.ts` | Kalendarz Google i Gmail z podstawionym Google: zgoda, szyfrowanie, synchronizacja w obie strony, Meet, zaproszenia, przerwane połączenia |
+| `server/test/google-ui.test.ts` | Google w aplikacji: Ustawienia, zajęte godziny, zaproszenie, odwołanie z potwierdzeniem, wysyłka z Gmaila |
 | `server/test/auth-extra.test.ts` | Maile z zaproszeniem i resetem, logowanie Google i Microsoft: PKCE, nowa firma, łączenie kont, 2FA po logowaniu, zaproszenie, zły wydawca i stan |
 | `server/test/growth.test.ts` | NIP z Białej listy (podstawiona odpowiedź), formularz leada z deduplikacją i pułapką na boty, zadania, poranny plan |
 | `server/test/inbound.test.ts` | Maile przez BCC (Postmark i JSON), nowy kontakt i firma po domenie, brak duplikatów, zły sekret, seria powitalna |

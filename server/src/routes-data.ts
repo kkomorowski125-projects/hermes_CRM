@@ -4,6 +4,7 @@ import { isDeepStrictEqual } from 'node:util';
 import type { Db } from './db.js';
 import { HttpError, bad, need, audit, parseJson, type Ctx } from './context.js';
 import { now } from './security.js';
+import { queueCalendar } from './google.js';
 import { dispatch, eventsFor, type HookEvent } from './webhooks.js';
 
 export const TYPES = ['company', 'contact', 'lead', 'deal', 'project', 'task', 'activity'] as const;
@@ -153,6 +154,7 @@ export default async function dataRoutes(app: FastifyInstance) {
         await tx.run('UPDATE users SET prefs = ? WHERE id = ?', [JSON.stringify(p), c.user.id]);
       }
     });
+    if (ups.some(u => u?.type === 'activity' && u.data?.type === 'appt') || dels.some(d => d?.type === 'activity')) queueCalendar(app, c.user.id);
     void dispatch(app, c.org.id, hookEvents).catch(e => app.log.error(e, 'Webhooki nieudane'));
     return { ok: true, rejected, conflicts, cursor: t };
   });

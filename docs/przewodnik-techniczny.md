@@ -76,13 +76,13 @@ Na ekranie Home przycisk **„Wczytaj przykładowe dane”** wypełnia aplikacj�
 | Baza | Rekordy jako JSON w jednej tabeli, schemat tylko TEXT i INTEGER, żeby działał na SQLite i PostgreSQL | Przy raportach na dużych danych przenieść kluczowe pola do kolumn lub indeksów JSONB w PostgreSQL |
 | Testy | Mocne testy logiki w jsdom i API; brak testów w prawdziwej przeglądarce i testów wizualnych | Dodać kilka scenariuszy Playwright (logowanie, lejek, karta szansy) |
 | PostgreSQL po scaleniu 0.20 | Lokalnie sprawdzony tylko SQLite; PostgreSQL sprawdza CI | Pilnować zielonego CI |
-| Integracje zewnętrzne | Dialer to symulacja, Gmail i Kalendarz Google w szkicu na gałęzi `google-integracja`, brak płatności | Zależne od decyzji biznesowych, patrz blokery w [roadmapie](roadmapa.md) |
+| Integracje zewnętrzne | Dialer to symulacja, brak płatności | Zależne od decyzji biznesowych, patrz blokery w [roadmapie](roadmapa.md) |
 | RODO w szczegółach | Fonty z Google Fonts | Serwować fonty lokalnie |
 
 ## Gałęzie i praca w repozytorium
 
 - `main` to wydana wersja; zmiany powstają na gałęziach i wchodzą przez pull request. CI uruchamia się przy każdym pushu do `main` i przy pull requeście.
-- `google-integracja` to szkic synchronizacji z Kalendarzem Google i Gmailem (WIP, nie do scalenia przed weryfikacją aplikacji u Google).
+- `google-integracja` to pierwszy szkic synchronizacji z Google, włączony do głównej linii. Można ją usunąć.
 - Konwencje: gałęzie `funkcja/…` i `poprawka/…`, commity i interfejs po polsku, każda zmiana z testem i wpisem w [CHANGELOG.md](../CHANGELOG.md). Pełne zasady: [CONTRIBUTING.md](../CONTRIBUTING.md).
 - Wersje są oznaczone tagami `v0.x.y` (od `v0.14.0`), lista w zakładce Tags na GitHubie.
 
@@ -92,7 +92,7 @@ Na ekranie Home przycisk **„Wczytaj przykładowe dane”** wypełnia aplikacj�
 2. Postawić serwer lokalnie przez `docker compose` i przejść rejestrację, zaproszenie drugiej osoby i synchronizację w dwóch oknach.
 3. Przeczytać [serwer.md](serwer.md) i ocenić architekturę synchronizacji oraz uprawnień pod kątem pierwszych 10 pilotów.
 4. Ocenić, kiedy i jak rozbić `index.html` na komponenty, zanim do zespołu dojdzie trzecia osoba.
-5. Przejrzeć szkic na gałęzi `google-integracja` (szyfrowanie tokenów, model synchronizacji).
+5. Przejrzeć integrację Google w `server/src/google.ts` (szyfrowanie tokenów, model synchronizacji).
 
 ## Gdzie szukać dalej
 
