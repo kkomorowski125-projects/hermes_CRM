@@ -9,8 +9,14 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - `docs/przewodnik-techniczny.md`: wprowadzenie dla programisty (architektura, uruchomienie, dług techniczny, pierwsze zadania).
 - `tools/screenshots.js`: odtwarza wszystkie 33 zrzuty z `docs/img` w headless Chrome, bez dodatkowych zależności. Zastępuje `tools/screenshots.py` (Playwright).
 - Dependabot: cotygodniowe aktualizacje zależności aplikacji i serwera, comiesięczne GitHub Actions i obrazu Docker.
+- Audyt wersji 0.29.3: `docs/raporty/audyt-0.29.3.md`.
+
+### Poprawione
+- Serwer podaje właściwy numer wersji w `/health` (0.29.3 zamiast 0.21.0).
+- Test animacji nie zależy już od dnia miesiąca.
 
 ### Zmienione
+- **Nowe okno zadania.** Tytuł duży i bez ramki, pod nim jedna linijka opisu. Typ na jednym pasku, termin z szybkich przycisków (Dziś, Jutro, Za 3 dni robocze, poniedziałek) albo z kalendarza, godzina wpisywana lub wybierana z listy (rozumie 9, 930, 14.30). Priorytet zmieniany kliknięciem, odpowiedzialny, powtarzanie i powiązanie jako pigułki bez etykiet. Przełączniki „Dodaj kolejne” (po zapisie otwiera puste okno dla tego samego klienta) i „Już zrobione”, zapis klawiszem ⌘ albo Ctrl z Enter.
 - Metadane pakietów (licencja, repozytorium, Node.js 22), aktualny stan projektu i roadmapy.
 - Dokumentacja opisuje wersję 0.26: Home, sekcje panelu, Lista / Pipeline, Profil i ustawienia, nowe nazwy z audytu językowego. Wszystkie zrzuty ekranu odświeżone.
 - Audyty i raporty przeniesione do `docs/raporty/`, z wersją w nazwie pliku.

@@ -6,6 +6,8 @@ W 18 miesięcy zamieniamy klikalny prototyp Hermesa w płatny CRM dla 300 polski
 
 **Założenia planu:** founder jako właściciel produktu, 2 do 3 programistów, projektant na pół etatu od fazy 2. Stan na 30 października 2026.
 
+**Audyt (wersja 0.29.3, 23 grudnia 2026):** proponowana kolejność to zaufanie do danych, prostota dla solo foundera, agent AI i automatyzacja bez ustawiania. Szczegóły i różnica względem założeń tej roadmapy: [`raporty/audyt-0.29.3.md`](raporty/audyt-0.29.3.md).
+
 **Postęp (wersja 0.26, 16 grudnia 2026):** wersje 0.22 do 0.26 upraszczają codzienną pracę zamiast dokładać funkcje: nowa nawigacja (Home, CRM, Sales Activities, Projects, Lista / Pipeline), alarmy etapów i wymagane dane, szybsze listy, bezpieczny zapis, spójny język i dyskretny ruch. Następne kroki są w sekcji „Następnie” audytu [`raporty/audyt-crm-0.23.md`](raporty/audyt-crm-0.23.md).
 
 **Wersja 0.21:** wersja 0.20 połączyła dwie linie rozwoju (Projekty, Zadania, abonamenty z MRR, waluty i animacje z dialerem, umawianiem spotkań, ofertami i wersją mobilną), a 0.21 wprowadziła design system Modern Precision z trybem ciemnym. Integracja z Kalendarzem Google i Gmailem jest w szkicu na gałęzi `google-integracja` i czeka na weryfikację aplikacji u Google. Aktualny stan: [stan-projektu.md](stan-projektu.md).

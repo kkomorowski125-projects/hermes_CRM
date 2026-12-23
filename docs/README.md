@@ -32,5 +32,6 @@ Zapis decyzji projektowych. Nie są instrukcją, pokazują, dlaczego Hermes wygl
 | [Audyt z trzech perspektyw](raporty/audyt-crm-0.23.md) | 0.23 | Architekt CRM, handlowiec, projektant UX; plan Teraz, Następnie, Później |
 | [Testy z perspektywy handlowca](raporty/testy-uzytkownika-0.24.md) | 0.24 | 7 scenariuszy, 13 znalezionych problemów |
 | [Ruch w codziennej pracy](raporty/animacje-0.26.md) | 0.26 | Audyt animacji, skala czasu, zasady |
+| [Audyt celu produktu i jakości](raporty/audyt-0.29.3.md) | 0.29.3 | Ocena celów, potwierdzone problemy, kierunek rozwoju |
 
 Poza tym folderem: [README](../README.md), [historia zmian](../CHANGELOG.md), [jak współtworzyć](../CONTRIBUTING.md), [bezpieczeństwo](../SECURITY.md).
