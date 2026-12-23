@@ -27,6 +27,8 @@ Oceny są autorskie, oparte na testach i przeglądzie kodu, bez badań z użytko
 
 ## Potwierdzone problemy
 
+Aktualizacja: problemy P0 (1 do 5) są naprawione w wersji 0.30.0.
+
 | Nr | Problem | Skutek | Priorytet |
 | --- | --- | --- | --- |
 | 1 | Synchronizacja nadpisuje cały rekord | Zmiana kolegi w innym polu tej samej szansy znika bez ostrzeżenia | P0 |

@@ -1,6 +1,6 @@
 # Stan projektu i jak wrócić do pracy
 
-Ostatnia aktualizacja: 23 grudnia 2026, wersja **0.29.3** z nowym oknem zadania. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
+Ostatnia aktualizacja: 23 grudnia 2026, wersja **0.30.0**. Ten plik to punkt startowy dla kolejnej sesji pracy: co jest zrobione, gdzie co leży i od czego zacząć.
 
 ## Jak wznowić pracę z Claude
 
@@ -40,8 +40,9 @@ Otwórz nową rozmowę i napisz na przykład: „Kontynuujemy Hermes CRM, repozy
 | Ruch | 0.26 | Dyskretne animacje wejścia ekranu, zamykania okien, menu i zapisu w tabeli |
 | Wstecz | 0.27 | Historia nawigacji z przyciskiem ‹ i ⌘[, czytelniejsze kolumny pipeline, naprawione strefy Wygrana / Przegrana |
 | Meeting scheduler | 0.28, 0.29 | Typy spotkań, dostępność na każdy dzień, strona dla klienta wspólna dla podglądu i serwera, tydzień na siatce godzin, karta spotkania, przekładanie, polskie święta |
+| Zaufanie | 0.30 | Łączenie zmian dwóch osób, kopia niewysłanych zmian, bezpieczne transakcje SQLite, rozpoznawanie uciętych odpowiedzi AI, waluta w ofercie, szczelny limit logowania |
 
-Testy: 29 plików jsdom w `tests/` i 40 testów serwera w `server/test/`, zielone na SQLite. PostgreSQL sprawdza CI przy pull requeście.
+Testy: 30 plików jsdom w `tests/` i 55 testów serwera w `server/test/`, zielone na SQLite. PostgreSQL sprawdza CI przy pull requeście.
 
 ## Gdzie co leży
 
@@ -53,7 +54,7 @@ Testy: 29 plików jsdom w `tests/` i 40 testów serwera w `server/test/`, zielon
 
 ## Otwarte sprawy
 
-Priorytety na kolejne wersje wyznacza [audyt 0.29.3](raporty/audyt-0.29.3.md): najpierw ryzyka utraty danych, potem prostota i agent AI.
+Priorytety na kolejne wersje wyznacza [audyt 0.29.3](raporty/audyt-0.29.3.md): ryzyka P0 są zamknięte w 0.30, następne w kolejności są prostota i agent AI.
 
 1. **Pierwsza instalacja na prawdziwym Macu.** Instalator przeszedł symulację na Linuksie; trzeba potwierdzić start w tle, ikonę i pobranie Node.js. W razie błędu potrzebny jest plik `~/Library/Application Support/Hermes CRM/hermes.log`.
 2. **Sekcja „Następnie” z audytu 0.23** (`docs/raporty/audyt-crm-0.23.md`): „Jak poszła rozmowa?” po powrocie z połączenia, gotowe reguły follow-upu, wklejanie tekstu w oknie Dodaj, Zadania na dolnym pasku w telefonie, stałe identyfikatory etapów. Do decyzji po rozmowach z pilotami: język menu (całość po polsku albo po angielsku).
@@ -70,7 +71,7 @@ Pełna tabela jest w `docs/roadmapa.md`. Najważniejsze: serwer w UE i domena, d
 
 ## Proponowany następny krok
 
-Według audytu 0.29.3 najpierw wersja 0.30 „Zaufanie”. Równolegle potwierdzić instalację na Macu i zebrać uwagi z codziennego używania. Potem, w zależności od decyzji o blokerach: wdrożenie na serwer w UE z domeną i SMTP (otwiera pilotaż), albo dalsze funkcje z otwartych spraw (przypomnienia, integracja z Google).
+Według audytu 0.29.3 następna jest wersja 0.31 „Prostota”. Równolegle potwierdzić instalację na Macu i zebrać uwagi z codziennego używania. Potem, w zależności od decyzji o blokerach: wdrożenie na serwer w UE z domeną i SMTP (otwiera pilotaż), albo dalsze funkcje z otwartych spraw (przypomnienia, integracja z Google).
 
 ## Uruchomienie dla programisty
 

@@ -62,7 +62,7 @@ Na ekranie Home przycisk **„Wczytaj przykładowe dane”** wypełnia aplikacj�
 ## Kluczowe mechanizmy
 
 - **Model danych.** Sześć typów rekordów: firma, kontakt, lead, szansa, projekt, zadanie, plus aktywności. Na serwerze wszystkie leżą w jednej tabeli `records` jako JSON z kolumnami do uprawnień (firma, opiekun, czas zmiany, znacznik usunięcia). Opis pól: [model-danych.md](model-danych.md).
-- **Synchronizacja.** Klient wysyła tylko zmienione rekordy po 450 ms bezczynności i co 20 sekund pobiera zmiany innych. Konflikty: wygrywa ostatni zapis, ale rekord edytowany na tym urządzeniu nie jest nadpisywany.
+- **Synchronizacja.** Klient wysyła tylko zmienione rekordy po 450 ms bezczynności i co 20 sekund pobiera zmiany innych. Zmiany w różnych polach rekordu łączą się, przy tym samym polu wygrywa późniejszy zapis z komunikatem. Niewysłane zmiany mają kopię w `localStorage`.
 - **Uprawnienia** (administrator, handlowiec, podgląd, widoczność „tylko swoje”) są sprawdzane na serwerze, nie tylko w interfejsie.
 - **Bezpieczeństwo:** scrypt, sesje w ciasteczku httpOnly z hashem w bazie, TOTP, limity prób, nagłówek `x-hermes` przeciw CSRF, dziennik zmian, eksport i usunięcie danych osoby. Klucz Claude API tylko w zmiennych serwera, z dziennym limitem na firmę. Więcej: [SECURITY.md](../SECURITY.md).
 - **AI.** Hermes AI działa lokalnie (reguły) albo przez Claude API. Hermes Voice używa Web Speech API przeglądarki i własnego parsera polskich zdań: [hermes-ai.md](hermes-ai.md), [hermes-voice.md](hermes-voice.md).
@@ -72,7 +72,7 @@ Na ekranie Home przycisk **„Wczytaj przykładowe dane”** wypełnia aplikacj�
 | Obszar | Stan | Co proponuję |
 | --- | --- | --- |
 | Frontend w jednym pliku | Ok. 9 100 linii i 820 KB, globalny stan, renderowanie przez `innerHTML` z template stringów. Świetne do szybkiego prototypu, coraz droższe w rozwoju zespołowym | Przed pilotami zostawić. Docelowo komponenty (np. Preact lub Svelte) z tymi samymi ekranami, migracja ekran po ekranie, testy jsdom jako siatka bezpieczeństwa |
-| Synchronizacja | Polling co 20 s i „ostatni zapis wygrywa” na poziomie całego rekordu | Wystarczy dla 1 do 5 osób w firmie; przy większych zespołach scalanie na poziomie pól i powiadomienia przez SSE lub WebSocket |
+| Synchronizacja | Polling co 20 s, scalanie na poziomie pól | Wystarczy dla 1 do 5 osób w firmie; przy większych zespołach powiadomienia przez SSE lub WebSocket |
 | Baza | Rekordy jako JSON w jednej tabeli, schemat tylko TEXT i INTEGER, żeby działał na SQLite i PostgreSQL | Przy raportach na dużych danych przenieść kluczowe pola do kolumn lub indeksów JSONB w PostgreSQL |
 | Testy | Mocne testy logiki w jsdom i API; brak testów w prawdziwej przeglądarce i testów wizualnych | Dodać kilka scenariuszy Playwright (logowanie, lejek, karta szansy) |
 | PostgreSQL po scaleniu 0.20 | Lokalnie sprawdzony tylko SQLite; PostgreSQL sprawdza CI | Pilnować zielonego CI |

@@ -22,13 +22,13 @@ export default async function aiRoutes(app: FastifyInstance) {
     const res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-api-key': cfg.anthropicKey, 'anthropic-version': cfg.anthropicVersion },
-      body: JSON.stringify({ model: cfg.anthropicModel, max_tokens: Math.min(2000, Number(b.max_tokens) || 1200), system: typeof b.system === 'string' ? b.system.slice(0, 400000) : undefined, messages })
+      body: JSON.stringify({ model: cfg.anthropicModel, max_tokens: Math.min(16000, Number(b.max_tokens) || 16000), system: typeof b.system === 'string' ? b.system.slice(0, 400000) : undefined, messages })
     });
     const data: any = await res.json().catch(() => ({}));
     if (!res.ok) { app.log.warn({ status: res.status, err: data?.error }, 'Błąd Claude API'); throw new HttpError(502, 'ai_error', 'Claude API nie odpowiedziało poprawnie. Spróbuj ponownie.'); }
     const upd = await db.run('UPDATE ai_usage SET calls = calls + 1 WHERE org_id = ? AND day = ?', [c.org.id, today()]);
     if (!upd) await db.run('INSERT INTO ai_usage (org_id, day, calls) VALUES (?, ?, 1)', [c.org.id, today()]);
     if ((await used(c.org.id)) === 1) await audit(db, { orgId: c.org.id, userId: c.user.id }, 'ai_first_use_today');
-    return { text: (data.content || []).filter((x: any) => x.type === 'text').map((x: any) => x.text).join('\n').trim() };
+    return { text: (data.content || []).filter((x: any) => x.type === 'text').map((x: any) => x.text).join('\n').trim(), stop: data.stop_reason || null };
   });
 }

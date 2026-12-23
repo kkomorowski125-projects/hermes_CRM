@@ -61,7 +61,7 @@ button{height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--ac
 <div class="parties"><div><h3>Sprzedawca</h3><p><b>${esc(d.seller?.name)}</b>${d.seller?.details ? '\n' + esc(d.seller.details) : ''}</p></div><div><h3>Dla</h3><p><b>${esc(d.buyer?.name)}</b>${d.buyer?.details ? '\n' + esc(d.buyer.details) : ''}</p></div></div>
 ${d.intro ? `<p>${esc(d.intro)}</p>` : ''}
 <table><thead><tr><th>Pozycja</th><th class="r">Ilość</th><th class="r hide-s">Cena netto</th><th class="r hide-s">Rabat</th><th class="r hide-s">VAT</th><th class="r">Wartość netto</th></tr></thead><tbody>
-${t.lines.map(l => `<tr><td>${esc(l.name)}</td><td class="r">${esc(String(l.qty).replace('.', ','))} ${esc(l.unit)}</td><td class="r hide-s">${money(l.price, d.cur)}</td><td class="r hide-s">${l.discount ? esc(l.discount) + '%' : '·'}</td><td class="r hide-s">${vatLabel(l.vat)}</td><td class="r">${money(l.net)}</td></tr>`).join('')}
+${t.lines.map(l => `<tr><td>${esc(l.name)}</td><td class="r">${esc(String(l.qty).replace('.', ','))} ${esc(l.unit)}</td><td class="r hide-s">${money(l.price, d.cur)}</td><td class="r hide-s">${l.discount ? esc(l.discount) + '%' : '·'}</td><td class="r hide-s">${vatLabel(l.vat)}</td><td class="r">${money(l.net, d.cur)}</td></tr>`).join('')}
 </tbody></table>
 <div class="sum"><div><span>Razem netto</span><span>${money(t.net, d.cur)}</span></div><div><span>VAT</span><span>${money(t.vat, d.cur)}</span></div><div class="g"><span>Razem brutto</span><span>${money(t.gross, d.cur)}</span></div></div>
 ${d.notes ? `<div class="notes">${esc(d.notes)}</div>` : ''}
