@@ -6,6 +6,7 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 
 ### Zmienione
 - README, stan projektu, roadmapa i raport audytu opisują wersję 0.33.1.
+- Nowsze biblioteki serwera (Fastify 5.12, TypeScript 7.1) i narzędzia testowe (jsdom 31). Znikają dwie zgłoszone luki w narzędziach testowych.
 
 ## [0.33.1] · 23 grudnia 2026
 
