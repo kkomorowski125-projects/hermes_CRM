@@ -13,6 +13,7 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Publiczna polityka prywatności pod `/prywatnosc`, wymagana przez Google. Kontakt ustawia `PRIVACY_CONTACT`.
 
 ### Naprawione
+- Dane doczytywane w tle nie kasują tekstu wpisywanego właśnie w Ustawieniach, na przykład nowego hasła.
 - Bez internetu otwiera się aplikacja także wtedy, gdy ostatnio odwiedzoną stroną był link do umawiania albo polityka prywatności.
 
 ## [0.32.0] · 23 grudnia 2026

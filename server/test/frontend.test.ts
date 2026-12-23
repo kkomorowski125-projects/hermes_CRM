@@ -333,7 +333,8 @@ test('kolejka jednego konta nie trafia na inne konto', async () => {
 test('stan Google po czasie: zamknięta karta bez błędu, a wpisywane hasło nie znika', async () => {
   let release!: () => void;
   const gate = new Promise<void>(r => { release = r; });
-  const slow: BrowserOpt = { fetch: async (url, req, next) => { if (url === '/api/google') await gate; return next(url, req); } };
+  const late = ['/api/google', '/api/me/identities', '/api/org/webhooks', '/api/org/forms'];
+  const slow: BrowserOpt = { fetch: async (url, req, next) => { if (late.includes(url)) await gate; return next(url, req); } };
   const b = browser(A.cookie, '', slow), closed = browser(A.cookie, '', slow);
   for (const x of [b, closed]) { await ready(x); x.E("state.page = 'settings'; state.settingsObj = 'general'; render()"); await until(() => x.d.querySelector('#srv-p1'), 'hasło'); }
   await tick(200);
