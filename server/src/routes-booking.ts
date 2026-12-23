@@ -9,6 +9,7 @@ import { warsaw } from './routes-growth.js';
 import { dispatch } from './webhooks.js';
 import { layout } from './mail.js';
 import { cleanBooking, freeSlots, zoned, ics, whenLabel, typeOf, type Busy, type BookingSettings } from './booking.js';
+import { queueCalendar, googleInvites } from './google.js';
 import type { Db } from './db.js';
 
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -28,6 +29,9 @@ async function busyFor(db: Db, orgId: string, userId: string, userName: string):
     const e = /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(String(a.end)) ? zoned(a.end.slice(0, 10), a.end.slice(11, 16)) : s + 3600000;
     if (e > Date.now()) out.push({ s, e });
   }
+  /* zajętość z Kalendarza Google; wydarzenia utworzone przez Hermesa są już policzone wyżej */
+  for (const g of await db.all('SELECT start_at, end_at FROM google_events WHERE user_id = ? AND busy = 1 AND hermes = 0 AND end_at > ?', [userId, t]))
+    out.push({ s: Date.parse(g.start_at), e: Date.parse(g.end_at) });
   return out;
 }
 
@@ -161,11 +165,12 @@ export default async function bookingRoutes(app: FastifyInstance) {
       if (/unique|duplicate/i.test(String(e?.message))) throw new HttpError(409, 'slot_taken', 'Ten termin jest już zajęty.');
       throw e;
     }
+    queueCalendar(app, b.user_id);
     const owner = await db.one('SELECT name, email FROM users WHERE id = ?', [b.user_id]);
-    const when = whenLabel(start, end);
+    const when = whenLabel(start, end), byGoogle = await googleInvites(app, b.user_id);
     if (owner) {
       const att = [{ filename: 'spotkanie.ics', content: ics({ uid: b.id, start, end, title: `${m.title}: ${b.name} i ${owner.name}`, description: [b.topic, `Odwołanie: ${cancelUrl(b.cancel_token)}`].filter(Boolean).join('\n\n'), location: typeof body.location === 'string' ? body.location : m.location, organizer: { name: owner.name, email: owner.email }, attendee: { name: b.name, email: b.email }, sequence: seq }), contentType: 'text/calendar; charset=utf-8; method=REQUEST' }];
-      void app.mail.send({ to: b.email, subject: `Nowy termin spotkania: ${when}`, attachments: att, ...layout([`Dzień dobry ${String(b.name).split(' ')[0]},`, `${owner.name} przełożył(a) spotkanie „${m.title}” z ${oldWhen} na nowy termin.`, `Nowy termin: ${when}.`, 'Zaproszenie w załączniku zaktualizuje wpis w Twoim kalendarzu.']) }).catch(() => {});
+      void app.mail.send({ to: b.email, subject: `Nowy termin spotkania: ${when}`, ...(byGoogle ? {} : { attachments: att }), ...layout([`Dzień dobry ${String(b.name).split(' ')[0]},`, `${owner.name} przełożył(a) spotkanie „${m.title}” z ${oldWhen} na nowy termin.`, `Nowy termin: ${when}.`, byGoogle ? 'Kalendarz Google wyśle Ci zaktualizowane zaproszenie.' : 'Zaproszenie w załączniku zaktualizuje wpis w Twoim kalendarzu.']) }).catch(() => {});
     }
     void dispatch(app, b.org_id, [{ event: 'meeting.moved', data: { bookingId: b.id, start, end, contact: { name: b.name, email: b.email }, record: { type: b.record_obj, id: b.record_id } } }]).catch(() => {});
     return { ok: true, at: localAt(start), end: localAt(end), seq };
@@ -261,10 +266,13 @@ export default async function bookingRoutes(app: FastifyInstance) {
       if (/unique|duplicate/i.test(String(e?.message))) throw new HttpError(409, 'slot_taken', 'Ten termin nie jest już dostępny.');
       throw e;
     }
+    queueCalendar(app, p.user_id);
+    const byGoogle = await googleInvites(app, p.user_id);
     const when = whenLabel(start, end);
     const invite = (cancel = false) => ics({ uid: id, start, end, title: `${T.title}: ${name} i ${p.owner_name}`, description: [topic, `Odwołanie: ${cancelUrl(token)}`].filter(Boolean).join('\n\n'), location: T.location, organizer: { name: p.owner_name, email: p.owner_email }, attendee: { name, email }, cancel });
-    const att = [{ filename: 'spotkanie.ics', content: invite(), contentType: 'text/calendar; charset=utf-8; method=REQUEST' }];
-    void app.mail.send({ to: email, subject: `Potwierdzenie spotkania: ${when}`, attachments: att, ...layout([`Dzień dobry ${name.split(' ')[0]},`, `potwierdzamy spotkanie „${T.title}” z ${p.owner_name} (${p.org_name}).`, `Termin: ${when}.`, T.location ? `Miejsce: ${T.location}.` : '', 'Zaproszenie do kalendarza jest w załączniku.'].filter(Boolean), { label: 'Odwołaj spotkanie', url: cancelUrl(token) }) }).catch(() => {});
+    /* zaproszenie wysyła jedno źródło: Google, gdy kalendarz jest połączony, inaczej Hermes w pliku .ics */
+    const att = byGoogle ? undefined : [{ filename: 'spotkanie.ics', content: invite(), contentType: 'text/calendar; charset=utf-8; method=REQUEST' }];
+    void app.mail.send({ to: email, subject: `Potwierdzenie spotkania: ${when}`, attachments: att, ...layout([`Dzień dobry ${name.split(' ')[0]},`, `potwierdzamy spotkanie „${T.title}” z ${p.owner_name} (${p.org_name}).`, `Termin: ${when}.`, T.location ? `Miejsce: ${T.location}.` : '', byGoogle ? 'Zaproszenie do kalendarza przyjdzie osobno z Kalendarza Google.' : 'Zaproszenie do kalendarza jest w załączniku.'].filter(Boolean), { label: 'Odwołaj spotkanie', url: cancelUrl(token) }) }).catch(() => {});
     void app.mail.send({ to: p.owner_email, subject: `Nowe spotkanie: ${name}, ${when}`, attachments: att, ...layout([`${name}${company ? ' (' + company + ')' : ''} umówił(a) spotkanie przez Twój link.`, `Termin: ${when}.`, topic ? `Temat: ${topic}` : '', `Hermes zapisał spotkanie w CRM ${parentType === 'deal' ? 'przy szansie' : 'przy leadzie'} „${parent.name}”.`].filter(Boolean), { label: 'Otwórz Hermesa', url: cfg.publicUrl + '/' }) }).catch(() => {});
     void dispatch(app, p.org_id, [{ event: 'meeting.booked', data: { ...act, start, end, contact: { name, email, phone, company }, record: { type: parentType, id: parent.id, name: parent.name } } }]).catch(() => {});
     return reply.send({ ok: true, when, icsUrl: icsUrl(token), cancelUrl: cancelUrl(token) });
@@ -301,7 +309,8 @@ export default async function bookingRoutes(app: FastifyInstance) {
       await tx.run('INSERT INTO records (org_id, type, id, data, owner, updated_at, updated_by, deleted) VALUES (?, ?, ?, ?, ?, ?, ?, 0)', [b.org_id, 'activity', id, JSON.stringify({ id, obj: b.record_obj, rid: b.record_id, type: 'system', text: `${by === 'client' ? b.name + ' odwołał(a)' : 'Odwołano'} spotkanie: ${when}`, at: w.at }), null, t, null]);
       await audit(tx, { orgId: b.org_id }, 'meeting_cancelled', b.record_obj, b.record_id, { start: b.start_at, by });
     });
-    const att = owner ? [{ filename: 'odwolanie.ics', content: ics({ uid: b.id, start: b.start_at, end: b.end_at, title: `${s.title}: ${b.name} i ${owner.name}`, organizer: { name: owner.name, email: owner.email }, attendee: { name: b.name, email: b.email }, cancel: true, sequence: (s.seq || 0) + 1 }), contentType: 'text/calendar; charset=utf-8; method=CANCEL' }] : [];
+    queueCalendar(app, b.user_id);
+    const att = owner && !(await googleInvites(app, b.user_id)) ? [{ filename: 'odwolanie.ics', content: ics({ uid: b.id, start: b.start_at, end: b.end_at, title: `${s.title}: ${b.name} i ${owner.name}`, organizer: { name: owner.name, email: owner.email }, attendee: { name: b.name, email: b.email }, cancel: true, sequence: (s.seq || 0) + 1 }), contentType: 'text/calendar; charset=utf-8; method=CANCEL' }] : [];
     if (by === 'client' && owner) void app.mail.send({ to: owner.email, subject: `Odwołane spotkanie: ${b.name}, ${when}`, attachments: att, ...layout([`${b.name} odwołał(a) spotkanie zaplanowane na ${when}.`, 'Hermes ustawił następny krok: ustalić nowy termin spotkania.'], { label: 'Otwórz Hermesa', url: cfg.publicUrl + '/' }) }).catch(() => {});
     if (by === 'owner' && owner) void app.mail.send({ to: b.email, subject: `Odwołane spotkanie: ${when}`, attachments: att, ...layout([`Dzień dobry ${String(b.name).split(' ')[0]},`, `${owner.name} odwołał(a) spotkanie zaplanowane na ${when}. Odezwiemy się, żeby ustalić nowy termin.`]) }).catch(() => {});
     void dispatch(app, b.org_id, [{ event: 'meeting.cancelled', data: { bookingId: b.id, start: b.start_at, end: b.end_at, by, contact: { name: b.name, email: b.email }, record: { type: b.record_obj, id: b.record_id } } }]).catch(() => {});

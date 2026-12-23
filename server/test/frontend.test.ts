@@ -329,3 +329,21 @@ test('kolejka jednego konta nie trafia na inne konto', async () => {
   assert.equal(notesOn((await A.get('/api/state')).json, 'Notatka tylko dla pierwszego konta').length, 1);
   back.close();
 });
+
+test('stan Google po czasie: zamknięta karta bez błędu, a wpisywane hasło nie znika', async () => {
+  let release!: () => void;
+  const gate = new Promise<void>(r => { release = r; });
+  const late = ['/api/google', '/api/me/identities', '/api/org/webhooks', '/api/org/forms'];
+  const slow: BrowserOpt = { fetch: async (url, req, next) => { if (late.includes(url)) await gate; return next(url, req); } };
+  const b = browser(A.cookie, '', slow), closed = browser(A.cookie, '', slow);
+  for (const x of [b, closed]) { await ready(x); x.E("state.page = 'settings'; state.settingsObj = 'general'; render()"); await until(() => x.d.querySelector('#srv-p1'), 'hasło'); }
+  await tick(200);
+  const p = b.d.querySelector('#srv-p1') as HTMLInputElement;
+  p.focus(); p.value = 'wpisuje';
+  closed.close();
+  release();
+  await until(() => b.E('SRV.google'), 'stan Google');
+  await tick(50);
+  assert.equal((b.d.querySelector('#srv-p1') as HTMLInputElement).value, 'wpisuje');
+  assert.deepEqual(b.errs, []); b.close();
+});

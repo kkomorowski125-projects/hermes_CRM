@@ -11,7 +11,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/api/')) return;
   if (e.request.mode === 'navigate') {
     /* najpierw sieć, żeby zawsze była najnowsza wersja; bez sieci ostatnia zapisana */
-    e.respondWith(fetch(e.request).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('/', copy)); return r; }).catch(() => caches.match('/')));
+    e.respondWith(fetch(e.request).then(r => { if (r.ok && (url.pathname === '/' || url.pathname === '/index.html')) { const copy = r.clone(); caches.open(CACHE).then(c => c.put('/', copy)); } return r; }).catch(() => caches.match('/')));
     return;
   }
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)));
