@@ -9,7 +9,7 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 ### Zmienione
 - Kalendarz Google i Gmail: do CRM trafiają tylko spotkania i emaile z klientami, czyli osobami lub firmami z otwartym leadem, szansą albo projektem. Dotąd wystarczał sam wpis w Kontaktach.
 - Wydarzenie oznaczone w Google jako prywatne nie trafia do CRM, nawet gdy uczestniczy w nim klient. Blokuje tylko godziny.
-- Automatyczne nadawcy (np. `noreply@`) z domeny klienta nie tworzą nowych kontaktów.
+- Automatyczni nadawcy (np. `noreply@`) z domeny klienta nie tworzą nowych kontaktów.
 
 ### Naprawione
 - Spotkanie, w którym klient nie był pierwszym zaproszonym gościem, było pomijane.
