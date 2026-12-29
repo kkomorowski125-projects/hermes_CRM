@@ -30,7 +30,7 @@ Otwórz nową rozmowę i napisz na przykład: „Kontynuujemy Hermes CRM, repozy
 | Umawianie spotkań | 0.16, 0.28 | Link `/umow/<id>` jak Cal.com, typy spotkań z adresami `/umow/<id>/<typ>`, godziny na każdy dzień, rezerwacja zapisana w CRM, .ics, odwołanie, strona Kalendarz z zakładkami, „Umów” na kartach |
 | Przycisk Dodaj | 0.16.1 | Uniwersalne menu dodawania z klawiszami, uporządkowany pasek list |
 | Instalator macOS | 0.16.2 | `tools/build-installer.sh` buduje zip z aplikacją Hermes CRM, usługą w tle i deinstalatorem |
-| Dialer równoległy | 0.17 | Strona Dzwonienie: 1 do 5 linii naraz, łączenie z pierwszą odebraną, skrypt, wyniki pod klawiszami, spotkania z dostępności, tryb z własnego telefonu, symulacja do czasu podłączenia operatora |
+| Dzwonienie | 0.17 | Sesja z własnego telefonu: zapis wyniku otwiera połączenie z kolejną osobą, skrypt, wyniki pod klawiszami, spotkania z dostępności. Symulacja dialera równoległego usunięta po 0.33.1 |
 | Panel boczny | 0.18.2 | Ciemny panel jak w HubSpot w barwach iris, menu CRM z obiektami, zwijanie do ikon (klawisz [) |
 | Wersja mobilna | 0.19 | Nagłówek z powrotem, dolny pasek z plusem, arkusze od dołu z gestem zamykania, karty zamiast tabel, lejek z przewijanymi kolumnami i zmianą etapu przytrzymaniem, przesuwanie zadań, przejścia i wibracje |
 | Scalenie dwóch linii | 0.20 | Z linii lokalnej: Projekty (wdrożenia, abonamenty z MRR, tablica faz), moduł Zadania (priorytety, godziny, zadania cykliczne, kolejka), nawyki (cel dnia, seria), waluty PLN, EUR, GBP, USD, telefony z kierunkowym, animacje postępu. Jeden model zadań, poranny plan, oferty i raport tygodniowy rozumieją projekty i waluty |
@@ -64,7 +64,7 @@ Priorytety na kolejne wersje wyznacza [audyt 0.29.3](raporty/audyt-0.29.3.md): r
 1. **Pierwsza instalacja na prawdziwym Macu.** Instalator przeszedł symulację na Linuksie; trzeba potwierdzić start w tle, ikonę i pobranie Node.js. W razie błędu potrzebny jest plik `~/Library/Application Support/Hermes CRM/hermes.log`.
 2. **Codzienna sprzedaż jednej osoby.** Najbliższa praca to zaufanie do danych, kopia lokalna, wygodny follow-up i import bazy. Szczegóły są w `docs/roadmapa.md`.
 3. **Z audytu designu (kolejne iteracje):** przypięta kolumna nazwy w tabelach, fonty serwowane lokalnie (RODO).
-4. **Dialer na żywo** czeka na operatora telefonii (np. Twilio) i serwer; do tego czasu działa symulacja i tryb z własnego telefonu. Test `kalendarz.test.js` ustawia odbyte spotkanie na 0:00 dzisiaj, więc przechodzi o każdej porze (poza pierwszą minutą doby).
+4. **Dzwonienie przez operatora** (np. Twilio) nie jest zaplanowane. Hermes dzwoni z telefonu użytkownika. Test `kalendarz.test.js` ustawia odbyte spotkanie na 0:00 dzisiaj, więc przechodzi o każdej porze (poza pierwszą minutą doby).
 5. **Kalendarz Google i Gmail** działają od 0.33 (opis w `docs/serwer.md`). Weryfikacja aplikacji u Google nie jest potrzebna poniżej 100 osób, ale do tego czasu Google pokazuje ostrzeżenie.
 6. **Zgodność danych.** Dane zapisane przez 0.20 i nowsze nie otworzą się w starszej wersji (brak typu `project`), więc powrót do 0.19 wymaga kopii sprzed aktualizacji. Od 0.25 wyniki rozmów „Nie odebrał(a)” zmieniają nazwę na „Nie odebrano” przy wczytaniu.
 7. **Dane w przeglądarce** mieszczą ok. 5 MB (`localStorage`). Hermes ostrzega od 80%; następny krok to trwalszy zapis lokalny.

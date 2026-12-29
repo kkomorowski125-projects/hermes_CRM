@@ -11,8 +11,10 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 
 ### Usunięte
 - Osobne pole **„Następny krok”**. Plan klienta to jego otwarte zadania i spotkania. Dotychczasowe kroki otwartych rekordów zamieniają się w zadania z tą samą treścią i terminem przy pierwszym otwarciu aplikacji. Import nadal rozumie kolumnę „Następny krok”.
+- Symulacja dialera równoległego, wybór trybu i przykładowa lista 40 firm. Leady z tej listy zostają w bazie, ale Hermes nie dodaje ich do dzwonienia.
 
 ### Zmienione
+- **Dzwonienie** to prosta sesja z Twojego telefonu. Start otwiera połączenie z pierwszą osobą, a zapis wyniku od razu z kolejną. Klawisz D dzwoni ponownie, „Zapisz i zakończ” kończy sesję.
 - „Opiekun” nazywa się teraz **„Właściciel”**.
 - Historia aktywności: co zrobiono, z jakim efektem, z kim i o której. Zadanie i jego wynik to jeden wpis, a zmiany etapu są mniej widoczne.
 - „Produkty i oferta” w lewej kolumnie, pod firmą.
@@ -26,6 +28,9 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 
 ### Naprawione
 - Kolejka zadań nie pomija już zadania po oknie „Co dalej?”.
+- Dzwonienie nie zapisuje już zmyślonych wyników przy prawdziwych leadach.
+- Nieodebrany telefon wraca na listę najwyżej raz, a notatka przy nieodebranym nie ginie.
+- „Nie dzwonić więcej” działa też wtedy, gdy ta sama osoba czeka w sesji przy innym leadzie.
 
 ## [0.33.1] · 23 grudnia 2026
 
