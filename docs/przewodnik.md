@@ -24,7 +24,7 @@ Hermes prowadzi Cię przez sprzedaż od pierwszego kontaktu do wygranej. Ten prz
 18. [Automatyzacje](#automatyzacje)
 19. [Masowe akcje, widoki i duplikaty](#masowe-akcje-widoki-i-duplikaty)
 20. [Hermes na telefonie](#hermes-na-telefonie)
-21. [Dzwonienie: dialer równoległy](#dzwonienie-dialer-równoległy)
+21. [Dzwonienie](#dzwonienie)
 22. [Projekty](#projekty)
 23. [Zadania i kolejka](#zadania-i-kolejka)
 24. [Nawyki i follow-up](#nawyki-i-follow-up)
@@ -340,15 +340,21 @@ Na ekranie do 600 px Hermes przełącza się w układ mobilny. Najlepiej dodać 
 
 <p><img src="img/telefon-pulpit.png" alt="Home na telefonie" width="200"> <img src="img/telefon-lejek.png" alt="Pipeline na telefonie" width="200"> <img src="img/telefon-lista.png" alt="Lista leadów na telefonie" width="200"> <img src="img/telefon-etap.png" alt="Zmiana etapu na telefonie" width="200"> <img src="img/telefon-dodaj.png" alt="Menu dodawania na telefonie" width="200"></p>
 
-## Dzwonienie: dialer równoległy
+## Dzwonienie
 
 ![Lista do dzwonienia](img/dialer-lista.png)
 
 Strona **Dzwonienie** służy do sesji zimnych telefonów. Hermes bierze otwarte leady z numerem telefonu osoby kontaktowej, ustawia najpierw nowe i zaległe, a osoby, do których już dziś dzwoniono, pomija. Pojedyncze osoby odznaczysz na liście.
 
-**Dialer równoległy** wybiera od 1 do 5 numerów naraz i łączy Cię z pierwszą osobą, która odbierze. Pozostałe linie rozłącza, zanim ktoś odbierze, a te leady wracają na początek kolejki. Trzy linie to rozsądny start: więcej linii daje więcej rozmów, ale rośnie ryzyko, że ktoś odbierze, gdy już rozmawiasz (licznik „Porzucone”, cel poniżej 3%).
+Dzwonisz ze swojego telefonu, osoba po osobie. „Zacznij dzwonić” otwiera połączenie z pierwszą osobą, a każdy zapisany wynik od razu otwiera połączenie z następną. „Pomiń” pokazuje kolejną osobę bez dzwonienia, a klawisz D dzwoni do osoby na ekranie.
 
-![Rozmowa w dialerze](img/dialer-rozmowa.png)
+**Połączenie telefonu z komputerem:**
+
+- **Mac i iPhone:** to samo konto Apple i ta sama sieć, a w ustawieniach FaceTime włączone połączenia z iPhone’a. macOS przed każdym połączeniem prosi o potwierdzenie i Hermes nie może tego pominąć.
+- **Mac i Android:** potrzebna jest aplikacja, która łączy telefon z Makiem i obsługuje linki `tel:`.
+- **Hermes otwarty na telefonie:** numer otwiera się od razu w telefonie.
+
+![Rozmowa w sesji dzwonienia](img/dialer-rozmowa.png)
 
 W trakcie rozmowy widzisz skrypt z imieniem i firmą, ostatnie kontakty i pole na notatkę. Wynik wybierasz klawiszem:
 
@@ -362,11 +368,9 @@ W trakcie rozmowy widzisz skrypt z imieniem i firmą, ostatnie kontakty i pole n
 | 6 | Nie ta osoba | Numer oznaczony jako błędny, krok: znaleźć właściwą osobę |
 | 7 | Nie dzwonić więcej | Lead odrzucony, osoba wykluczona z kolejnych sesji |
 
-Enter albo ⌘↵ zapisuje wynik i od razu wybiera kolejne numery. Spacja włącza pauzę. Nieodebrane połączenia i poczta głosowa też trafiają do historii leada, a nieodebrane wracają na koniec listy (najwyżej dwie próby w sesji).
+Gdy rozmowy nie było, użyj klawiszy Q, W, E, R: nie odebrano, poczta głosowa, zajęte, zły numer. Hermes nie wie, czy ktoś odebrał, dlatego wynik zawsze wybierasz sam.
 
-**Z mojego telefonu** to wersja bez operatora: jedna osoba po drugiej, przycisk „Zadzwoń” otwiera połączenie w telefonie albo na Macu, a wynik zapisujesz tak samo. Klawisze Q, W, E, R oznaczają: nie odebrano, poczta głosowa, zajęte, zły numer.
-
-Dopóki Hermes nie ma podłączonego operatora telefonii, dialer równoległy działa jako symulacja do nauki i pokazu. Przycisk „Przykładowa lista 40 firm” dodaje leady do ćwiczeń, a „Cofnij” w powiadomieniu je usuwa.
+Enter albo ⌘↵ zapisuje wynik i dzwoni dalej. „Zapisz i zakończ” kończy sesję bez kolejnego połączenia. Nieodebrane i zajęte wracają na koniec listy (najwyżej dwie próby w sesji).
 
 Pamiętaj, że telefon z ofertą wymaga wcześniejszej zgody odbiorcy, także firmy (art. 398 Prawa komunikacji elektronicznej).
 
