@@ -344,9 +344,9 @@ Na ekranie do 600 px Hermes przełącza się w układ mobilny. Najlepiej dodać 
 
 ![Lista do dzwonienia](img/dialer-lista.png)
 
-Strona **Dzwonienie** służy do sesji zimnych telefonów. Hermes bierze otwarte leady z numerem telefonu osoby kontaktowej, ustawia najpierw nowe i zaległe, a osoby, do których już dziś dzwoniono, pomija. Pojedyncze osoby odznaczysz na liście.
+Strona **Dzwonienie** służy do sesji telefonów z Twojego telefonu, osoba po osobie. Hermes bierze otwarte leady z numerem telefonu, ustawia najpierw nowe i zaległe, a osoby, do których już dziś dzwoniono, pomija. Pojedyncze osoby odznaczysz na liście, a słuchawka przy osobie zaczyna sesję od niej.
 
-Dzwonisz ze swojego telefonu, osoba po osobie. „Zacznij dzwonić” otwiera połączenie z pierwszą osobą, a każdy zapisany wynik od razu otwiera połączenie z następną. „Pomiń” pokazuje kolejną osobę bez dzwonienia, a klawisz D dzwoni do osoby na ekranie.
+„Zacznij dzwonić” otwiera połączenie z pierwszą osobą, a zapis wyniku od razu z następną. Jeśli chcesz się przygotować przed każdą rozmową, wyłącz „Dzwoń po kolei”: Hermes pokaże następną osobę i poczeka na przycisk „Zadzwoń” albo klawisz D. „Pomiń” przechodzi dalej bez dzwonienia.
 
 **Połączenie telefonu z komputerem:**
 
@@ -356,11 +356,15 @@ Dzwonisz ze swojego telefonu, osoba po osobie. „Zacznij dzwonić” otwiera po
 
 ![Rozmowa w sesji dzwonienia](img/dialer-rozmowa.png)
 
-W trakcie rozmowy widzisz skrypt z imieniem i firmą, ostatnie kontakty i pole na notatkę. Wynik wybierasz klawiszem:
+W trakcie rozmowy masz obok siebie skrypt z imieniem i firmą, notatkę i wyniki. Hermes nie wie, czy ktoś odebrał, dlatego wynik zawsze wybierasz sam.
+
+**Bez rozmowy** wystarczy jeden klawisz, wynik zapisuje się od razu: Q nie odebrano, W poczta głosowa, E zajęte, R zły numer. Nieodebrane i zajęte wracają raz na koniec listy.
+
+**Po rozmowie** wybierz wynik, w razie potrzeby termin, i naciśnij Enter (z notatki ⌘↵). Hermes przed zapisem pokazuje, co zrobi:
 
 | Klawisz | Wynik | Co robi Hermes |
 | --- | --- | --- |
-| 1 | Umówione spotkanie | Spotkanie w Kalendarzu z terminów Twojej dostępności, lead w kontakcie, krok na dzień spotkania |
+| 1 | Umówione spotkanie | Spotkanie w Kalendarzu z terminów Twojej dostępności, lead w kontakcie |
 | 2 | Wyślij informacje | Lead w kontakcie, krok „Wysłać informacje i zadzwonić po lekturze” za 2 dni |
 | 3 | Oddzwonić | Krok „Oddzwonić” w wybranym dniu |
 | 4 | Nie teraz | Krok „Wrócić z propozycją” za 3 miesiące |
@@ -368,9 +372,7 @@ W trakcie rozmowy widzisz skrypt z imieniem i firmą, ostatnie kontakty i pole n
 | 6 | Nie ta osoba | Numer oznaczony jako błędny, krok: znaleźć właściwą osobę |
 | 7 | Nie dzwonić więcej | Lead odrzucony, osoba wykluczona z kolejnych sesji |
 
-Gdy rozmowy nie było, użyj klawiszy Q, W, E, R: nie odebrano, poczta głosowa, zajęte, zły numer. Hermes nie wie, czy ktoś odebrał, dlatego wynik zawsze wybierasz sam.
-
-Enter albo ⌘↵ zapisuje wynik i dzwoni dalej. „Zapisz i zakończ” kończy sesję bez kolejnego połączenia. Nieodebrane i zajęte wracają na koniec listy (najwyżej dwie próby w sesji).
+Pomyłkę cofniesz przyciskiem „Cofnij” nad kartą osoby. Przywraca leada, zadania i spotkanie, o ile nikt nie zmienił ich po zapisie.
 
 Pamiętaj, że telefon z ofertą wymaga wcześniejszej zgody odbiorcy, także firmy (art. 398 Prawa komunikacji elektronicznej).
 
