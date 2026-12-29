@@ -4,6 +4,7 @@ import type { FastifyInstance } from 'fastify';
 import type { Db } from './db.js';
 import { HttpError, bad, need, audit, parseJson } from './context.js';
 import { newId, newToken, now } from './security.js';
+import { allowedUrl, postPublic } from './outbound.js';
 
 export const EVENTS: Record<string, string> = {
   'lead.created': 'Nowy lead',
@@ -58,8 +59,9 @@ export async function dispatch(app: FastifyInstance, orgId: string, events: Hook
         let status = 0;
         for (let attempt = 0; attempt < 2 && !(status >= 200 && status < 300); attempt++) {
           try {
-            const r = await fetch(h.url, { method: 'POST', headers: { 'content-type': 'application/json', 'user-agent': 'HermesCRM-Webhook/1', 'x-hermes-event': e.event, 'x-hermes-signature': sign(h.secret, body) }, body, signal: AbortSignal.timeout(8000) });
-            status = r.status;
+            const headers = { 'content-type': 'application/json', 'user-agent': 'HermesCRM-Webhook/1', 'x-hermes-event': e.event, 'x-hermes-signature': sign(h.secret, body) };
+            /* na komputerze programisty wolno wysyłać także na localhost */
+            status = app.cfg.dev ? (await fetch(h.url, { method: 'POST', headers, body, signal: AbortSignal.timeout(8000) })).status : await postPublic(h.url, headers, body);
           } catch { status = 0; }
           if (!(status >= 200 && status < 300) && attempt === 0) await new Promise(r => setTimeout(r, 1500));
         }
@@ -82,6 +84,7 @@ export default async function webhookRoutes(app: FastifyInstance) {
     const b = (req.body || {}) as Record<string, unknown>;
     const url = String(b.url || '').trim();
     if (!/^https:\/\/[^\s]+$/.test(url) && !(app.cfg.dev && /^http:\/\/[^\s]+$/.test(url))) throw bad('url', 'Podaj adres zaczynający się od https://.');
+    if (!app.cfg.dev && !allowedUrl(url)) throw bad('url', 'Podaj publiczny adres. Adresy sieci wewnętrznej są niedozwolone.');
     const events = (Array.isArray(b.events) ? b.events : []).map(String).filter(e => e in EVENTS);
     if (!events.length) throw bad('events', 'Wybierz co najmniej jedno zdarzenie.');
     if (Number((await db.one('SELECT COUNT(*) AS n FROM webhooks WHERE org_id = ?', [c.org.id]))?.n || 0) >= 10) throw bad('limit', 'Firma może mieć najwyżej 10 webhooków.');

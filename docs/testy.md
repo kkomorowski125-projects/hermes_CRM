@@ -33,6 +33,7 @@ Wynik pokazuje każdy przypadek (✓ albo ✗) i podsumowanie pliku. Polecenie k
 | `tests/animacje.test.js` | Animacja odhaczenia zadania (logika po animacji, odporność na podwójny klik), świętowanie wygranej, cel dnia, kolejka, przełącznik świętowania, ograniczony ruch w systemie, fokus i nazwa okien dialogowych, nazwa „Tablice” w menu |
 | `tests/analityka.test.js` | Okresy od dnia do roku, nawigacja po okresach, cel kwartału, filtr właściciela |
 | `server/test/zaufanie.test.ts` | Łączenie zmian dwóch osób, konflikty, RODO a stare karty, kolejka transakcji SQLite, limit logowania za proxy i bez, waluta oferty, powód zakończenia AI |
+| `server/test/poprawki-0.34.test.ts` | Adresy wychodzące, odrzucanie błędnych rekordów, akceptacja oferty a etap i zadanie, przekierowanie formularza |
 | `server/test/api.test.ts` | Rejestracja, CSRF, synchronizacja i zmiany, zaproszenia, role i widoczność, podgląd, ostatni administrator, 2FA i limit logowania, reset hasła, RODO, kopia i import, AI z limitem |
 | `server/test/google.test.ts` | Kalendarz Google i Gmail z podstawionym Google: zgoda, szyfrowanie, synchronizacja w obie strony, Meet, zaproszenia, przerwane połączenia |
 | `server/test/google-ui.test.ts` | Google w aplikacji: Ustawienia, zajęte godziny, zaproszenie, odwołanie z potwierdzeniem, wysyłka z Gmaila |
@@ -44,6 +45,7 @@ Wynik pokazuje każdy przypadek (✓ albo ✗) i podsumowanie pliku. Polecenie k
 | `server/test/frontend.test.ts` | `index.html` w jsdom połączony z prawdziwym API: ekran logowania, wczytanie i zapis danych, zmiany innych osób, zaproszenie z Ustawień, baner podglądu, kolejka niewysłanych zmian po wygaśnięciu sesji, bez sieci i po przeładowaniu, ponowne wysłanie, konflikt dwóch urządzeń |
 | `server/test/kolejka.test.ts` | Kolejka dwóch kart, edycja po konflikcie, awaria magazynu, błędy 400, 403 i 413, `srvPoll` przy lokalnej zmianie, wylogowanie z niewysłaną zmianą |
 | `tests/karta-zadania-0.34.test.js` | Układ karty, zadania z karty, historia z efektem, właściciel i sortowanie list, zamiana dawnych kroków na zadania, kolejka po oknie „Co dalej?” |
+| `tests/poprawki-0.34.test.js` | Niewidoczne powiadomienie a kliknięcia, waluty i skrót danych dla AI, głos przez AI na serwerze |
 | `tests/zadania.test.js` | Zadania na karcie szansy, lista „Na dziś”, cofanie, zapis, pole NIP w formularzu firmy, pomoc w aplikacji |
 | `tests/importy.test.js` | Eksporty Pipedrive i HubSpot: rozpoznanie, kolumny, mapowanie etapów, statusy, daty, imię i nazwisko z dwóch kolumn, duplikaty |
 | `tests/faza3.test.js` | Automatyzacje (szablony, etap, wygrana, przydział leadów), masowe akcje z cofaniem, zapisane widoki, scalanie duplikatów, katalog produktów, pozycje i wartość szansy, podgląd oferty, raport zespołu |

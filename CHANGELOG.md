@@ -26,6 +26,11 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 
 ### Naprawione
 - Kolejka zadań nie pomija już zadania po oknie „Co dalej?”.
+- Powiadomienie z przyciskiem po zniknięciu nie przechwytuje już kliknięć na dole ekranu. Dotąd potrafiło zablokować np. „Utwórz szansę”.
+- Zaakceptowana oferta przenosi szansę do ostatniego otwartego etapu i dodaje zadanie na dziś. Wygraną nadal zatwierdza człowiek.
+- Hermes AI zna walutę każdej kwoty i dostaje skrót najważniejszych rekordów zamiast całej bazy. Liczby i sumy obejmują wszystko.
+- Notatka głosowa na serwerze z włączonym AI korzysta z niego także bez klucza w przeglądarce.
+- Serwer odrzuca rekordy z błędną kwotą, datą albo tekstem i sprawdza adresy webhooków oraz przekierowań formularza.
 
 ## [0.33.1] · 23 grudnia 2026
 

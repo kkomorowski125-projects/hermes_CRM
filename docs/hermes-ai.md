@@ -36,7 +36,7 @@ Bez klucza Hermes rozpoznaje intencję po słowach kluczowych i liczy odpowiedź
 W Ustawieniach → Ogólne wpisz klucz Claude API i model (domyślnie `claude-sonnet-5-5`). Każde pytanie wysyła do API:
 
 - instrukcję systemową (rola, język, zasady pisania, podpis z profilu, kontekst otwartego rekordu);
-- dane CRM jako JSON: leady, szanse, firmy, kontakty, 80 ostatnich wpisów historii, cel i wynik miesiąca;
+- skrót CRM jako JSON: najwyżej 80 szans oraz po 60 leadów, firm, kontaktów i ostatnich wpisów historii (plus 20 wpisów otwartej karty), najpierw rekordy z pytania i otwarta karta, potem najpilniejsze. Każda kwota ma walutę, a podsumowanie z liczbami i sumami obejmuje całą bazę;
 - ostatnie 14 wiadomości rozmowy.
 
 Limit odpowiedzi to 16 000 tokenów i obejmuje też myślenie modelu. Ucięta odpowiedź ma widoczne ostrzeżenie. Gdy połączenie się nie uda, Claude odmówi albo przyśle pustą odpowiedź, Hermes odpowiada w trybie lokalnym i podaje powód. Niepełne dane z notatki głosowej są odrzucane w całości.
