@@ -124,6 +124,12 @@ export default async function growthRoutes(app: FastifyInstance) {
     return { ok: true };
   });
 
+  /** Strona podziękowania musi być w tej samej domenie co formularz. Bez nagłówka (Zapier, skrypt) nie ma czego porównać i nie ma kogo oszukać. */
+  const sameSite = (to: string, from?: string) => {
+    if (from === undefined) return true;
+    const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+    return !!host(to) && host(to) === host(from);
+  };
   const formLimit = limiter(20, 60 * 60e3);
   const cors = (reply: any) => reply.header('access-control-allow-origin', '*').header('access-control-allow-methods', 'POST, OPTIONS').header('access-control-allow-headers', 'content-type');
   app.options('/api/public/forms/:id', async (_req, reply) => { cors(reply); return reply.status(204).send(); });
@@ -136,7 +142,7 @@ export default async function growthRoutes(app: FastifyInstance) {
     const html = String(req.headers.accept || '').includes('text/html');
     const done = () => {
       const r = v('redirect', 500);
-      if (/^https?:\/\//.test(r)) return reply.redirect(r, 303);
+      if (/^https?:\/\//.test(r) && sameSite(r, req.headers.origin || req.headers.referer)) return reply.redirect(r, 303);
       if (html) return reply.type('text/html; charset=utf-8').send('<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Dziękujemy</title><body style="font-family:Arial,sans-serif;max-width:480px;margin:60px auto;padding:0 16px;color:#41434D"><h1 style="color:#15161A">Dziękujemy!</h1><p>Wiadomość dotarła. Odezwiemy się najszybciej, jak to możliwe.</p></body></html>');
       return { ok: true };
     };

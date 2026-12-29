@@ -63,6 +63,7 @@ Zmienne środowiskowe opisuje [`.env.example`](../.env.example), a wdrożenie [w
 | `src/routes-inbound.ts` | Maile w historii przez adres BCC firmy |
 | `src/onboarding.ts` | Seria powitalna: mail po rejestracji, w dniu 2 i 5 |
 | `src/webhooks.ts` | Webhooki wychodzące z podpisem HMAC |
+| `src/outbound.ts` | Połączenia wychodzące tylko na adresy publiczne |
 | `src/routes-offers.ts` | Oferty: numer, strona dla klienta, akceptacja |
 | `src/reports.ts` | Raport tygodniowy dla administratorów |
 | `src/monitor.ts` | Alerty o błędach na webhook, zgłoszenia błędów z przeglądarki |
@@ -184,7 +185,7 @@ Zadania (`task`) synchronizują się jak pozostałe rekordy i podlegają tym sam
 
 ## Formularz leada i webhook
 
-Administrator tworzy formularz w Profilu i ustawieniach (zakładka Ogólne) i dostaje adres oraz gotowy kod HTML. Adres przyjmuje zwykły formularz HTML (z polem `redirect` przekierowuje po wysłaniu na stronę podziękowania) i JSON z Zapiera, Make czy własnego skryptu. Pola: `name`, `email`, `phone`, `company`, `message`, opcjonalnie `value` i `source`. Ukryte pole `website` odsiewa boty, a limit to 20 zgłoszeń na godzinę z jednego adresu IP. Zgłoszenie tworzy albo odnajduje firmę i kontakt (po nazwie i adresie email), zakłada leada ze źródłem „Strona www”, zadaniem na dziś i administratorem jako właścicielem oraz zapisuje wiadomość w historii.
+Administrator tworzy formularz w Profilu i ustawieniach (zakładka Ogólne) i dostaje adres oraz gotowy kod HTML. Adres przyjmuje zwykły formularz HTML (z polem `redirect` przekierowuje po wysłaniu na stronę podziękowania w tej samej domenie co formularz) i JSON z Zapiera, Make czy własnego skryptu. Pola: `name`, `email`, `phone`, `company`, `message`, opcjonalnie `value` i `source`. Ukryte pole `website` odsiewa boty, a limit to 20 zgłoszeń na godzinę z jednego adresu IP. Zgłoszenie tworzy albo odnajduje firmę i kontakt (po nazwie i adresie email), zakłada leada ze źródłem „Strona www”, zadaniem na dziś i administratorem jako właścicielem oraz zapisuje wiadomość w historii.
 
 ## Maile w historii przez BCC
 
@@ -199,7 +200,7 @@ Obsługiwane formaty: Postmark Inbound (JSON), prosty JSON (`from`, `to`, `cc`, 
 
 ## Webhooki (Zapier, Make)
 
-Administrator dodaje w Profilu i ustawieniach adres `https://` i wybiera zdarzenia: `lead.created`, `lead.status_changed`, `deal.created`, `deal.stage_changed`, `deal.won`, `deal.lost`, `offer.accepted`, `meeting.booked`, `meeting.cancelled`. Zdarzenia powstają przy synchronizacji (porównanie poprzedniej i nowej wersji rekordu), przy leadach z formularza i przy akceptacji oferty. Treść to JSON z polami `event`, `label`, `at`, `org`, `data` (rekord z `company_name` i `contacts_detail`) oraz `previous` przy zmianach. Nagłówek `x-hermes-signature: sha256=…` to HMAC SHA 256 treści z sekretem pokazanym raz przy tworzeniu. Nieudana dostawa jest ponawiana raz, a wynik ostatniej widać w Ustawieniach. Firma ma najwyżej 10 webhooków.
+Administrator dodaje w Profilu i ustawieniach adres `https://` i wybiera zdarzenia: `lead.created`, `lead.status_changed`, `deal.created`, `deal.stage_changed`, `deal.won`, `deal.lost`, `offer.accepted`, `meeting.booked`, `meeting.cancelled`. Zdarzenia powstają przy synchronizacji (porównanie poprzedniej i nowej wersji rekordu), przy leadach z formularza i przy akceptacji oferty. Treść to JSON z polami `event`, `label`, `at`, `org`, `data` (rekord z `company_name` i `contacts_detail`) oraz `previous` przy zmianach. Nagłówek `x-hermes-signature: sha256=…` to HMAC SHA 256 treści z sekretem pokazanym raz przy tworzeniu. Nieudana dostawa jest ponawiana raz, a wynik ostatniej widać w Ustawieniach. Firma ma najwyżej 10 webhooków. Adres musi być publiczny, a przekierowania nie są wykonywane.
 
 ## Oferty
 

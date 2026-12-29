@@ -307,6 +307,7 @@ Na karcie szansy panel **Produkty i oferta** zbiera pozycje: z katalogu (Profil 
 - **Podgląd i PDF** pokazuje ofertę z danymi sprzedawcy z Profilu i ustawień; z okna drukujesz ją albo zapisujesz jako PDF.
 - **Utwórz ofertę z linkiem** (z serwerem) nadaje numer, np. `OF/2026/10/001`, i kopiuje link do strony oferty dla klienta. Klient widzi ofertę na telefonie i komputerze, może ją wydrukować i zaakceptować, wpisując imię i nazwisko.
 - Otwarcie oferty przez klienta i jej akceptacja trafiają do historii szansy, a autor oferty dostaje email. Status każdej oferty widać pod pozycjami.
+- Po akceptacji szansa przechodzi do ostatniego otwartego etapu i dostaje zadanie na dziś. „Wygrana” klikasz samodzielnie.
 
 ## Automatyzacje
 

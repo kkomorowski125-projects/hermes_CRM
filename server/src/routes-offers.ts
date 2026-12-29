@@ -3,7 +3,8 @@ import type { FastifyInstance } from 'fastify';
 import { HttpError, bad, need, audit, parseJson } from './context.js';
 import { newId, newToken, now, limiter } from './security.js';
 import { warsaw } from './routes-growth.js';
-import { dispatch } from './webhooks.js';
+import { dispatch, eventsFor, type HookEvent } from './webhooks.js';
+import type { Db } from './db.js';
 import { layout } from './mail.js';
 
 type Item = { name: string; qty: number; unit: string; price: number; discount: number; vat: number };
@@ -120,6 +121,26 @@ export default async function offerRoutes(app: FastifyInstance) {
     const w = warsaw(), t = now(), id = newId('a');
     await db.run('INSERT INTO records (org_id, type, id, data, owner, updated_at, updated_by, deleted) VALUES (?, ?, ?, ?, ?, ?, ?, 0)', [orgId, 'activity', id, JSON.stringify({ id, obj: 'deal', rid: dealId, type, text, at: w.at }), null, t, null]);
   };
+  /** Po akceptacji szansa przechodzi do ostatniego otwartego etapu i dostaje zadanie na dziś.
+   *  Wygraną zatwierdza człowiek, bo to ona liczy się do przychodu. */
+  const advanceDeal = async (tx: Db, o: any, number: string): Promise<HookEvent[]> => {
+    const row = await tx.one(`SELECT data FROM records WHERE org_id = ? AND type = 'deal' AND id = ? AND deleted = 0${tx.kind === 'pg' ? ' FOR UPDATE' : ''}`, [o.org_id, o.deal_id]);
+    const deal = row && parseJson<any>(row.data, {});
+    if (!deal || ['Wygrana', 'Przegrana'].includes(deal.stage)) return [];
+    const org = await tx.one('SELECT settings FROM orgs WHERE id = ?', [o.org_id]);
+    const own = parseJson<any>(org?.settings, {}).stages;
+    const stages: string[] = Array.isArray(own) && own.length ? own.map((s: any) => String(s?.name || '')).filter(Boolean) : ['Nowe', 'Kontakt', 'Oferta', 'Negocjacje'];
+    const last = stages[stages.length - 1], day = warsaw().day, t = now();
+    const next = last && deal.stage !== last ? { ...deal, stage: last, stageAt: day } : deal;
+    if (next !== deal) {
+      await tx.run("UPDATE records SET data = ?, updated_at = ?, updated_by = NULL WHERE org_id = ? AND type = 'deal' AND id = ?", [JSON.stringify(next), t, o.org_id, o.deal_id]);
+      await audit(tx, { orgId: o.org_id }, 'record_updated', 'deal', o.deal_id, { name: deal.name, via: 'offer' });
+    }
+    const id = newId('t'), who = String(deal.owner || '');
+    const task = { id, title: `Oferta ${number} zaakceptowana: oznaczyć wygraną, wysłać umowę lub fakturę`, type: 'todo', priority: 1, due: day, time: '', obj: 'deal', rid: o.deal_id, owner: who, notes: '', recur: '', done: false, doneAt: '', created: day };
+    await tx.run('INSERT INTO records (org_id, type, id, data, owner, updated_at, updated_by, deleted) VALUES (?, ?, ?, ?, ?, ?, ?, 0)', [o.org_id, 'task', id, JSON.stringify(task), who || null, t, null]);
+    return next === deal ? [] : eventsFor('deal', deal, next);
+  };
   app.get('/oferta/:id', async (req, reply) => {
     const o = await db.one('SELECT * FROM offers WHERE id = ?', [(req.params as any).id]);
     reply.header('cache-control', 'no-store').header('x-robots-tag', 'noindex');
@@ -145,13 +166,18 @@ export default async function offerRoutes(app: FastifyInstance) {
     if (d.validUntil && d.validUntil < warsaw().day) throw new HttpError(409, 'expired', 'Termin ważności oferty minął.');
     if (name.length < 3) throw bad('name', 'Podaj imię i nazwisko.');
     const at = now();
-    await db.run("UPDATE offers SET status = 'accepted', accepted_name = ?, accepted_at = ? WHERE id = ? AND status = 'sent'", [name, at, o.id]);
+    const events: HookEvent[] = [];
+    await db.tx(async tx => {
+      const n = await tx.run("UPDATE offers SET status = 'accepted', accepted_name = ?, accepted_at = ? WHERE id = ? AND status = 'sent'", [name, at, o.id]);
+      if (!n) throw new HttpError(409, 'not_open', 'Tej oferty nie można już zaakceptować.');
+      events.push(...await advanceDeal(tx, o, d.number));
+    });
     const t = totals(d.items || []);
     await log(o.org_id, o.deal_id, `Klient zaakceptował ofertę ${d.number} (${money(t.net, d.cur)} netto). Akceptuje: ${name}`);
     await audit(db, { orgId: o.org_id }, 'offer_accepted', 'deal', o.deal_id, { name: d.number, by: name });
     const deal = await db.one("SELECT data FROM records WHERE org_id = ? AND type = 'deal' AND id = ?", [o.org_id, o.deal_id]);
     const dd = parseJson<any>(deal?.data, {});
-    void dispatch(app, o.org_id, [{ event: 'offer.accepted', data: { ...dd, offer: { number: d.number, net: t.net, gross: t.gross, accepted_by: name } } }]).catch(() => {});
+    void dispatch(app, o.org_id, [...events, { event: 'offer.accepted', data: { ...dd, offer: { number: d.number, net: t.net, gross: t.gross, accepted_by: name } } }]).catch(() => {});
     const author = await db.one('SELECT email, name FROM users WHERE id = ?', [o.created_by]);
     if (author) void app.mail.send({ to: author.email, subject: `Oferta ${d.number} zaakceptowana`, ...layout([`${name} zaakceptował(a) ofertę ${d.number} dla ${d.buyer?.name || dd.name || 'klienta'} na ${money(t.net, d.cur)} netto.`, 'Czas na kolejny krok: umowa albo faktura.'], { label: 'Otwórz szansę', url: cfg.publicUrl + '/' }) }).catch(() => {});
     if (html) return reply.type('text/html; charset=utf-8').send(page({ ...o, status: 'accepted', accepted_name: name, accepted_at: at }, d, 'accepted', `Dziękujemy, ${name}. Oferta została zaakceptowana, a sprzedawca dostał informację.`));

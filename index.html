@@ -423,7 +423,7 @@ textarea.fin{height:auto;padding:12px 13px;resize:vertical;font:13px ui-monospac
 .toast .ok{width:24px;height:24px;display:grid;place-items:center;flex-shrink:0;border-radius:5px}
 .toast button{margin-left:8px;padding:5px 10px;border:0;border-radius:6px;font-size:13px;font-weight:600}
 
-.toast.has-act{pointer-events:auto}
+.toast.show.has-act{pointer-events:auto}
 
 /* v3: calm sidebar */
 :root{--side:#EFF0F3;--side-line:#DFE0E5}
@@ -8096,16 +8096,49 @@ async function askAI(q) {
 }
 
 /* --- Claude API (bring your own key) --- */
-function crmContext() {
+/* Do pytania trafia skrót CRM, a nie cała baza: rekordy z pytania i otwarta karta, potem najpilniejsze.
+   Liczby i sumy obejmują wszystko. Każda kwota ma walutę. */
+const AI_LIMIT = { lead: 60, deal: 80, company: 60, contact: 60, history: 60 };
+function aiPick(o, words, rank) {
+  const c = ctxRec(), L = db[o];
+  if (L.length <= AI_LIMIT[o]) return L;
+  const near = new Set();
+  if (c) { near.add(c.r.id); if (c.r.company) near.add(c.r.company); (c.r.contacts || []).forEach(x => near.add(x)); }
+  const score = r => {
+    if (near.has(r.id) || (c && (r.company === c.r.id || (r.contacts || []).includes(c.r.id)))) return 1000;
+    const hay = norm(`${r.name} ${nameOf('company', r.company) || ''} ${contactsOf(r).map(x => x.name).join(' ')}`);
+    return words.reduce((n, x) => n + (hay.includes(x) ? 100 : 0), 0) + rank(r);
+  };
+  return L.map(r => [score(r), r]).sort((a, b) => b[0] - a[0]).slice(0, AI_LIMIT[o]).map(x => x[1]);
+}
+function crmContext(q = '') {
   const ppl = r => contactsOf(r).map(c => `${c.name}${c.role ? ' (' + c.role + ')' : ''}`).join(', ');
+  const plans = { lead: {}, deal: {} };
+  const plan = (o, r) => plans[o][r.id] || (plans[o][r.id] = planOf(o, r) || {});
+  /* odmiana: „Kowalskiej” ma znaleźć „Kowalska”, więc porównujemy początek dłuższych słów */
+  const words = [...new Set(norm(q).split(/[^\p{L}\d]+/u).filter(x => x.length > 3).map(x => x.slice(0, Math.max(4, x.length - 3))))].slice(0, 60);
+  const soon = p => !p.due ? 20 : p.due <= today ? 40 : 10;
+  const inBase = r => curOf(r) === baseCur() ? {} : { ['w_przeliczeniu_na_' + baseCur()]: Math.round(vb(r)) };
+  const open = db.deal.filter(isOpen), top = Math.max(1, ...open.map(vb));
+  const leads = aiPick('lead', words, l => isOpenLead(l) ? 10 + soon(plan('lead', l)) : 0);
+  const deals = aiPick('deal', words, d => isOpen(d) ? 10 + soon(plan('deal', d)) + 30 * vb(d) / top : (d.closedAt || '').slice(0, 7) === thisMonth ? 15 : 0);
+  const comps = new Set([...leads, ...deals].map(r => r.company)), people = new Set([...leads, ...deals].flatMap(r => r.contacts || []));
+  const firms = aiPick('company', words, c => comps.has(c.id) ? 20 : 0), contacts = aiPick('contact', words, c => people.has(c.id) ? 20 : 0);
+  const acts = [...db.activity].sort((a, b) => b.at.localeCompare(a.at));
+  const c = ctxRec(), mine = c ? acts.filter(a => a.obj === c.obj && a.rid === c.r.id).slice(0, 20) : [];
+  const history = [...mine, ...acts.slice(0, AI_LIMIT.history).filter(a => !mine.includes(a))];
+  const cut = [['leady', leads, 'lead'], ['szanse', deals, 'deal'], ['firmy', firms, 'company'], ['kontakty', contacts, 'contact']].filter(([, L, o]) => L.length < db[o].length);
   return {
-    dzis: today, cel_miesiaca_zl: settings.target, wygrane_w_tym_miesiacu_zl: sum(wonIn(db.deal)), prognoza_wazona_zl: Math.round(weighted(db.deal.filter(isOpen))),
+    dzis: today, waluta_bazowa: baseCur(), cel_miesiaca: settings.targetSet ? settings.target : null, wygrane_w_tym_miesiacu: Math.round(sum(wonIn(db.deal))), prognoza_wazona: Math.round(weighted(open)),
+    podsumowanie: { leady_otwarte: db.lead.filter(isOpenLead).length, leady_wszystkie: db.lead.length, szanse_otwarte: open.length, szanse_wszystkie: db.deal.length, wartosc_otwartych_szans: Math.round(sum(open)), firmy: db.company.length, kontakty: db.contact.length,
+      etapy: openStages().map(s => { const L = open.filter(d => d.stage === s); return { etap: s, liczba: L.length, wartosc: Math.round(sum(L)) }; }) },
+    ...(cut.length ? { uwaga: 'Listy są skrócone do najważniejszych rekordów: ' + cut.map(([n, L, o]) => `${n} ${L.length} z ${db[o].length}`).join(', ') + '. Liczby i sumy bierz z podsumowania.' } : {}),
     definicje: 'Lead = każdy potencjalny klient (do kwalifikacji). Szansa = klient w procesie sprzedaży, pasuje do ICP i jest zainteresowany. Lead konwertuje się w szansę.',
-    leady: db.lead.map(l => ({ nazwa: l.name, firma: nameOf('company', l.company) || '', kontakty: ppl(l), zrodlo: l.source || '', status: l.status || '', icp: l.icp || '', szacowana_wartosc_zl: l.value || 0, najblizsze_zadanie: (planOf('lead', l) || {}).title || '', termin_zadania: (planOf('lead', l) || {}).due || '', wlasciciel: l.owner || '', dodano: l.created || '', powod_odrzucenia: l.disqReason || '', ostatni_kontakt: lastTouch('lead', l).slice(0, 10) })),
-    szanse: db.deal.map(d => ({ nazwa: d.name, firma: nameOf('company', d.company) || '', kontakty: ppl(d), wartosc_zl: d.value, etap: d.stage, najblizsze_zadanie: (planOf('deal', d) || {}).title || '', termin_zadania: (planOf('deal', d) || {}).due || '', planowane_zamkniecie: d.close || '', dni_w_etapie: isOpen(d) ? daysIn(d) : null, zamknieto: d.closedAt || '', powod_przegranej: d.lostReason || '', wlasciciel: d.owner || '', ostatni_kontakt: lastTouch('deal', d).slice(0, 10) })),
-    firmy: db.company.map(c => ({ nazwa: c.name, branza: c.industry || '', miasto: c.city || '', domena: c.domain || '', wlasciciel: c.owner || '', ostatni_kontakt: lastTouch('company', c).slice(0, 10) })),
-    kontakty: db.contact.map(c => ({ imie_nazwisko: c.name, firma: nameOf('company', c.company) || '', stanowisko: c.role || '', email: c.email || '', telefon: c.phone || '' })),
-    historia: [...db.activity].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 80).map(a => ({ kiedy: a.at, typ: actTitle(a), dotyczy: `${SCHEMA[a.obj] ? SCHEMA[a.obj].one : a.obj}: ${nameOf(a.obj, a.rid) || '?'}`, tresc: a.text }))
+    leady: leads.map(l => ({ nazwa: l.name, firma: nameOf('company', l.company) || '', kontakty: ppl(l), zrodlo: l.source || '', status: l.status || '', icp: l.icp || '', szacowana_wartosc: l.value || 0, waluta: curOf(l), ...inBase(l), najblizsze_zadanie: plan('lead', l).title || '', termin_zadania: plan('lead', l).due || '', wlasciciel: l.owner || '', dodano: l.created || '', powod_odrzucenia: l.disqReason || '', ostatni_kontakt: lastTouch('lead', l).slice(0, 10) })),
+    szanse: deals.map(d => ({ nazwa: d.name, firma: nameOf('company', d.company) || '', kontakty: ppl(d), wartosc: d.value || 0, waluta: curOf(d), ...inBase(d), etap: d.stage, najblizsze_zadanie: plan('deal', d).title || '', termin_zadania: plan('deal', d).due || '', planowane_zamkniecie: d.close || '', dni_w_etapie: isOpen(d) ? daysIn(d) : null, zamknieto: d.closedAt || '', powod_przegranej: d.lostReason || '', wlasciciel: d.owner || '', ostatni_kontakt: lastTouch('deal', d).slice(0, 10) })),
+    firmy: firms.map(c => ({ nazwa: c.name, branza: c.industry || '', miasto: c.city || '', domena: c.domain || '', wlasciciel: c.owner || '', ostatni_kontakt: lastTouch('company', c).slice(0, 10) })),
+    kontakty: contacts.map(c => ({ imie_nazwisko: c.name, firma: nameOf('company', c.company) || '', stanowisko: c.role || '', email: c.email || '', telefon: c.phone || '' })),
+    historia: history.map(a => ({ kiedy: a.at, typ: actTitle(a), dotyczy: `${SCHEMA[a.obj] ? SCHEMA[a.obj].one : a.obj}: ${nameOf(a.obj, a.rid) || '?'}`, tresc: String(a.text || '').slice(0, 600) }))
   };
 }
 /* Limit obejmuje też myślenie modelu, dlatego jest dużo wyższy niż długość samej odpowiedzi. */
@@ -8136,7 +8169,7 @@ function aiJson(r) {
 }
 async function callClaude() {
   const c = ctxRec();
-  const system = `Jesteś Hermes, asystentem AI wbudowanym w CRM dla foundera, który sam sprzedaje (B2B, Polska). Odpowiadasz po polsku, krótko i konkretnie, jak doświadczony handlowiec. Opierasz się wyłącznie na danych CRM poniżej; jeśli czegoś w nich nie ma, mówisz to wprost i niczego nie wymyślasz. Kwoty podajesz w zł. Proponując działania, podajesz konkretne zadanie z terminem. Wiadomości email piszesz gotowe do wysłania, w formie „Pan/Pani”, podpisane „${firstName() || '[Twoje imię]'}”. Używasz krótkich list i oszczędnych **pogrubień**. Nie używasz myślników, półpauz ani dywizów jako znaków interpunkcyjnych; zamiast nich stawiasz przecinek, dwukropek albo kropkę.${c ? `\nUżytkownik ma teraz otwarty rekord: ${ctxLabel()}. Pytania bez podanej nazwy dotyczą tego rekordu.` : ''}\n\nDane CRM (JSON):\n${JSON.stringify(crmContext())}`;
+  const system = `Jesteś Hermes, asystentem AI wbudowanym w CRM dla foundera, który sam sprzedaje (B2B, Polska). Odpowiadasz po polsku, krótko i konkretnie, jak doświadczony handlowiec. Opierasz się wyłącznie na danych CRM poniżej; jeśli czegoś w nich nie ma, mówisz to wprost i niczego nie wymyślasz. Każdą kwotę podajesz w jej walucie (pole „waluta”), a sumy w walucie bazowej ${baseCur()}. Gdy listy są skrócone, mówisz o tym, jeśli wpływa to na odpowiedź. Proponując działania, podajesz konkretne zadanie z terminem. Wiadomości email piszesz gotowe do wysłania, w formie „Pan/Pani”, podpisane „${firstName() || '[Twoje imię]'}”. Używasz krótkich list i oszczędnych **pogrubień**. Nie używasz myślników, półpauz ani dywizów jako znaków interpunkcyjnych; zamiast nich stawiasz przecinek, dwukropek albo kropkę.${c ? `\nUżytkownik ma teraz otwarty rekord: ${ctxLabel()}. Pytania bez podanej nazwy dotyczą tego rekordu.` : ''}\n\nDane CRM (JSON):\n${JSON.stringify(crmContext(ai.msgs.filter(m => m.role === 'user').slice(-3).map(m => m.text).join(' ')))}`;
   const messages = [];
   for (const m of ai.msgs) {
     const role = m.role === 'user' ? 'user' : 'assistant';
@@ -8509,7 +8542,7 @@ async function processVoice() {
   vc.text = (vc.text + ' ' + (vc.interim || '')).replace(/\s+/g, ' ').trim(); vc.interim = '';
   if (!vc.text) return;
   vc.data = parseVoice(vc.text, vc.hint); vc.phase = 'review'; vc.aiNote = '';
-  const canAI = !!aiCfg.key || !!(await getSample());
+  const canAI = aiLive() || (!SRV.on && !!(await getSample()));
   vc.aiBusy = canAI; renderVoice();
   if (!canAI) return;
   const snap = vc.text;

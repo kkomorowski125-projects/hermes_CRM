@@ -54,6 +54,16 @@ export function mergeRecord(stored: Record<string, any>, data: Record<string, an
   }
   return { data: out, conflicts };
 }
+/** Pola, na których liczy cała aplikacja. Sprawdzamy tylko zmienione, żeby stary zapis nie blokował poprawy innego pola. */
+const NUMS = ['value', 'mrr'], TEXTS = ['name', 'stage', 'status', 'title', 'owner', 'phase'], DAYS = ['due', 'close', 'closedAt', 'created'];
+export function badField(data: Record<string, any>, stored: Record<string, any> | null) {
+  const empty = (v: unknown) => v === undefined || v === null || v === '';
+  const wrong = (k: string, ok: (v: any) => boolean) => !empty(data[k]) && !ok(data[k]) && !isDeepStrictEqual(data[k], stored?.[k]);
+  return NUMS.find(k => wrong(k, v => typeof v === 'number' && Number.isFinite(v) && v >= 0))
+    || TEXTS.find(k => wrong(k, v => typeof v === 'string'))
+    || DAYS.find(k => wrong(k, v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v) && !Number.isNaN(Date.parse(v))))
+    || (wrong('contacts', v => Array.isArray(v) && v.every(x => typeof x === 'string')) ? 'contacts' : undefined);
+}
 const cursorOf = (recs: Rec[], fallback: string) => recs.reduce((m, r) => (r.updated_at > m ? r.updated_at : m), fallback);
 
 function settingsFor(c: Ctx) {
@@ -89,7 +99,7 @@ export default async function dataRoutes(app: FastifyInstance) {
     const b = (req.body || {}) as { upserts?: any[]; deletes?: any[]; settings?: Record<string, unknown>; prefs?: Record<string, unknown> };
     const ups = Array.isArray(b.upserts) ? b.upserts : [], dels = Array.isArray(b.deletes) ? b.deletes : [];
     if (ups.length + dels.length > 5000) throw bad('too_large', 'Za dużo zmian naraz.');
-    const rejected: { type: string; id: string; reason: string }[] = [];
+    const rejected: { type: string; id: string; reason: string; field?: string }[] = [];
     const conflicts: { type: string; id: string; fields: string[] }[] = [];
     const t = now();
     const own = c.visibility === 'own' && c.role !== 'admin';
@@ -123,6 +133,8 @@ export default async function dataRoutes(app: FastifyInstance) {
           data = m.data;
           if (m.conflicts.length) conflicts.push({ type, id, fields: m.conflicts });
         }
+        const wrong = badField(data, stored);
+        if (wrong) { rejected.push({ type, id, reason: 'invalid', field: wrong }); continue; }
         if (own && PARENTS.includes(type) && ((prev && prev.owner && prev.owner !== c.user.name) || (data.owner && data.owner !== c.user.name))) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
         if (own && type === 'task' && ((prev && !Number(prev.deleted) && await taskForbidden(parseJson<any>(prev.data, {}))) || await taskForbidden(data))) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
         if (type === 'activity' && await parentHidden(data.obj, data.rid)) { rejected.push({ type, id, reason: 'not_owner' }); continue; }
