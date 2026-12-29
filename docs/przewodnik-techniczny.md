@@ -76,7 +76,7 @@ Na ekranie Home przycisk **„Wczytaj przykładowe dane”** wypełnia aplikacj�
 | Baza | Rekordy jako JSON w jednej tabeli, schemat tylko TEXT i INTEGER, żeby działał na SQLite i PostgreSQL | Przy raportach na dużych danych przenieść kluczowe pola do kolumn lub indeksów JSONB w PostgreSQL |
 | Testy | Mocne testy logiki w jsdom i API; brak testów w prawdziwej przeglądarce i testów wizualnych | Dodać kilka scenariuszy Playwright (logowanie, lejek, karta szansy) |
 | PostgreSQL po scaleniu 0.20 | Lokalnie sprawdzony tylko SQLite; PostgreSQL sprawdza CI | Pilnować zielonego CI |
-| Integracje zewnętrzne | Dialer to symulacja, brak płatności | Zależne od decyzji biznesowych, patrz blokery w [roadmapie](roadmapa.md) |
+| Integracje zewnętrzne | Dzwonienie z własnego telefonu bez operatora, brak płatności | Zależne od decyzji biznesowych, patrz blokery w [roadmapie](roadmapa.md) |
 | RODO w szczegółach | Fonty z Google Fonts | Serwować fonty lokalnie |
 
 ## Gałęzie i praca w repozytorium
