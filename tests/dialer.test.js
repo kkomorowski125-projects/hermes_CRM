@@ -51,6 +51,11 @@ ok(d.querySelector('#dl-note').value === 'Decyduje właściciel.', 'notatka zost
 key(d.body, 'Enter');
 ok(calls.length === 3 && E('db.activity.length') === acts0, 'Enter bez wyniku nic nie robi');
 
+/* krótka lista wyników */
+ok(d.querySelectorAll('#dl-res option').length === 8 && d.querySelector('.dl-do .primary-button').disabled, 'siedem wyników na liście rozwijanej, bez wyniku nie da się zapisać');
+chg('#dl-res', 'no'); ok(!!d.querySelector('[data-role="dl-dnc"]') && !d.querySelector('.dl-do .primary-button').disabled, 'nie zainteresowany: pole „Nie dzwonić więcej”');
+chg('#dl-res', ''); ok(E('DIAL.s.pick') === '' && !d.querySelector('[data-role="dl-dnc"]') && d.querySelector('#dl-note').value === 'Decyduje właściciel.', 'zmiana wyniku nie rusza notatki');
+
 /* spotkanie */
 const a = cur();
 key(d.body, '1');
@@ -72,12 +77,12 @@ ok(E(`db.activity.some(x => x.rid === '${b}' && x.outcome === 'Nie odebrano')`) 
 ok(E(`DIAL.s.queue[DIAL.s.queue.length - 1].lid`) === b, 'nieodebrane wraca na koniec listy');
 
 /* poczta głosowa, oddzwonić, zły numer */
-const v = cur(); key(d.body, 'w');
+const v = cur(); key(d.body, '5'); key(d.body, 'Enter');
 ok(E(`db.activity.some(x => x.rid === '${v}' && x.outcome === 'Wiadomość głosowa')`) && !E(`DIAL.s.queue.some(it => it.lid === '${v}')`), 'poczta głosowa zapisana, bez ponowienia');
-const m2 = cur(); click('[data-act="dl-pick"][data-k="later"]'); click('[data-act="dl-when"]:nth-of-type(2)');
+const m2 = cur(); chg('#dl-res', 'later'); click('[data-act="dl-when"]:nth-of-type(2)');
 const w2 = E('DIAL.s.when'); click('[data-act="dl-save"]');
 ok(E(`tasksOf('lead', '${m2}').some(t => !t.done && t.title === 'Oddzwonić' && t.due === '${w2}'.slice(0, 10))`), 'oddzwonić w wybranym terminie');
-const z = cur(); key(d.body, 'r');
+const z = cur(); chg('#dl-res', 'bad'); click('[data-act="dl-save"]');
 ok(E(`find('contact', find('lead', '${z}').contacts[0]).phoneBad`) === true, 'zły numer oznaczony na kontakcie');
 
 /* pomiń: pokazuje kolejną osobę, ale nie dzwoni */
@@ -87,7 +92,9 @@ ok(cur() !== s0 && calls.length === n0 && /^Zadzwoń \+/.test(txt('.dl-tel')), '
 /* nie dzwonić więcej: także gdy ta sama osoba czeka przy innym leadzie */
 const x = cur(), px = E(`find('lead', '${x}').contacts[0]`);
 E(`db.lead.push({ ...find('lead', '${x}'), id: 'tdup' }); DIAL.s.queue.unshift({ lid: 'tdup', cid: '${px}' })`);
-click('[data-act="dl-pick"][data-k="dnc"]'); click('[data-act="dl-save"]');
+chg('#dl-res', 'no');
+{ const c = d.querySelector('[data-role="dl-dnc"]'); c.checked = true; c.dispatchEvent(new w.Event('change', { bubbles: true })); }
+click('[data-act="dl-save"]');
 ok(E(`find('lead', '${x}').status`) === 'Odrzucony' && E(`find('contact', '${px}').noCall`) === true, 'nie dzwonić więcej: lead odrzucony, kontakt wykluczony');
 ok(cur() !== 'tdup' && calls.slice(n0).every(c => c !== tel('tdup')), 'Hermes nie dzwoni do tej osoby przy innym leadzie');
 ok(!E(`dialQueue({ ...dl(), filter: 'open', skipToday: false }).some(it => it.cid === '${px}')`), 'osoba nie trafia do kolejnych sesji');
@@ -95,7 +102,7 @@ ok(!E(`dialQueue({ ...dl(), filter: 'open', skipToday: false }).some(it => it.ci
 /* cofnij: przywraca leada, zadania, kontakt i osobę na ekranie, bez dzwonienia */
 const state0 = id => E(`JSON.stringify([find('lead', '${id}'), find('contact', find('lead', '${id}').contacts[0]), db.task.filter(t => t.rid === '${id}'), db.activity.filter(x => x.rid === '${id}' || x.rid === find('lead', '${id}').contacts[0])])`);
 E('__add(3).forEach(id => DIAL.s.queue.push({ lid: id, cid: id.replace("tl", "tp") }))');
-for (const k of ['r', 'q', '1', '3', '5', '7']) {
+for (const k of ['6', 'q', '1', '2', '3', '4', '5']) {
   const u = cur(), was = state0(u), qn = E('DIAL.s.queue.length'), ln = E('DIAL.s.log.length'), st = E('JSON.stringify(DIAL.s.st)');
   key(d.body, k); if (/\d/.test(k)) key(d.body, 'Enter');
   ok(cur() !== u && state0(u) !== was, `klawisz ${k}: zapisany`);
@@ -112,7 +119,7 @@ ok(E(`db.activity.some(x => x.text === 'Wpis w międzyczasie')`), 'cofnięcie zo
 { const sl = E('dlSlots()'); ok(sl.length <= 4 && new Set(sl.map(t => t.slice(0, 10))).size >= 2, 'propozycje terminów z różnych dni'); }
 
 /* własny termin: tylko w przyszłości */
-{ const u = cur(); key(d.body, '3'); const i = d.querySelector('#dl-at');
+{ const u = cur(); key(d.body, '2'); const i = d.querySelector('#dl-at');
   i.value = '2020-01-01T10:00'; i.dispatchEvent(new w.Event('change', { bubbles: true })); key(d.body, 'Enter');
   ok(cur() === u, 'termin w przeszłości nie przechodzi');
   const at = E('addDays(5)') + 'T14:30'; i.value = at; i.dispatchEvent(new w.Event('change', { bubbles: true }));
@@ -122,8 +129,8 @@ ok(E(`db.activity.some(x => x.text === 'Wpis w międzyczasie')`), 'cofnięcie zo
 
 /* dzwoń po kolei wyłączone: zapis pokazuje następną osobę, ale nie dzwoni */
 { const cb = d.querySelector('.dl-bar [data-k="auto"]'); cb.checked = false; cb.dispatchEvent(new w.Event('change', { bubbles: true }));
-  const cn = calls.length, u = cur(); key(cb, '4');
-  ok(E('DIAL.s.pick') === 'notnow' && /pokaż następną/.test(txt('.dl-save')) && /3 miesiące/.test(txt('.dl-next')), 'skróty działają po kliknięciu przełącznika, widać co się stanie');
+  const cn = calls.length, u = cur(); key(cb, '2'); click('[data-act="dl-when"]:nth-of-type(5)');
+  ok(E('DIAL.s.pick') === 'later' && E('DIAL.s.when') === E('addDays(90)') && /pokaż następną/.test(txt('.dl-save')) && /Oddzwonić/.test(txt('.dl-next')), 'skróty działają po kliknięciu przełącznika, widać co się stanie');
   key(d.body, 'Enter');
   ok(cur() !== u && calls.length === cn && d.querySelector('.dl-tel').classList.contains('primary-button'), 'bez dzwonienia po kolei: zapis nie dzwoni, czeka przycisk Zadzwoń'); }
 click('[data-act="dl-stop"]'); ok(!E('DIAL.s'), 'koniec sesji');
@@ -138,7 +145,7 @@ E(`db.lead = []; __add(3); DIAL.skip.clear(); dlSet({ auto: true })`); E('render
   set(true); ok(!d.querySelector('.dl-row.off') && !d.querySelector('[data-act="dl-start"]').disabled, 'zaznaczenie wszystkich');
   const third = E('dialQueue()[2].lid'); click(`[data-act="dl-one"][data-id="${third}"]`);
   ok(cur() === third && calls.length === 1 && calls[0] === tel(third) && E('DIAL.s.queue.length') === 2, 'słuchawka przy osobie zaczyna sesję od niej');
-  key(d.body, 'q'); key(d.body, 'w'); key(d.body, 'w'); key(d.body, 'w');
+  key(d.body, 'q'); for (let i = 0; i < 3; i++) { key(d.body, '5'); key(d.body, 'Enter'); }
   ok(!E('DIAL.s') && /Podsumowanie/.test(txt('.modal')), 'po ostatniej osobie podsumowanie');
   click('[data-act="toast-act"]');
   ok(!!E('DIAL.s') && !d.querySelector('.modal'), 'cofnięcie ostatniego wyniku wznawia sesję');

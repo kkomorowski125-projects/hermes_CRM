@@ -356,21 +356,18 @@ Strona **Dzwonienie** służy do sesji telefonów z Twojego telefonu, osoba po o
 
 ![Rozmowa w sesji dzwonienia](img/dialer-rozmowa.png)
 
-W trakcie rozmowy masz obok siebie skrypt z imieniem i firmą, notatkę i wyniki. Hermes nie wie, czy ktoś odebrał, dlatego wynik zawsze wybierasz sam.
+W trakcie rozmowy masz po lewej skrypt z imieniem i firmą, a po prawej duże pole na notatkę i listę **Wynik**. Hermes nie wie, czy ktoś odebrał, dlatego wynik zawsze wybierasz sam. Przed zapisem widać, co Hermes zrobi.
 
-**Bez rozmowy** wystarczy jeden klawisz, wynik zapisuje się od razu: Q nie odebrano, W poczta głosowa, E zajęte, R zły numer. Nieodebrane i zajęte wracają raz na koniec listy.
-
-**Po rozmowie** wybierz wynik, w razie potrzeby termin, i naciśnij Enter (z notatki ⌘↵). Hermes przed zapisem pokazuje, co zrobi:
+Najczęstszy przypadek ma osobny przycisk: **Nie odebrano** (klawisz Q) zapisuje się od razu, a osoba wraca raz na koniec listy. Pozostałe wyniki wybierasz z listy albo klawiszem i zapisujesz przyciskiem, Enterem lub ⌘↵:
 
 | Klawisz | Wynik | Co robi Hermes |
 | --- | --- | --- |
-| 1 | Umówione spotkanie | Spotkanie w Kalendarzu z terminów Twojej dostępności, lead w kontakcie |
-| 2 | Wyślij informacje | Lead w kontakcie, krok „Wysłać informacje i zadzwonić po lekturze” za 2 dni |
-| 3 | Oddzwonić | Krok „Oddzwonić” w wybranym dniu |
-| 4 | Nie teraz | Krok „Wrócić z propozycją” za 3 miesiące |
-| 5 | Nie zainteresowany | Lead odrzucony z powodem „Brak potrzeby” |
-| 6 | Nie ta osoba | Numer oznaczony jako błędny, krok: znaleźć właściwą osobę |
-| 7 | Nie dzwonić więcej | Lead odrzucony, osoba wykluczona z kolejnych sesji |
+| 1 | Umówione spotkanie | Spotkanie w Kalendarzu z terminów Twojej dostępności albo we własnym terminie, lead w kontakcie |
+| 2 | Oddzwonić | Zadanie „Oddzwonić” w wybranym terminie, od jutra do 3 miesięcy albo o podanej godzinie |
+| 3 | Wyślij informacje | Zadania: wysłać informacje dziś i zadzwonić za 2 dni |
+| 4 | Nie zainteresowany | Lead odrzucony z powodem „Brak potrzeby”; pole „Nie dzwonić więcej” wyklucza osobę z kolejnych sesji |
+| 5 | Poczta głosowa | Telefon przełożony o 2 dni |
+| 6 | Zły numer lub osoba | Numer oznaczony jako zły, zadanie: znaleźć właściwą osobę i numer |
 
 Pomyłkę cofniesz przyciskiem „Cofnij” nad kartą osoby. Przywraca leada, zadania i spotkanie, o ile nikt nie zmienił ich po zapisie.
 

@@ -1435,35 +1435,32 @@ tr.row:hover td:first-child{box-shadow:inset 2px 0 var(--accent)}
 .dl-id h2{font:600 22px/1.2 var(--ui);letter-spacing:-.01em;margin:0;color:var(--ink)}
 .dl-id p{margin:3px 0 0;color:var(--text-3);font-size:14px}
 .dl-tel{text-decoration:none;height:44px;font-size:15px;white-space:nowrap}
-.dl-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.dl-col{padding:16px 22px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.dl-col+.dl-col{border-left:1px solid var(--border-2)}
-.dl-part{display:flex;flex-direction:column;gap:8px}
-.dl-col h3{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
-.dl-col h4{margin:4px 0 0;font-size:13px;font-weight:500;color:var(--text-3)}
-.dl-script{padding:12px 14px;border-radius:var(--r);background:var(--surface-2);color:var(--ink2);font-size:15px;line-height:1.55;max-height:min(330px,38vh);overflow:auto}
-.dl-hist{margin:0;padding:10px 22px;border-bottom:1px solid var(--border-2);color:var(--text-3);font-size:13px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.dl-hist span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dl-hist b{font-weight:500;color:var(--ink2)}
-.dl-hist .text-button{flex:none}
-#dl-note{font:14px/1.5 var(--ui);resize:vertical;min-height:84px}
-.dl-outs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.dl-o{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--ink2);font:500 14px var(--ui);cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
-.dl-o:hover{border-color:var(--accent)}
-.dl-o.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
-.dl-o.lead{grid-column:1/-1}
-.dl-o kbd,.dl-save kbd,.dl-tel kbd{margin-left:auto;font:500 11px var(--ui);color:var(--text-3);border:1px solid var(--border);border-radius:5px;padding:1px 5px;background:var(--surface-2)}
-.dl-save kbd,.dl-tel.primary-button kbd{margin-left:8px;background:transparent;border-color:currentColor;color:inherit;opacity:.8}
-.dl-when{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dl-id h2 button{padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;text-align:left}
+.dl-id h2 button:hover{color:var(--accent-ink)}
+.dl-id .dl-hist{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.dl-say,.dl-do{padding:18px 22px 22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.dl-say{border-right:1px solid var(--border-2)}
+.dl-body h3{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+.dl-script{color:var(--ink2);font-size:15px;line-height:1.6;max-height:min(430px,52vh);overflow:auto}
+.dl-do #dl-note{flex:1;min-height:210px;padding:12px 14px;font:15px/1.55 var(--ui);resize:vertical}
+.dl-do h3+.fin+h3{margin-top:8px}
+.dl-do select.fin{width:100%;height:40px}
+#dl-extra{display:flex;flex-direction:column;gap:10px}
+#dl-extra:empty{display:none}
+.dl-when{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
 .dl-when .fin{width:auto;height:32px;padding:0 8px;font-size:13px}
 .dl-next{margin:0;color:var(--text-3);font-size:13px}
+.dl-save{display:flex;gap:8px;margin-top:8px;scroll-margin-bottom:16px}
+.dl-save button{height:44px;justify-content:center}
+.dl-save .primary-button{flex:1}
+.dl-save .primary-button[disabled]{opacity:.45;cursor:not-allowed}
+.dl-save kbd,.dl-tel kbd{margin-left:8px;font:500 11px var(--ui);color:var(--text-3);border:1px solid var(--border);border-radius:5px;padding:1px 5px;background:var(--surface-2)}
+.dl-save .primary-button kbd,.dl-tel.primary-button kbd{background:transparent;border-color:currentColor;color:inherit;opacity:.8}
 .dl-undo{display:flex;align-items:center;gap:8px;margin:0;color:var(--text-3);font-size:13px}
 .dl-undo svg{color:var(--success);flex:none}
 .dl-undo b{color:var(--ink2);font-weight:600}
 .dl-undo .text-button{margin-left:4px}
-.dl-save{scroll-margin-bottom:16px}
-.dl-save .primary-button{width:100%;justify-content:center;height:44px}
-.dl-save .primary-button[disabled]{opacity:.45;cursor:not-allowed}
 .dl-up{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 10px 22px;border-top:1px solid var(--border-2);background:var(--surface-2);color:var(--text-3);font-size:13px}
 .dl-up span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dl-up b{color:var(--ink2);font-weight:600}
@@ -1474,7 +1471,7 @@ tr.row:hover td:first-child{box-shadow:inset 2px 0 var(--accent)}
 .dl-sum-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border-2);font-size:14px}
 .dl-sum .hint{margin-top:12px}
 @media (max-width:1180px){.dl-grid{grid-template-columns:1fr}}
-@media (max-width:760px){.dl-bar h1{flex:1}.dl-stats{order:3;flex:1 0 100%}.dl-bar .dl-check{order:4}.dl-all{padding-left:14px}.dl-undo .text-button{min-height:44px}.dl-save{scroll-margin-bottom:104px}.dl-o kbd,.dl-save kbd,.dl-tel kbd{display:none}.dl-row>label{grid-template-columns:auto minmax(0,1fr);padding-left:14px}.dl-row .avatar,.dl-row .dl-last,.dl-row .dl-ph{display:none}.dl-one{width:44px;height:44px}.dl-head{flex-wrap:wrap;padding:16px}.dl-head .avatar{display:none}.dl-tel{width:100%;justify-content:center;order:3}.dl-hist{padding:10px 16px}.dl-body{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px}.dl-col{display:contents}.dl-part{order:1;margin-top:6px}.dl-next,.dl-save{order:2}.dl-part.say{order:3}.dl-o{min-height:44px}.dl-when .fin{height:44px;font-size:16px}.dl-script{max-height:none}#dl-note{font-size:16px}}
+@media (max-width:760px){.dl-bar h1{flex:1}.dl-stats{order:3;flex:1 0 100%}.dl-bar .dl-check{order:4}.dl-all{padding-left:14px}.dl-undo .text-button{min-height:44px}.dl-save kbd,.dl-tel kbd{display:none}.dl-row>label{grid-template-columns:auto minmax(0,1fr);padding-left:14px}.dl-row .avatar,.dl-row .dl-last,.dl-row .dl-ph{display:none}.dl-one{width:44px;height:44px}.dl-head{flex-wrap:wrap;padding:16px}.dl-head .avatar{display:none}.dl-tel{width:100%;justify-content:center;order:3}.dl-body{display:flex;flex-direction:column}.dl-say,.dl-do{padding:14px 16px 16px}.dl-do{order:-1;border-bottom:1px solid var(--border-2)}.dl-say{border-right:0}.dl-do #dl-note{min-height:130px;font-size:16px}.dl-do select.fin{height:44px;font-size:16px}.dl-when .chip-btn{min-height:36px}.dl-when .fin{height:44px;font-size:16px}.dl-script{max-height:none}.dl-save{scroll-margin-bottom:104px}.dl-save button{padding:0 12px}}
 /* -- v0.18: panel boczny w stylu HubSpot, ciemna rama i zwijanie do ikon -- */
 :root{--frame:#1C1D22;--fly:#26272D;--nav-text:#C9CBD3;--nav-icon:#9598A6;--nav-dim:#8C8F9D;--nav-hover:rgba(255,255,255,.06);--nav-on:rgba(255,255,255,.1);--nav-line:rgba(255,255,255,.09);--nav-accent:#AEB2F2}
 html,body{background:var(--frame)}
@@ -9690,18 +9687,16 @@ const DL_DEF = { filter: 'due', mine: true, skipToday: true, retry: true, auto: 
   script: 'Dzień dobry, {imie}? Tu {ja}, firma {moja_firma}.\n\nDzwonię krótko: pomagamy firmom takim jak {firma} szybciej odpowiadać klientom i nie gubić zapytań. Czy to dobry moment na dwie minuty?\n\nPytania:\n• Jak dziś obsługujecie nowe zapytania?\n• Co w tym procesie zabiera najwięcej czasu?\n• Kto poza Panem lub Panią decyduje o takich zmianach?\n\nCel rozmowy: umówić 20 minut na pokaz.' };
 const dl = () => ({ ...DL_DEF, ...(settings.dialer || {}) });
 const dlSet = patch => { settings.dialer = { ...dl(), ...patch }; };
-/* wyniki: klucz, etykieta, klawisz, wynik rozmowy w historii, ton */
+/* Wyniki: klucz, etykieta, klawisz, wynik w historii, ton. Krótka lista rozwijana jak w HubSpot i Close, a szczegóły idą do notatki.
+   „Nie teraz” to Oddzwonić za 3 miesiące, a prośba o niedzwonienie to pole przy „Nie zainteresowany”. */
 const DL_OUT = [
   ['meet', 'Umówione spotkanie', '1', 'Rozmowa odbyta', 'green'],
-  ['info', 'Wyślij informacje', '2', 'Rozmowa odbyta', 'teal'],
-  ['later', 'Oddzwonić', '3', 'Prosi o kontakt później', 'amber'],
-  ['notnow', 'Nie teraz', '4', 'Rozmowa odbyta', 'gray'],
-  ['no', 'Nie zainteresowany', '5', 'Rozmowa odbyta', 'red'],
-  ['wrong', 'Nie ta osoba', '6', 'Rozmowa odbyta', 'gray'],
-  ['dnc', 'Nie dzwonić więcej', '7', 'Rozmowa odbyta', 'red']
+  ['later', 'Oddzwonić', '2', 'Prosi o kontakt później', 'amber'],
+  ['info', 'Wyślij informacje', '3', 'Rozmowa odbyta', 'teal'],
+  ['no', 'Nie zainteresowany', '4', 'Rozmowa odbyta', 'red']
 ];
-/* wyniki bez rozmowy */
-const DL_MISS = { nb: ['Nie odebrano', 'Nie odebrano', 'gray'], vm: ['Poczta głosowa', 'Wiadomość głosowa', 'blue'], busy: ['Zajęte', 'Nie odebrano', 'amber'], bad: ['Zły numer', 'Nie odebrano', 'red'] };
+/* wyniki bez rozmowy: etykieta, wynik w historii, ton, klawisz */
+const DL_MISS = { nb: ['Nie odebrano', 'Nie odebrano', 'gray', 'Q'], vm: ['Poczta głosowa', 'Wiadomość głosowa', 'blue', '5'], bad: ['Zły numer lub osoba', 'Nie odebrano', 'red', '6'] };
 const DIAL = { s: null, timer: null, now: () => Date.now(), skip: new Set(), leaving: 0,
   /* przejście pod tel: nie zamyka aplikacji, więc beforeunload nie pyta wtedy o niewysłane zmiany */
   open: href => { DIAL.leaving = Date.now(); location.href = href; } };
@@ -9733,7 +9728,7 @@ function dialStart(first = '') {
   /* `first`: słuchawka przy osobie na liście, sesja zaczyna się od niej, także gdy była odznaczona */
   const q = dialQueue().filter(it => it.lid === first || !DIAL.skip.has(it.lid)).sort((x, y) => (y.lid === first) - (x.lid === first));
   if (!q.length) { toast('Brak leadów z numerem telefonu na tej liście'); return false; }
-  DIAL.s = { queue: q, total: q.length, conn: null, pick: '', when: '', note: '', t0: DIAL.now(), st: { dialed: 0, talk: 0, meet: 0 }, log: [], tries: {} };
+  DIAL.s = { queue: q, total: q.length, conn: null, pick: '', when: '', note: '', dnc: false, t0: DIAL.now(), st: { dialed: 0, talk: 0, meet: 0 }, log: [], tries: {} };
   state.page = 'dialer';
   dlNext(true);
   render(); window.scrollTo(0, 0);
@@ -9760,7 +9755,7 @@ function dlNext(call) {
   /* w trakcie sesji lead mógł zniknąć albo się zamknąć, a osoba poprosić o niedzwonienie przy innym leadzie */
   const still = x => { const l = find('lead', x.lid), p = find('contact', x.cid); return l && isOpenLead(l) && p && p.phone && !p.phoneBad && !p.noCall; };
   let it; do it = S.queue.shift(); while (it && !still(it));
-  S.conn = null; S.pick = ''; S.when = ''; S.note = '';
+  S.conn = null; S.pick = ''; S.when = ''; S.note = ''; S.dnc = false;
   if (!it) { dialStop(); return; }
   S.conn = { it };
   if (call) dlCall();
@@ -9770,11 +9765,11 @@ const dlTask = l => tasksOf('lead', l.id).filter(t => !t.done && (!t.due || t.du
 function dlPlan(l, title, due, type = 'call') { addPlan('lead', l, title, String(due).slice(0, 10), { type, time: String(due).length > 10 ? String(due).slice(11, 16) : '' }); }
 function dlRecordMiss(it, res, note = '') {
   const S = DIAL.s, l = find('lead', it.lid), p = find('contact', it.cid); if (!l) return;
-  const text = { vm: 'Poczta głosowa.', busy: 'Zajęte.', bad: 'Numer nieczynny albo błędny.' }[res] || 'Nie odebrano.';
+  const text = { vm: 'Poczta głosowa.', bad: 'Zły numer albo nie ta osoba.' }[res] || 'Nie odebrano.';
   logAct('lead', l.id, 'call', note.trim() || text, { outcome: DL_MISS[res][1], who: it.cid, via: 'dialer' });
   if (res === 'bad' && p) p.phoneBad = true;
   const t = dlTask(l), next = addDays(res === 'vm' ? 2 : 1);
-  if (res === 'bad') { if (t) completeTask(t, true); dlPlan(l, 'Znaleźć właściwy numer telefonu', next, 'todo'); }
+  if (res === 'bad') { if (t) completeTask(t, true); dlPlan(l, 'Znaleźć właściwą osobę i numer', next, 'todo'); }
   else if (t && t.type === 'call') t.due = next;
   else if (t || noPlan('lead', l)) dlPlan(l, 'Ponowić telefon', next);
   S.log.unshift({ it, res, label: DL_MISS[res][0], tone: DL_MISS[res][2], at: nowISO() });
@@ -9785,7 +9780,7 @@ function dlUndo(l, p) {
   const now = () => JSON.stringify([find('lead', l.id), p && find('contact', p.id), db.task.filter(mine)]);
   const lead = copy(l), person = p && copy(p), tasks = db.task.filter(mine).map(copy);
   const sess = { ...S, queue: [...S.queue], log: [...S.log], st: { ...S.st }, tries: { ...S.tries } };
-  if (DL_MISS[sess.pick]) sess.pick = '';
+  if (sess.pick === 'nb') sess.pick = '';
   const back = (r, old) => { for (const f of Object.keys(r)) if (!(f in old)) delete r[f]; Object.assign(r, old); };
   let added = new Set(), after = '';
   return {
@@ -9817,7 +9812,7 @@ function dialSave(note = '') {
     dlRecordMiss(it, k, note);
     S.tries[it.lid] = (S.tries[it.lid] || 0) + 1;
     /* ponowienie ma sens, gdy w międzyczasie zadzwonimy do kogoś innego */
-    if (dl().retry && ['nb', 'busy'].includes(k) && S.tries[it.lid] < 2 && S.queue.length) { S.queue.push(it); S.total++; }
+    if (dl().retry && k === 'nb' && S.tries[it.lid] < 2 && S.queue.length) { S.queue.push(it); S.total++; }
   } else {
     const [, label, , outcome, tone] = DL_OUT.find(x => x[0] === k);
     const toStatus = st => { if (l.status === st) return; logAct('lead', l.id, 'stage', `${l.status} → ${st}`); l.status = st; l.statusAt = today; };
@@ -9832,12 +9827,11 @@ function dialSave(note = '') {
       S.st.meet++;
     } else if (k === 'info') { if (l.status === LEAD_NEW()) toStatus(LEAD_TOUCHED()); dlPlan(l, 'Wysłać informacje', today, 'email'); dlPlan(l, 'Zadzwonić po lekturze', addDays(2)); }
     else if (k === 'later') { if (l.status === LEAD_NEW()) toStatus(LEAD_TOUCHED()); dlPlan(l, 'Oddzwonić', S.when || addDays(1)); }
-    else if (k === 'notnow') dlPlan(l, 'Wrócić z propozycją', addDays(90));
-    else if (k === 'no' || k === 'dnc') {
-      toStatus('Odrzucony'); l.disqReason = k === 'no' ? 'Brak potrzeby' : 'Inne'; dropTasks('lead', l.id);
-      if (k === 'dnc' && p) { p.noCall = true; logAct('contact', p.id, 'system', 'Prośba o niedzwonienie. Hermes nie doda tej osoby do kolejnych sesji.'); }
-    } else if (k === 'wrong') { if (p) p.phoneBad = true; dlPlan(l, 'Znaleźć właściwą osobę i numer', addDays(1), 'todo'); }
-    S.log.unshift({ it, res: k, label: k === 'meet' ? `${label}, ${dlWhen(S.when || dlDue(l))}` : label, tone, at: nowISO() });
+    else if (k === 'no') {
+      toStatus('Odrzucony'); l.disqReason = 'Brak potrzeby'; dropTasks('lead', l.id);
+      if (S.dnc && p) { p.noCall = true; logAct('contact', p.id, 'system', 'Prośba o niedzwonienie. Hermes nie doda tej osoby do kolejnych sesji.'); }
+    }
+    S.log.unshift({ it, res: k, label: k === 'meet' ? `${label}, ${dlWhen(S.when || dlDue(l))}` : k === 'no' && S.dnc ? 'Nie dzwonić więcej' : label, tone, at: nowISO() });
   }
   U.saved(); S.undo = U;
   dlNext(dl().auto);
@@ -9904,7 +9898,7 @@ function renderDialSession() {
       <div class="dl-prog" id="dl-prog" role="progressbar" aria-label="Postęp listy" aria-valuemin="0" aria-valuemax="100"><i></i></div>
       <p class="dl-undo" id="dl-undo" role="status" hidden></p>
       <section class="panel" id="dl-conn"></section>
-      <section class="panel" id="dl-logp" hidden><div class="panel-head"><div class="ttl"><h2>Wyniki sesji</h2></div></div><div class="dl-log" id="dl-log"></div></section>
+      <details class="panel dl-more" id="dl-logp" hidden><summary>Wyniki sesji</summary><div class="dl-log" id="dl-log"></div></details>
     </div>`;
   dlPaintConn(); dlPaint();
 }
@@ -9924,39 +9918,46 @@ function dlPaintConn() {
   const { l, p, comp } = dlLabel(S.conn.it); if (!l || !p) return;
   const script = fillTpl(dl().script.replace(/\{ja\}/g, me()).replace(/\{moja_firma\}/g, settings.company || 'naszej firmy'), 'lead', l, p);
   const act = actsOf('lead', l).find(isTouch), c = find('company', l.company), nx = S.queue[0] && dlLabel(S.queue[0]);
-  el.innerHTML = `<div class="dl-head">${avatar(p.name, 'person', 44)}<div class="dl-id"><h2>${esc(p.name)}</h2><p>${esc([p.role, comp, c && c.city].filter(Boolean).join(' · '))}</p></div>
-      <a class="${S.conn.called ? 'ghost-button' : 'primary-button'} dl-tel" href="${esc(telHref(p.phone))}" data-act="dl-call">${ic('phone', 16)}${S.conn.called ? 'Zadzwoń ponownie' : 'Zadzwoń'} ${esc(fmtPhone(p.phone))}<kbd>D</kbd></a></div>
-    <div class="dl-hist"><span>${act ? `<b>${esc(dlLast(l))}</b>${act.text ? ` · ${esc(act.text)}` : ''}` : `<b>Pierwszy kontakt</b> · źródło: ${esc(l.source || 'nieznane')}`}</span><button class="text-button" data-act="open" data-obj="lead" data-id="${l.id}">Karta leada ${ic('arrow', 14)}</button></div>
+  const opt = (v, label) => `<option value="${v}">${esc(label)}</option>`;
+  el.innerHTML = `<div class="dl-head">${avatar(p.name, 'person', 44)}<div class="dl-id"><h2><button type="button" data-act="open" data-obj="lead" data-id="${l.id}" title="Otwórz kartę leada">${esc(p.name)}</button></h2><p>${esc([p.role, comp, c && c.city].filter(Boolean).join(' · '))}</p>
+      <p class="dl-hist">${act ? `${esc(dlLast(l))}${act.text ? `: ${esc(act.text)}` : ''}` : `Pierwszy kontakt, źródło: ${esc(l.source || 'nieznane')}`}</p></div>
+      <a class="${S.conn.called ? 'ghost-button' : 'primary-button'} dl-tel" href="${esc(telHref(p.phone))}" data-act="dl-call" title="${S.conn.called ? 'Zadzwoń ponownie' : 'Zadzwoń'}">${ic('phone', 16)}${S.conn.called ? '<span class="sr">Zadzwoń ponownie</span>' : 'Zadzwoń'} ${esc(fmtPhone(p.phone))}<kbd>D</kbd></a></div>
     <div class="dl-body">
-      <div class="dl-col">
-        <div class="dl-part say"><h3>Skrypt</h3><div class="dl-script" tabindex="0" role="region" aria-label="Skrypt rozmowy">${esc(script).replace(/\n/g, '<br>')}</div></div>
-        <div class="dl-part"><h3><label for="dl-note">Notatka</label></h3><textarea id="dl-note" class="fin" rows="3" placeholder="Potrzeba, budżet, kto decyduje">${esc(S.note)}</textarea></div>
-      </div>
-      <div class="dl-col" id="dl-out"></div>
+      <section class="dl-say"><h3>Skrypt</h3><div class="dl-script" tabindex="0" role="region" aria-label="Skrypt rozmowy">${esc(script).replace(/\n/g, '<br>')}</div></section>
+      <section class="dl-do">
+        <h3><label for="dl-note">Notatka</label></h3>
+        <textarea id="dl-note" class="fin" placeholder="Co ustaliliście? Potrzeba, budżet, kto decyduje">${esc(S.note)}</textarea>
+        <h3><label for="dl-res">Wynik</label></h3>
+        <select id="dl-res" class="fin" data-role="dl-res"><option value="">Wybierz wynik</option>
+          <optgroup label="Po rozmowie">${DL_OUT.map(([v, label]) => opt(v, label)).join('')}</optgroup>
+          <optgroup label="Bez rozmowy">${Object.entries(DL_MISS).map(([v, [label]]) => opt(v, label)).join('')}</optgroup></select>
+        <div id="dl-extra"></div>
+        <div class="dl-save"><button type="button" class="ghost-button" data-act="dl-pick" data-k="nb">Nie odebrano<kbd>Q</kbd></button><button type="button" class="primary-button" data-act="dl-save"></button></div>
+      </section>
     </div>
     <div class="dl-up"><span>${nx ? `Następnie: <b>${esc(nx.name)}</b> · ${esc(nx.comp)}` : 'To ostatnia osoba na liście'}</span><button class="ghost-button sm" data-act="dl-skipone">Pomiń</button></div>`;
   dlPaintOut();
 }
 /* co Hermes zrobi po zapisie: handlowiec widzi to przed kliknięciem */
 const DL_THEN = {
-  meet: 'Spotkanie trafi do Kalendarza i na kartę leada.', info: 'Zadania: wysłać informacje dziś i zadzwonić za 2 dni.', later: 'Dodam zadanie „Oddzwonić” w tym terminie.',
-  notnow: 'Przypomnę o tej osobie za 3 miesiące.', no: 'Odrzucę leada, powód: brak potrzeby.', wrong: 'Oznaczę numer jako zły i dodam zadanie, żeby znaleźć właściwą osobę.', dnc: 'Odrzucę leada i nie zaproponuję już tej osoby.'
+  meet: 'Spotkanie trafi do Kalendarza i na kartę leada.', later: 'Dodam zadanie „Oddzwonić” w tym terminie.', info: 'Dodam zadania: wysłać informacje dziś i zadzwonić za 2 dni.', no: 'Odrzucę leada, powód: brak potrzeby.',
+  nb: 'Przełożę telefon na jutro.', vm: 'Przełożę telefon o 2 dni.', bad: 'Oznaczę numer jako zły i dodam zadanie, żeby znaleźć właściwą osobę.'
 };
+/** Część zależna od wyniku: termin, skutek zapisu i przycisk. Notatka i lista wyników zostają na miejscu. */
 function dlPaintOut() {
-  const S = DIAL.s, el = document.getElementById('dl-out'); if (!S || !el || !S.conn) return;
-  const btn = (k, label, key, tone, cls = '') => `<button type="button" class="dl-o${cls}${S.pick === k ? ' on' : ''}" data-act="dl-pick" data-k="${k}"${DL_MISS[k] ? '' : ` aria-pressed="${S.pick === k}"`}><i class="dot" style="background:${TONE[tone]}"></i>${esc(label)}<kbd>${key}</kbd></button>`;
-  let extra = '';
-  const other = min => `<label class="sr" for="dl-at">Inny termin</label><input type="datetime-local" id="dl-at" class="fin" data-role="dl-at" title="Inny termin" min="${min}"${S.when.length > 10 ? ` value="${S.when}"` : ''}>`;
+  const S = DIAL.s, el = document.getElementById('dl-extra'); if (!S || !el || !S.conn) return;
+  const other = `<label class="sr" for="dl-at">Inny termin</label><input type="datetime-local" id="dl-at" class="fin" data-role="dl-at" title="Inny termin" min="${nowISO()}"`;
   const chip = (v, lb) => `<button type="button" class="chip-btn sm${v === S.when ? ' on' : ''}" data-act="dl-when" data-v="${v}">${esc(lb)}</button>`;
-  if (S.pick === 'meet') { const sl = dlSlots(); if (!S.when) S.when = sl[0]; extra = `<h4>Kiedy spotkanie?</h4><div class="dl-when">${sl.map(t => chip(t, dlWhen(t))).join('')}${other(nowISO())}</div>`; }
-  if (S.pick === 'later') { if (!S.when) S.when = addDays(1); extra = `<h4>Kiedy oddzwonić?</h4><div class="dl-when">${[['Jutro', 1], ['Za 3 dni', 3], ['Za tydzień', 7], ['Za miesiąc', 30]].map(([lb, n]) => chip(addDays(n), lb)).join('')}${other(nowISO())}</div>`; }
-  el.innerHTML = `<h3>Jak poszło?</h3>
-    <h4>Bez rozmowy, zapisuje od razu</h4>
-    <div class="dl-outs">${Object.entries(DL_MISS).map(([k, [label, , tone]], i) => btn(k, label, 'QWER'[i], tone)).join('')}</div>
-    <h4>Po rozmowie</h4>
-    <div class="dl-outs">${DL_OUT.map(([k, label, key, , tone], i) => btn(k, label, key, tone, i ? '' : ' lead')).join('')}</div>${extra}
-    ${S.pick ? `<p class="dl-next" role="status">${DL_THEN[S.pick]}</p>
-    <div class="dl-save"><button class="primary-button" data-act="dl-save">${!S.queue.length ? 'Zapisz i zakończ' : dl().auto ? 'Zapisz i dzwoń dalej' : 'Zapisz i pokaż następną osobę'}<kbd>Enter</kbd></button></div>` : ''}`;
+  let list = [];
+  if (S.pick === 'meet') list = dlSlots().map(t => [t, dlWhen(t)]);
+  if (S.pick === 'later') list = [['Jutro', 1], ['Za 3 dni', 3], ['Za tydzień', 7], ['Za miesiąc', 30], ['Za 3 miesiące', 90]].map(([lb, n]) => [addDays(n), lb]);
+  if (list.length && !S.when) S.when = list[0][0];
+  el.innerHTML = (list.length ? `<div class="dl-when" role="group" aria-label="Termin">${list.map(([v, lb]) => chip(v, lb)).join('')}${other}${S.when.length > 10 ? ` value="${S.when}"` : ''}></div>` : '') +
+    (S.pick === 'no' ? `<label class="dl-check"><input type="checkbox" data-role="dl-dnc"${S.dnc ? ' checked' : ''}><span><b>Nie dzwonić więcej do tej osoby</b></span></label>` : '') +
+    (S.pick ? `<p class="dl-next" role="status">${DL_THEN[S.pick]}</p>` : '');
+  const sel = document.getElementById('dl-res'), b = document.querySelector('#dl-conn [data-act="dl-save"]');
+  if (sel) sel.value = S.pick;
+  if (b) { b.disabled = !S.pick; b.innerHTML = `${!S.queue.length ? 'Zapisz i zakończ' : dl().auto ? 'Zapisz i dzwoń dalej' : 'Zapisz i pokaż następną'}<kbd>⌘↵</kbd>`; }
 }
 function dialSummary(S) {
   const mins = Math.max(1, Math.round((DIAL.now() - S.t0) / 6e4));
@@ -9968,13 +9969,12 @@ function dialSummary(S) {
 }
 
 /* ---- zdarzenia ---- */
-/** Wybór wyniku. Bez rozmowy nie ma czego uzupełniać, więc zapisuje się od razu; pomyłkę naprawia „Cofnij”. */
-function dlPick(k) {
+/** Wybór wyniku z listy albo klawiszem. „Nie odebrano” z przycisku i klawisza Q (`now`) zapisuje się od razu; pomyłkę naprawia „Cofnij”. */
+function dlPick(k, now) {
   const S = DIAL.s; if (!S || !S.conn) return;
-  S.pick = S.pick === k ? '' : k; S.when = '';
-  if (S.pick && DL_MISS[k]) { const n = document.getElementById('dl-note'); dialSave(n ? n.value : ''); return; }
+  S.pick = k; S.when = ''; S.dnc = false;
+  if (now) { const n = document.getElementById('dl-note'); dialSave(n ? n.value : ''); return; }
   dlPaintOut();
-  const b = document.querySelector(`#dl-out [data-k="${k}"]`); if (b) b.focus({ preventScroll: true });
   const v = document.querySelector('.dl-save'); if (v && v.scrollIntoView) v.scrollIntoView({ block: 'nearest' });
 }
 document.addEventListener('toggle', e => { const n = e.target.dataset && e.target.dataset.d; if (n && e.target.matches('.dl-more')) DIAL['open' + n] = e.target.open; }, true);
@@ -9989,7 +9989,7 @@ document.addEventListener('click', e => {
     case 'dl-one': dialStart(t.dataset.id); break;
     case 'dl-stop': dialStop(); break;
     case 'dl-call': if (S) { dlCall(); renderMain(); } break;
-    case 'dl-pick': dlPick(t.dataset.k); break;
+    case 'dl-pick': dlPick(t.dataset.k, true); break;
     case 'dl-when': if (S) { S.when = t.dataset.v; dlPaintOut(); } break;
     case 'dl-save': { const n = document.getElementById('dl-note'); dialSave(n ? n.value : ''); break; }
     case 'dl-skipone': if (S && S.conn) { dlNext(false); if (DIAL.s) renderMain(); } break;
@@ -9998,9 +9998,11 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const r = e.target.dataset && e.target.dataset.role; if (!r || !r.startsWith('dl-')) return;
   if (r === 'dl-opt') { dlSet({ [e.target.dataset.k]: e.target.checked }); if (DIAL.s) { save(); dlPaintOut(); } else renderMain(); }
+  if (r === 'dl-res') dlPick(e.target.value);
+  if (r === 'dl-dnc' && DIAL.s) DIAL.s.dnc = e.target.checked;
   if (r === 'dl-all') { dialQueue().forEach(it => e.target.checked ? DIAL.skip.delete(it.lid) : DIAL.skip.add(it.lid)); renderMain(); }
   /* bez odświeżania pola, żeby nie przerywać wpisywania daty */
-  if (r === 'dl-at' && DIAL.s && e.target.value) { DIAL.s.when = e.target.value; document.querySelectorAll('#dl-out .dl-when .chip-btn').forEach(b => b.classList.toggle('on', b.dataset.v === e.target.value)); }
+  if (r === 'dl-at' && DIAL.s && e.target.value) { DIAL.s.when = e.target.value; document.querySelectorAll('#dl-extra .dl-when .chip-btn').forEach(b => b.classList.toggle('on', b.dataset.v === e.target.value)); }
   if (r === 'dl-skip') { const id = e.target.dataset.id; e.target.checked ? DIAL.skip.delete(id) : DIAL.skip.add(id); renderMain(); }
   if (r === 'dl-script') { dlSet({ script: e.target.value }); save(); toast('Zapisano skrypt'); }
 });
@@ -10014,8 +10016,8 @@ document.addEventListener('keydown', e => {
   if (inField || e.metaKey || e.ctrlKey || e.altKey) return;
   if (!S.conn) return;
   if (e.key.toLowerCase() === 'd') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) { dlCall(); renderMain(); } return; }
-  const o = DL_OUT.find(x => x[2] === e.key), m = ['nb', 'vm', 'busy', 'bad'][['q', 'w', 'e', 'r'].indexOf(e.key.toLowerCase())];
-  if (o || m) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) dlPick(o ? o[0] : m); }
+  const key = e.key.toUpperCase(), hit = (DL_OUT.find(x => x[2] === key) || [])[0] || Object.keys(DL_MISS).find(m => DL_MISS[m][3] === key);
+  if (hit) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) dlPick(hit, hit === 'nb'); }
   else if (e.key === 'Enter' && S.pick) { e.preventDefault(); e.stopPropagation(); const n = document.getElementById('dl-note'); dialSave(n ? n.value : ''); }
 }, true);
 
