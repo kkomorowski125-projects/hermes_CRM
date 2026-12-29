@@ -39,6 +39,7 @@ const mm = reduce => w => { w.matchMedia = q => ({ matches: reduce && /reduce/.t
   ok(d.querySelector('#dock.show .dz.won') && d.querySelector('#dock.show .dz.lost'), 'przeciąganie: pojawiają się strefy Wygrana i Przegrana');
   const over = fire(d.querySelector('#dock .dz.won'), 'dragover', openId);
   ok(over.defaultPrevented && d.querySelector('#dock .dz.won').classList.contains('over'), 'strefa Wygrana przyjmuje kartę i podświetla się');
+  E('settings.targetSet = true; renderSide()');
   const att0 = E('pct(sum(wonIn(db.deal)), settings.target) || 0');
   fire(d.querySelector('#dock .dz.won'), 'drop', openId);
   fire(d.body, 'dragend', openId);
@@ -127,7 +128,7 @@ const mm = reduce => w => { w.matchMedia = q => ({ matches: reduce && /reduce/.t
   const b2 = d.querySelector('.trow:not(.done) .tcheck:not([data-id^="r:"])'), id2 = b2.dataset.id;
   click(b2);
   ok(E(`taskById('${id2}').done`) === true && !d.querySelector('.completing'), 'ograniczony ruch: zadanie zamyka się od razu');
-  E("closeModal(); state.page='pipeline'; state.pView='deal'; render(); setStage(find('deal','d3'),'Wygrana')");
+  E("closeModal(); settings.targetSet = true; state.page='pipeline'; state.pView='deal'; render(); setStage(find('deal','d3'),'Wygrana')");
   ok(!d.querySelector('#fx .fx-burst') && !d.querySelector('.landed'), 'ograniczony ruch: bez animacji wygranej');
   ok(/%/.test(txt('.side-bottom .target > b')) && !d.querySelector('.fx-plus'), 'ograniczony ruch: liczby od razu w nowej wartości, bez „+1”');
   done(errs);

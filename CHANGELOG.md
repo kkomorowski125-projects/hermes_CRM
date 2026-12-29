@@ -14,6 +14,9 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Symulacja dialera równoległego, wybór trybu i przykładowa lista 40 firm. Leady z tej listy zostają w bazie, ale Hermes nie dodaje ich do dzwonienia.
 
 ### Zmienione
+- **Prostsze menu:** Home, Leady, Szanse, Klienci, Zadania i Kalendarz. Projekty, Abonamenty, Zespół i Analityka pojawiają się, gdy są potrzebne, a Dzwonienie otwiera przycisk w Leadach i Zadaniach. Wszystko jest też w wyszukiwarce `⌘K`.
+- Firmy i Kontakty są pod jedną pozycją „Klienci”.
+- Cel sprzedaży widać w panelu dopiero po ustawieniu.
 - **Dzwonienie** to prosta sesja z Twojego telefonu. Start otwiera połączenie z pierwszą osobą, a zapis wyniku od razu z kolejną. Klawisz D dzwoni ponownie, „Zapisz i zakończ” kończy sesję.
 - „Opiekun” nazywa się teraz **„Właściciel”**.
 - Historia aktywności: co zrobiono, z jakim efektem, z kim i o której. Zadanie i jego wynik to jeden wpis, a zmiany etapu są mniej widoczne.

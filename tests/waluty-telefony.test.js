@@ -20,6 +20,7 @@ ok(/2\s100\s€/.test(txt('.rh-kpis')) && /≈ 8\s925\szł/.test(txt('.rh-kpis')
 click('[data-act="go"][data-page="settings"]');
 chg('[data-rate="EUR"]', '4,5');
 ok(E("rate('EUR')") === 4.5 && Math.round(E("vb(find('lead','l2'))")) === 9450, 'zmiana kursu przelicza sumy');
+E('settings.targetSet = true');
 chg('[data-setting="currency"]', 'EUR');
 ok(E('baseCur()') === 'EUR' && E("find('deal','d1').cur") === 'PLN' && E("find('lead','l2').cur") === 'EUR' && Math.round(E("vb(find('deal','d1'))")) === 12000, 'zmiana waluty podstawowej: rekordy zachowują swoje waluty');
 ok(/€/.test(txt('.side-bottom')), 'cel w menu w nowej walucie');

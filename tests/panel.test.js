@@ -4,15 +4,30 @@ const w = boot();
 const { d, errs, click, key, E } = kit(w);
 click('[data-act="demo-quick"]');
 
-// 0.22: Home osobno, sekcje CRM, Sales Activities i Projects, bez Ustawień w menu
-const items = [...d.querySelectorAll('#side .nav a')].map(a => a.textContent.replace(/\d+/g, '').trim());
+// 0.34: sześć stałych pozycji, reszta po pierwszym użyciu
+const CORE = ['Home', 'Leady', 'Szanse', 'Klienci', 'Zadania', 'Kalendarz'];
+const w0 = boot(), k0 = kit(w0), m0 = () => [...k0.d.querySelectorAll('#side .nav a')].map(a => a.dataset.label).join('|');
+ok(m0() === CORE.join('|') && !k0.d.querySelector('#side .nav-sep'), 'nowa osoba widzi sześć pozycji: ' + m0());
+ok(!k0.d.querySelector('#side .target'), 'cel sprzedaży dopiero po ustawieniu');
+k0.E("db.project.push({ id: 'j1', name: 'Wdrożenie', phase: phaseNames()[0], status: 'Aktywny', contacts: [], created: today, mrr: 0 }); render()");
+ok(m0() === [...CORE, 'Projekty'].join('|') && !!k0.d.querySelector('#side .nav-sep'), 'Projekty po pierwszym projekcie');
+k0.E('db.project[0].mrr = 500; render()');
+ok(m0() === [...CORE, 'Projekty', 'Abonamenty'].join('|'), 'Abonamenty po pierwszej opłacie miesięcznej');
+k0.E("db.deal.push({ id: 'd1', name: 'Test', stage: 'Wygrana', closedAt: today, value: 100, contacts: [], created: today }); settings.targetSet = true; render()");
+ok(m0().endsWith('|Analityka') && !!k0.d.querySelector('#side .target'), 'Analityka po pierwszej zamkniętej szansie, cel po ustawieniu');
+k0.E('db.project = []; db.deal = []; state.page = \'analytics\'; render()');
+ok(m0().endsWith('|Analityka'), 'otwarty moduł ma swoją pozycję');
+k0.E('openCmd()');
+ok(['Projekty', 'Abonamenty', 'Analityka', 'Dzwonienie', 'Kontakty'].every(x => k0.d.querySelector('#modalLayer, .cmd, body').textContent.includes(x)), 'wyszukiwarka otwiera także ukryte moduły');
+
+const items = [...d.querySelectorAll('#side .nav a')].map(a => a.dataset.label);
 ok(items[0] === 'Home' && d.querySelector('#side .nav a').dataset.home === '1', 'Home na samej górze');
-ok(!!d.querySelector('#side .nav-sep.home-sep'), 'Home oddzielony mocniejszą linią');
-ok([...d.querySelectorAll('#side .nav-sec')].map(x => x.textContent).join('|') === 'CRM|Sales Activities|Projects', 'trzy sekcje: CRM, Sales Activities, Projects');
-ok(['Kontakty', 'Firmy', 'Leady', 'Szanse'].every((x, i) => items[1 + i] === x), 'w CRM kontakty, firmy, leady i szanse');
-ok(['Zadania', 'Kalendarz', 'Dzwonienie'].every((x, i) => items[5 + i] === x), 'w Sales Activities zadania, kalendarz i dzwonienie');
-ok(items[8] === 'Projekty' && items[9].startsWith('Abonamenty'), 'Projekty razem z Abonamentami');
+ok(CORE.every((x, i) => items[i] === x) && ['Projekty', 'Abonamenty', 'Zespół', 'Analityka'].every(x => items.includes(x)), 'z danymi: stałe pozycje, a pod nimi używane moduły');
 ok(!items.includes('Ustawienia') && !items.includes('Tablice'), 'bez Ustawień i Tablic w menu');
+E("goObj('contact'); render()");
+ok(d.querySelector('#side .nav a.on').dataset.label === 'Klienci' && !!d.querySelector('main [data-act="go-obj"][data-obj="company"][aria-pressed="false"]'), 'Kontakty są w Klientach, z przełącznikiem na Firmy');
+E("goObj('lead'); render()");
+ok(!!d.querySelector('main [data-act="go"][data-page="dialer"]'), 'Dzwonienie otwiera przycisk w Leadach');
 click('[data-act="go-obj"][data-obj="company"]');
 ok(E('state.page') === 'list' && E('state.obj') === 'company', 'Firmy otwierają listę');
 ok(d.querySelector('[data-act="go-obj"][data-obj="company"]').classList.contains('on'), 'pozycja podświetlona');

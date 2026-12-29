@@ -51,7 +51,7 @@ Elementy, które na telefonie wychodzą poza ekran celowo, takie jak przewijany 
    - email (nie „mail”, „e-mail”);
    - przykładowe dane (nie „dane demo”);
    - Profil i ustawienia (nie „Ustawienia”).
-5. **Po polsku, chyba że angielskie słowo jest nazwą własną albo branżowym standardem.** Zostają: Home, Pipeline, Sales Activities, Projects i Ask Hermes AI (decyzja właściciela produktu), MRR, ARR, ICP, SDR, follow-up. Odpadają: go-live, kick-off, delivery, churn, vs.
+5. **Po polsku, chyba że angielskie słowo jest nazwą własną albo branżowym standardem.** Zostają: Home, Pipeline i Ask Hermes AI (decyzja właściciela produktu), MRR, ARR, ICP, SDR, follow-up. Odpadają: go-live, kick-off, delivery, churn, vs.
 6. **Kropka bez wykrzyknika.** Gratulacje pokazuje animacja, a nie znak interpunkcyjny.
 7. **Przyciski mówią, co się stanie:** czasownik w trybie rozkazującym i obiekt („Zapisz krok”, „Konwertuj na szansę”). Zadania w danych zapisujemy bezokolicznikiem („Zadzwonić i zbadać potrzebę”).
 8. **Tekst musi się zmieścić.**
@@ -66,7 +66,7 @@ Test `tests/jezyk-0.25.test.js` pilnuje zasad 1, 2, 4, 5 i 6, żeby błędy nie 
 
 ## Świadomie bez zmian
 
-- **„Ask Hermes AI”, Home, Pipeline, Sales Activities, Projects.** To angielskie nazwy wybrane przez właściciela produktu. Jeśli interfejs ma być w całości po polsku, wystarczy zmienić je w jednym miejscu: w panelu bocznym.
+- **„Ask Hermes AI”, Home, Pipeline.** To angielskie nazwy wybrane przez właściciela produktu. Jeśli interfejs ma być w całości po polsku, wystarczy zmienić je w jednym miejscu: w panelu bocznym.
 - **Powód przegranej „Cisza / brak decyzji”.** To wartość zapisana w danych i statystykach. Zmiana nazwy rozbiłaby historię powodów na dwie pozycje.
 - **Fazy i szablony zapisane przez użytkownika.** Nowe nazwy domyślne („Start”, „Follow-up po ofercie”) dostają nowi użytkownicy i świeże przykładowe dane. Istniejących ustawień nie nadpisujemy.
 - **Wielokropek w długich nazwach na listach i kartach.** Pełna nazwa jest na karcie rekordu i w podpowiedzi.

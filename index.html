@@ -3674,13 +3674,21 @@ const daysIn = d => Math.max(0, -dayDiff(d.stageAt || d.created || today));
 
 /* ================= shell ================= */
 /* 0.22: Home osobno, potem sekcje CRM, Sales Activities i Projects; Ustawienia są w profilu (dół panelu) */
+/* 0.34: w menu jest to, czego używasz. Sześć stałych pozycji, a reszta pojawia się z pierwszymi danymi
+   (projekt, abonament, zamknięta szansa, druga osoba). Wszystko jest też zawsze w wyszukiwarce ⌘K. */
 const NAV = [
-  ['overview', 'Home', 'home'], ['sep', 'home-sep'],
-  ['sec', 'CRM'], ['obj', 'contact'], ['obj', 'company'], ['obj', 'lead'], ['obj', 'deal'], ['sep'],
-  ['sec', 'Sales Activities'], ['tasks', 'Zadania', 'tasks'], ['calendar', 'Kalendarz', 'meet'], ['dialer', 'Dzwonienie', 'phone'], ['sep'],
-  ['sec', 'Projects'], ['obj', 'project'], ['subs', 'Abonamenty', 'repeat'], ['sep'],
-  ['team', 'Zespół', 'users'], ['analytics', 'Analityka', 'chart']
+  ['overview', 'Home', 'home'], ['obj', 'lead'], ['obj', 'deal'], ['clients', 'Klienci', 'building'],
+  ['tasks', 'Zadania', 'tasks'], ['calendar', 'Kalendarz', 'meet'], ['sep'],
+  ['obj', 'project'], ['subs', 'Abonamenty', 'repeat'], ['team', 'Zespół', 'users'], ['analytics', 'Analityka', 'chart']
 ];
+const NAV_WHEN = {
+  project: () => db.project.some(p => !isSub(p)) || objOn('project'),
+  subs: () => db.project.some(p => isSub(p) || Number(p.mrr) > 0) || state.page === 'subs',
+  team: () => ownerList().length > 1,
+  analytics: () => db.deal.some(d => CLOSED.includes(d.stage)) || state.page === 'analytics'
+};
+const navShown = k => !NAV_WHEN[k] || NAV_WHEN[k]();
+const clientsObj = () => !db.company.length && db.contact.length ? 'contact' : 'company';
 const BOARD_OBJS = ['lead', 'deal', 'project'];
 const objView = o => BOARD_OBJS.includes(o) ? (((settings.objView || {})[o]) === 'list' ? 'list' : 'board') : 'list';
 const objOn = o => (state.page === 'list' && state.obj === o) || (state.page === 'pipeline' && (state.pView || 'deal') === o) || (state.page === 'record' && state.rec && state.rec.obj === o);
@@ -3688,6 +3696,9 @@ function goObj(o) {
   state.queue = null; state.obj = o; state.q = ''; state.rec = null; state.picker = null; openRec = null;
   if (objView(o) === 'board') { state.page = 'pipeline'; state.pView = o; } else state.page = 'list';
 }
+/* Klienci: firmy i osoby pod jedną pozycją menu */
+const clientsToggle = o => o !== 'company' && o !== 'contact' ? '' : `<div class="seg" role="group" aria-label="Klienci">${['company', 'contact'].map(x => `<button data-act="go-obj" data-obj="${x}" aria-pressed="${x === o}">${ic(SCHEMA[x].icon, 15)}${SCHEMA[x].many}</button>`).join('')}</div>`;
+const dialButton = () => db.lead.some(l => isOpenLead(l) && contactsOf(l).some(c => c.phone)) ? `<button class="ghost-button" data-act="go" data-page="dialer" title="Dzwoń do leadów po kolei">${ic('phone', 16)}Dzwonienie</button>` : '';
 function viewToggle(o) {
   if (!BOARD_OBJS.includes(o)) return '';
   const v = objView(o);
@@ -3704,9 +3715,9 @@ function renderSide() {
   const link = (page, label, icon, extra = '', on = false, em = '') => `<a href="#" data-act="go" data-page="${page}"${extra} data-label="${esc(label)}"${on ? ' class="on" aria-current="page"' : ''}>${ic(icon)}<span class="nav-t">${esc(label)}</span>${em}</a>`;
   $('#side').innerHTML = `
     <div class="side-head"><button class="brand" data-act="go" data-page="overview" data-label="Hermes">${LOGO}<span class="brand-t">Hermes<i>.</i></span></button><button class="side-collapse" data-act="side-toggle" data-label="Rozwiń panel  [" aria-label="${min ? 'Rozwiń panel' : 'Zwiń panel'}" aria-expanded="${!min}"${min ? '' : ' title="Zwiń panel ( [ )"'}>${ic(min ? 'expand' : 'collapse', 18)}<span class="sr">${min ? 'Rozwiń panel' : 'Zwiń panel'}</span></button></div>
-    <nav class="nav" aria-label="Nawigacja">${NAV.filter(n => n[0] !== 'team' || ownerList().length > 1).map(n => {
-      if (n[0] === 'sep') return `<span class="nav-sep${n[1] ? ' ' + n[1] : ''}" role="separator"></span>`;
-      if (n[0] === 'sec') return `<p class="nav-sec" aria-hidden="true">${esc(n[1])}</p>`;
+    <nav class="nav" aria-label="Nawigacja">${NAV.filter(n => navShown(n[0] === 'obj' ? n[1] : n[0])).filter((n, i, L) => n[0] !== 'sep' || i < L.length - 1).map(n => {
+      if (n[0] === 'sep') return '<span class="nav-sep" role="separator"></span>';
+      if (n[0] === 'clients') { const on = objOn('company') || objOn('contact'); return `<a href="#" data-act="go-obj" data-obj="${clientsObj()}" data-label="${n[1]}"${on ? ' class="on" aria-current="page"' : ''}>${ic(n[2])}<span class="nav-t">${n[1]}</span><em title="Firmy">${db.company.length || db.contact.length}</em></a>`; }
       if (n[0] === 'obj') {
         const o = n[1], act = objOn(o);
         return `<a href="#" data-act="go-obj" data-obj="${o}" data-label="${esc(SCHEMA[o].many)}"${act ? ' class="on" aria-current="page"' : ''}>${ic(SCHEMA[o].icon)}<span class="nav-t">${SCHEMA[o].many}</span><em title="${isRec(o) ? (o === 'project' ? 'Aktywne' : 'Otwarte') : 'Wszystkie'}">${navCount(o)}</em></a>`;
@@ -3715,8 +3726,8 @@ function renderSide() {
     }).join('')}</nav>
     <div class="side-bottom">
       <button class="side-help" data-act="help" data-label="Pomoc i skróty">${ic('help', 18)}<span>Pomoc i skróty</span><kbd>?</kbd></button>
-      <div class="target"><span><b>Cel: ${esc(monthName())}</b><small>${kzl(won)} z ${kzlC(settings.target)}</small></span><b>${att}%</b></div>
-      <div class="progress" title="Cel: ${att}%"><i style="width:${Math.min(100, att)}%"></i></div>
+      ${settings.targetSet ? `<div class="target"><span><b>Cel: ${esc(monthName())}</b><small>${kzl(won)} z ${kzlC(settings.target)}</small></span><b>${att}%</b></div>
+      <div class="progress" title="Cel: ${att}%"><i style="width:${Math.min(100, att)}%"></i></div>` : ''}
       ${SRV.on ? `<p class="side-sync"><small id="syncState" data-st="${readOnly() ? 'readonly' : SRV.status}">${SYNC_LABEL[readOnly() ? 'readonly' : SRV.status]}</small></p>` : ''}
       <a href="#" class="profile" data-act="go" data-page="settings" data-label="${esc(settings.userName.trim() || 'Profil')}" title="Profil i ustawienia" aria-label="Profil i ustawienia"${state.page === 'settings' ? ' aria-current="page"' : ''}><span class="profile-avatar">${settings.userName.trim() ? esc(initials(settings.userName, true)) : ic('person', 17)}</span><span><b>${esc(settings.userName.trim() || 'Twoje imię')}</b><small>${SRV.on && SRV.s ? esc(SRV.s.roleLabel) : settings.userName.trim() ? 'Właściciel konta' : 'Uzupełnij profil'}</small></span></a>
     </div>`;
@@ -4820,8 +4831,8 @@ function renderTasks() {
   const L = taskList(), all = allTasks(), open = all.filter(t => !t.done);
   const lateN = open.filter(t => t.due && t.due < today).length, todayN = open.filter(t => t.due === today).length;
   const canQueue = state.tView !== 'done' && L.length > 0;
-  main.innerHTML = heading({ eyebrow: `${todayN + lateN} na dziś${lateN ? ` · ${lateN} po terminie` : ''}`, title: 'Zadania', accent: '.', sub: 'Zadania z leadów, szans i projektów w jednym miejscu. Uruchom kolejkę i przejdź przez nie po kolei.',
-    actions: `<button class="ghost-button" data-act="add" data-obj="task">${ic('plus', 16)}Nowe zadanie</button><button class="primary-button" data-act="q-start"${canQueue ? '' : ' disabled'} title="Przejdź przez zadania z tego widoku jedno po drugim">${ic('play', 15)}Rozpocznij kolejkę${canQueue ? ` · ${L.length}` : ''}</button>` }) + `
+  main.innerHTML = heading({ eyebrow: `${todayN + lateN} na dziś${lateN ? ` · ${lateN} po terminie` : ''}`, title: 'Zadania', accent: '.', sub: 'Zadania z leadów, szans i projektów.',
+    actions: `<button class="ghost-button" data-act="add" data-obj="task">${ic('plus', 16)}Nowe zadanie</button><button class="primary-button" data-act="q-start"${canQueue ? '' : ' disabled'} title="Przejdź przez zadania z tego widoku jedno po drugim">${ic('play', 15)}Rozpocznij kolejkę${canQueue ? ` · ${L.length}` : ''}</button>${dialButton()}` }) + `
     ${habitPanel()}
     <section class="panel tpanel">
       <form id="taskQuick" class="task-quick big" novalidate><span class="tq-ic">${ic('plus', 18)}</span><label class="sr" for="tq-main">Szybkie dodawanie zadania</label><input id="tq-main" data-role="tquick" placeholder="Dodaj zadanie, np. Zadzwonić do Jana jutro 10:00 p1 #Meble" autocomplete="off"><button type="submit" class="primary-button sm">Dodaj</button><div class="tq-prev" aria-live="polite"></div></form>
@@ -5104,7 +5115,7 @@ function dirStats(o) {
 function renderList() {
   const o = state.obj, S = SCHEMA[o];
   const fl = LIST_FILTERS[o], cur = state.filter[o] || fl[0][0];
-  main.innerHTML = heading({ eyebrow: `Obiekt · ${S.one}`, title: S.many, accent: '.', sub: S.sub, actions: viewToggle(o) + (o === 'lead' || o === 'deal' ? `<button class="ghost-button" data-act="stage-edit" data-obj="${o}">${ic('sliders', 16)}Edytuj etapy</button>` : '') }) + `
+  main.innerHTML = heading({ eyebrow: `Obiekt · ${S.one}`, title: S.many, accent: '.', sub: S.sub, actions: clientsToggle(o) + viewToggle(o) + (o === 'lead' ? dialButton() : '') + (o === 'lead' || o === 'deal' ? `<button class="ghost-button" data-act="stage-edit" data-obj="${o}">${ic('sliders', 16)}Edytuj etapy</button>` : '') }) + `
     <section class="dir-stats" aria-label="Podsumowanie">${dirStats(o).map(([l, v, n], i) => `<article${i === 3 ? ' class="attention"' : ''}><span>${l}</span><strong>${amtify(esc(v))}</strong><small>${esc(n)}</small></article>`).join('')}</section>
     <section class="panel">
       <div class="toolbar">
@@ -5227,7 +5238,7 @@ function renderLeadPipeline(viewSeg, ownerSeg) {
   const cols = leadCols().filter(c => c[0] !== 'Odrzucony' || state.showLost);
   const disqN = LL.filter(l => l.status === 'Odrzucony').length;
   main.innerHTML = heading({ eyebrow: `${open.length} ${plural(open.length, 'otwarty lead', 'otwarte leady', 'otwartych leadów')} · ${money(sum(open))} szacowanej wartości`, title: 'Leady', accent: '.', sub: LL.length ? '' : 'Pipeline kwalifikacji. Przeciągnij leada do kolumny „Szansa sprzedaży”, żeby go skonwertować.',
-    actions: `${viewSeg}${ownerSeg}${boardMore('lead', `${state.showLost ? 'Ukryj' : 'Pokaż'} odrzucone · ${disqN}`)}` }) + `
+    actions: `${viewSeg}${ownerSeg}${dialButton()}${boardMore('lead', `${state.showLost ? 'Ukryj' : 'Pokaż'} odrzucone · ${disqN}`)}` }) + `
     <section class="kanban lead-kanban" style="grid-template-columns:repeat(${cols.length},minmax(236px,1fr))">${cols.map(([s, tone, lbl]) => {
       let ls = LL.filter(l => l.status === s);
       if (s === 'Skonwertowany') ls = ls.filter(l => dayDiff(l.convertedAt || l.statusAt || l.created) >= -recentDays);
@@ -5415,7 +5426,7 @@ function renderCmd(raw) {
     if (rec.length) html += '<div class="cmdsep">Ostatnio otwierane</div>' + rec.map(([o, r]) => row(o, r)).join('');
     const quick = todayItems().filter(it => it.kind !== 'task' && it.obj).slice(0, 4).map(it => [it.obj, find(it.obj, it.id)]).filter(x => x[1] && !rec.some(([, r]) => r.id === x[1].id));
     if (quick.length) html += '<div class="cmdsep">Na dziś</div>' + quick.map(([o, r]) => row(o, r)).join('');
-    html += '<div class="cmdsep">Przejdź do</div>' + [['overview', 'Home', 'home'], ['@lead', 'Leady', 'lead'], ['@deal', 'Szanse', 'deal'], ['tasks', 'Zadania', 'tasks'], ['calendar', 'Kalendarz', 'meet'], ['dialer', 'Dzwonienie', 'phone'], ['analytics', 'Analityka', 'chart'], ['settings', 'Profil i ustawienia', 'sliders']].map(([p, l, i]) => `<button class="cmdrow" ${p[0] === '@' ? `data-act="go-obj" data-obj="${p.slice(1)}"` : `data-act="go" data-page="${p}"`}><span class="cmd-ic">${ic(i, 15)}</span><span class="cmd-t"><b>${l}</b></span></button>`).join('');
+    html += '<div class="cmdsep">Przejdź do</div>' + [['overview', 'Home', 'home'], ['@lead', 'Leady', 'lead'], ['@deal', 'Szanse', 'deal'], ['@company', 'Firmy', 'building'], ['@contact', 'Kontakty', 'users'], ['tasks', 'Zadania', 'tasks'], ['calendar', 'Kalendarz', 'meet'], ['dialer', 'Dzwonienie', 'phone'], ['@project', 'Projekty', 'project'], ['subs', 'Abonamenty', 'repeat'], ['analytics', 'Analityka', 'chart'], ['settings', 'Profil i ustawienia', 'sliders']].map(([p, l, i]) => `<button class="cmdrow" ${p[0] === '@' ? `data-act="go-obj" data-obj="${p.slice(1)}"` : `data-act="go" data-page="${p}"`}><span class="cmd-ic">${ic(i, 15)}</span><span class="cmd-t"><b>${l}</b></span></button>`).join('');
     html += '<div class="cmdsep">Polecenia</div>' + cmdActions('').join('');
     html += '<div class="cmdsep">Utwórz</div>' + OBJS.map(o => `<button class="cmdrow" data-act="add" data-obj="${o}"><span class="cmd-ic">${ic('plus', 15)}</span><span class="cmd-t"><b>Dodaj ${SCHEMA[o].gen}</b></span></button>`).join('');
   } else {
@@ -6493,7 +6504,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-act="m-more"]'); if (!t) return;
   e.preventDefault();
   const row = (pg, ob, icon, label) => `<a href="#" class="msheet-row" data-act="go" data-page="${pg}"${ob ? ` data-obj="${ob}"` : ''}>${ic(icon, 18)}<span>${label}</span>${ic('chevron', 16)}</a>`;
-  modal(`${mhead('Hermes', 'Więcej')}<div class="mbody msheet">${row('list', 'contact', 'users', 'Kontakty')}${row('list', 'company', 'building', 'Firmy')}${row('tasks', '', 'tasks', 'Zadania')}${row('calendar', '', 'meet', 'Kalendarz')}${row('dialer', '', 'phone', 'Dzwonienie')}<a href="#" class="msheet-row" data-act="go-obj" data-obj="project">${ic('project', 18)}<span>Projekty</span>${ic('chevron', 16)}</a>${row('subs', '', 'repeat', 'Abonamenty')}${ownerList().length > 1 ? row('team', '', 'users', 'Zespół') : ''}${row('analytics', '', 'chart', 'Analityka')}${row('settings', '', 'sliders', 'Profil i ustawienia')}<a href="#" class="msheet-row" data-act="help">${ic('help', 18)}<span>Pomoc i skróty</span>${ic('chevron', 16)}</a></div>`);
+  modal(`${mhead('Hermes', 'Więcej')}<div class="mbody msheet">${row('list', clientsObj(), 'building', 'Klienci')}${row('tasks', '', 'tasks', 'Zadania')}${row('calendar', '', 'meet', 'Kalendarz')}${row('dialer', '', 'phone', 'Dzwonienie')}${navShown('project') ? `<a href="#" class="msheet-row" data-act="go-obj" data-obj="project">${ic('project', 18)}<span>Projekty</span>${ic('chevron', 16)}</a>` : ''}${navShown('subs') ? row('subs', '', 'repeat', 'Abonamenty') : ''}${navShown('team') ? row('team', '', 'users', 'Zespół') : ''}${navShown('analytics') ? row('analytics', '', 'chart', 'Analityka') : ''}${row('settings', '', 'sliders', 'Profil i ustawienia')}<a href="#" class="msheet-row" data-act="help">${ic('help', 18)}<span>Pomoc i skróty</span>${ic('chevron', 16)}</a></div>`);
 });
 
 

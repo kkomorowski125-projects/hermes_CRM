@@ -15,4 +15,4 @@ Jedno słowo na jedno pojęcie. Przy nowych tekstach w interfejsie sprawdzaj tę
 | Zaległe | Zaległe, po terminie | spóźnione, przeterminowane | Zadanie z terminem przed dziś |
 | Właściciel | właściciel (ang. owner) | opiekun, handlowiec (w nazwach pól) | Osoba odpowiedzialna za firmę, kontakt, leada, szansę albo projekt |
 
-**Menu:** nagłówki sekcji po angielsku (CRM, Sales Activities, Projects), pozycje po polsku. To tymczasowe ustalenie; decyzja o jednym języku czeka na rozmowy z pilotami.
+**Menu:** bez nagłówków sekcji. Stałe pozycje: Home, Leady, Szanse, Klienci, Zadania, Kalendarz. „Klienci” to wspólna nazwa ekranów Firmy i Kontakty.

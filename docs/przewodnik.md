@@ -59,15 +59,20 @@ Firmy i kontakty wgrasz z pliku CSV ikoną importu na liście. Przykładowe dane
 
 ## Nawigacja
 
-Panel boczny ma trzy sekcje:
+W panelu bocznym jest sześć stałych pozycji: **Home, Leady, Szanse, Klienci, Zadania i Kalendarz**. Klienci to Firmy i Kontakty z przełącznikiem u góry.
 
-| Sekcja | Co zawiera |
+Pozostałe pozycje pojawiają się same, gdy są potrzebne:
+
+| Pozycja | Kiedy się pojawia |
 | --- | --- |
-| **CRM** | Kontakty, Firmy, Leady, Szanse |
-| **Sales Activities** | Zadania, Kalendarz, Dzwonienie |
-| **Projects** | Projekty, Abonamenty |
+| **Projekty** | Po dodaniu pierwszego projektu, np. z wygranej szansy |
+| **Abonamenty** | Gdy któryś klient ma opłatę miesięczną |
+| **Zespół** | Gdy w firmie pracuje druga osoba |
+| **Analityka** | Po pierwszej wygranej albo przegranej szansie |
 
-Nad nimi jest **Home**, pod nimi Zespół i Analityka. Przycisk **‹** obok wyszukiwarki (albo `⌘[`) wraca do poprzedniej karty lub widoku, tam gdzie było przewinięcie. Twoje imię na dole otwiera **Profil i ustawienia**. Leady, Szanse i Projekty otwierają się w widoku, którego używałeś ostatnio: **Lista** albo **Pipeline**.
+**Dzwonienie** otwiera przycisk w Leadach i Zadaniach. Każdy ekran, także ukryty w menu, otworzysz z wyszukiwarki `⌘K`. Cel sprzedaży widać w panelu po ustawieniu go w Profilu i ustawieniach.
+
+Przycisk **‹** obok wyszukiwarki (albo `⌘[`) wraca do poprzedniej karty lub widoku, tam gdzie było przewinięcie. Twoje imię na dole otwiera **Profil i ustawienia**. Leady, Szanse i Projekty otwierają się w widoku, którego używałeś ostatnio: **Lista** albo **Pipeline**.
 
 ## Home i lista „Na dziś”
 

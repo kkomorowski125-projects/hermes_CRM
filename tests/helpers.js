@@ -34,6 +34,9 @@ function kit(w) {
     /* 0.22: leady, szanse i projekty otwiera pozycja w sekcji panelu (data-act="go-obj"), a widok Lista albo Pipeline jest zapamiętany */
     const nav = typeof s === 'string' && !el && navTo(s);
     if (nav) { w.eval(`settings.objView = { ...settings.objView, ${nav[1]}: '${nav[0]}' }`); el = d.querySelector(`[data-act="go-obj"][data-obj="${nav[1]}"]`); }
+    /* 0.34: menu pokazuje tylko używane moduły, a Kontakty są w Klientach. Ukryte pozycje otwieramy tą samą akcją, co wyszukiwarka ⌘K */
+    const hid = !el && typeof s === 'string' && (nav ? ['', 'obj', nav[1]] : /^(?:\[data-act="go(?:-obj)?"\])?\[data-(page|obj)="(\w+)"\]$/.exec(s));
+    if (hid && ['contact', 'project', 'dialer', 'analytics', 'subs'].includes(hid[2])) { el = d.createElement('button'); el.dataset.act = hid[1] === 'obj' ? 'go-obj' : 'go'; el.dataset[hid[1]] = hid[2]; el.hidden = true; d.body.appendChild(el); setTimeout(() => el.remove(), 0); }
     if (!el) throw new Error('Brak elementu: ' + s); el.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
   };
   const submit = s => d.querySelector(s).dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true }));
