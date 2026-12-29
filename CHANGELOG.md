@@ -14,7 +14,11 @@ Format według [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/). Wersje 
 - Symulacja dialera równoległego, wybór trybu i przykładowa lista 40 firm. Leady z tej listy zostają w bazie, ale Hermes nie dodaje ich do dzwonienia.
 
 ### Zmienione
-- **Dzwonienie** to prosta sesja z Twojego telefonu. Start otwiera połączenie z pierwszą osobą, a zapis wyniku od razu z kolejną. Klawisz D dzwoni ponownie, „Zapisz i zakończ” kończy sesję.
+- **Dzwonienie** to prosta sesja z Twojego telefonu. Start otwiera połączenie z pierwszą osobą, a zapis wyniku od razu z kolejną. „Dzwoń po kolei” można wyłączyć.
+- Ekran rozmowy: skrypt po lewej, duża notatka po prawej i jedna lista rozwijana z wynikiem. Zamiast 11 wyników jest 7. „Nie teraz” to „Oddzwonić” za 3 miesiące, „Zajęte” to „Nie odebrano”, a „Nie dzwonić więcej” to pole przy „Nie zainteresowany”.
+- „Nie odebrano” zapisuje się jednym kliknięciem, a „Cofnij” przywraca stan sprzed zapisu.
+- Przed zapisem widać, co Hermes zrobi. Propozycje spotkań są z różnych dni i pór, można też wpisać własny termin.
+- Lista do dzwonienia pokazuje ostatni kontakt i licznik telefonów z dziś. Słuchawka przy osobie zaczyna sesję od niej.
 - „Opiekun” nazywa się teraz **„Właściciel”**.
 - Historia aktywności: co zrobiono, z jakim efektem, z kim i o której. Zadanie i jego wynik to jeden wpis, a zmiany etapu są mniej widoczne.
 - „Produkty i oferta” w lewej kolumnie, pod firmą.
